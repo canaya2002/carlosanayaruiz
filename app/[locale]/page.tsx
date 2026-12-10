@@ -123,17 +123,6 @@ export default async function HomePage({ params }: Props) {
       <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
       <section className="saas-hero">
-        <div className="hero-waves" aria-hidden="true">
-          <Image
-            src="/visuals/hero-waves.webp"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 959px) 100vw, 58vw"
-            className="hero-waves-img"
-          />
-          <span className="hero-glow" />
-        </div>
         <div className="saas-hero-copy">
           <p className="saas-who">
             <Image
@@ -218,33 +207,18 @@ export default async function HomePage({ params }: Props) {
 
       <section className="saas-section reveal" aria-labelledby="construyo">
         <h2 id="construyo">{en ? 'What I build' : 'Qué construyo'}</h2>
-        <div className="saas-build">
-          <div className="saas-grid saas-grid-2">
-            {services.map((service, i) => (
-              <Link
-                key={service.id}
-                href={servicePath(service, lc) as never}
-                className="saas-card reveal-item"
-              >
-                <Icon d={ICONS[i] ?? ICONS[0]} />
-                <h3>{service.title}</h3>
-                <p>{service.headline}</p>
-              </Link>
-            ))}
-          </div>
-          <figure className="ecosystem">
-            <Image
-              src="/visuals/ecosystem.webp"
-              alt={
-                en
-                  ? 'Illustration of a client portal, a dashboard, and an automation'
-                  : 'Ilustración de un portal de clientes, un tablero y una automatización'
-              }
-              width={1152}
-              height={864}
-              sizes="(min-width: 960px) 440px, 92vw"
-            />
-          </figure>
+        <div className="saas-grid saas-grid-4">
+          {services.map((service, i) => (
+            <Link
+              key={service.id}
+              href={servicePath(service, lc) as never}
+              className="saas-card reveal-item"
+            >
+              <Icon d={ICONS[i] ?? ICONS[0]} />
+              <h3>{service.title}</h3>
+              <p>{service.headline}</p>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -333,13 +307,6 @@ export default async function HomePage({ params }: Props) {
           ))}
         </div>
         <div className="saas-cta">
-          <Image
-            src="/visuals/cta-mesh.webp"
-            alt=""
-            fill
-            sizes="(min-width: 1120px) 1120px, 100vw"
-            className="saas-cta-bg"
-          />
           <h2>
             {en
               ? 'The first version, at no cost.'

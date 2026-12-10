@@ -208,7 +208,7 @@ export default async function BlogPostPage({ params }: Props) {
               El h1 queda FUERA de cualquier entrada escalonada: es el
               candidato a LCP de esta página y retrasar su pintado es la
               regresión que este sitio vende arreglar. */}
-          <article className="px-(--gutter) pt-16 pb-20 sm:px-10">
+          <article className="hero-in px-(--gutter) pt-16 pb-20 sm:px-10">
             <div className="ledger">
               <div className="min-w-0">
                 <p className="stamp">

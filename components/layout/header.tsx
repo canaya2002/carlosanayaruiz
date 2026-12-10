@@ -478,7 +478,7 @@ export function Header() {
                 página, en el héroe, junto a la medición que de verdad está
                 corriendo. Dos latidos costaban el doble de presupuesto y
                 competían entre sí por la atención. */}
-            <Mark className="size-8 shrink-0 text-brand-strong" />
+            <Mark />
             {/* `text-base` en el ancho mas estrecho y `text-xl` desde sm.
                 A 360px la fila tiene 320px utiles y con text-lg pedia 336:
                 el nombre medía 157px y el grupo de controles 119, mas 12 de
@@ -650,7 +650,7 @@ export function Header() {
            es donde el contraste se pierde de verdad. Lo que cambia es el
            borde: `--glass-border` era un alias heredado del sistema
            anterior. */
-        className="relative isolate max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-hairline bg-ground xl:hidden"
+        className="vibe-sheet relative isolate max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-hairline bg-ground xl:hidden"
       >
         {/* La cuadrícula no lleva una línea de gradiente encima: la del borde
             inferior del header cae exactamente sobre este borde superior, así

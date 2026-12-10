@@ -17,6 +17,7 @@ import { Locale } from '@/data/types'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/react'
 import { StickyAgenda } from '@/components/agenda-cta'
+import { VibeStage } from '@/components/vibe/stage'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -126,7 +127,7 @@ export async function generateMetadata({
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: '32x32' },
-        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       ],
       apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
     },
@@ -261,6 +262,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
+        <VibeStage />
         <NextIntlClientProvider messages={clientMessages}>
           <a href="#main-content" className="skip-to-content">
             {t('skipToContent')}
@@ -271,7 +273,7 @@ export default async function LocaleLayout({
               cortaba a media página. Un solo elemento fijo corre del canto
               superior del nav al canto inferior del pie y su marca no se
               puede desfasar. */}
-          <div className="flex min-h-screen flex-col pb-24 md:pb-0">
+          <div className="vibe-root flex min-h-screen flex-col pb-28 md:pb-0">
             <Header />
             <main id="main-content" className="flex-1">
               {children}
