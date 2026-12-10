@@ -5871,10 +5871,43 @@ h1.hero-offer {
   margin-inline: 0;
   padding: 3.5rem max(1rem, calc((100% - 1120px) / 2)) 2.5rem;
   overflow: hidden;
-  background:
-    radial-gradient(42rem 24rem at 88% 18%, rgb(124 58 237 / 0.38), transparent 62%),
-    radial-gradient(36rem 22rem at 72% 78%, rgb(79 70 229 / 0.32), transparent 58%),
-    linear-gradient(180deg, #f5f3ff 0%, #fafafa 72%);
+  background: transparent;
+}
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-aurora span {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(10px);
+}
+.hero-aurora span:nth-child(1) {
+  width: min(86%, 46rem);
+  height: 130%;
+  right: -12%;
+  top: -16%;
+  background: radial-gradient(circle at 42% 48%, #6d28d9 0%, #4f46e5 32%, #7c3aed 58%, transparent 76%);
+  opacity: 1;
+}
+.hero-aurora span:nth-child(2) {
+  width: min(54%, 28rem);
+  height: 78%;
+  right: 4%;
+  bottom: -14%;
+  background: radial-gradient(circle, #ddd6fe 0%, #7c3aed 42%, transparent 74%);
+  opacity: 0.95;
+}
+.hero-aurora span:nth-child(3) {
+  width: min(40%, 18rem);
+  height: 52%;
+  right: 34%;
+  top: 4%;
+  background: radial-gradient(circle, #c4b5fd 0%, #4f46e5 55%, transparent 74%);
+  opacity: 0.85;
 }
 .hero-waves {
   position: absolute;
@@ -6098,6 +6131,19 @@ html:is([data-vibe="legal"], :has([data-vibe-id="legal"])) { --vibe-a: #334155; 
   pointer-events: none;
   background: linear-gradient(to bottom, transparent 0%, transparent 28%, #fafafa 62%, #fafafa 100%);
 }
+html:is([data-vibe="home"], :has([data-vibe-id="home"])) .vibe-wash {
+  background: linear-gradient(to bottom, transparent 0%, transparent 62%, #fafafa 96%);
+}
+.vibe-root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: radial-gradient(rgb(15 23 42 / 0.45) 0.6px, transparent 0.65px);
+  background-size: 3px 3px;
+}
 .vibe-root { position: relative; z-index: 1; }
 .logo-mark {
   display: inline-grid;
@@ -6166,11 +6212,12 @@ html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in :is(h1, 
 html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in .btn-primary { color: #fff; background: #4f46e5; }
 .saas-card {
   position: relative;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   background:
-    radial-gradient(160px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--vibe-b) 24%, transparent), transparent 70%) padding-box,
+    radial-gradient(220px circle at var(--mx, 20%) var(--my, 0%), color-mix(in srgb, var(--vibe-b) 42%, transparent), transparent 68%) padding-box,
     linear-gradient(#fff, #fff) padding-box,
-    conic-gradient(from var(--spin, 0deg), var(--vibe-c), var(--vibe-a), var(--vibe-b), var(--vibe-c)) border-box;
+    conic-gradient(from var(--spin, 40deg), var(--vibe-a), #fff, var(--vibe-b), var(--vibe-a)) border-box;
+  box-shadow: 0 10px 30px rgb(15 23 42 / 0.06);
 }
 .vibe-sheet {
   background:
@@ -6205,3 +6252,94 @@ html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in .btn-pri
 }
 @keyframes vibe-border { to { --spin: 360deg; } }
 @keyframes vibe-shimmer { to { background-position: -220% 0; } }
+
+.portrait-frame {
+  border-radius: 1.4rem;
+  padding: 3px;
+  background: linear-gradient(145deg, #fb7185, #fecdd3 40%, #fff);
+  box-shadow:
+    0 0 0 1px rgb(190 18 60 / 0.18),
+    0 22px 48px rgb(190 18 60 / 0.32);
+}
+.portrait-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 16%;
+  border-radius: 1.22rem;
+}
+.hero-in h1 {
+  line-height: 1.16;
+  overflow: visible;
+}
+html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
+  line-height: 1.22;
+  padding-bottom: 0.12em;
+  overflow: visible;
+  background: none;
+  color: #0b1220;
+  -webkit-text-fill-color: #0b1220;
+  animation: none;
+}
+@media (max-width: 800px) {
+  html:is([data-vibe="services"], :has([data-vibe-id="services"])) .hero-in {
+    background:
+      radial-gradient(circle at 86% 18%, #06b6d4 0 7px, transparent 8px),
+      radial-gradient(circle at 68% 34%, #0f766e 0 6px, transparent 7px),
+      radial-gradient(circle at 90% 46%, #22d3ee 0 5px, transparent 6px),
+      linear-gradient(128deg, transparent 62%, #0f766e 62% 63.2%, transparent 63.2%),
+      linear-gradient(160deg, transparent 74%, #06b6d4 74% 75%, transparent 75%),
+      radial-gradient(520px 240px at 100% 0%, rgb(6 182 212 / 0.45), transparent 60%),
+      #ecfeff;
+  }
+  html:is([data-vibe="path"], :has([data-vibe-id="path"])) .hero-in {
+    background:
+      linear-gradient(#f59e0b, #f59e0b) right 1.4rem top 1.2rem / 3px calc(100% - 2.4rem) no-repeat,
+      radial-gradient(circle at calc(100% - 1.25rem) 1.5rem, #fff 0 4px, #f59e0b 5px 8px, transparent 9px),
+      radial-gradient(circle at calc(100% - 1.25rem) 46%, #fff 0 4px, #c2410c 5px 8px, transparent 9px),
+      radial-gradient(circle at calc(100% - 1.25rem) calc(100% - 1.6rem), #fff 0 4px, #f59e0b 5px 8px, transparent 9px),
+      radial-gradient(420px 220px at 100% 20%, rgb(245 158 11 / 0.45), transparent 62%),
+      #fff7ed;
+  }
+  html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in::before {
+    content: "";
+    position: absolute;
+    right: 1rem;
+    top: 4.4rem;
+    width: 4.6rem;
+    height: 2.6rem;
+    pointer-events: none;
+    background:
+      linear-gradient(#44403c, #44403c) 0 0 / 100% 7px no-repeat,
+      linear-gradient(#a8a29e, #a8a29e) 0 14px / 72% 7px no-repeat,
+      linear-gradient(#78716c, #78716c) 0 28px / 86% 7px no-repeat;
+  }
+}
+@media (max-width: 800px) {
+  .hero-aurora span:nth-child(1) {
+    width: 150%;
+    height: 58%;
+    right: -30%;
+    top: auto;
+    bottom: -12%;
+  }
+  .hero-aurora span:nth-child(2) {
+    width: 80%;
+    height: 36%;
+    right: -8%;
+    top: auto;
+    bottom: 6%;
+  }
+  .hero-aurora span:nth-child(3) {
+    width: 46%;
+    height: 28%;
+    right: -8%;
+    top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-aurora span:nth-child(1) { animation: blob-drift 16s ease-in-out infinite; }
+  .hero-aurora span:nth-child(2) { animation: blob-drift 20s ease-in-out infinite reverse; }
+}
