@@ -123,6 +123,11 @@ export default async function HomePage({ params }: Props) {
       <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
       <section className="saas-hero">
+        <div className="hero-aurora" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="saas-hero-copy">
           <p className="saas-who">
             <Image

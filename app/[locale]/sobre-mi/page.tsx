@@ -353,24 +353,16 @@ export default async function AboutPage({ params }: Props) {
                   fondo de oficina. Llegó una de estudio en blanco y negro, así
                   que la muleta se fue y lo que queda es la regla del sistema —
                   la foto se disuelve en el material. */}
-              <figure className="m-0 order-first w-[7.5rem] md:order-none md:w-auto">
-                <span className="figure-bw">
-                  <span className="portrait-shutter" aria-hidden="true" />
-                  <Image
-                    src={SEO_IMAGES.portraitBw}
-                    alt={SEO_IMAGES.portraitBwAlt[locale]}
-                    width={SEO_IMAGES.portraitBwSize}
-                    height={SEO_IMAGES.portraitBwSize}
-                    sizes="(min-width: 768px) 15rem, 7.5rem"
-                    /* Esta foto está DENTRO del héroe: a 1 335 caracteres del
-                       `<h1>`, en la misma rejilla que el titular, el sumario y
-                       los cuatro enlaces de contacto. Sin `priority` no se
-                       precarga, y un candidato a LCP sin precargar es
-                       exactamente la regresión que este sitio vende arreglar.
-                       El bloque equivalente de /cv ya lo llevaba. */
-                    loading="eager"
-                  />
-                </span>
+              <figure className="portrait-frame m-0 order-first w-[8.5rem] md:order-none md:w-[15rem]">
+                <Image
+                  src="/carlos-anaya-ruiz.jpg"
+                  alt={SEO_IMAGES.portraitBwAlt[locale]}
+                  width={800}
+                  height={800}
+                  sizes="(min-width: 768px) 240px, 136px"
+                  className="portrait-shot"
+                  loading="eager"
+                />
               </figure>
 
               {/* EL TRAMO, debajo del retrato. Esta cabecera ya repartía
