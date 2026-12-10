@@ -127,7 +127,9 @@ function buildDocument(): string {
     )
   }
   push(
-    '- PMP exam prep, 35 PDU (not the PMI credential)',
+    '- PMP, Project Management Institute (no credential ID or issue date on file)',
+    '- Scrum Master (issuing body and date not on file)',
+    '- PMP exam prep course, 35 PDU (separate from the PMP credential)',
     '- TOEFL iBT, score 92',
     ''
   )

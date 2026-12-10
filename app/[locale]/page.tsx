@@ -127,7 +127,9 @@ export default async function HomePage({ params }: Props) {
               <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
           </div>
-          <p className="saas-trust">Ex Amazon · IBM · Wan Hai Lines</p>
+          <p className="saas-trust">
+            Ex Amazon · IBM · Wan Hai Lines · PMP · Scrum Master
+          </p>
         </div>
 
         <aside className="portal-mock" aria-hidden="true">
@@ -255,6 +257,7 @@ export default async function HomePage({ params }: Props) {
             </li>
           ))}
         </ol>
+        <p className="saas-note">PMP · Scrum Master</p>
       </section>
 
       <section className="saas-section" aria-labelledby="faq">
