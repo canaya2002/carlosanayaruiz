@@ -8,6 +8,8 @@ import { Rail } from '@/components/instrument/rail'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { MediaSlot } from '@/components/instrument/media-slot'
 import { PresenceMap } from '@/components/map/presence-map'
+import { ProjectGallery } from '@/components/projects/gallery'
+import { getDemos } from '@/data/demos'
 import {
   ENGAGEMENTS,
   ENGAGEMENT_COUNT,
@@ -68,6 +70,7 @@ const KIND_KEY: Record<CompanyKind, string> = {
   empleo: 'kindEmpleo',
   cliente: 'kindCliente',
   propio: 'kindPropio',
+  demo: 'kindDemo',
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -403,6 +406,48 @@ export default async function ProyectosPage({ params }: Props) {
             <div className="reveal mt-8">
               <PresenceMap locale={locale} />
             </div>
+            <ProjectGallery
+              cards={[
+                ...getDemos(locale).map((demo) => ({
+                  id: demo.slug,
+                  href: demo.slug,
+                  name: demo.name,
+                  city: demo.city ?? '',
+                  country: demo.country,
+                  kind: 'demo' as const,
+                  summary: demo.summary,
+                })),
+                ...ENGAGEMENTS.map((row) => ({
+                  id: row.id,
+                  href: '#encargos',
+                  hash: true,
+                  name: row.client,
+                  city: row.city,
+                  country: (row.country === 'MX'
+                    ? 'MEX'
+                    : row.country === 'US'
+                      ? 'USA'
+                      : 'OTHER') as 'MEX' | 'USA' | 'OTHER',
+                  kind: 'cliente' as const,
+                  summary: row.delivered,
+                })),
+              ]}
+              labels={{
+                title: en ? 'Gallery' : 'Galería',
+                lead: en
+                  ? 'Demos are concepts with their own page. Client rows are the real engagements, anonymized, and open the log below.'
+                  : 'Los demos son conceptos con su propia página. Las filas de cliente son los encargos reales, anonimizados, y abren el registro de abajo.',
+                all: en ? 'All' : 'Todos',
+                clients: en ? 'Clients' : 'Clientes',
+                demos: en ? 'Demos' : 'Demos',
+                anywhere: en ? 'All countries' : 'Todos los países',
+                mexico: en ? 'Mexico' : 'México',
+                usa: en ? 'United States' : 'Estados Unidos',
+                demo: en ? 'Demo / Concept' : 'Proyecto demo / Concepto',
+                client: en ? 'Client' : 'Cliente',
+                empty: en ? 'Nothing in this filter.' : 'Nada en este filtro.',
+              }}
+            />
 
             {/* La nota de transparencia sobre los dos tipos de marcador. Es
                 un hueco declarado del registro, así que se dibuja como

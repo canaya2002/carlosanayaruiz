@@ -305,6 +305,18 @@ export function Header() {
     if (returnFocus) menuButtonRef.current?.focus()
   }, [])
 
+  // El panel móvil tapa la página. Sin esto el documento sigue desplazándose
+  // detrás y la barra fija de agenda compite con las últimas filas.
+  useEffect(() => {
+    if (!menuOpen) return
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => {
+      root.style.overflow = prev
+    }
+  }, [menuOpen])
+
   // Una navegación del lado del cliente no debe dejar un panel abierto encima de
   // la página nueva — incluida una vuelta Atrás/Adelante que ningún handler de
   // clic ve. Se reinicia durante el render (la alternativa que React documenta

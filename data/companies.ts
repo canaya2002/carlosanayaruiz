@@ -40,6 +40,11 @@ export type CompanyKind =
   | 'cliente'
   /** Proyecto propio: hackathon, investigación, herramienta. */
   | 'propio'
+  /**
+   * Concepto dibujado para enseñar el tipo de pantalla. No es un encargo
+   * entregado y no se cuenta como cliente.
+   */
+  | 'demo'
 
 export interface Company {
   /** Estable y locale-independiente. Es el segmento de la URL. */

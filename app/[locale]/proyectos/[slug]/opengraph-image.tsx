@@ -3,6 +3,7 @@ import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { getCompanyBySlug, type Company } from '@/data/companies'
+import { getDemos } from '@/data/demos'
 import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 
@@ -32,7 +33,9 @@ function period(company: Company, locale: Locale): string {
 export async function generateImageMetadata({ params }: Params) {
   const { locale, slug } = await params
   const en = locale === 'en'
-  const company = getCompanyBySlug(locale as Locale, slug)
+  const company =
+    getCompanyBySlug(locale as Locale, slug) ??
+    getDemos(locale as Locale).find((demo) => demo.slug === slug)
 
   return [
     {
@@ -55,7 +58,9 @@ export default async function Image({ params }: Params) {
   if (!hasLocale(routing.locales, rawLocale)) notFound()
   const locale = rawLocale as Locale
   const en = locale === 'en'
-  const company = getCompanyBySlug(locale, slug)
+  const company =
+    getCompanyBySlug(locale, slug) ??
+    getDemos(locale).find((demo) => demo.slug === slug)
 
   // Sin datos no se inventa una tarjeta con el slug crudo: se sirve la del
   // listado. El slug fuera de `getCompanySlugs()` es un 404 de todas formas.
@@ -74,12 +79,18 @@ export default async function Image({ params }: Params) {
   }
 
   const kind = en
-    ? { empleo: 'Employment', cliente: 'Client', propio: 'Own project' }[
-        company.kind
-      ]
-    : { empleo: 'Empleo', cliente: 'Cliente', propio: 'Proyecto propio' }[
-        company.kind
-      ]
+    ? {
+        empleo: 'Employment',
+        cliente: 'Client',
+        propio: 'Own project',
+        demo: 'Demo / Concept',
+      }[company.kind]
+    : {
+        empleo: 'Empleo',
+        cliente: 'Cliente',
+        propio: 'Proyecto propio',
+        demo: 'Proyecto demo / Concepto',
+      }[company.kind]
 
   const country = en
     ? { MEX: 'Mexico', USA: 'United States' }[company.country]

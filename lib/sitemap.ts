@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { ROUTES, SITE_CONFIG, type RouteKey } from '@/lib/constants'
 import { getPublishedPosts } from '@/lib/blog'
 import { getCompanies } from '@/data/companies'
+import { getDemos } from '@/data/demos'
 import type { Locale } from '@/data/types'
 
 /**
@@ -226,7 +227,7 @@ export function buildSitemapEntries(
    * `alternates` sí, y con las tres: al contrario que los artículos del blog,
    * estas páginas EXISTEN en los dos idiomas.
    */
-  const fichas = getCompanies('es').flatMap((company) =>
+  const fichas = [...getCompanies('es'), ...getDemos('es')].flatMap((company) =>
     SITE_CONFIG.locales.map((locale) => ({
       url: `${SITE_CONFIG.url}/${locale}${ROUTES.proyectos[locale]}/${company.slug}`,
       lastModified: CONTENT_UPDATED,
