@@ -42,13 +42,12 @@ export const config = {
    *   .*\..*     — any path containing a dot: every static asset in
    *                /public (*.png, *.jpg, *.svg, *.txt including llms.txt,
    *                *.webmanifest, *.woff2). No real route has a dot.
-   *   idea       — prospect mockups under /idea/<slug> (see PR #4). An
-   *                extensionless path would otherwise 307 to /es/idea/<slug>.
-   *                The segment is excluded exactly (`idea(?:/|$)`), so
-   *                /ideas still localises. next.config.ts rewrites
-   *                /idea/<slug> onto public/idea/<slug>/index.html and
-   *                sends X-Robots-Tag: noindex. These URLs stay out of
-   *                the sitemap.
+   *   idea       — prospect mockups under /idea/<slug>. An extensionless
+   *                path would otherwise 307 to /es/idea/<slug>. The segment
+   *                is excluded exactly (`idea(?:/|$)`), so /ideas still
+   *                localises. The file itself is public/idea/<slug>/index.html
+   *                and next.config.ts rewrites the clean URL onto it.
+   *                X-Robots-Tag is noindex. These URLs stay out of the sitemap.
    *
    * The empty match is allowed, so "/" still hits the middleware and
    * redirects to /es.

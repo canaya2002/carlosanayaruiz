@@ -178,11 +178,17 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   /**
-   * Maquetas en /idea/<slug> (compatible con el PR #4). Next, con
-   * `trailingSlash: false`, responde 308 de `/:path+/` a `/:path+` ANTES
-   * de los rewrites. Sin apagarlo, `/idea/<slug>/` nunca puede ser un 200.
-   * Los redirects de abajo reponen el 308 para todo path que no empiece
-   * por `/idea/`.
+   * Maquetas en /idea/<slug>. Next, con `trailingSlash: false`, responde
+   * 308 de `/:path+/` a `/:path+` ANTES del middleware y de los rewrites.
+   * Sin apagarlo, `/idea/<slug>/` nunca puede ser un 200.
+   *
+   * Apagado el redirect interno, los dos de abajo lo reponen para todo
+   * path que no empiece por `/idea/`, con el mismo 308 permanente. `/es/`,
+   * `/sobre-mi/` y el resto siguen normalizando igual.
+   *
+   * En el cliente, los `<Link>` dejan de recortar la barra. Ninguno de
+   * este sitio la lleva (el único href con barra es `/`), así que la
+   * navegación no cambia.
    */
   skipTrailingSlashRedirect: true,
 
@@ -370,24 +376,25 @@ const nextConfig: NextConfig = {
     ]
   },
 
+  /**
+   * `public/` no sirve el índice de un directorio. `/idea/<slug>` (y con
+   * barra) reescribe al `index.html` de esa carpeta. Una maqueta nueva es
+   * solo `public/idea/<slug>/index.html`. Un array aquí es `afterFiles`:
+   * un archivo real (el propio index.html, el README) gana y no se reescribe.
+   */
   async rewrites() {
-    return {
-      afterFiles: [
-        {
-          source: '/idea/:slug',
-          destination: '/idea/:slug/index.html',
-        },
-      ],
-    }
+    return [
+      {
+        source: '/idea/:slug',
+        destination: '/idea/:slug/index.html',
+      },
+    ]
   },
 
   async headers() {
     return [
       {
-        source: '/idea',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
-      },
-      {
+        // Cubre /idea, /idea/ y cualquier archivo debajo. No casa con /ideas.
         source: '/idea/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
