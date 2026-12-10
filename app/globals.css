@@ -47,41 +47,41 @@
      ═══════════════════════════════════════════════════════════ */
 
   /* ── Los seis materiales ──────────────────────────────────── */
-  --soot: #f4efe6;      /* papel claro · fondo dominante          */
-  --paper: #2a221c;     /* tinta café  · el texto                 */
-  --smoke: #e9e0d2;     /* arena       · el escalón de superficie */
-  --ash: #5e564c;       /* tierra      · texto secundario         */
+  --soot: #f7f8fb;      /* papel claro · fondo dominante          */
+  --paper: #0b1220;     /* tinta café  · el texto                 */
+  --smoke: #ffffff;     /* arena       · el escalón de superficie */
+  --ash: #334155;       /* tierra      · texto secundario         */
   --minium: #b42318;    /* rojo de una medición que no pasa       */
   --threshold: #0a6b3c; /* verde de una medición que pasa         */
 
   /* ── Coral: el único control que se pulsa ───────────────────
      Vive en el CTA primario. Papel claro sobre este coral mide
      4.90. El hover es más oscuro, así que el contraste sube. */
-  --gold: #b8432a;
-  --gold-strong: #8f3420;
+  --gold: #4f46e5;
+  --gold-strong: #3730a3;
 
   /* ── Fondos ────────────────────────────────────────────────── */
   --ground: var(--soot);
-  --ground-tint: #efe6d8;
+  --ground-tint: #eef2ff;
   --surface: var(--smoke);
-  --surface-alt: #e0d4c2;
+  --surface-alt: #e0e7ff;
 
   /* ── Tinta. Contraste medido sobre --ground (#f4efe6):
      ink 13.64 · ink-muted 6.57 · ink-subtle 6.30. */
   --ink: var(--paper);
-  --ink-muted: #5c534a;
+  --ink-muted: #334155;
   --ink-subtle: var(--ash);
 
   /* Tinta secundaria SOBRE LA PLACA, que ahora es la banda oscura
      (el token --paper). Tiene que ser clara: 11.53 sobre #2a221c. */
-  --ink-plate: #e7dccb;
+  --ink-plate: #e2e8f0;
 
   /* ── Estructura. Dos pisos, dos trabajos.
      --hairline es DECORATIVO: divisores, la graduación fina.
      --control es un COMPONENTE (5.30:1): inputs, botones outline.
      WCAG 1.4.11 pide 3:1 y ceniza lo pasa con holgura. */
-  --hairline: #d9cec0;
-  --hairline-strong: #c4b5a4;
+  --hairline: #e2e8f0;
+  --hairline-strong: #cbd5e1;
   --control: var(--ash);
 
   /* ── Acción. En este sistema un enlace es PAPEL, no un color de
@@ -89,7 +89,7 @@
      reservado vive en --minium y --threshold, y ninguno de los dos
      puede usarse aquí. */
   --brand: var(--paper);
-  --brand-strong: #8f3420;
+  --brand-strong: #3730a3;
   --brand-ink: var(--soot);
   --brand-wash: var(--smoke);
 
@@ -5594,3 +5594,9 @@
 }
 
 /* build: papel-ahumado v3 */
+
+
+/* Concepto 1 — SaaS claro */
+.offer-examples { display:grid; gap:0.75rem; margin-top:1.5rem; max-width:36rem; list-style:none; padding:0; }
+.offer-examples > li { border:1px solid var(--hairline-strong); background:#fff; border-radius:0.75rem; padding:0.9rem 1rem; box-shadow:0 1px 2px rgb(15 23 42 / 0.06); }
+.btn-primary, .btn-secondary { border-radius:0.6rem; }
