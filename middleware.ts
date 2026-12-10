@@ -42,11 +42,16 @@ export const config = {
    *   .*\..*     — any path containing a dot: every static asset in
    *                /public (*.png, *.jpg, *.svg, *.txt including llms.txt,
    *                *.webmanifest, *.woff2). No real route has a dot.
+   *   idea       — prospect mockups under /idea/<slug>. An extensionless
+   *                path would otherwise 307 to /es/idea/<slug>. The segment
+   *                is excluded exactly (`idea(?:/|$)`), so /ideas still
+   *                localises. The file itself is public/idea/<slug>/index.html
+   *                and next.config.ts rewrites the clean URL onto it.
    *
    * The empty match is allowed, so "/" still hits the middleware and
    * redirects to /es.
    */
   matcher: [
-    '/((?!_next|_vercel|api|favicon\\.ico|icon\\.svg|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms\\.txt|.*\\..*).*)',
+    '/((?!_next|_vercel|api|idea(?:/|$)|favicon\\.ico|icon\\.svg|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms\\.txt|.*\\..*).*)',
   ],
 }
