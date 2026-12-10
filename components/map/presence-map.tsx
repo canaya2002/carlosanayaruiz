@@ -107,7 +107,7 @@ export function PresenceMap({ locale }: Props) {
    */
   return (
     <figure className="relative m-0 border-t border-hairline pt-6">
-      <div className="relative">
+      <div className="relative overflow-hidden">
       <svg
         viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
         className="block h-auto w-full"

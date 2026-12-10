@@ -127,18 +127,16 @@ export const PALETTE_HEX = {
    */
   light: {
     /** papel claro · fondo dominante */
-    ground: '#f4efe6',
-    /** arena · el escalón de superficie */
-    surface: '#e9e0d2',
-    /** tinta café. 13.64:1 sobre el papel */
-    ink: '#2a221c',
-    /** 6.57:1 sobre el papel */
-    inkMuted: '#5c534a',
-    hairline: '#d9cec0',
-    /** Enlace: la misma tinta. El hover es coral. */
-    brand: '#2a221c',
-    brandStrong: '#8f3420',
-    brandWash: '#e9e0d2',
+    ground: '#fafafa',
+    /** blanco · el escalón de superficie */
+    surface: '#ffffff',
+    /** tinta. Contraste sobre el papel claro */
+    ink: '#0b1220',
+    inkMuted: '#334155',
+    hairline: '#e5e7eb',
+    brand: '#4f46e5',
+    brandStrong: '#3730a3',
+    brandWash: '#eef2ff',
     /**
      * Legado. `sky` y `cyan` ya no son azules. Apuntan a la tierra y a la
      * tinta secundaria para que ninguna ruta vieja vuelva a pintar azul.
