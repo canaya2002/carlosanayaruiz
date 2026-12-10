@@ -112,7 +112,6 @@ function buildDocument(): string {
     '- Work mode: Remote (GMT-6), Mexico',
     `- Timezone: ${NAP.timeZone} (GMT-6)`,
     `- Email: ${NAP.email}`,
-    `- Phone: ${NAP.phoneDisplay}`,
     `- LinkedIn: ${SOCIAL_LINKS.linkedin}`,
     `- GitHub: ${SOCIAL_LINKS.github}`,
     `- GitHub (secondary): ${SOCIAL_LINKS.githubAlt}`,

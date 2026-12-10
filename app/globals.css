@@ -29,69 +29,59 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* ═══════════════════════════════════════════════════════════
-     SISTEMA: «PAPEL AHUMADO»
+     SISTEMA: «MESA CLARA»  (2026-12-10)
 
-     Un registrador de papel ahumado: un tambor cubierto de hollín
-     corre bajo una aguja, y la aguja RASPA. Todo lo claro de esta
-     página es hollín que la medición ya quitó. Por eso el fondo es
-     un negro CÁLIDO de carbón y nunca un gris azulado.
+     Papel cálido, tinta café y un solo acento coral. El sitio se
+     lee como una mesa de trabajo, no como un aparato de medición:
+     un director de pyme tiene que entender la oferta en cinco
+     segundos. Los nombres de los tokens se conservan para no
+     reescribir quince páginas; el hex cambió.
 
-     Seis materiales. Dos de ellos no son decoración: --minium y
-     --threshold son los hex exactos que Google publica para «fail»
-     y «good» en Core Web Vitals. Solo pueden aparecer sobre una
-     medición real. Si los usas para adornar, el instrumento miente
-     y el sitio pierde lo único que lo hace distinto.
+     --minium y --threshold siguen siendo SOLO de una medición real.
+     Ya no son el hex publicado por Google: sobre papel claro esos
+     hex miden 2.86 y 1.82 y no pasan AA. Estos son el mismo rojo y
+     el mismo verde, oscurecidos hasta pasar 4.5.
      ═══════════════════════════════════════════════════════════ */
 
-  /* ── Los seis materiales, con su superficie de diseño ─────── */
-  --soot: #12100e;      /* hollín  · 50%  · fondo dominante        */
-  --paper: #ebe6d9;     /* papel   · 26%  · el trazo               */
-  --smoke: #23201c;     /* humo    · 15%  · hollín delgado         */
-  --ash: #8c877a;       /* ceniza  ·  7%  · raspado parcial        */
-  --minium: #ff4e42;    /* minio   · 1.5% · la regla de 2.5 s      */
-  --threshold: #0cce6b; /* umbral  · 0.5% · una medición que pasa  */
+  /* ── Los seis materiales ──────────────────────────────────── */
+  --soot: #f4efe6;      /* papel claro · fondo dominante          */
+  --paper: #2a221c;     /* tinta café  · el texto                 */
+  --smoke: #e9e0d2;     /* arena       · el escalón de superficie */
+  --ash: #5e564c;       /* tierra      · texto secundario         */
+  --minium: #b42318;    /* rojo de una medición que no pasa       */
+  --threshold: #0a6b3c; /* verde de una medición que pasa         */
 
-  /* ── El latón: la PERILLA del registrador ────────────────────
-     Propuesta, y por eso es un token y no un hex suelto: cambiar el
-     tono es cambiar esta línea. Es el único material que se ACCIONA —
-     el mando de bronce de un aparato de medición— y vive solo en el
-     CTA primario (`.btn-primary`), cuatro sitios en todo el sitio. No es
-     semántico como el minio o el umbral, pero tampoco es decoración: si
-     aparece en algo que no se pulsa, deja de señalar dónde se pulsa.
-     Contraste medido: --soot sobre --gold 7.91, sobre --gold-strong
-     9.39; --gold sobre --soot 7.91 (el borde de `.btn-secondary`). */
-  --gold: #c9a24b;
-  --gold-strong: #d6b25e;
+  /* ── Coral: el único control que se pulsa ───────────────────
+     Vive en el CTA primario. Papel claro sobre este coral mide
+     4.90. El hover es más oscuro, así que el contraste sube. */
+  --gold: #b8432a;
+  --gold-strong: #8f3420;
 
   /* ── Fondos ────────────────────────────────────────────────── */
   --ground: var(--soot);
-  --ground-tint: #171410;
+  --ground-tint: #efe6d8;
   --surface: var(--smoke);
-  --surface-alt: #2b2721;
+  --surface-alt: #e0d4c2;
 
-  /* ── Tinta. Contraste MEDIDO sobre --ground (#12100e):
-     ink 15.24 · ink-muted 8.57 · ink-subtle 5.30.
-     Los tres pasan 4.5. No hay tinta por debajo de ese piso. */
+  /* ── Tinta. Contraste medido sobre --ground (#f4efe6):
+     ink 13.64 · ink-muted 6.57 · ink-subtle 6.30. */
   --ink: var(--paper);
-  --ink-muted: #b3aea0;
+  --ink-muted: #5c534a;
   --ink-subtle: var(--ash);
 
-  /* Tinta secundaria SOBRE LA PLACA de papel, que es la única superficie
-     clara del sitio. `--ink-subtle` (ceniza) mide 2.88 ahí y no pasa: la
-     placa invierte el material, así que necesita su propia tinta.
-     Sólido y no `opacity`, por la misma razón que las marcas: atenuar
-     texto con opacidad es cómo se cuelan los fallos de contraste. */
-  --ink-plate: #5c564a;
+  /* Tinta secundaria SOBRE LA PLACA, que ahora es la banda oscura
+     (el token --paper). Tiene que ser clara: 11.53 sobre #2a221c. */
+  --ink-plate: #e7dccb;
 
   /* ── Estructura. Dos pisos, dos trabajos.
      --hairline es DECORATIVO: divisores, la graduación fina.
      --control es un COMPONENTE (5.30:1): inputs, botones outline.
      WCAG 1.4.11 pide 3:1 y ceniza lo pasa con holgura. */
-  --hairline: #2a2620;
-  --hairline-strong: #3d3830;
+  --hairline: #d9cec0;
+  --hairline-strong: #c4b5a4;
   --control: var(--ash);
 
   /* ── Acción. En este sistema un enlace es PAPEL, no un color de
@@ -99,7 +89,7 @@
      reservado vive en --minium y --threshold, y ninguno de los dos
      puede usarse aquí. */
   --brand: var(--paper);
-  --brand-strong: #f7f4ec;
+  --brand-strong: #8f3420;
   --brand-ink: var(--soot);
   --brand-wash: var(--smoke);
 
@@ -115,9 +105,9 @@
 
   /* ── Semántica de medición. NO son colores de marca. ───────── */
   --positive: var(--threshold);
-  --positive-wash: #10251a;
+  --positive-wash: #e7f3ec;
   --danger: var(--minium);
-  --danger-wash: #2a1512;
+  --danger-wash: #f8e8e4;
 
   --ring: var(--paper);
 
@@ -414,6 +404,16 @@
     }
   }
 
+  .sticky-agenda {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.75rem var(--gutter) max(0.75rem, env(safe-area-inset-bottom));
+    background: var(--ground);
+    border-top: 1px solid var(--hairline-strong);
+  }
+
   body {
     background-color: var(--ground);
     color: var(--ink);
@@ -458,7 +458,7 @@
   }
 
   ::selection {
-    background-color: var(--brand-wash);
+    background-color: #f0d2c8;
     color: var(--ink);
   }
 
@@ -1535,10 +1535,10 @@
          capa compuesta — coste cero. */
       linear-gradient(
         to right,
-        rgb(0 0 0 / 0.55) 0%,
-        rgb(0 0 0 / 0) 38%,
-        rgb(255 255 255 / 0.035) 62%,
-        rgb(0 0 0 / 0.42) 100%
+        rgb(42 34 28 / 0.08) 0%,
+        rgb(42 34 28 / 0) 38%,
+        rgb(255 255 255 / 0.45) 62%,
+        rgb(42 34 28 / 0.06) 100%
       );
   }
 
@@ -1642,10 +1642,10 @@
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      rgb(18 16 14 / 0.88) 0%,
-      rgb(18 16 14 / 0.76) 44%,
-      rgb(18 16 14 / 0.22) 76%,
-      rgb(18 16 14 / 0) 100%
+      rgb(244 239 230 / 0.94) 0%,
+      rgb(244 239 230 / 0.82) 44%,
+      rgb(244 239 230 / 0.28) 76%,
+      rgb(244 239 230 / 0) 100%
     );
     -webkit-backdrop-filter: blur(11px) saturate(190%) brightness(1.05);
     backdrop-filter: blur(11px) saturate(190%) brightness(1.05);
@@ -1689,8 +1689,8 @@
     background: linear-gradient(
       to right,
       transparent 0%,
-      rgb(235 230 217 / 0.14) 16%,
-      rgb(235 230 217 / 0.14) 84%,
+      rgb(42 34 28 / 0.22) 16%,
+      rgb(42 34 28 / 0.22) 84%,
       transparent 100%
     );
   }
@@ -1735,8 +1735,8 @@
        sistema usa en todos sus enlaces. */
     background: radial-gradient(
       125% 150% at 50% 112%,
-      rgb(235 230 217 / 0.16),
-      rgb(235 230 217 / 0.05) 52%,
+      rgb(184 67 42 / 0.16),
+      rgb(184 67 42 / 0.05) 52%,
       transparent 82%
     );
     -webkit-mask-image: linear-gradient(
@@ -1790,11 +1790,9 @@
     border-radius: 0;
     background-color: var(--smoke);
     box-shadow:
-      /* el canto de la hoja: luz arriba, sombra abajo */
-      inset 0 1px 0 0 rgb(235 230 217 / 0.14),
-      inset 0 -1px 0 0 rgb(0 0 0 / 0.5),
-      /* el aire debajo */
-      0 18px 34px -22px rgb(0 0 0 / 0.85);
+      inset 0 1px 0 0 rgb(255 255 255 / 0.7),
+      inset 0 -1px 0 0 rgb(42 34 28 / 0.12),
+      0 18px 34px -22px rgb(42 34 28 / 0.28);
   }
 
   /* ── EL DESPLIEGUE — LA HOJA SALE DEL TAMBOR ───────────────────
@@ -1857,7 +1855,7 @@
        reglas a ese peso convierten el menú en una TABLA. Papel al 20% cae en
        1.7, que es donde una separación se ve sin gritar. Se escribe como mezcla
        y no como token nuevo porque solo vale para esta superficie. */
-    border-top: 1px solid rgb(235 230 217 / 0.2);
+    border-top: 1px solid rgb(42 34 28 / 0.14);
     font-size: 0.875rem;
     color: var(--ink-muted);
     transition: color 160ms var(--ease-stylus);
@@ -1988,7 +1986,7 @@
     inset: calc(var(--rail-run) * -1) 0 0;
     background-image: linear-gradient(
       to bottom,
-      rgb(235 230 217 / 0.036) 0 1px,
+      rgb(42 34 28 / 0.07) 0 1px,
       transparent 1px 100%
     );
     background-size: 100% var(--rail-step);
@@ -2006,20 +2004,20 @@
     background-image:
       repeating-linear-gradient(
         to right,
-        rgb(235 230 217 / 0.026) 0 1px,
+        rgb(42 34 28 / 0.045) 0 1px,
         transparent 1px 7rem
       ),
       radial-gradient(
         130% 80% at 50% 0%,
-        rgb(235 230 217 / 0.022),
+        rgb(184 67 42 / 0.06),
         transparent 60%
       ),
       linear-gradient(
         to right,
-        rgb(0 0 0 / 0.4) 0%,
-        rgb(0 0 0 / 0) 22%,
-        rgb(0 0 0 / 0) 78%,
-        rgb(0 0 0 / 0.4) 100%
+        rgb(42 34 28 / 0.04) 0%,
+        rgb(42 34 28 / 0) 22%,
+        rgb(42 34 28 / 0) 78%,
+        rgb(42 34 28 / 0.04) 100%
       );
   }
 
@@ -2193,7 +2191,7 @@
   }
 
   .dial-hub-text {
-    fill: var(--paper);
+    fill: var(--soot);
     font-family: var(--font-mono);
     font-size: 9px;
     letter-spacing: 0.12em;
@@ -2387,7 +2385,7 @@
        azules — el negro es cálido a propósito. Un desaturado parcial lo
        lleva al neutro sin apagar el tono de piel, que es lo único que
        la foto tiene que decir. */
-    filter: grayscale(0.32) contrast(1.06) saturate(0.9);
+    filter: saturate(0.96) contrast(1.02);
   }
 
   /* A partir de 64rem el alto lo manda la columna de texto (la imagen va
@@ -2775,7 +2773,17 @@
     color: var(--soot);
   }
   .plate .channel {
-    border-color: rgb(18 16 14 / 0.22);
+    border-color: rgb(244 239 230 / 0.28);
+  }
+
+  /* Las utilidades `text-ink*` pintan la tinta de la página. Dentro de
+     la placa el fondo es la tinta, así que esas utilidades se invierten
+     o el texto desaparece. */
+  .plate :is(.text-ink, .text-paper) {
+    color: var(--soot);
+  }
+  .plate :is(.text-ink-muted, .text-ink-subtle) {
+    color: var(--ink-plate);
   }
 
   /* Toda tinta secundaria dentro de la placa pasa por un token medido.
@@ -2983,7 +2991,7 @@
     padding: 0.75rem 1rem;
     background: var(--ground);
     border: 1px solid var(--control);
-    border-radius: 2px;
+    border-radius: 0.5rem;
     color: var(--ink);
     font-family: var(--font-mono);
     font-size: 0.9375rem;
@@ -3765,10 +3773,10 @@
   .plate {
     background-image: linear-gradient(
       to right,
-      rgb(18 16 14 / 0.09) 0%,
-      rgb(18 16 14 / 0) 34%,
-      rgb(255 255 255 / 0.5) 60%,
-      rgb(18 16 14 / 0.07) 100%
+      rgb(0 0 0 / 0.18) 0%,
+      rgb(0 0 0 / 0) 34%,
+      rgb(255 255 255 / 0.06) 60%,
+      rgb(0 0 0 / 0.14) 100%
     );
   }
 
@@ -3788,8 +3796,8 @@
     top: 0;
     background: linear-gradient(
       to bottom,
-      rgb(255 255 255 / 0.55),
-      rgb(18 16 14 / 0.28)
+      rgb(255 255 255 / 0.28),
+      rgb(0 0 0 / 0.2)
     );
   }
   .plate::after {
@@ -4465,7 +4473,7 @@
   .plate .media-slot-kind { color: var(--ink-plate); }
   .plate .media-slot-path { color: var(--soot); }
   .plate .media-mark::before,
-  .plate .media-mark::after { background: rgb(18 16 14 / 0.45); }
+  .plate .media-mark::after { background: rgb(244 239 230 / 0.45); }
 }
 
 
@@ -4611,8 +4619,8 @@
   .plate .margin-prose { color: var(--ink-plate); }
 
   /* Dentro de la placa el material se invierte, igual que todo lo demás. */
-  .plate .margin { border-color: rgb(18 16 14 / 0.22); }
-  .plate .margin-row { border-color: rgb(18 16 14 / 0.22); }
+  .plate .margin { border-color: rgb(244 239 230 / 0.28); }
+  .plate .margin-row { border-color: rgb(244 239 230 / 0.28); }
   .plate .margin-key { color: var(--ink-plate); }
   .plate .margin-val,
   .plate .margin-read { color: var(--soot); }
@@ -4764,8 +4772,8 @@
 
   .plate .span-axis {
     background-image: linear-gradient(
-      rgb(18 16 14 / 0.3),
-      rgb(18 16 14 / 0.3)
+      rgb(244 239 230 / 0.35),
+      rgb(244 239 230 / 0.35)
     );
   }
   .plate .span-mark::before { background: var(--ink-plate); }
@@ -5454,7 +5462,7 @@
     gap: 0.625rem;
     min-height: 2.75rem;
     padding: 0.875rem 1.375rem;
-    border-radius: 2px;
+    border-radius: 0.5rem;
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 600;

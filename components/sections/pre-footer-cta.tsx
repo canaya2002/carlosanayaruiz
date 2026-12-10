@@ -1,6 +1,6 @@
 import { getLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { SOCIAL_LINKS, WHATSAPP_URL } from '@/lib/constants'
+import { AgendaCta } from '@/components/agenda-cta'
 import { isRevisionOpen } from '@/data/revision-ficha'
 
 /**
@@ -45,28 +45,12 @@ export async function PreFooterCta() {
         </h2>
 
         <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-          <a className="btn-primary" href={SOCIAL_LINKS.calendar}>
-            {en ? 'Book a call' : 'Agendar una llamada'}
+          <AgendaCta className="btn-primary" location="pre-footer">
+            {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
             <span className="btn-arrow" aria-hidden="true">
               →
             </span>
-          </a>
-          <a
-            className="btn-secondary"
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={
-              en
-                ? 'Message me on WhatsApp (opens in a new tab)'
-                : 'Escríbeme por WhatsApp (se abre en una pestaña nueva)'
-            }
-          >
-            {en ? 'Message me on WhatsApp' : 'Escríbeme por WhatsApp'}
-            <span className="btn-arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
+          </AgendaCta>
           {isRevisionOpen() && (
             <Link
               className="btn-secondary whitespace-normal"

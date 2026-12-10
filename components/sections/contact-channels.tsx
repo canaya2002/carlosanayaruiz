@@ -1,12 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { NAP } from '@/lib/constants'
-import {
-  calUrl,
-  isCalConfigured,
-  isWhatsappConfigured,
-  whatsappUrl,
-} from '@/lib/channels'
+import { AgendaCta } from '@/components/agenda-cta'
 import type { Locale } from '@/data/types'
 
 /**
@@ -36,8 +31,8 @@ import type { Locale } from '@/data/types'
 
 export async function ContactChannels({
   locale,
-  /** El texto con el que se abre WhatsApp. Lo pone cada página. */
-  waMessage,
+  /** Las páginas siguen pasándolo. El canal de WhatsApp ya no se publica. */
+  waMessage: _waMessage,
   /** Título de la banda. Si no se pasa, el genérico. */
   title,
   /** Una línea de contexto encima del título. */
@@ -50,7 +45,7 @@ export async function ContactChannels({
 }) {
   const t = await getTranslations('canales')
   const en = locale === 'en'
-  const cal = calUrl()
+  void _waMessage
 
   return (
     <div className="reveal-stagger">
@@ -63,7 +58,7 @@ export async function ContactChannels({
         {/* ── 1. Escribir ── */}
         <li>
           <Link href="/contacto" className="channel group" data-ch="a">
-            <span className="channel-id">ch a</span>
+            <span className="channel-id">1</span>
             <span>
               <span className="text-d3">{t('formTitle')}</span>
               <span className="channel-note mt-1 block text-sm">
@@ -80,63 +75,19 @@ export async function ContactChannels({
           </Link>
         </li>
 
-        {/* ── 2. WhatsApp ── */}
-        {isWhatsappConfigured() ? (
-          <li>
-            <a
-              href={whatsappUrl(waMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="channel group"
-              data-ch="b"
-            >
-              <span className="channel-id">ch b</span>
-              <span>
-                <span className="text-d3">{t('waTitle')}</span>
-                <span className="channel-note mt-1 block text-sm">
-                  {t('waNote')}
-                </span>
-                <span className="channel-pen mt-3" aria-hidden="true" />
+        <li>
+          <AgendaCta location="channels" className="channel group">
+            <span className="channel-id">2</span>
+            <span>
+              <span className="text-d3">{t('calTitle')}</span>
+              <span className="channel-note mt-1 block text-sm">
+                {t('calNote')}
               </span>
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-150 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </a>
-          </li>
-        ) : null}
-
-        {/* ── 3. Agendar ──
-            Solo si hay calendario. Sin `NEXT_PUBLIC_CAL_LINK` esta fila no
-            existe, en vez de llevar a un cal.com/undefined. */}
-        {isCalConfigured() && cal ? (
-          <li>
-            <a
-              href={cal}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="channel group"
-              data-ch="c"
-            >
-              <span className="channel-id">ch c</span>
-              <span>
-                <span className="text-d3">{t('calTitle')}</span>
-                <span className="channel-note mt-1 block text-sm">
-                  {t('calNote')}
-                </span>
-                <span className="channel-pen mt-3" aria-hidden="true" />
-              </span>
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-150 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </a>
-          </li>
-        ) : null}
+              <span className="channel-pen mt-3" aria-hidden="true" />
+            </span>
+            <span aria-hidden="true">→</span>
+          </AgendaCta>
+        </li>
       </ul>
 
       {/* El correo directo, siempre, y sin fila propia: es el canal que no
@@ -146,8 +97,6 @@ export async function ContactChannels({
         <a className="link-stylus" href={`mailto:${NAP.email}`}>
           {NAP.email}
         </a>
-        {' · '}
-        <span className="tabular-nums">{NAP.phoneDisplay}</span>
       </p>
     </div>
   )

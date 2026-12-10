@@ -17,6 +17,7 @@ import { routing } from '@/i18n/routing'
 import { Locale } from '@/data/types'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/react'
+import { StickyAgenda } from '@/components/agenda-cta'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -280,13 +281,16 @@ export default async function LocaleLayout({
               máscara se leía como una regla de separación suelta. */}
           <SheetField />
 
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-screen flex-col pb-24 md:pb-0">
             <Header />
             <main id="main-content" className="flex-1">
               {children}
             </main>
             <Footer />
           </div>
+          <StickyAgenda
+            label={locale === 'en' ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+          />
         </NextIntlClientProvider>
         <SpeedInsights />
         <Analytics />

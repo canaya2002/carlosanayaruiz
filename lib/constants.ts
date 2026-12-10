@@ -126,39 +126,33 @@ export const PALETTE_HEX = {
    * renombra cuando se migre la última de esas rutas.
    */
   light: {
-    /** hollín · fondo dominante, 50% de la superficie */
-    ground: '#12100e',
-    /** humo · hollín delgado, el único escalón de superficie */
-    surface: '#23201c',
-    /** papel · el trazo. 15.24:1 sobre hollín */
-    ink: '#ebe6d9',
-    /** 8.57:1 sobre hollín */
-    inkMuted: '#b3aea0',
-    hairline: '#2a2620',
+    /** papel claro · fondo dominante */
+    ground: '#f4efe6',
+    /** arena · el escalón de superficie */
+    surface: '#e9e0d2',
+    /** tinta café. 13.64:1 sobre el papel */
+    ink: '#2a221c',
+    /** 6.57:1 sobre el papel */
+    inkMuted: '#5c534a',
+    hairline: '#d9cec0',
+    /** Enlace: la misma tinta. El hover es coral. */
+    brand: '#2a221c',
+    brandStrong: '#8f3420',
+    brandWash: '#e9e0d2',
     /**
-     * En este sistema un enlace es PAPEL. No hay color de marca: el único
-     * croma reservado son minio y umbral, y ninguno puede usarse aquí.
+     * Legado. `sky` y `cyan` ya no son azules. Apuntan a la tierra y a la
+     * tinta secundaria para que ninguna ruta vieja vuelva a pintar azul.
      */
-    brand: '#ebe6d9',
-    brandStrong: '#f7f4ec',
-    brandWash: '#23201c',
+    sky: '#5e564c',
+    skyInk: '#5c534a',
+    cyan: '#5e564c',
+    cyanInk: '#5c534a',
     /**
-     * Legado neutralizado. `sky` y `cyan` ya no son azules — son ceniza.
-     * Siguen existiendo porque las nombran rutas todavía sin migrar y
-     * desaparecen con ellas.
+     * SEMÁNTICOS. Mismo rojo y mismo verde que los umbrales de Google,
+     * oscurecidos para pasar 4.5 sobre papel claro. Solo sobre una medición.
      */
-    sky: '#8c877a',
-    skyInk: '#b3aea0',
-    cyan: '#8c877a',
-    cyanInk: '#b3aea0',
-    /**
-     * ⚠ SEMÁNTICOS, NO DECORATIVOS. Son los hex exactos que Google publica
-     * para «fail» y «good» en Core Web Vitals. Solo pueden aparecer sobre
-     * una medición real que cruza un umbral. Usarlos para adornar hace que
-     * el instrumento mienta, que es lo único que este sitio no puede hacer.
-     */
-    minium: '#ff4e42',
-    threshold: '#0cce6b',
+    minium: '#b42318',
+    threshold: '#0a6b3c',
   },
   /**
    * No hay entrada `dark`. El sitio tiene un solo tema; dejar aquí una
