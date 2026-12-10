@@ -83,27 +83,22 @@ export interface OgCardProps {
 }
 
 /** Monograma CA. Mismo dibujo que public/icon.svg. Satori no pinta SVG. */
-function Mark({ size = 56 }: { size?: number }) {
-  const ink = C.ground
+function Mark({ size = 56, src }: { size?: number; src: string }) {
   return (
-    <div
+    // Satori pinta un <img> con el recorte circular ya generado.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      width={size}
+      height={size}
       style={{
-        display: 'flex',
         width: size,
         height: size,
-        borderRadius: size * 0.22,
-        background: '#4f46e5',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: ink,
-        fontFamily: 'Sora',
-        fontWeight: 700,
-        fontSize: size * 0.34,
-        letterSpacing: '-0.04em',
+        borderRadius: size / 2,
+        objectFit: 'cover',
       }}
-    >
-      CA
-    </div>
+    />
   )
 }
 
@@ -115,6 +110,8 @@ export async function renderOgCard({
   locale,
 }: OgCardProps) {
   const fonts = await loadFonts()
+  const photo = await readFile(path.join(process.cwd(), 'public/icon-192.png'))
+  const photoSrc = `data:image/png;base64,${photo.toString('base64')}`
 
   const titleSize = title.length > 78 ? 58 : title.length > 52 ? 68 : 80
 
@@ -187,7 +184,7 @@ export async function renderOgCard({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-              <Mark size={54} />
+              <Mark size={54} src={photoSrc} />
               <div
                 style={{
                   display: 'flex',
