@@ -91,9 +91,10 @@ export function VibeStage() {
 
     let frame = 0
     let running = true
+    const live = !reduce && !coarse && window.innerWidth >= 960
     const draw = (now: number) => {
       if (!running) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, live ? 1.5 : 1)
       const w = Math.max(1, Math.floor(window.innerWidth * dpr))
       const h = Math.max(1, Math.floor(window.innerHeight * dpr))
       if (canvas.width !== w || canvas.height !== h) {
@@ -110,7 +111,7 @@ export function VibeStage() {
       gl.uniform3fv(loc.b, col.b)
       gl.uniform3fv(loc.c, col.c)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
-      if (!reduce) frame = requestAnimationFrame(draw)
+      if (live) frame = requestAnimationFrame(draw)
     }
     frame = requestAnimationFrame(draw)
 
