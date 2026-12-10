@@ -1,305 +1,218 @@
 import { Link } from '@/i18n/navigation'
-import {
-  LAND_PATH,
-  COUNTRY_PATHS,
-  MAP_VIEWBOX,
-} from '@/data/world-map.generated'
-import {
-  getCompanies,
-  projectLatLon,
-  countByCountry,
-  type Company,
-  type CountryCode,
-} from '@/data/companies'
+import { COUNTRY_PATHS, LAND_PATH } from '@/data/world-map.generated'
+import { projectLatLon } from '@/data/companies'
+import { ENGAGEMENTS } from '@/data/engagements'
+import { getDemos } from '@/data/demos'
 import { Locale } from '@/data/types'
 
 /**
- * ════════════════════════════════════════════════════════════════
- * MAPA DE PRESENCIA
- *
- * ── POR QUÉ NO ES UN MAPA DE TILES ──
- * Google Maps o Mapbox habrían implicado una librería, una llave de API,
- * decenas de peticiones por vista, un dominio más en el CSP y un costo por
- * carga. El dueño reportó que el sitio se sentía lento justo antes de pedir
- * este mapa, así que sumarle todo eso habría sido responder a la petición
- * empeorando el problema que la motivó.
- *
- * La geografía es real: contornos de Natural Earth proyectados a SVG por
- * scripts/generate-worldmap.mjs. Se sirve con el HTML, funciona sin conexión y
- * se estiliza con los mismos tokens que el resto del sitio.
- *
- * ── POR QUÉ NO LLEVA JAVASCRIPT ──
- * Es un componente de servidor. Cada pin es un enlace de verdad a la página de
- * esa empresa, no un manejador de clic. Eso da tres cosas gratis:
- *
- *   · Google sigue los enlaces. Un mapa con estado en JS sería un agujero
- *     negro de enlaces internos justo en la página que más importa.
- *   · Funciona con teclado sin escribir nada: Tab entra a los enlaces,
- *     Enter navega.
- *   · No suma un solo byte al bundle. Los 77 KB de paths viven en el HTML
- *     estático de esta página, no en el JavaScript de todo el sitio.
- *
- * Las etiquetas al pasar el mouse son CSS (`group-hover` + `focus-within`).
- *
- * ── LOS DOS TIPOS DE MARCADOR, Y POR QUÉ ──
- * data/experience.ts solo registra "México" o "Estados Unidos" para los tres
- * empleos: sin ciudad. No inventé coordenadas para llenar el mapa, porque un
- * pin en una ciudad donde nunca trabajó es un dato falso de los que no se
- * notan. Así que:
- *
- *   · con `coords` → pin exacto sobre su ciudad
- *   · sin `coords` → cuenta dentro del país resaltado, sin pin inventado
- *
- * El país resaltado es clicable igual y lleva a la lista filtrada. En cuanto
- * se agregue la ciudad al archivo de datos, el pin aparece solo.
- * ════════════════════════════════════════════════════════════════
+ * Encuadre de México y Estados Unidos continentales sobre la misma
+ * proyección equirectangular de Natural Earth. Las coordenadas son las
+ * del viewBox completo; el recorte solo acerca la región.
  */
+const FRAME = { x: 148, y: 112, w: 178, h: 142 }
 
-interface Props {
-  locale: Locale
+/** Geografía pública de las ciudades que ya están en el registro. */
+const CITY_AT: Record<string, readonly [number, number]> = {
+  Guadalajara: [20.6597, -103.3496],
+  Monterrey: [25.6866, -100.3161],
+  'Ciudad de México': [19.4326, -99.1332],
+  Querétaro: [20.5888, -100.3899],
+  Puebla: [19.0414, -98.2063],
+  Mérida: [20.9674, -89.5926],
+  Tijuana: [32.5149, -117.0382],
+  'Puerto Vallarta': [20.6534, -105.2253],
+  León: [21.125, -101.685],
 }
 
-/** Centro aproximado de cada país resaltado, para colgar su etiqueta. */
-const COUNTRY_LABEL_AT: Record<CountryCode, readonly [number, number]> = {
-  MEX: [23.6, -102.5],
-  USA: [39.8, -98.6],
+interface Pin {
+  id: string
+  city: string
+  coords: readonly [number, number]
+  demo: boolean
+  href: string
+  label: string
 }
 
-export function PresenceMap({ locale }: Props) {
+function xy(coords: readonly [number, number]) {
+  return projectLatLon(coords)
+}
+
+function arc(
+  a: { x: number; y: number },
+  b: { x: number; y: number }
+): string {
+  const mx = (a.x + b.x) / 2
+  const my = (a.y + b.y) / 2
+  const dx = b.x - a.x
+  const dy = b.y - a.y
+  const len = Math.hypot(dx, dy) || 1
+  return `M ${a.x} ${a.y} Q ${mx + (-dy / len) * 14} ${my + (dx / len) * 14} ${b.x} ${b.y}`
+}
+
+export function PresenceMap({ locale }: { locale: Locale }) {
   const en = locale === 'en'
-  const companies = getCompanies(locale)
-  const counts = countByCountry(locale)
+  const outside = new Set<string>()
+  const real = new Map<string, number>()
+  for (const row of ENGAGEMENTS) {
+    if (!CITY_AT[row.city]) {
+      outside.add(row.city)
+      continue
+    }
+    real.set(row.city, (real.get(row.city) ?? 0) + 1)
+  }
 
-  /** Solo las que tienen ciudad conocida se dibujan como pin. */
-  const pinned = companies.filter(
-    (c): c is Company & { coords: readonly [number, number] } =>
-      Array.isArray(c.coords)
-  )
+  const pins: Pin[] = [...real.entries()].map(([city, count]) => ({
+    id: `real-${city}`,
+    city,
+    coords: CITY_AT[city],
+    demo: false,
+    href: '#encargos',
+    label: en
+      ? `${city}: ${count} client ${count === 1 ? 'engagement' : 'engagements'}`
+      : `${city}: ${count} ${count === 1 ? 'encargo de cliente' : 'encargos de cliente'}`,
+  }))
 
-  /** Las que solo tienen país, agrupadas para la leyenda. */
-  const unpinned = companies.filter((c) => !c.coords)
+  for (const demo of getDemos(locale)) {
+    if (!demo.coords || !demo.city) continue
+    pins.push({
+      id: demo.slug,
+      city: demo.city,
+      coords: demo.coords,
+      demo: true,
+      href: demo.slug,
+      label: en
+        ? `${demo.city}: ${demo.name}. Demo / Concept`
+        : `${demo.city}: ${demo.name}. Proyecto demo / Concepto`,
+    })
+  }
 
-  /**
-   * ── MIGRADO A «PAPEL AHUMADO» ──
-   *
-   * Este componente era el ÚLTIMO rincón del sistema anterior, y el único sitio
-   * donde sobrevivía una caja de cuatro lados: `.glass .glass-strong
-   * .glass-spec` trae `border-radius: var(--radius-2xl)` y `border: 1px solid`,
-   * o sea exactamente lo que la regla cero de este proyecto prohíbe y lo que
-   * CLAUDE.md declara inexistente («no queda un borde de cuatro lados en el
-   * sitio»). Llevaba además un lavado `grad-soft` que existía solo para que el
-   * cristal se viera, y dos blancos puros —`ring-white` en la leyenda y
-   * `fill-white` en las cifras— que NO pasan por el puente de tokens porque son
-   * utilidades de Tailwind, no variables.
-   *
-   * Lo que queda es el mapa como PLACA IMPRESA, que es lo que este sistema hace
-   * con un dato: el océano es hollín, la tierra es humo, y los países con
-   * presencia son el TRAZO —papel— con su cifra en tinta de hollín encima. Esa
-   * inversión ya está medida en `palette:check`: hollín sobre placa de papel da
-   * 15.24:1.
-   *
-   * Sin panel, sin radio, sin sombra y sin lavado. La única regla es la de
-   * arriba, que es el vocabulario de `.band`.
-   *
-   * La geografía NO cambió: sigue siendo Natural Earth proyectado por
-   * `scripts/generate-worldmap.mjs`, servida en el HTML, sin JavaScript y con
-   * cada pin como enlace real.
-   */
+  const home = xy(CITY_AT['Ciudad de México'])
+  const arcs = pins
+    .filter((pin) => pin.city !== 'Ciudad de México')
+    .map((pin) => arc(home, xy(pin.coords)))
+
   return (
-    <figure className="relative m-0 border-t border-hairline pt-6">
-      <div className="relative overflow-hidden">
-      <svg
-        viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
-        className="block h-auto w-full"
-        role="img"
-        aria-labelledby="mapa-titulo mapa-desc"
-      >
-        <title id="mapa-titulo">
-          {en
-            ? 'World map showing where Carlos Anaya Ruiz has worked'
-            : 'Mapa mundial de los lugares donde ha trabajado Carlos Anaya Ruiz'}
-        </title>
-        <desc id="mapa-desc">
-          {en
-            ? `Mexico with ${counts.MEX} entries and the United States with ${counts.USA}. The full list, with links, follows below the map.`
-            : `México con ${counts.MEX} registros y Estados Unidos con ${counts.USA}. La lista completa, con enlaces, está debajo del mapa.`}
-        </desc>
-
-        <defs>
-          {/* El país con presencia se pinta como PAPEL, y el degradado lateral
-              es el mismo recurso con el que `.drum` y `.plate` se leen como
-              cilindro: más claro donde la luz da y más apagado en el canto. No
-              es decorativo — es lo que hace que el trazo parezca una hoja
-              enrollada y no un relleno plano.
-
-              Antes iba de `--brand` a `--sky` a `--cyan`. Los tres están
-              puenteados a papel y ceniza, así que no había azules; pero tres
-              paradas para dos tonos es el resto de una paleta que ya no
-              existe. */}
-          <linearGradient id="mapa-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--paper)" />
-            <stop offset="100%" stopColor="var(--ash)" />
-          </linearGradient>
-        </defs>
-
-        {/* Todo el contenido geografico va en un grupo para poder acercarlo
-            en pantallas angostas sin servir un segundo SVG. */}
-        <g className="map-focus">
-        {/* El océano es el hollín del fondo y la tierra sin presencia es el
-            humo — el ÚNICO escalón de superficie que este sistema tiene.
-
-            El CONTORNO va en ceniza, y eso es lo que hace legible el mapa. Con
-            el relleno en humo (#23201c) sobre hollín (#12100e) la diferencia es
-            de un punto y medio de luminancia: los continentes se adivinaban
-            pero no se leían, y un mapa que no se lee no informa. Antes el trazo
-            iba en `--hairline-strong` (#3d3830), que es casi el mismo tono.
-
-            La ceniza al 40% da el contorno sin convertir la tierra en una masa
-            clara que compita con los países resaltados. Es exactamente lo que
-            el material dice que es: «raspado parcial». Línea, no mancha — que
-            además es cómo se imprime una carta geográfica de verdad. */}
-        <path
-          d={LAND_PATH}
-          fill="var(--smoke)"
-          stroke="var(--ash)"
-          strokeOpacity={0.4}
-          strokeWidth={0.4}
-        />
-
-        {/* Países con presencia. Son enlaces al ancla de la lista de abajo,
-            así que el mapa aporta enlaces internos reales. */}
-        {(Object.keys(COUNTRY_PATHS) as CountryCode[]).map((iso) => {
-          const country = COUNTRY_PATHS[iso]
-          const total = counts[iso] ?? 0
-          if (!country || total === 0) return null
-
-          const label = projectLatLon(COUNTRY_LABEL_AT[iso])
-
-          return (
-            <a
-              key={iso}
-              href={`#pais-${iso}`}
-              className="group outline-none"
-              aria-label={
-                en
-                  ? `${country.name}: ${total} ${total === 1 ? 'entry' : 'entries'}`
-                  : `${country.name}: ${total} ${total === 1 ? 'registro' : 'registros'}`
-              }
-            >
-              <path
-                d={country.path}
-                fill="url(#mapa-grad)"
-                stroke="var(--paper)"
-                strokeWidth={0.6}
-                opacity={0.62}
-                className="transition-opacity duration-300 group-hover:opacity-95 group-focus-visible:opacity-95"
+    <figure className="region-map">
+      <div className="region-map-frame">
+        <svg
+          viewBox={`${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`}
+          role="img"
+          aria-labelledby="mapa-titulo mapa-desc"
+        >
+          <title id="mapa-titulo">
+            {en
+              ? 'Mexico and the United States, with client cities and demo concepts'
+              : 'México y Estados Unidos, con las ciudades de clientes y los conceptos demo'}
+          </title>
+          <desc id="mapa-desc">
+            {en
+              ? 'Solid pins are cities from the client log. Amber pins are demo concepts. Bogotá, Buenos Aires and Santiago sit outside this frame.'
+              : 'Los pines sólidos son ciudades del registro de clientes. Los pines ámbar son conceptos demo. Bogotá, Buenos Aires y Santiago quedan fuera de este encuadre.'}
+          </desc>
+          <rect
+            x={FRAME.x}
+            y={FRAME.y}
+            width={FRAME.w}
+            height={FRAME.h}
+            fill="#e0e7ff"
+          />
+          <path d={LAND_PATH} fill="#c7d2fe" stroke="#a5b4fc" strokeWidth={0.45} />
+          <path
+            d={COUNTRY_PATHS.USA.path}
+            fill="#eef2ff"
+            stroke="#4f46e5"
+            strokeWidth={0.8}
+          />
+          <path
+            d={COUNTRY_PATHS.MEX.path}
+            fill="#f5f3ff"
+            stroke="#7c3aed"
+            strokeWidth={0.8}
+          />
+          {arcs.map((d) => (
+            <path key={d} d={d} className="map-arc" fill="none" />
+          ))}
+          {pins.map((pin) => {
+            const p = xy(pin.coords)
+            return (
+              <circle
+                key={pin.id}
+                cx={p.x}
+                cy={p.y}
+                r={pin.demo ? 1.5 : 1.8}
+                className={pin.demo ? 'map-dot demo' : 'map-dot'}
               />
-              <text
-                x={label.x}
-                y={label.y}
-                textAnchor="middle"
-                /* Hollín sobre el relleno de papel del país: la misma
-                   inversión que la placa, medida en 15.24:1. Antes era
-                   `fill-white` —blanco puro, que este sistema no tiene— con un
-                   trazo de `--brand-strong`, un séptimo tono claro que no está
-                   entre los seis materiales. */
-                className="pointer-events-none fill-[var(--soot)] font-display"
-                fontSize={22}
-                fontWeight={700}
-                stroke="var(--paper)"
-                strokeWidth={4}
-                paintOrder="stroke"
-                data-numeric=""
-              >
-                {total}
-              </text>
+            )
+          })}
+        </svg>
+        {pins.map((pin, index) => {
+          const p = xy(pin.coords)
+          const shared = pins
+            .slice(0, index)
+            .filter((other) => other.city === pin.city).length
+          const left = ((p.x - FRAME.x) / FRAME.w) * 100
+          const top = ((p.y - FRAME.y) / FRAME.h) * 100 + shared * 2.2
+          const className = pin.demo ? 'map-pin map-pin-demo' : 'map-pin'
+          const style = { left: `${left}%`, top: `${top}%` }
+          return pin.demo ? (
+            <Link
+              key={pin.id}
+              href={{ pathname: '/proyectos/[slug]', params: { slug: pin.href } }}
+              className={className}
+              aria-label={pin.label}
+              style={style}
+            >
+              <span className="map-pin-label">{pin.city}</span>
+            </Link>
+          ) : (
+            <a
+              key={pin.id}
+              href={pin.href}
+              className={className}
+              aria-label={pin.label}
+              style={style}
+            >
+              <span className="map-pin-label">{pin.city}</span>
             </a>
           )
         })}
-
-        {/* El punto visible. El enlace de verdad es el `<a>` de 44 px que
-            va encima del SVG: un círculo de r=4.5 en este viewBox mide unos
-            6 px en un teléfono. El dibujo no recibe el puntero. */}
-        {pinned.map((company) => {
-          const { x, y } = projectLatLon(company.coords)
-          return (
-            <g key={company.slug} aria-hidden="true" className="pointer-events-none">
-              <circle
-                cx={x}
-                cy={y}
-                r={9}
-                fill="var(--ash)"
-                opacity={0.22}
-                style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-              />
-              <circle
-                cx={x}
-                cy={y}
-                r={4.5}
-                fill="var(--paper)"
-                stroke="var(--soot)"
-                strokeWidth={1.8}
-              />
-            </g>
-          )
-        })}
-        </g>
-      </svg>
-      {/* Un enlace por pin, en píxeles de pantalla y no en unidades del
-          viewBox, para que el objetivo mida 44×44 en 390 y en 1440. Si dos
-          fichas comparten coordenada, el segundo baja un objetivo entero:
-          si no, el de encima se queda con los dos toques. */}
-      {pinned.map((company, index) => {
-        const { x, y } = projectLatLon(company.coords)
-        const sameBefore = pinned
-          .slice(0, index)
-          .filter(
-            (other) =>
-              other.coords[0] === company.coords[0] &&
-              other.coords[1] === company.coords[1]
-          ).length
-        return (
-          <Link
-            key={company.slug}
-            href={{ pathname: '/proyectos/[slug]', params: { slug: company.slug } }}
-            className="map-pin"
-            aria-label={`${company.name} — ${company.city}`}
-            style={{
-              left: `${(x / MAP_VIEWBOX.width) * 100}%`,
-              top: `calc(${(y / MAP_VIEWBOX.height) * 100}% + ${sameBefore * 48}px)`,
-            }}
-          >
-            <span className="map-pin-label">{company.name}</span>
-          </Link>
-        )
-      })}
       </div>
-
-      {/* Leyenda. Es el contenido accesible de verdad: los registros sin
-          ciudad conocida no tienen pin, así que si el mapa fuera lo único,
-          no existirían para nadie. */}
-      <figcaption className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4 text-sm">
-        <span className="inline-flex items-center gap-2 text-ink-muted">
-          <span
-            className="size-2.5 rounded-full bg-[var(--paper)]"
-            aria-hidden="true"
-          />
-          {en ? 'Known city' : 'Ciudad conocida'}
-        </span>
-        <span className="inline-flex items-center gap-2 text-ink-muted">
-          <span
-            className="size-2.5 bg-[var(--paper)] opacity-60"
-            aria-hidden="true"
-          />
-          {en ? 'Country with presence' : 'País con presencia'}
-        </span>
-        {unpinned.length > 0 && (
-          <span className="text-ink-subtle">
-            {en
-              ? `${unpinned.length} without a recorded city — see note below`
-              : `${unpinned.length} sin ciudad registrada — ver nota abajo`}
-          </span>
+      <ul className="map-cities">
+        {pins.map((pin) =>
+          pin.demo ? (
+            <li key={pin.id}>
+              <Link href={{ pathname: '/proyectos/[slug]', params: { slug: pin.href } }}>
+                {pin.city}
+                <span className="is-demo">{en ? 'Demo' : 'Demo'}</span>
+              </Link>
+            </li>
+          ) : (
+            <li key={pin.id}>
+              <a href={pin.href}>
+                {pin.city}
+                <span className="is-real">{en ? 'Client' : 'Cliente'}</span>
+              </a>
+            </li>
+          )
         )}
+      </ul>
+      <figcaption>
+        <span>
+          <i className="swatch real" />
+          {en ? 'Client city' : 'Ciudad de cliente'}
+        </span>
+        <span>
+          <i className="swatch demo" />
+          {en ? 'Demo / Concept' : 'Proyecto demo / Concepto'}
+        </span>
+        {outside.size > 0 ? (
+          <span>
+            {en
+              ? `Outside this frame: ${[...outside].join(', ')}.`
+              : `Fuera de este encuadre: ${[...outside].join(', ')}.`}
+          </span>
+        ) : null}
       </figcaption>
     </figure>
   )

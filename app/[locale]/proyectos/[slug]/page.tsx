@@ -13,6 +13,8 @@ import {
   type CompanyKind,
   type CountryCode,
 } from '@/data/companies'
+import { getDemoSlugs, getDemos } from '@/data/demos'
+import { DemoScreen } from '@/components/projects/demo-screen'
 import { routing } from '@/i18n/routing'
 import { NAP, ROUTES, SITE_CONFIG, getSiteConfig } from '@/lib/constants'
 import { generateBreadcrumbSchema, type JsonLdNode } from '@/lib/schema'
@@ -35,7 +37,7 @@ interface Props {
  * empresa a data/companies.ts crea sus dos páginas sin tocar este archivo.
  */
 export function generateStaticParams() {
-  const slugs = getCompanySlugs()
+  const slugs = [...getCompanySlugs(), ...getDemoSlugs()]
   return routing.locales.flatMap((locale) =>
     slugs.map((slug) => ({ locale, slug }))
   )
@@ -80,6 +82,7 @@ const KIND_KEY: Record<CompanyKind, string> = {
   empleo: 'kindEmpleo',
   cliente: 'kindCliente',
   propio: 'kindPropio',
+  demo: 'kindDemo',
 }
 
 const COUNTRY_KEY: Record<CountryCode, string> = {
@@ -118,7 +121,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale, slug } = await params
   if (!hasLocale(routing.locales, rawLocale)) notFound()
   const locale = rawLocale as Locale
-  const company = getCompanyBySlug(locale, slug)
+  const company =
+    getCompanyBySlug(locale, slug) ??
+    getDemos(locale).find((demo) => demo.slug === slug)
 
   // Un slug inexistente no debe heredar el metadata del listado: sin datos no
   // hay página, y el `notFound()` del componente responde 404.
@@ -192,7 +197,7 @@ function buildGraph(
 ) {
   const pageUrl = projectUrl(locale, company.slug)
   const workId = `${pageUrl}#work`
-  const isOwnWork = company.kind === 'propio'
+  const isOwnWork = company.kind === 'propio' || company.kind === 'demo'
   const lang = locale === 'en' ? 'en-US' : 'es-MX'
 
   const page: JsonLdNode = {
@@ -224,6 +229,12 @@ function buildGraph(
           inLanguage: lang,
           author: { '@id': PERSON_ID },
           creator: { '@id': PERSON_ID },
+          ...(company.kind === 'demo'
+            ? {
+                creativeWorkStatus:
+                  locale === 'en' ? 'Demo / Concept' : 'Proyecto demo / Concepto',
+              }
+            : {}),
           /* `keywords` solo si hay stack: con `stack: []` se emitía
              `"keywords": ""` en el JSON-LD, una propiedad vacía declarada.
              Marcar lo que no es cierto es peor que no marcar — la regla ya
@@ -263,7 +274,9 @@ export default async function ProjectPage({ params }: Props) {
   const locale = rawLocale as Locale
   const en = locale === 'en'
 
-  const company = getCompanyBySlug(locale, slug)
+  const company =
+    getCompanyBySlug(locale, slug) ??
+    getDemos(locale).find((demo) => demo.slug === slug)
   if (!company) notFound()
 
   const t = await getTranslations('proyecto')
@@ -276,7 +289,8 @@ export default async function ProjectPage({ params }: Props) {
    * anterior y el último no tiene siguiente, y en ese caso no se dibuja nada
    * en lugar de un enlace que da la vuelta sin avisar.
    */
-  const companies = getCompanies(locale)
+  const companies =
+    company.kind === 'demo' ? getDemos(locale) : getCompanies(locale)
   const index = companies.findIndex((c) => c.slug === company.slug)
   const previous = index > 0 ? companies[index - 1] : undefined
   const next =
@@ -373,6 +387,14 @@ export default async function ProjectPage({ params }: Props) {
                 <h1 className="mt-6 max-w-[16ch] text-hero text-ink">
                   {company.name}
                 </h1>
+
+                {company.kind === 'demo' ? (
+                  <DemoScreen
+                    slug={company.slug}
+                    title={company.name}
+                    locale={en ? 'en' : 'es'}
+                  />
+                ) : null}
 
                 <p className="mt-10 max-w-[46ch] font-human text-lead text-ink-muted">
                   {company.summary}
