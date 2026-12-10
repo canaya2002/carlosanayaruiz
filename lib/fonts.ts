@@ -51,25 +51,26 @@
  * barrido de codepoints, no por intuición.
  * ════════════════════════════════════════════════════════════════
  */
-import { Archivo, Chivo_Mono, Fraunces } from 'next/font/google'
+import { Inter } from 'next/font/google'
 
-/** Display y cuerpo. El eje `wdth` da la condensación industrial del masthead. */
-export const archivo = Archivo({
+/**
+ * Una sola sans. Inter cubre el titular, el cuerpo y las cifras.
+ * Las variables viejas apuntan a la misma cara para no reescribir
+ * cada página.
+ */
+export const inter = Inter({
   subsets: ['latin'],
+  display: 'swap',
   variable: '--font-archivo',
-  display: 'swap',
-  axes: ['wdth'],
   adjustFontFallback: true,
 })
 
-/** La voz de la máquina: toda cifra, unidad, graduación y etiqueta. */
-export const chivoMono = Chivo_Mono({
-  subsets: ['latin'],
-  variable: '--font-chivo-mono',
-  display: 'swap',
-  weight: ['400', '500'],
-  adjustFontFallback: true,
-})
+export const FONT_VARS = inter.variable
+
+/** @deprecated alias: la cara única es Inter, declarada arriba. */
+export const archivo = inter
+
+export const chivoMono = inter
 
 /**
  * La voz humana, y solo eso: frases en primera persona. Nunca navegación,
@@ -121,15 +122,4 @@ export const chivoMono = Chivo_Mono({
  *   /es/sobre-mi simulado 4 058 → 3 605 ms · devtools 1 675 → 1 695 ms
  *   CLS 0.0004 y 0 sin cambio en las dos.
  */
-export const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
-  display: 'swap',
-  preload: false,
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  adjustFontFallback: true,
-})
-
-/** Las tres variables juntas, para el `className` del `<html>`. */
-export const FONT_VARS = `${archivo.variable} ${chivoMono.variable} ${fraunces.variable}`
+export const fraunces = inter

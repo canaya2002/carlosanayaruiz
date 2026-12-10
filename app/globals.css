@@ -47,7 +47,7 @@
      ═══════════════════════════════════════════════════════════ */
 
   /* ── Los seis materiales ──────────────────────────────────── */
-  --soot: #f7f8fb;      /* papel claro · fondo dominante          */
+  --soot: #fafafa;      /* papel claro · fondo dominante          */
   --paper: #0b1220;     /* tinta café  · el texto                 */
   --smoke: #ffffff;     /* arena       · el escalón de superficie */
   --ash: #334155;       /* tierra      · texto secundario         */
@@ -197,6 +197,8 @@
      variables y a nada más: cuando lleguen los .woff2, se cambian
      estas tres líneas y el sitio entero cambia de voz. */
   --face-display: var(--font-archivo);
+  --font-chivo-mono: var(--font-archivo);
+  --font-fraunces: var(--font-archivo);
   --face-mono: var(--font-chivo-mono);
   --face-human: var(--font-fraunces);
 }
@@ -2062,6 +2064,7 @@
     aspect-ratio: 1;
     flex: none;
     isolation: isolate;
+    overflow: hidden;
   }
 
   .dial-svg {
@@ -5593,7 +5596,250 @@ h1.hero-offer {
 /* build: papel-ahumado v3 */
 
 
-/* Concepto 1 — SaaS claro */
-.offer-examples { display:grid; gap:0.75rem; margin-top:1.5rem; max-width:36rem; list-style:none; padding:0; }
-.offer-examples > li { border:1px solid var(--hairline-strong); background:#fff; border-radius:0.75rem; padding:0.9rem 1rem; box-shadow:0 1px 2px rgb(15 23 42 / 0.06); }
-.btn-primary, .btn-secondary { border-radius:0.6rem; }
+/* ══ SaaS v3. Superficie blanca, sin cuaderno ni barrido. ══ */
+:root {
+  --soot: #fafafa;
+  --tape-w: 0px;
+}
+.drum,
+.sheet-field,
+.figure-scan,
+.drum-marks,
+.drum-trace {
+  display: none !important;
+}
+.chrome-glass {
+  background: #fff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mask-image: none !important;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+.figure-hero,
+.figure-bw,
+img {
+  filter: none;
+}
+.figure-hero,
+.figure-bw {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+.plate {
+  background: #fff !important;
+  color: #0b1220 !important;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+}
+.plate :is(.stamp, .channel-id, .text-ink, .text-ink-muted, .channel-note) {
+  color: #334155 !important;
+}
+.btn-primary,
+.btn-secondary {
+  border-radius: 0.7rem;
+}
+
+.saas-hero,
+.saas-section {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+.saas-hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 3.5rem 0 2rem;
+}
+@media (min-width: 960px) {
+  .saas-hero { grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr); padding-top: 4.5rem; }
+}
+.saas-who {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+.saas-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  object-fit: cover;
+}
+h1.hero-offer {
+  margin: 0;
+  max-width: 16ch;
+  font-size: clamp(1.7rem, 0.7rem + 3.2vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  text-wrap: balance;
+  hyphens: manual;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.saas-lead {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.saas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.saas-trust {
+  margin: 1rem 0 0;
+  color: #64748b;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+}
+.portal-mock {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 50px rgb(15 23 42 / 0.08);
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+.portal-top, .portal-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.portal-top { justify-content: space-between; margin-bottom: 0.9rem; }
+.portal-dots {
+  width: 2.4rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e2e8f0 0 0.45rem, transparent 0.45rem 0.7rem, #e2e8f0 0.7rem 1.15rem, transparent 1.15rem 1.4rem, #e2e8f0 1.4rem);
+}
+.portal-live {
+  color: #4f46e5;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.portal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.portal-list i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+.portal-list i.ok { background: #4f46e5; }
+.portal-chart {
+  display: flex;
+  align-items: end;
+  gap: 0.45rem;
+  height: 7rem;
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #e5e7eb;
+}
+.portal-chart span {
+  flex: 1;
+  border-radius: 0.4rem 0.4rem 0.15rem 0.15rem;
+  background: #e0e7ff;
+}
+.portal-chart span:last-child { background: #4f46e5; }
+.saas-section { padding: 2.5rem 0; }
+.saas-section h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+  letter-spacing: -0.03em;
+}
+.saas-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.saas-chips li {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  color: #334155;
+}
+.saas-grid { display: grid; gap: 0.9rem; }
+@media (min-width: 800px) {
+  .saas-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .saas-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .saas-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.saas-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+.saas-card h3 { margin: 0.7rem 0 0.35rem; font-size: 1.05rem; }
+.saas-card p { margin: 0; color: #334155; font-size: 0.92rem; line-height: 1.45; }
+.saas-icon { width: 1.6rem; height: 1.6rem; color: #4f46e5; }
+.saas-kicker { color: #64748b; font-size: 0.8rem; margin: 0 0 0.45rem; }
+.saas-metric { margin: 0; font-size: 1.15rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
+.saas-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.saas-steps li {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.1rem;
+}
+.saas-steps span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.saas-steps h3 { margin: 0.7rem 0 0.3rem; font-size: 1.05rem; }
+.saas-steps p, .saas-note { margin: 0; color: #334155; line-height: 1.5; }
+.saas-note { margin-top: 1rem; }
+.saas-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.saas-timeline li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+.saas-timeline time { color: #64748b; font-size: 0.85rem; }
+.saas-faq { display: grid; gap: 0.5rem; }
+.saas-faq details {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.8rem;
+  padding: 0.85rem 1rem;
+}
+.saas-faq summary { cursor: pointer; font-weight: 600; }
+.saas-faq p { margin: 0.6rem 0 0; color: #334155; }
+.saas-cta {
+  margin-top: 1.5rem;
+  background: #111827;
+  color: #fff;
+  border-radius: 1.25rem;
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.saas-cta h2 { margin: 0; color: #fff; font-size: 1.6rem; }
+.saas-cta .btn-primary { background: #fff; color: #111827; }
+.dial { overflow: clip; contain: paint; }
