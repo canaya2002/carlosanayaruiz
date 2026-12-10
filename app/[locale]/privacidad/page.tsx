@@ -587,10 +587,9 @@ export default async function PrivacyPage({ params }: Props) {
                 writing to {emailLink}.
               </p>
               <p>
-                If you use WhatsApp or the Cal.com scheduler from the contact
-                page, you go directly to those services and their own privacy
-                notices apply; what you write or book there I use for the same
-                purposes as this notice.
+                If you use the Cal.com scheduler from the contact page, you go
+                directly to that service and its own privacy notice applies;
+                what you book there I use for the same purposes as this notice.
               </p>
             </>
           ),
@@ -1166,10 +1165,10 @@ export default async function PrivacyPage({ params }: Props) {
                 escribiendo a {emailLink}.
               </p>
               <p>
-                Si usas WhatsApp o la agenda de Cal.com desde la página de
-                contacto, entras directamente a esos servicios y aplican sus
-                propios avisos de privacidad; lo que me escribas o agendes ahí
-                lo uso para las mismas finalidades de este aviso.
+                Si usas la agenda de Cal.com desde la página de contacto,
+                entras directamente a ese servicio y aplica su aviso de
+                privacidad; lo que agendes ahí lo uso para las mismas
+                finalidades de este aviso.
               </p>
             </>
           ),

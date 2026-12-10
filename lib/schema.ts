@@ -513,7 +513,7 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
      *
      * `worksFor` apuntaba solo a `#business` —su propio despacho— mientras la
      * `description` del `ProfilePage` dice «Director de Tecnologías en Law
-     * Offices of Manuel Solis» y `data/experience.ts` lo declara `current:
+     * despacho de inmigración» y `data/experience.ts` lo declara `current:
      * true`. Un grafo que describe en prosa un empleo que su propia propiedad
      * estructurada no declara es exactamente el tipo de incoherencia que un
      * asistente resuelve mal.
@@ -980,8 +980,8 @@ export function generateProfilePageGraph(
           : 'Sobre Carlos Anaya Ruiz — Desarrollador de software freelance',
       description:
         locale === 'en'
-          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City. Formerly Software Development Engineer II at Amazon, Software Development Manager at Law Offices of Manuel Solis, and National IT Manager at Wan Hai Lines.'
-          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México. Ex Software Development Engineer II en Amazon, Software Development Manager en Law Offices of Manuel Solis y Gerente Nacional de TI en Wan Hai Lines.',
+          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City. Formerly Software Development Engineer II at Amazon, Software Development Manager at a US immigration law firm, and National IT Manager at Wan Hai Lines.'
+          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México. Ex Software Development Engineer II en Amazon, Software Development Manager en un despacho de inmigración en EE. UU. y Gerente Nacional de TI en Wan Hai Lines.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       hasBreadcrumb: true,

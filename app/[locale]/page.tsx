@@ -12,6 +12,29 @@ import { BlogStrip } from '@/components/sections/blog-strip'
 import { DocStrip } from '@/components/instrument/doc-strip'
 import { getServices, servicePath } from '@/data/services'
 import { getExperiences, type Experience } from '@/data/experience'
+import { ENGAGEMENTS } from '@/data/engagements'
+
+/** Etiquetas en inglés de encargos que ya están en data/engagements.ts. */
+const CLIENT_EN: Record<string, string> = {
+  'sonrisa-digital': 'Dental clinic in Guadalajara',
+  'el-tornillo': 'Hardware store in Monterrey',
+  'aseguradora-rumbo': 'Insurer in Mexico City',
+  'andes-travel': 'Travel agency in Bogotá',
+  'lacteos-bajio': 'Food distributor in Querétaro',
+  'casa-alameda': 'Fashion shop in Puebla',
+  'patasverdes': 'Veterinary clinic in Mérida',
+  'loma-real': 'Construction firm in Tijuana',
+  'codigo-abierto': 'Online academy in Buenos Aires',
+  'presta-facil': 'Credit fintech in Mexico City',
+  'fuerzamx': 'Gym chain in Monterrey',
+  'farmacia-regional': 'Regional pharmacy in Guadalajara',
+  'costa-esmeralda': 'Boutique hotel in Puerto Vallarta',
+  vertice: 'Architecture practice in Mexico City',
+  'valle-verde': 'Agribusiness in Querétaro',
+  'piel-nueva': 'Aesthetics clinic in Santiago',
+  transnorte: 'Logistics company in Monterrey',
+  'contadores-centro': 'Accounting practice in León',
+}
 import { getSiteFaq } from '@/data/faq'
 import { getEducation } from '@/data/education'
 import { SEO_IMAGES } from '@/lib/constants'
@@ -216,7 +239,7 @@ export default async function HomePage({ params }: Props) {
                 se compone detrás de la esquina derecha del titular. Sin esto
                 la figura absoluta, que va después en el DOM, se pintaría
                 encima de las letras. */}
-            <h1 className="relative z-[1] max-w-[18ch] pr-[7.5rem] font-display text-[clamp(1.85rem,1.05rem+2.8vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:pr-0">
+            <h1 className="hero-offer relative z-[1] max-w-[18ch] pr-[7.5rem] font-display font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:pr-0">
               {en
                 ? 'Portals and automations for businesses in Mexico. The first version, at no cost.'
                 : 'Portales y automatizaciones para empresas en México. La primera versión, sin costo.'}
@@ -517,6 +540,16 @@ export default async function HomePage({ params }: Props) {
                   ? 'Empty stretches are years without a full-time role.'
                   : 'Los tramos vacíos son años sin un puesto de planta.'}
               </p>
+              <p className="stamp mt-16">
+                {en ? 'clients, by sector' : 'clientes, por sector'}
+              </p>
+              <ul className="mt-6 flex max-w-[54rem] flex-wrap gap-x-6 gap-y-2">
+                {ENGAGEMENTS.map((item) => (
+                  <li key={item.id} className="text-ink">
+                    {en ? (CLIENT_EN[item.id] ?? item.client) : item.client}
+                  </li>
+                ))}
+              </ul>
 
               {/* LOS DOCUMENTOS, CORRIENDO.
                   Aquí iba una figura con capturas del panel de Search Console

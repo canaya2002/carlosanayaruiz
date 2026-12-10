@@ -86,8 +86,8 @@ export default async function BooksPage({ params }: Props) {
       slug: 'sobre-mi',
       title: en ? 'Background' : 'Trayectoria',
       desc: en
-        ? 'Engineering graduate of Tecnológico de Monterrey, Amazon, Wan Hai Lines, and Law Offices of Manuel Solis.'
-        : 'Egresado de Ingeniería del Tec de Monterrey, Amazon, Wan Hai Lines y Law Offices of Manuel Solis.',
+        ? 'Engineering graduate of Tecnológico de Monterrey, Amazon, Wan Hai Lines, and a US immigration law firm.'
+        : 'Egresado de Ingeniería del Tec de Monterrey, Amazon, Wan Hai Lines y un despacho de inmigración en EE. UU.',
       href: '/sobre-mi',
     },
     {

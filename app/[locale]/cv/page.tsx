@@ -275,8 +275,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : 'CV — Desarrollador freelance, CDMX',
     /* 202 caracteres antes: Google recorta en ~160. */
     description: en
-      ? 'CV of Carlos Anaya Ruiz: engineering graduate of Tecnológico de Monterrey, ex Amazon SDE II, Wan Hai Lines, and Law Offices of Manuel Solis.'
-      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey, ex Amazon SDE II, Wan Hai Lines y Law Offices of Manuel Solis.',
+      ? 'CV of Carlos Anaya Ruiz: engineering graduate of Tecnológico de Monterrey, ex Amazon SDE II, Wan Hai Lines, and a US immigration law firm.'
+      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey, ex Amazon SDE II, Wan Hai Lines y un despacho de inmigración en EE. UU.',
   })
 }
 
