@@ -33,11 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Se lee como resultado de búsqueda, no como eslogan: qué es, con qué,
     // dónde. Distinto de las páginas de SEO, automatización y dashboards.
     title: en
-      ? 'Next.js & Firebase Web Development'
-      : 'Desarrollo web con Next.js y Firebase',
+      ? 'Custom software and client portals'
+      : 'Software a la medida y portales',
     description: en
-      ? 'Web apps built with Next.js and Firebase: SSR/ISR, strict TypeScript, Firestore, Auth and Vercel deploys. Technical SEO from the first commit.'
-      : 'Aplicaciones web con Next.js y Firebase: SSR/ISR, TypeScript estricto, Firestore, Auth y deploy en Vercel. SEO técnico desde el primer commit.',
+      ? 'Custom software for small businesses in Mexico: client portals, internal tools, and a first version at no cost and with no commitment.'
+      : 'Software a la medida para pymes en México: portales de clientes, herramientas internas y una primera versión sin costo ni compromiso.',
   })
 }
 

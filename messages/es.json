@@ -11,7 +11,7 @@
     "blog": "Blog",
     "books": "Recursos",
     "contact": "Contacto",
-    "hireMe": "Contrátame",
+    "hireMe": "Agendar llamada",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "menu": "Menú"
@@ -32,18 +32,18 @@
     "label": "Idioma"
   },
   "hero": {
-    "eyebrow": "Consultor SEO técnico · En línea en todo México",
-    "lead": "Soy Carlos Anaya Ruiz. Audito, reconstruyo y migro sitios en Next.js. Lo que arreglo es concreto: indexación, datos estructurados, Core Web Vitals y migraciones que no tiran el tráfico orgánico.",
+    "eyebrow": "Desarrollador freelance · Ciudad de México",
+    "lead": "Soy Carlos Anaya Ruiz. Desarrollo de software a la medida, portales de clientes y automatización para pymes en México. La primera versión la construyo sin costo y sin compromiso.",
     "ctaPrimary": "Agendar una llamada",
     "ctaTertiary": "Conoce mi trayectoria",
     "locationNote": "GMT-6. Trabajo remoto, en línea para todo México.",
-    "operatorLead": "Escribo el código y también respondo por el tráfico orgánico que ese código produce. Esa mezcla es el servicio.",
-    "operatorNote": "Las correcciones las implemento en tu repositorio, o las entrego especificadas para que las aplique tu equipo y reviso los pull requests. Tú decides quién ejecuta."
+    "operatorLead": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines.",
+    "operatorNote": "En Law Offices of Manuel Solis dirigí la infraestructura digital: automatización legal con IA, el portal interno y manuelsolis.com. El costo operativo bajó USD $10,000 al mes y «abogado de inmigración» pasó de la página 4 a la página 1."
   },
   "trust": {
-    "companies": "Amazon · Master Loyalty Group · Wan Hai Lines",
+    "companies": "Amazon · Wan Hai Lines · Law Offices of Manuel Solis",
     "companiesLabel": "Experiencia previa",
-    "engineerLabel": "Ingeniero en Tecnologías Computacionales",
+    "engineerLabel": "Egresado de Ingeniería, Tec de Monterrey",
     "metrics": {
       "yearsLabel": "Años de experiencia",
       "certifiedLabel": "Certificado",
@@ -118,7 +118,7 @@
   "services": {
     "eyebrow": "Servicios",
     "title": "Cuatro formas de trabajar juntos",
-    "titleHome": "SEO técnico, desarrollo, IA y dashboards",
+    "titleHome": "Software a la medida, automatización, herramientas y SEO",
     "subtitle": "Todas empiezan midiendo y terminan con algo que puedes verificar tú mismo.",
     "viewService": "Ver el servicio",
     "process": "Cómo trabajo",
@@ -143,8 +143,8 @@
   },
   "servicePages": {
     "seoTecnico": {
-      "title": "Consultor SEO Técnico en México",
-      "subtitle": "Auditorías, datos estructurados, Core Web Vitals y migraciones. Trabajo sobre el código, no sobre un checklist genérico.",
+      "title": "SEO técnico para pymes",
+      "subtitle": "Indexación, datos estructurados y Core Web Vitals. En un sitio real, «abogado de inmigración» pasó de la página 4 a la 1. No prometo posiciones.",
       "whyTitle": "Por qué esto importa",
       "whatTitle": "Qué hago exactamente",
       "deliverablesTitle": "Qué recibes",
@@ -156,8 +156,8 @@
       "ctaNote": "Respondo en menos de 24 horas, hora de México (GMT-6)."
     },
     "desarrolloWeb": {
-      "title": "Desarrollo Web con Next.js y Firebase",
-      "subtitle": "Aplicaciones que renderizan en el servidor, cargan rápido en 4G y se pueden rastrear sin ejecutar una línea de JavaScript.",
+      "title": "Software a la medida y portales",
+      "subtitle": "Portales de clientes, herramientas internas y la primera versión de un sistema. Esa primera versión no tiene costo ni compromiso.",
       "whyTitle": "Por qué esto importa",
       "whatTitle": "Qué construyo",
       "deliverablesTitle": "Qué recibes",
@@ -169,8 +169,8 @@
       "ctaNote": "Te devuelvo alcance, plazo y precio por escrito antes de escribir una línea de código."
     },
     "automatizacionIA": {
-      "title": "Automatización con IA y Chatbots",
-      "subtitle": "Chatbots con contexto real y flujos que eliminan trabajo manual. Con límites de gasto, registro de conversaciones y una persona que puede intervenir.",
+      "title": "Automatización e IA para pymes",
+      "subtitle": "Flujos que quitan trabajo manual y documentos que salen del dato que ya tienes. Con una persona que puede revisar antes de que salga nada.",
       "whyTitle": "Por qué esto importa",
       "whatTitle": "Qué automatizo",
       "deliverablesTitle": "Qué recibes",
@@ -182,8 +182,8 @@
       "ctaNote": "Si el proceso no conviene automatizarlo, te lo digo en la primera llamada."
     },
     "dashboards": {
-      "title": "Dashboards y Analítica de Negocio",
-      "subtitle": "Un tablero que la dirección abre el lunes y entiende sin que nadie se lo explique. Conectado a tus datos, no a un export de la semana pasada.",
+      "title": "Herramientas internas",
+      "subtitle": "Tableros y pantallas conectados a los datos que ya usas, para que el número no dependa de un export.",
       "whyTitle": "Por qué esto importa",
       "whatTitle": "Qué construyo",
       "deliverablesTitle": "Qué recibes",
@@ -197,8 +197,8 @@
   },
   "about": {
     "title": "Sobre mí",
-    "subtitle": "Ingeniero en tecnologías computacionales. Consultor SEO técnico. Certificado PMP.",
-    "lead": "Estudié Ingeniería en Tecnologías Computacionales en el Tec de Monterrey, con especialización en inteligencia artificial avanzada para ciencia de datos. Cuatro años después hago una mezcla poco común: escribo el código y también respondo por el tráfico orgánico que ese código produce.",
+    "subtitle": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad).",
+    "lead": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollo software, portales y automatizaciones a la medida para pymes en México, y la primera versión la construyo sin costo ni compromiso.",
     "summary": "Resumen profesional",
     "experience": "Experiencia",
     "education": "Formación",
@@ -295,7 +295,7 @@
     "lastUpdated": "Última actualización"
   },
   "footer": {
-    "description": "Consultoría SEO técnica y desarrollo web, en línea para todo México. Auditorías, migraciones, Next.js y datos estructurados para que tu sitio sea legible tanto para buscadores como para modelos de lenguaje.",
+    "description": "Desarrollo de software a la medida, portales y automatización para pymes en México. La primera versión, sin costo ni compromiso. Remoto desde Ciudad de México.",
     "clientArea": "¿Eres cliente? Zona de clientes",
     "navigation": "Navegación",
     "blog": "Blog",
@@ -303,10 +303,10 @@
     "services": "Servicios",
     "legal": "Legal",
     "seoTecnico": "SEO Técnico",
-    "desarrolloWeb": "Desarrollo Web",
-    "automatizacionIA": "Automatización con IA",
+    "desarrolloWeb": "Software a medida",
+    "automatizacionIA": "Automatización",
     "dashboards": "Dashboards",
-    "dashboardsLabel": "Dashboards",
+    "dashboardsLabel": "Herramientas",
     "allRightsReserved": "Todos los derechos reservados.",
     "builtWith": "Hecho con Next.js y Tailwind, desplegado en Vercel. Código propio, sin plantillas."
   },
@@ -320,18 +320,18 @@
   "cv": {
     "title": "CV",
     "eyebrow": "Curriculum vitae",
-    "lead": "La trayectoria completa en una sola página: formación, los tres puestos que he tenido con lo que hice en cada uno, certificaciones, premios, stack e idiomas. Todo sale de los mismos datos que el resto del sitio, así que ninguna versión se queda vieja.",
+    "lead": "La trayectoria completa en una sola página: formación, los puestos con lo que hice en cada uno, cursos, premios, stack e idiomas. Todo sale de los mismos datos que el resto del sitio.",
     "download": "Descargar en PDF",
     "downloadHint": "Abre el diálogo de impresión de tu navegador y elige «Guardar como PDF». No hay un archivo aparte que pueda quedar viejo: lo que se guarda es esta página.",
     "printedFrom": "Versión imprimible de",
     "summary": "Resumen profesional",
     "experience": "Experiencia profesional",
-    "experienceNote": "Tres puestos, con las fechas, el lugar y el stack que cada uno usó de verdad.",
+    "experienceNote": "Los puestos del CV, con las fechas y el lugar. Donde el CV no da mes, se imprime el año.",
     "currentRole": "Rol actual",
     "projectLink": "Ver la página del proyecto",
     "education": "Formación académica",
     "certifications": "Certificaciones",
-    "certificationsNote": "El PMP todavía no tiene fecha de emisión en el registro, así que su fila no imprime mes. En cuanto esté, aparece sola.",
+    "certificationsNote": "El CV lista preparación para el examen PMP (35 PDU), no la credencial del PMI. Esa preparación está en los cursos. Sin folio, no se imprime como certificación.",
     "viewCertifications": "Ver las certificaciones",
     "viewFolder": "Abrir la carpeta de credenciales",
     "awards": "Premios y reconocimientos",
@@ -463,7 +463,7 @@
   },
   "stack": {},
   "homeCta": {
-    "title": "Cuéntame por dónde se está fugando el tráfico.",
-    "lead": "Descríbeme el sitio y qué cambió. Respondo en menos de 24 horas con una primera lectura de lo que probablemente está pasando."
+    "title": "Cuéntame qué hay que construir.",
+    "lead": "La primera versión no tiene costo ni compromiso. Agenda la llamada y dejamos por escrito qué entra."
   }
 }

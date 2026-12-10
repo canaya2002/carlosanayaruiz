@@ -268,6 +268,11 @@ const SAME_AS: string[] = [
 
 /** Topical expertise. Shared by #person and #business so they never drift. */
 const KNOWS_ABOUT: string[] = [
+  'Desarrollo de software a la medida',
+  'Custom software',
+  'Automatización para pymes',
+  'Portales de clientes',
+  'Client portals',
   'Technical SEO',
   'SEO Técnico',
   'Core Web Vitals',
@@ -298,6 +303,10 @@ const KNOWS_ABOUT: string[] = [
 
 function areaServed(locale: Locale): JsonLdNode[] {
   return [
+    {
+      '@type': 'City',
+      name: locale === 'en' ? 'Mexico City' : 'Ciudad de México',
+    },
     { '@type': 'Country', name: locale === 'en' ? 'Mexico' : 'México' },
     {
       '@type': 'Country',
@@ -406,8 +415,8 @@ function generatePersonImageSchema(locale: Locale): JsonLdNode {
 export function generatePersonSchema(locale: Locale): JsonLdNode {
   const jobTitle =
     locale === 'en'
-      ? 'Technical SEO Consultant & Full-Stack Engineer'
-      : 'Consultor SEO Técnico & Ingeniero Full-Stack'
+      ? 'Freelance software developer'
+      : 'Desarrollador de software freelance'
 
   return {
     '@type': 'Person',
@@ -419,10 +428,11 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
     url: BASE_URL,
     image: { '@id': ID.personImage },
     jobTitle,
+    birthDate: '2002',
     description:
       locale === 'en'
-        ? 'Computer Science engineer with 5+ years leading software projects, technical SEO, Next.js and Firebase development, AI automation, and data dashboards. PMP certified. Previously at Amazon, Master Loyalty Group, and Wan Hai Lines.'
-        : 'Ingeniero en Tecnologías Computacionales con +5 años liderando proyectos de software, SEO técnico, desarrollo Next.js y Firebase, automatización con IA y dashboards de datos. Certificado PMP. Antes en Amazon, Master Loyalty Group y Wan Hai Lines.',
+        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City: custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Formerly Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines.'
+        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México: software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo ni compromiso. Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines.',
     email: `mailto:${NAP.email}`,
     telephone: NAP.phone,
     nationality: { '@type': 'Country', name: 'Mexico' },
@@ -450,15 +460,9 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
      * porque no tiene folio ni fecha de emisión, y esa ausencia está decidida.
      */
     hasCredential: [
-      {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'Project Management Professional (PMP)',
-        credentialCategory: 'Professional Certification',
-        recognizedBy: {
-          '@type': 'Organization',
-          name: 'Project Management Institute',
-        },
-      },
+      /* El CV lista «PMP Exam Prep, 35 PDU», no la credencial del PMI.
+         El curso vive en data/courses.ts. No se declara aquí como
+         certificación: sería afirmar un título que el documento no trae. */
       ...getAwards(locale)
         .filter((award) => award.kind === 'certification')
         .map((award) => ({
@@ -518,13 +522,7 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
      * El despacho propio va primero porque es la entidad que vende los cuatro
      * servicios de este sitio.
      */
-    worksFor: [
-      { '@id': ID.business },
-      {
-        '@type': 'Organization',
-        name: 'Law Offices of Manuel Solis',
-      },
-    ],
+    worksFor: [{ '@id': ID.business }],
     hasOfferCatalog: offerCatalog(locale),
     // A URL, not an @id: the ProfilePage node only exists on the about page.
     mainEntityOfPage: routeUrl('sobreMi', locale),
@@ -546,7 +544,7 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
  */
 export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
   return {
-    '@type': 'ProfessionalService',
+    '@type': ['ProfessionalService', 'LocalBusiness'],
     '@id': ID.business,
     name: SITE_CONFIG.businessName,
     alternateName: SITE_CONFIG.name,
@@ -554,8 +552,13 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
     image: { '@id': ID.personImage },
     description:
       locale === 'en'
-        ? 'Technical SEO consulting and web engineering practice: technical audits, structured data, Core Web Vitals, migrations without traffic loss, Next.js and Firebase development, AI automation, and dashboards.'
-        : 'Práctica de consultoría SEO técnico e ingeniería web: auditorías técnicas, datos estructurados, Core Web Vitals, migraciones sin pérdida de tráfico, desarrollo Next.js y Firebase, automatización con IA y dashboards.',
+        ? 'Freelance software practice in Mexico City, serving Mexico: custom software, client and employee portals, internal tools, and AI automation for small and mid-size businesses. The first version is free, with no commitment.'
+        : 'Desarrollo de software freelance en Ciudad de México, para todo México: software a la medida, portales de clientes y de empleados, herramientas internas y automatización con IA para pymes. La primera versión, sin costo ni compromiso.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: locale === 'en' ? 'Mexico City' : 'Ciudad de México',
+      addressCountry: 'MX',
+    },
     founder: { '@id': ID.person },
     employee: { '@id': ID.person },
     telephone: NAP.phone,
@@ -842,12 +845,12 @@ export function generateHomeGraph(
       pageUrl,
       name:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — Technical SEO Consultant & Full-Stack Engineer'
-          : 'Carlos Anaya Ruiz — Consultor SEO Técnico e Ingeniero Full-Stack',
+          ? 'Carlos Anaya Ruiz — Custom software for businesses in Mexico'
+          : 'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
       description:
         locale === 'en'
-          ? 'Technical SEO consulting, Next.js and Firebase development, AI automation, and dashboards by Carlos Anaya Ruiz.'
-          : 'Consultoría SEO técnico, desarrollo Next.js y Firebase, automatización con IA y dashboards por Carlos Anaya Ruiz.',
+          ? 'Freelance software developer in Mexico City. Custom software, client portals, and automation. The first version is free, with no commitment.'
+          : 'Desarrollador de software freelance en Ciudad de México. Software a la medida, portales y automatización para pymes. La primera versión, sin costo ni compromiso.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       ...dates,
@@ -985,12 +988,12 @@ export function generateProfilePageGraph(
          sitio no debe mezclarlas. */
       name:
         locale === 'en'
-          ? 'About Carlos Anaya Ruiz — Engineer, PMP & Technical SEO Consultant'
-          : 'Sobre Carlos Anaya Ruiz — Ingeniero, PMP y Consultor SEO técnico',
+          ? 'About Carlos Anaya Ruiz — Freelance software developer'
+          : 'Sobre Carlos Anaya Ruiz — Desarrollador de software freelance',
       description:
         locale === 'en'
-          ? 'Professional profile of Carlos Anaya Ruiz: Computer Science engineer from Tecnológico de Monterrey, PMP certified. Director of Technology at Law Offices of Manuel Solis; previously Amazon, Master Loyalty Group and Wan Hai Lines.'
-          : 'Perfil profesional de Carlos Anaya Ruiz: ingeniero en Tecnologías Computacionales por el Tecnológico de Monterrey, certificado PMP. Director de Tecnologías en Law Offices of Manuel Solis; antes Amazon, Master Loyalty Group y Wan Hai Lines.',
+          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City. Formerly Software Development Engineer II at Amazon, Software Development Manager at Law Offices of Manuel Solis, and National IT Manager at Wan Hai Lines.'
+          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México. Ex Software Development Engineer II en Amazon, Software Development Manager en Law Offices of Manuel Solis y Gerente Nacional de TI en Wan Hai Lines.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       hasBreadcrumb: true,

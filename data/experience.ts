@@ -2,10 +2,12 @@ import { forLocale, type Localized, type Locale, type YearMonth } from './types'
 
 /** Stable, locale-independent keys. Used as React keys and schema identifiers. */
 export type ExperienceId =
-  | 'solis-tech'
+  | 'independiente'
+  | 'solis-manager'
+  | 'solis-dev'
   | 'amazon-sde'
-  | 'pmp-master'
   | 'wanhai-it'
+  | 'ibm-intern'
 
 /** ISO 3166-1 alpha-2 for the countries in this record. */
 export type WorkCountry = 'MX' | 'US'
@@ -31,168 +33,257 @@ interface ExperienceRecord {
   description: string
   highlights: string[]
   technologies?: string[]
+  /**
+   * The CV gives a year and no month. `startDate` is still `YYYY-MM` so the
+   * axis can place the bar (January of that year, the earliest the year
+   * allows). The label prints the year only — see `formatShortDate`.
+   */
+  yearOnly?: boolean
 }
 
 export type Experience = ExperienceRecord & EmploymentPeriod
 
+/**
+ * Source of truth: the CV Carlos sent (December 2026).
+ *
+ * Not on that CV, and therefore not here: Master Loyalty Group, a PMP
+ * credential (the CV lists exam prep, 35 PDU, not the PMI certification),
+ * and the Power BI / Product Owner bullets that used to sit under Amazon.
+ * Those contradicted the SDE II line and are not in the CV.
+ *
+ * The freelance practice overlaps the Solis and Amazon dates. The CV says
+ * "2024 – Presente", so both are true at once and the timeline shows the
+ * overlap instead of hiding it.
+ */
 const experienceData: Localized<Experience[]> = {
   es: [
-    /* EL PUESTO ACTUAL. Cierra el hueco de quince meses que la cinta de
-       trayectoria dibujaba desde abr 2025 — y que el instrumento mostraba tal
-       cual porque no puede mentir.
-
-       Es el PRIMER registro con `current: true` del archivo, así que es el
-       primero que ejercita la rama `endDate: null` de `EmploymentPeriod` y el
-       `endDate ?? hoy` del tramo de /cv y /sobre-mi.
-
-       ⚠ DOS COSAS QUE FALTAN Y NO SE INVENTAN:
-       · `highlights` está vacío a propósito. El dueño dio el puesto, la firma y
-         las fechas; nada más. Un logro escrito por mí aquí sería exactamente la
-         clase de afirmación sin respaldo que este repo quita. La lista se pinta
-         solo si tiene elementos (`highlights.length > 0` en /cv y /sobre-mi),
-         así que vacío no deja hueco.
-       · El puesto es HÍBRIDO en Estados Unidos, confirmado por el dueño, así
-         que `country` es US. Eso mueve el registro de México a Estados Unidos
-         en el mapa de presencia y en el JSON-LD, y le quita el pin de CDMX que
-         tuvo un momento. */
     {
-      id: 'solis-tech',
-      company: 'Law Offices of Manuel Solis',
-      position: 'Director de Tecnologías',
-      location: 'Estados Unidos (híbrido)',
-      country: 'US',
-      startDate: '2025-06',
+      id: 'independiente',
+      company: 'Independiente',
+      position: 'Desarrollador de software freelance',
+      location: 'Ciudad de México (remoto)',
+      country: 'MX',
+      startDate: '2024-01',
       endDate: null,
       current: true,
+      yearOnly: true,
       description:
-        'Dirección del área de tecnología de la firma: arquitectura de los sistemas internos, plataforma web y automatización de procesos.',
+        'Automatización, IA y SEO técnico para pymes. En curso desde 2024, en paralelo con el empleo.',
+      highlights: [
+        'Gestiono el posicionamiento orgánico de 10 empresas activas al mes (legal, e-commerce, salud, tecnología y servicios) y llevo sus keywords de las páginas 3–5 al top 3, con alzas de tráfico de 40 % a 120 %',
+        'Automatizo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO',
+        'Opero un pipeline que genera y programa 100 publicaciones con copy e imágenes de IA vía la API de Metricool',
+      ],
+      technologies: [
+        'Python',
+        'Next.js',
+        'Search Console',
+        'GA4',
+        'DataForSEO',
+      ],
+    },
+    {
+      id: 'solis-manager',
+      company: 'Law Offices of Manuel Solis',
+      position: 'Software Development Manager',
+      location: 'Ciudad de México',
+      country: 'MX',
+      startDate: '2025-10',
+      endDate: '2026-12',
+      current: false,
+      description:
+        'Responsable de la infraestructura digital de la firma de inmigración (sitio, sistemas internos, nube, datos, SEO e IA) y de los proyectos de desarrollo, gestionados con Scrum. Ascendido desde Software Developer en menos de cuatro meses.',
+      highlights: [
+        'Reduje los costos operativos en USD $10,000 mensuales mediante automatización de flujos, optimización de infraestructura y eliminación de procesos redundantes',
+        'Lideré la automatización legal con IA: el intake genera borradores de briefs, apelaciones, motions y memos para revisión del equipo legal',
+        'Diseñé el generador de peticiones de habeas corpus y el kit de motions para corte de inmigración, editables por el equipo legal sin programar',
+        'Unifiqué las herramientas en un portal con Claude API, SSO de Microsoft Entra ID y el sistema interno de casos',
+        'El pipeline de PACER archiva más de 500 documentos de corte por semana y monitorea 117 expedientes activos en 6 distritos federales',
+        'Construí Norah, asistente interno con reglas anti-alucinación, y reemplacé Recall.ai con un sistema propio de inteligencia de reuniones',
+        'Audité AWS (24 servicios, 8 regiones), encontré la causa de un alza de 44 % en la factura y validé la migración a MySQL 8.4 con menos de 3 minutos de inactividad',
+        'Llevé «abogado de inmigración» de la página 4 a la página 1 de Google y el tráfico orgánico subió 51 %',
+        'Reconstruí manuelsolis.com en Next.js, TypeScript y Supabase, y construí Solislead, la captación de leads por WhatsApp',
+      ],
+      technologies: [
+        'Next.js',
+        'TypeScript',
+        'Supabase',
+        'Claude API',
+        'AWS',
+        'Python',
+      ],
+    },
+    {
+      id: 'solis-dev',
+      company: 'Law Offices of Manuel Solis',
+      position: 'Software Developer',
+      location: 'Ciudad de México',
+      country: 'MX',
+      startDate: '2025-06',
+      endDate: '2025-10',
+      current: false,
+      description:
+        'Desarrollo en la firma de inmigración, antes del ascenso a Software Development Manager.',
       highlights: [],
     },
     {
       id: 'amazon-sde',
       company: 'Amazon',
-      /* El título va como lo dictó el dueño, que lo confirmó dos veces. La
-         forma canónica de Amazon es «Software Development Engineer II» —de ahí
-         la abreviatura SDE 2— y así estuvo escrito un momento; se revirtió a
-         petición suya. Es su CV. */
-      position: 'Software Developer Engineer 2',
-      location: 'Estados Unidos',
-      country: 'US',
+      position: 'Software Development Engineer II',
+      location: 'Ciudad de México',
+      country: 'MX',
       startDate: '2023-11',
       endDate: '2025-04',
       current: false,
-      description: 'Desarrollo de software a escala, analítica de datos y automatización de procesos logísticos en entornos de alta disponibilidad.',
+      description:
+        'Diseño, desarrollo y mantenimiento de sistemas distribuidos a gran escala, con foco en alta disponibilidad y rendimiento.',
       highlights: [
-        'Optimicé procesos logísticos usando Python (Pandas, Scikit-learn) para ETL y modelos predictivos de demanda e inventario',
-        'Desarrollé un sistema de BI en Power BI con esquema de estrella y consultas DAX complejas, integrando fuentes vía SQL y APIs REST',
-        'Lideré proyectos comerciales como Product Owner bajo Agile-Scrum, gestionando backlog y Sprints en Jira',
-        'Supervisé la implementación técnica de sistemas de trazabilidad (HACCP, ISO 22000)',
+        'Participé en diseño de sistemas, code reviews y optimización de rendimiento con equipos multidisciplinarios',
       ],
-      technologies: ['Python', 'Pandas', 'Scikit-learn', 'Power BI', 'DAX', 'SQL', 'APIs REST', 'Jira', 'Scrum'],
-    },
-    {
-      id: 'pmp-master',
-      company: 'Master Loyalty Group',
-      position: 'PMP – Project Manager',
-      location: 'México',
-      country: 'MX',
-      startDate: '2022-09',
-      endDate: '2023-08',
-      current: false,
-      description: 'Gestión de proyectos B2B de software aplicando PMBOK para planificación, ejecución y control.',
-      highlights: [
-        'Gestioné 5 proyectos B2B (hasta $50,000 USD) con WBS, Risk Register, MS Project y técnicas EVM',
-        'Lideré equipos de desarrollo (.NET Core, Angular, RxJS) y QA (Selenium)',
-        'Implementé dashboards en Power BI con DirectQuery a Azure DevOps y SQL Server',
-      ],
-      technologies: ['.NET Core', 'Angular', 'RxJS', 'Selenium', 'Power BI', 'Azure DevOps', 'SQL Server', 'MS Project'],
+      technologies: ['Java', 'Python', 'AWS', 'TypeScript'],
     },
     {
       id: 'wanhai-it',
       company: 'Wan Hai Lines',
-      position: 'IT Manager',
-      location: 'México',
+      position: 'Gerente Nacional de TI',
+      location: 'Ciudad de México',
       country: 'MX',
       startDate: '2021-02',
       endDate: '2022-08',
       current: false,
-      description: 'Dirección del área de TI a nivel nacional, integración de sistemas y gestión de infraestructura.',
+      description:
+        'Dirección de las operaciones de TI en México: desarrollo de software, infraestructura y seguridad de la información.',
       highlights: [
-        'Dirigí integración de sistemas EDI (ANSI X12) con SAP S/4HANA mediante IDocs',
-        'Construí pipelines CI/CD con Jenkinsfiles (Groovy) para aplicaciones .NET',
-        'Administré infraestructura de red (Cisco Catalyst, VLANs, ACLs) y seguridad (FortiGate, VPNs IPsec)',
+        'Alineé la planeación de TI con los objetivos comerciales y gestioné presupuestos, equipos y prioridades técnicas',
       ],
-      technologies: ['SAP S/4HANA', 'EDI', 'Jenkins', '.NET', 'Cisco', 'FortiGate', 'Groovy'],
+    },
+    {
+      id: 'ibm-intern',
+      company: 'IBM',
+      position: 'Interno en TI',
+      location: 'Ciudad de México',
+      country: 'MX',
+      startDate: '2020-04',
+      endDate: '2020-10',
+      current: false,
+      description:
+        'Soporte técnico local y remoto a operaciones en Perú, Brasil y Chile, e implementación de mejoras de sistemas para la operación en Latinoamérica.',
+      highlights: [],
     },
   ],
   en: [
-    /* See the Spanish entry for why `highlights` is empty and why `country` is
-       US. Both halves must stay in sync: the two locales are compared by index
-       in several places. */
     {
-      id: 'solis-tech',
-      company: 'Law Offices of Manuel Solis',
-      position: 'Director of Technology',
-      location: 'United States (hybrid)',
-      country: 'US',
-      startDate: '2025-06',
+      id: 'independiente',
+      company: 'Independent',
+      position: 'Freelance software developer',
+      location: 'Mexico City (remote)',
+      country: 'MX',
+      startDate: '2024-01',
       endDate: null,
       current: true,
+      yearOnly: true,
       description:
-        "Head of the firm's technology function: architecture of the internal systems, the web platform, and process automation.",
+        'Automation, AI, and technical SEO for small and mid-size businesses. Ongoing since 2024, alongside employment.',
+      highlights: [
+        'I run organic search for 10 active companies a month (legal, e-commerce, health, technology, and services), moving keywords from pages 3–5 into the top 3, with traffic lifts of 40% to 120%',
+        'I automate audits, reports, and live dashboards on Search Console, GA4, and DataForSEO',
+        'I operate a pipeline that generates and schedules 100 posts, with AI copy and images, through the Metricool API',
+      ],
+      technologies: [
+        'Python',
+        'Next.js',
+        'Search Console',
+        'GA4',
+        'DataForSEO',
+      ],
+    },
+    {
+      id: 'solis-manager',
+      company: 'Law Offices of Manuel Solis',
+      position: 'Software Development Manager',
+      location: 'Mexico City',
+      country: 'MX',
+      startDate: '2025-10',
+      endDate: '2026-12',
+      current: false,
+      description:
+        "Responsible for the immigration firm's digital infrastructure (site, internal systems, cloud, data, SEO, and AI) and for the development projects, run with Scrum. Promoted from Software Developer in under four months.",
+      highlights: [
+        'Cut operating costs by USD $10,000 a month through workflow automation, infrastructure changes, and removing redundant processes',
+        'Led the legal AI automation program: intake data produces drafts of briefs, appeals, motions, and memos for the legal team to review',
+        'Designed the habeas corpus petition generator and the immigration-court motions kit, which the legal team edits without writing code',
+        'Unified the legal tools into one portal with the Claude API, Microsoft Entra ID SSO, and the internal case system',
+        'The PACER pipeline files 500+ court documents a week and monitors 117 active cases across 6 federal districts',
+        'Built Norah, an internal assistant with anti-hallucination rules, and replaced Recall.ai with an in-house meeting-intelligence system',
+        'Audited AWS (24 services, 8 regions), found the cause of a 44% bill increase, and validated the move to MySQL 8.4 with under 3 minutes of downtime',
+        'Moved “immigration lawyer” from page 4 to page 1 on Google and organic traffic rose 51%',
+        'Rebuilt manuelsolis.com in Next.js, TypeScript, and Supabase, and built Solislead, the WhatsApp lead platform',
+      ],
+      technologies: [
+        'Next.js',
+        'TypeScript',
+        'Supabase',
+        'Claude API',
+        'AWS',
+        'Python',
+      ],
+    },
+    {
+      id: 'solis-dev',
+      company: 'Law Offices of Manuel Solis',
+      position: 'Software Developer',
+      location: 'Mexico City',
+      country: 'MX',
+      startDate: '2025-06',
+      endDate: '2025-10',
+      current: false,
+      description:
+        'Development at the immigration firm, before the promotion to Software Development Manager.',
       highlights: [],
     },
     {
       id: 'amazon-sde',
       company: 'Amazon',
-      position: 'Software Developer Engineer 2',
-      location: 'United States',
-      country: 'US',
+      position: 'Software Development Engineer II',
+      location: 'Mexico City',
+      country: 'MX',
       startDate: '2023-11',
       endDate: '2025-04',
       current: false,
-      description: 'Software development at scale, data analytics, and logistics process automation in high-availability environments.',
+      description:
+        'Designed, built, and maintained large-scale distributed systems, focused on availability and performance.',
       highlights: [
-        'Optimized logistics processes using Python (Pandas, Scikit-learn) for ETL and predictive demand/inventory models',
-        'Built a BI system in Power BI with star schema and complex DAX queries, integrating sources via SQL and REST APIs',
-        'Led commercial projects as Product Owner under Agile-Scrum, managing backlog and Sprints in Jira',
-        'Oversaw technical implementation of traceability systems (HACCP, ISO 22000)',
+        'Took part in system design, code review, and performance work with multidisciplinary teams',
       ],
-      technologies: ['Python', 'Pandas', 'Scikit-learn', 'Power BI', 'DAX', 'SQL', 'REST APIs', 'Jira', 'Scrum'],
-    },
-    {
-      id: 'pmp-master',
-      company: 'Master Loyalty Group',
-      position: 'PMP – Project Manager',
-      location: 'Mexico',
-      country: 'MX',
-      startDate: '2022-09',
-      endDate: '2023-08',
-      current: false,
-      description: 'B2B software project management applying PMBOK for planning, execution, and control.',
-      highlights: [
-        'Managed 5 B2B projects (up to $50,000 USD) with WBS, Risk Register, MS Project and EVM techniques',
-        'Led development teams (.NET Core, Angular, RxJS) and QA (Selenium)',
-        'Implemented Power BI dashboards with DirectQuery to Azure DevOps and SQL Server',
-      ],
-      technologies: ['.NET Core', 'Angular', 'RxJS', 'Selenium', 'Power BI', 'Azure DevOps', 'SQL Server', 'MS Project'],
+      technologies: ['Java', 'Python', 'AWS', 'TypeScript'],
     },
     {
       id: 'wanhai-it',
       company: 'Wan Hai Lines',
-      position: 'IT Manager',
-      location: 'Mexico',
+      position: 'National IT Manager',
+      location: 'Mexico City',
       country: 'MX',
       startDate: '2021-02',
       endDate: '2022-08',
       current: false,
-      description: 'National IT leadership, systems integration, and infrastructure management.',
+      description:
+        'Ran IT operations in Mexico: software development, infrastructure, and information security.',
       highlights: [
-        'Led EDI systems integration (ANSI X12) with SAP S/4HANA via IDocs mapping',
-        'Built CI/CD pipelines with Jenkinsfiles (Groovy) for .NET applications',
-        'Managed network infrastructure (Cisco Catalyst, VLANs, ACLs) and security (FortiGate, IPsec VPNs)',
+        'Aligned IT planning with commercial goals and managed budgets, teams, and technical priorities',
       ],
-      technologies: ['SAP S/4HANA', 'EDI', 'Jenkins', '.NET', 'Cisco', 'FortiGate', 'Groovy'],
+    },
+    {
+      id: 'ibm-intern',
+      company: 'IBM',
+      position: 'IT Intern',
+      location: 'Mexico City',
+      country: 'MX',
+      startDate: '2020-04',
+      endDate: '2020-10',
+      current: false,
+      description:
+        'Local and remote technical support for operations in Peru, Brazil, and Chile, and system improvements for the Latin America operation.',
+      highlights: [],
     },
   ],
 }

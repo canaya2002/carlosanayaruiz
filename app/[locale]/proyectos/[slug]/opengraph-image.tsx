@@ -13,7 +13,7 @@ type Params = { params: Promise<{ locale: string; slug: string }> }
 
 /** Nov. 2023 – Abr. 2025, o una sola fecha cuando empieza y termina igual. */
 function period(company: Company, locale: Locale): string {
-  const start = formatShortDate(company.startDate, locale)
+  const start = formatShortDate(company.startDate, locale, company.yearOnly)
   if (company.startDate === company.endDate) return start
   const end = company.endDate
     ? formatShortDate(company.endDate, locale)

@@ -1,7 +1,7 @@
 import { forLocale, type Localized, type Locale, type Year } from './types'
 
 /** Stable, locale-independent keys. */
-export type EducationId = 'tec-ai' | 'tec-itc'
+export type EducationId = 'tec-cyber' | 'tec-itc'
 
 /**
  * What kind of credential this record is.
@@ -30,45 +30,49 @@ export interface Education {
 const educationData: Localized<Education[]> = {
   es: [
     {
-      id: 'tec-ai',
+      id: 'tec-cyber',
       institution: 'Tecnológico de Monterrey',
       kind: 'specialization',
-      degree: 'Especialización',
-      field: 'Inteligencia Artificial Avanzada para la Ciencia de Datos',
-      startDate: '2023',
-      endDate: '2024',
+      degree: 'Especialidad',
+      field: 'Ciberseguridad',
+      startDate: '2024',
+      endDate: '2025',
       location: 'Ciudad de México, México',
     },
     {
       id: 'tec-itc',
       institution: 'Tecnológico de Monterrey',
       kind: 'degree',
-      degree: 'Ingeniería',
+      /**
+       * Egresado, no título profesional. No hay cédula: no escribir
+       * «Ingeniero» ni «Ingeniero titulado».
+       */
+      degree: 'Egresado de Ingeniería',
       field: 'Tecnologías Computacionales',
       startDate: '2019',
-      endDate: '2023',
+      endDate: '2025',
       location: 'Ciudad de México, México',
     },
   ],
   en: [
     {
-      id: 'tec-ai',
+      id: 'tec-cyber',
       institution: 'Tecnológico de Monterrey',
       kind: 'specialization',
-      degree: 'Specialization',
-      field: 'Advanced AI for Data Science',
-      startDate: '2023',
-      endDate: '2024',
+      degree: 'Specialty',
+      field: 'Cybersecurity',
+      startDate: '2024',
+      endDate: '2025',
       location: 'Mexico City, Mexico',
     },
     {
       id: 'tec-itc',
       institution: 'Tecnológico de Monterrey',
       kind: 'degree',
-      degree: 'Engineering',
+      degree: 'Engineering graduate',
       field: 'Computer Science & Technology',
       startDate: '2019',
-      endDate: '2023',
+      endDate: '2025',
       location: 'Mexico City, Mexico',
     },
   ],

@@ -1,5 +1,5 @@
-import { NAP } from './constants'
-import { envOr, envSet } from './env'
+import { NAP, SOCIAL_LINKS } from './constants'
+import { envOr } from './env'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -59,15 +59,21 @@ export function isWhatsappConfigured(): boolean {
  * El calendario. `NEXT_PUBLIC_CAL_LINK` es lo que va después de cal.com/ —
  * usuario y evento, p. ej. `carlosanaya/30min`.
  */
-export function calUrl(): string | null {
-  const link = process.env.NEXT_PUBLIC_CAL_LINK
-  if (!link) return null
-  const clean = link.replace(/^https?:\/\/(?:app\.)?cal\.com\//, '').replace(/^\/+/, '')
+export function calUrl(): string {
+  /* La cita pública es el valor por omisión. Una variable vacía no debe
+     apagar el botón: `envOr` trata el blanco como ausente. */
+  const link = envOr(
+    process.env.NEXT_PUBLIC_CAL_LINK,
+    SOCIAL_LINKS.calendar.replace(/^https?:\/\/(?:app\.)?cal\.com\//, '')
+  )
+  const clean = link
+    .replace(/^https?:\/\/(?:app\.)?cal\.com\//, '')
+    .replace(/^\/+/, '')
   return `https://cal.com/${clean}`
 }
 
 export function isCalConfigured(): boolean {
-  return envSet(process.env.NEXT_PUBLIC_CAL_LINK)
+  return true
 }
 
 /** El `mailto:` con asunto, que es el canal que no depende de nada. */

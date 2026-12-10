@@ -1,86 +1,72 @@
 import { forLocale, type FaqItem, type Localized, type Locale } from './types'
 
 /**
- * ════════════════════════════════════════════════════════════════
- * SITE-LEVEL FAQ
- *
- * Engagement-level questions: how working together actually goes.
- * Deliberately DISTINCT from the per-service FAQs in `data/services.ts`.
- *
- * The home page used to render all twelve service FAQs, which duplicated
- * the four service pages word for word — two URLs answering the same query
- * is how pages end up competing with each other instead of ranking. Home
- * owns the "how do we work together" questions; each service page owns its
- * own technical ones.
- *
- * Every answer here must stay literally true. These are emitted as FAQPage
- * JSON-LD, so an invented turnaround time or price is a false structured-data
- * claim, not just weak copy.
- * ════════════════════════════════════════════════════════════════
+ * Site-level FAQ. Home renders these and emits them as FAQPage.
+ * Every answer has to stay literally true: the structured data repeats it.
  */
 const siteFaqData: Localized<FaqItem[]> = {
   es: [
     {
+      question: '¿La primera versión es realmente sin costo?',
+      answer:
+        'Sí. Construyo la primera versión sin costo y sin compromiso. Qué entra en esa primera versión lo cerramos en la llamada, por escrito, antes de empezar. Si después seguimos, el resto es un alcance cerrado con precio fijo. No publico tarifas: dependen de lo que haya que construir.',
+    },
+    {
+      question: '¿Para quién es esto?',
+      answer:
+        'Para pymes en México que necesitan software a la medida, un portal de clientes o de empleados, una herramienta interna, o automatizar un proceso. Trabajo remoto desde Ciudad de México. No es una agencia: hablas conmigo.',
+    },
+    {
       question: '¿Trabajas solo o con un equipo?',
       answer:
-        'Solo, y eso es intencional. Trabajas directamente conmigo de la auditoría a la implementación: no hay un ejecutivo de cuenta traduciendo lo que dijiste ni un junior aprendiendo con tu presupuesto. La contraparte honesta es que tengo capacidad limitada y no puedo tomar cinco proyectos grandes a la vez.',
+        'Solo. Trabajas directamente conmigo, de la llamada a la entrega. La contraparte es que tengo capacidad limitada y no puedo tomar cinco proyectos grandes a la vez.',
     },
     {
-      question: '¿Cómo cobras: por hora, por proyecto o por retainer?',
+      question: '¿Qué pasa después de la primera versión?',
       answer:
-        'Por alcance cerrado en la mayoría de los casos. Después de la llamada inicial te mando una propuesta con entregables, fechas y precio fijo, para que el costo no dependa de cuántas horas tarde. Para acompañamiento continuo uso retainer mensual con un número de horas acordado. No publico tarifas porque el rango real depende del tamaño del sitio y del estado en que esté.',
-    },
-    {
-      question: '¿Qué necesitas de mí para empezar?',
-      answer:
-        'Acceso de lectura a Google Search Console y a la analítica, la URL del sitio y, si existe, acceso al repositorio. Con eso puedo diagnosticar antes de la primera reunión formal. Si no tienes Search Console configurado, eso es parte del trabajo y no un requisito previo.',
+        'Si te sirve, seguimos con alcance cerrado: entregables, fechas y precio fijo por escrito, para que el costo no dependa de cuántas horas tarde. Si no seguimos, no hay costo y no hay compromiso. Para acompañamiento continuo uso un retainer mensual con horas acordadas.',
     },
     {
       question: '¿Puedes garantizar la primera posición en Google?',
       answer:
-        'No, y quien te la garantice está vendiéndote algo que no controla. Google no promete indexación ni posiciones a nadie. Lo que sí puedo comprometer es lo verificable: que el sitio sea rastreable e indexable, que los datos estructurados pasen validación, que los Core Web Vitals estén en verde con datos de campo, y que una migración no tire el tráfico que ya tienes.',
+        'No. Google no promete indexación ni posiciones a nadie. Lo que sí puedo mostrar es trabajo ya hecho: en Law Offices of Manuel Solis, «abogado de inmigración» pasó de la página 4 a la página 1 y el tráfico orgánico subió 51 %. Eso es un resultado de ese sitio, no una promesa para el tuyo.',
     },
     {
-      question: '¿Trabajas con sitios que no están en Next.js?',
+      question: '¿En qué idiomas y horarios trabajas?',
       answer:
-        'Para auditoría y estrategia, sí: WordPress, Shopify, Angular, SPAs de React y stacks a medida. Los principios de rastreo e indexación son los mismos en todas partes. Para implementación mi terreno más fuerte es Next.js y React; si tu stack es otro, entrego las correcciones especificadas para que las aplique tu equipo.',
-    },
-    {
-      question: '¿En qué idiomas y zonas horarias trabajas?',
-      answer:
-        'Español e inglés, ambos a nivel profesional (TOEFL iBT 92). Trabajo en horario GMT-6, que se traslapa con casi todo el horario laboral de Estados Unidos y de Latinoamérica. Respondo consultas nuevas en menos de 24 horas.',
+        'Español nativo e inglés profesional (TOEFL iBT 92). Horario de Ciudad de México, GMT-6. Respondo consultas nuevas en menos de 24 horas. La forma de empezar es una llamada: el calendario está en cada página.',
     },
   ],
   en: [
     {
+      question: 'Is the first version really free?',
+      answer:
+        'Yes. I build the first version at no cost and with no commitment. What that first version includes is agreed on the call, in writing, before I start. If we continue, the rest is a closed scope with a fixed price. I do not publish rates: they depend on what has to be built.',
+    },
+    {
+      question: 'Who is this for?',
+      answer:
+        'Small and mid-size businesses in Mexico that need custom software, a client or employee portal, an internal tool, or a process automated. I work remotely from Mexico City. This is not an agency: you talk to me.',
+    },
+    {
       question: 'Do you work alone or with a team?',
       answer:
-        "Alone, and that's deliberate. You work with me directly from audit through implementation — no account manager relaying what you said, no junior learning on your budget. The honest trade-off is that my capacity is limited and I can't take on five large projects at once.",
+        'Alone. You work with me directly, from the call through delivery. The trade-off is that my capacity is limited and I cannot take five large projects at once.',
     },
     {
-      question: 'How do you charge — hourly, per project, or retainer?',
+      question: 'What happens after the first version?',
       answer:
-        "Fixed scope, in most cases. After the intro call you get a proposal with deliverables, dates, and a fixed price, so the cost doesn't depend on how long I take. For ongoing work I use a monthly retainer with an agreed number of hours. I don't publish rates because the real range depends on the size of the site and the state it's in.",
+        'If it is useful, we continue on a closed scope: deliverables, dates, and a fixed price in writing, so the cost does not depend on how many hours I take. If we do not continue, there is no cost and no commitment. For ongoing work I use a monthly retainer with an agreed number of hours.',
     },
     {
-      question: 'What do you need from me to start?',
+      question: 'Can you guarantee the number one spot on Google?',
       answer:
-        "Read access to Google Search Console and your analytics, the site URL, and repository access if there is one. That's enough to diagnose before the first formal meeting. If Search Console isn't set up yet, that's part of the work, not a prerequisite.",
+        'No. Google promises neither indexation nor rankings. What I can show is work already done: at Law Offices of Manuel Solis, “immigration lawyer” moved from page 4 to page 1 and organic traffic rose 51%. That is a result on that site, not a promise for yours.',
     },
     {
-      question: 'Can you guarantee the number one position on Google?',
+      question: 'Which languages and hours do you work?',
       answer:
-        "No — and anyone who guarantees it is selling something they don't control. Google promises neither indexation nor rankings to anybody. What I can commit to is the verifiable part: that the site is crawlable and indexable, that structured data passes validation, that Core Web Vitals are green on field data, and that a migration doesn't drop the traffic you already have.",
-    },
-    {
-      question: "Do you work with sites that aren't built in Next.js?",
-      answer:
-        'For audit and strategy, yes: WordPress, Shopify, Angular, React SPAs, and custom stacks. Crawling and indexation principles are the same everywhere. For implementation my strongest ground is Next.js and React; if your stack is something else, I hand over specified fixes for your team to apply.',
-    },
-    {
-      question: 'What languages and time zones do you work in?',
-      answer:
-        'Spanish and English, both at professional level (TOEFL iBT 92). I work on GMT-6, which overlaps with nearly the whole US and Latin American working day. I reply to new enquiries in under 24 hours.',
+        'Native Spanish and professional English (TOEFL iBT 92). Mexico City hours, GMT-6. I reply to new enquiries within 24 hours. The way to start is a call: the calendar is on every page.',
     },
   ],
 }

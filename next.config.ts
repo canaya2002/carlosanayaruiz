@@ -178,6 +178,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   /**
+   * Maquetas en /idea/<slug> (compatible con el PR #4). Next, con
+   * `trailingSlash: false`, responde 308 de `/:path+/` a `/:path+` ANTES
+   * de los rewrites. Sin apagarlo, `/idea/<slug>/` nunca puede ser un 200.
+   * Los redirects de abajo reponen el 308 para todo path que no empiece
+   * por `/idea/`.
+   */
+  skipTrailingSlashRedirect: true,
+
+  /**
    * `next dev` y `next build` comparten `.next` y se pisan: con el server de
    * desarrollo levantado, un build lo tumba o se corrompe.
    *
@@ -336,8 +345,52 @@ const nextConfig: NextConfig = {
      */
   },
 
+  async redirects() {
+    return [
+      {
+        source: '/:locale(es|en)/proyectos/master-loyalty-group',
+        destination: '/:locale/proyectos',
+        permanent: true,
+      },
+      {
+        source: '/:locale(es|en)/projects/master-loyalty-group',
+        destination: '/:locale/projects',
+        permanent: true,
+      },
+      {
+        source: '/:seg((?!idea/)[^/]+)/',
+        destination: '/:seg',
+        permanent: true,
+      },
+      {
+        source: '/:first((?!idea/)[^/]+)/:rest+/',
+        destination: '/:first/:rest+',
+        permanent: true,
+      },
+    ]
+  },
+
+  async rewrites() {
+    return {
+      afterFiles: [
+        {
+          source: '/idea/:slug',
+          destination: '/idea/:slug/index.html',
+        },
+      ],
+    }
+  },
+
   async headers() {
     return [
+      {
+        source: '/idea',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/idea/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       {
         source: '/(.*)',
         headers: [

@@ -53,8 +53,8 @@ export default async function Image({ params }: Params) {
       ? 'Where I have worked and what I built'
       : 'Dónde he trabajado y qué construí',
     subtitle: en
-      ? 'Amazon, Master Loyalty Group, Wan Hai Lines, AuraScope and LogiRoute AI, each with role, dates and stack.'
-      : 'Amazon, Master Loyalty Group, Wan Hai Lines, AuraScope y LogiRoute AI, con rol, periodo y stack.',
+      ? 'Amazon, Wan Hai Lines, Law Offices of Manuel Solis, and the products in development.'
+      : 'Amazon, Wan Hai Lines, Law Offices of Manuel Solis y los productos en desarrollo.',
     facts: [
       en ? `${total} projects` : `${total} proyectos`,
       en ? `${countries} countries` : `${countries} países`,

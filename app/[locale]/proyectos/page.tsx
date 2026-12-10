@@ -109,8 +109,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Los cinco nombres son los que de verdad están en data/companies.ts. Si se
     // agrega un cliente, esta línea se queda corta, pero nunca se vuelve falsa.
     description: en
-      ? 'A map and a card per project: Amazon, Master Loyalty Group, Wan Hai Lines, AuraScope and LogiRoute AI, each with role, dates and stack.'
-      : 'Mapa y ficha de cada proyecto: Amazon, Master Loyalty Group, Wan Hai Lines, AuraScope y LogiRoute AI, con rol, periodo y stack de cada uno.',
+      ? 'A map and a card per project: Amazon, Wan Hai Lines, Law Offices of Manuel Solis, Blacknel, DialStrat, and the rest, each with role and dates.'
+      : 'Mapa y ficha de cada proyecto: Amazon, Wan Hai Lines, Law Offices of Manuel Solis, Blacknel, DialStrat y el resto, con rol y periodo.',
   })
 }
 
@@ -511,8 +511,18 @@ export default async function ProyectosPage({ params }: Props) {
                               <span className="sr-only">
                                 {t('periodLabel')}:{' '}
                               </span>
-                              <time dateTime={company.startDate}>
-                                {formatShortDate(company.startDate, locale)}
+                              <time
+                                dateTime={
+                                  company.yearOnly
+                                    ? company.startDate.slice(0, 4)
+                                    : company.startDate
+                                }
+                              >
+                                {formatShortDate(
+                                  company.startDate,
+                                  locale,
+                                  company.yearOnly
+                                )}
                               </time>
                               {' – '}
                               {company.endDate ? (

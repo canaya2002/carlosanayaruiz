@@ -284,7 +284,11 @@ export default async function ProjectPage({ params }: Props) {
       ? companies[index + 1]
       : undefined
 
-  const start = formatShortDate(company.startDate, locale)
+  const start = formatShortDate(
+    company.startDate,
+    locale,
+    company.yearOnly
+  )
   const end = company.endDate
     ? formatShortDate(company.endDate, locale)
     : tc('present')

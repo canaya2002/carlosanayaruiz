@@ -23,8 +23,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType,
       alt:
         locale === 'en'
-          ? 'CV of Carlos Anaya Ruiz — engineer, PMP certified, technical SEO consultant'
-          : 'CV de Carlos Anaya Ruiz — ingeniero, certificado PMP, consultor SEO técnico',
+          ? 'CV of Carlos Anaya Ruiz — freelance software developer, Mexico City'
+          : 'CV de Carlos Anaya Ruiz — desarrollador de software freelance, Ciudad de México',
     },
   ]
 }
@@ -47,7 +47,7 @@ export default async function Image({ params }: Params) {
       ? 'Education, roles, certifications, stack and languages — printable to PDF from the page itself.'
       : 'Formación, puestos, certificaciones, stack e idiomas — imprimible a PDF desde la propia página.',
     facts: en
-      ? ['Tec de Monterrey', 'PMP certified', 'TOEFL iBT 92']
-      : ['Tec de Monterrey', 'Certificado PMP', 'TOEFL iBT 92'],
+      ? ['Tecnológico de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92']
+      : ['Tec de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92'],
   })
 }

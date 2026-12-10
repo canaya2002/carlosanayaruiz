@@ -18,7 +18,7 @@ import { getSkillCategories } from '@/data/skills'
 import { getExperiences, type Experience } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
 import { getEducation } from '@/data/education'
-import { SEO_IMAGES } from '@/lib/constants'
+import { SEO_IMAGES, SOCIAL_LINKS } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateHomeGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
@@ -37,11 +37,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Carlos Anaya Ruiz — Technical SEO Consultant & Next.js'
-      : 'Carlos Anaya Ruiz — Consultor SEO Técnico y Next.js',
+      ? 'Carlos Anaya Ruiz — Custom software for businesses in Mexico'
+      : 'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
     description: en
-      ? 'Technical SEO consultant and Next.js engineer. Audits, Core Web Vitals, structured data and migrations that do not lose organic traffic.'
-      : 'Consultor SEO técnico e ingeniero Next.js. Auditorías, Core Web Vitals, datos estructurados y migraciones que no tiran el tráfico orgánico.',
+      ? 'Freelance developer in Mexico City. Custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment.'
+      : 'Desarrollador freelance en CDMX. Software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo ni compromiso.',
   })
 }
 
@@ -210,7 +210,9 @@ export default async function HomePage({ params }: Props) {
                   resuelve solo, pero no todo lo que lee un documento pasa
                   por el motor de layout. */}
               <span className="block">
-                {en ? 'I measure what your site' : 'Mido lo que tu sitio'}
+                {en
+                  ? 'I build the first version'
+                  : 'Te construyo la primera versión'}
               </span>{' '}
               {/* El cierre MUTA: cinco frases que cierran la misma oración y
                   cada una dice algo que este trabajo mide de verdad. Viven en
@@ -244,14 +246,14 @@ export default async function HomePage({ params }: Props) {
                     trazos iguales el ojo no sabía cuál de los dos era el
                     paso siguiente. */}
                 <p className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
-                  <Link className="btn-primary" href="/contacto">
-                    {en ? 'ask for a reading' : 'pedir una lectura'}
+                  <a className="btn-primary" href={SOCIAL_LINKS.calendar}>
+                    {en ? 'book a call' : 'agendar una llamada'}
                     <span className="btn-arrow" aria-hidden="true">
                       →
                     </span>
-                  </Link>
+                  </a>
                   <Link className="btn-secondary" href="/servicios">
-                    {en ? 'see the record' : 'ver el registro'}
+                    {en ? 'see the work' : 'ver el trabajo'}
                     <span className="btn-arrow" aria-hidden="true">
                       →
                     </span>
@@ -333,6 +335,53 @@ export default async function HomePage({ params }: Props) {
           {/* ═══ EL REGISTRO ═════════════════════════════════════
               Cambio de escala: aquí el eje ya no mide segundos, mide
               años. El cambio se anuncia; no se disimula. */}
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
+            <p className="stamp">{en ? 'how it works' : 'cómo funciona'}</p>
+            <h2 className="mt-5 max-w-[18ch] text-d1 text-ink">
+              {en
+                ? 'The first version has no cost and no commitment.'
+                : 'La primera versión no tiene costo ni compromiso.'}
+            </h2>
+            <ol className="mt-12 max-w-[54rem]">
+              <li className="band">
+                <p className="stamp">{en ? 'the call' : 'la llamada'}</p>
+                <p className="mt-2 max-w-[52ch] text-ink-muted">
+                  {en
+                    ? 'You tell me the process, the portal, or the tool. We write down what the first version includes. No commitment.'
+                    : 'Me cuentas el proceso, el portal o la herramienta. Dejamos por escrito qué entra en la primera versión. Sin compromiso.'}
+                </p>
+              </li>
+              <li className="band">
+                <p className="stamp">
+                  {en ? 'the first version' : 'la primera versión'}
+                </p>
+                <p className="mt-2 max-w-[52ch] text-ink-muted">
+                  {en
+                    ? 'I build it. There is no cost. Python, Next.js, or whatever the job actually needs.'
+                    : 'La construyo yo. No tiene costo. Python, Next.js, o lo que el trabajo pida de verdad.'}
+                </p>
+              </li>
+              <li className="band">
+                <p className="stamp">
+                  {en ? 'if it is useful' : 'si te sirve'}
+                </p>
+                <p className="mt-2 max-w-[52ch] text-ink-muted">
+                  {en
+                    ? 'We continue on a closed scope, with a fixed price in writing. If we do not, there is no cost and no commitment.'
+                    : 'Seguimos con alcance cerrado y precio fijo, por escrito. Si no seguimos, no hay costo y no hay compromiso.'}
+                </p>
+              </li>
+            </ol>
+            <p className="mt-10">
+              <a className="btn-primary" href={SOCIAL_LINKS.calendar}>
+                {en ? 'book a call' : 'agendar una llamada'}
+                <span className="btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </p>
+          </section>
+
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
             <p className="stamp">
               {en
@@ -589,10 +638,10 @@ export default async function HomePage({ params }: Props) {
                 pasa, y lo que se contrata es a alguien que sepa leer el
                 registro. Es la tesis del sitio en una línea, y es lo único de
                 la página en primera persona a escala de titular. */}
-            <blockquote className="m-0 mt-8 max-w-[30ch] font-human text-d1 italic text-ink">
+            <blockquote className="m-0 mt-8 max-w-[22ch] font-human text-d1 italic text-ink">
               {en
-                ? '“Your site is already telling you what slows it down. My job is to read it, and to fix it.”'
-                : '«Tu sitio ya te está diciendo qué lo frena. Mi trabajo es leerlo, y arreglarlo.»'}
+                ? '“I build the first version. No cost, and no commitment.”'
+                : '«La primera versión la construyo yo. Sin costo y sin compromiso.»'}
             </blockquote>
 
             <div className="reveal-stagger mt-14 grid gap-10 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-12 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,15rem)] lg:gap-14">
@@ -688,10 +737,9 @@ export default async function HomePage({ params }: Props) {
                         más reciente al más viejo, que es el orden en que se
                         listan en el CV pero no el orden en que se cuentan. */}
                     <span className="block text-ink-muted">
-                      {[...education]
-                        .reverse()
-                        .map((e) => e.degree)
-                        .join(' + ')}
+                      {en
+                        ? 'Engineering graduate, Tecnológico de Monterrey (Cybersecurity specialty)'
+                        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad)'}
                     </span>
                   </dd>
                 </div>
@@ -757,12 +805,12 @@ export default async function HomePage({ params }: Props) {
                     : 'Las preguntas que salen en cada primer correo. Si la tuya no está, mándala.'}
                 </p>
                 <p className="mt-6">
-                  <Link className="btn-primary" href="/contacto">
-                    {en ? 'write to me' : 'escríbeme'}
+                  <a className="btn-primary" href={SOCIAL_LINKS.calendar}>
+                    {en ? 'book a call' : 'agendar una llamada'}
                     <span className="btn-arrow" aria-hidden="true">
                       →
                     </span>
-                  </Link>
+                  </a>
                 </p>
               </div>
             </div>
@@ -808,9 +856,9 @@ export default async function HomePage({ params }: Props) {
                 </p>
               </div>
               <p className="lg:text-right">
-                <Link className="link-stylus text-d3" href="/contacto">
+                <a className="link-stylus text-d3" href={SOCIAL_LINKS.calendar}>
                   {t('ctaPrimary')} →
-                </Link>
+                </a>
               </p>
             </div>
           </section>
