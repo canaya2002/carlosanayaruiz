@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
+import { WorkScene } from '@/components/visuals/work-scene'
 import { BlogStrip } from '@/components/sections/blog-strip'
 import { Pens } from '@/components/instrument/pens'
 import { ContactChannels } from '@/components/sections/contact-channels'
@@ -185,6 +186,7 @@ export default async function DashboardsPage({ params }: Props) {
                 <p className="mt-10 max-w-[46ch] text-lead text-ink-muted">
                   {t('subtitle')}
                 </p>
+                <WorkScene kind="board" locale={en ? 'en' : 'es'} />
 
                 <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
                   <Link className="link-stylus" href="/contacto">

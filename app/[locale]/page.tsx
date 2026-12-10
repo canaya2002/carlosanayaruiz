@@ -6,6 +6,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WorkScene } from '@/components/visuals/work-scene'
 import { CountOutcome, LoadCounter } from '@/components/home/motion'
 import { ENGAGEMENTS } from '@/data/engagements'
 import { getExperiences } from '@/data/experience'
@@ -194,7 +195,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="saas-section reveal" aria-labelledby="clientes">
+      <section className="saas-section trust-band reveal" aria-labelledby="clientes">
         <h2 id="clientes">{en ? 'Clients, by sector' : 'Han confiado en mí'}</h2>
         <div className="marquee">
           <ul>
@@ -212,6 +213,7 @@ export default async function HomePage({ params }: Props) {
 
       <section className="saas-section reveal" aria-labelledby="construyo">
         <h2 id="construyo">{en ? 'What I build' : 'Qué construyo'}</h2>
+        <WorkScene kind="build" locale={en ? 'en' : 'es'} />
         <div className="saas-grid saas-grid-4">
           {services.map((service, i) => (
             <Link

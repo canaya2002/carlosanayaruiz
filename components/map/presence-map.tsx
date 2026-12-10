@@ -1,18 +1,9 @@
-import { Link } from '@/i18n/navigation'
-import { COUNTRY_PATHS, LAND_PATH } from '@/data/world-map.generated'
-import { projectLatLon } from '@/data/companies'
 import { ENGAGEMENTS } from '@/data/engagements'
 import { getDemos } from '@/data/demos'
+import { REGION_MAP } from '@/data/region-map'
+import { projectCity } from '@/lib/region-project'
 import { Locale } from '@/data/types'
 
-/**
- * Encuadre de México y Estados Unidos continentales sobre la misma
- * proyección equirectangular de Natural Earth. Las coordenadas son las
- * del viewBox completo; el recorte solo acerca la región.
- */
-const FRAME = { x: 148, y: 112, w: 178, h: 142 }
-
-/** Geografía pública de las ciudades que ya están en el registro. */
 const CITY_AT: Record<string, readonly [number, number]> = {
   Guadalajara: [20.6597, -103.3496],
   Monterrey: [25.6866, -100.3161],
@@ -28,26 +19,18 @@ const CITY_AT: Record<string, readonly [number, number]> = {
 interface Pin {
   id: string
   city: string
-  coords: readonly [number, number]
+  country: 'MEX' | 'USA'
   demo: boolean
   href: string
   label: string
+  x: number
+  y: number
 }
 
-function xy(coords: readonly [number, number]) {
-  return projectLatLon(coords)
-}
-
-function arc(
-  a: { x: number; y: number },
-  b: { x: number; y: number }
-): string {
+function arc(a: Pin, b: Pin): string {
   const mx = (a.x + b.x) / 2
-  const my = (a.y + b.y) / 2
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  const len = Math.hypot(dx, dy) || 1
-  return `M ${a.x} ${a.y} Q ${mx + (-dy / len) * 14} ${my + (dx / len) * 14} ${b.x} ${b.y}`
+  const my = (a.y + b.y) / 2 - Math.min(36, Math.hypot(b.x - a.x, b.y - a.y) * 0.18)
+  return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
 }
 
 export function PresenceMap({ locale }: { locale: Locale }) {
@@ -62,158 +45,138 @@ export function PresenceMap({ locale }: { locale: Locale }) {
     real.set(row.city, (real.get(row.city) ?? 0) + 1)
   }
 
-  const pins: Pin[] = [...real.entries()].map(([city, count]) => ({
-    id: `real-${city}`,
-    city,
-    coords: CITY_AT[city],
-    demo: false,
-    href: '#encargos',
-    label: en
-      ? `${city}: ${count} client ${count === 1 ? 'engagement' : 'engagements'}`
-      : `${city}: ${count} ${count === 1 ? 'encargo de cliente' : 'encargos de cliente'}`,
-  }))
-
-  for (const demo of getDemos(locale)) {
-    if (!demo.coords || !demo.city) continue
+  const pins: Pin[] = []
+  for (const [city, count] of real) {
+    const [lat, lon] = CITY_AT[city]
+    const { x, y } = projectCity(lat, lon)
     pins.push({
-      id: demo.slug,
-      city: demo.city,
-      coords: demo.coords,
-      demo: true,
-      href: demo.slug,
+      id: `real-${city}`,
+      city,
+      country: 'MEX',
+      demo: false,
+      href: '#encargos',
+      x,
+      y,
       label: en
-        ? `${demo.city}: ${demo.name}. Demo / Concept`
-        : `${demo.city}: ${demo.name}. Proyecto demo / Concepto`,
+        ? `${city} · ${count} client ${count === 1 ? 'engagement' : 'engagements'}`
+        : `${city} · ${count} ${count === 1 ? 'encargo' : 'encargos'}`,
     })
   }
 
-  const home = xy(CITY_AT['Ciudad de México'])
-  const arcs = pins
-    .filter((pin) => pin.city !== 'Ciudad de México')
-    .map((pin) => arc(home, xy(pin.coords)))
+  for (const demo of getDemos(locale)) {
+    if (!demo.coords || !demo.city) continue
+    const { x, y } = projectCity(demo.coords[0], demo.coords[1])
+    const shared = pins.filter((pin) => pin.city === demo.city).length
+    pins.push({
+      id: demo.slug,
+      city: demo.city,
+      country: demo.country,
+      demo: true,
+      href: `/${locale}${locale === 'en' ? '/projects/' : '/proyectos/'}${demo.slug}`,
+      x: x + shared * 9,
+      y: y + shared * 7,
+      label: en
+        ? `${demo.city} · ${demo.name} · Demo`
+        : `${demo.city} · ${demo.name} · Demo`,
+    })
+  }
+
+  const home = pins.find((pin) => pin.city === 'Ciudad de México' && !pin.demo)
+  const arcs = home
+    ? pins.filter((pin) => pin.id !== home.id && pin.demo).map((pin) => arc(home, pin))
+    : []
+
+  const groups = [
+    {
+      id: 'MEX',
+      title: en ? 'Mexico' : 'México',
+      items: pins.filter((pin) => pin.country === 'MEX'),
+    },
+    {
+      id: 'USA',
+      title: en ? 'United States' : 'Estados Unidos',
+      items: pins.filter((pin) => pin.country === 'USA'),
+    },
+  ]
 
   return (
     <figure className="region-map">
       <div className="region-map-frame">
         <svg
-          viewBox={`${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`}
+          viewBox={`0 0 ${REGION_MAP.width} ${REGION_MAP.height}`}
           role="img"
           aria-labelledby="mapa-titulo mapa-desc"
         >
           <title id="mapa-titulo">
             {en
-              ? 'Mexico and the United States, with client cities and demo concepts'
-              : 'México y Estados Unidos, con las ciudades de clientes y los conceptos demo'}
+              ? 'United States and Mexico, with client cities and demo concepts'
+              : 'Estados Unidos y México, con ciudades de clientes y conceptos demo'}
           </title>
           <desc id="mapa-desc">
             {en
-              ? 'Solid pins are cities from the client log. Amber pins are demo concepts. Bogotá, Buenos Aires and Santiago sit outside this frame.'
-              : 'Los pines sólidos son ciudades del registro de clientes. Los pines ámbar son conceptos demo. Bogotá, Buenos Aires y Santiago quedan fuera de este encuadre.'}
+              ? 'Pins use the same Albers projection as the land. Solid pins are client cities. Amber pins are demos.'
+              : 'Los pines usan la misma proyección de Albers que la tierra. Los sólidos son ciudades de clientes. Los ámbar son demos.'}
           </desc>
-          <rect
-            x={FRAME.x}
-            y={FRAME.y}
-            width={FRAME.w}
-            height={FRAME.h}
-            fill="#e0e7ff"
-          />
-          <path d={LAND_PATH} fill="#c7d2fe" stroke="#a5b4fc" strokeWidth={0.45} />
-          <path
-            d={COUNTRY_PATHS.USA.path}
-            fill="#eef2ff"
-            stroke="#4f46e5"
-            strokeWidth={0.8}
-          />
-          <path
-            d={COUNTRY_PATHS.MEX.path}
-            fill="#f5f3ff"
-            stroke="#7c3aed"
-            strokeWidth={0.8}
-          />
+          <rect width={REGION_MAP.width} height={REGION_MAP.height} fill="#eef2ff" />
+          <g className="map-land us">
+            {REGION_MAP.us.map((d, i) => (
+              <path key={`us-${i}`} d={d} />
+            ))}
+          </g>
+          <g className="map-land mx">
+            {REGION_MAP.mx.map((d, i) => (
+              <path key={`mx-${i}`} d={d} />
+            ))}
+          </g>
           {arcs.map((d) => (
-            <path key={d} d={d} className="map-arc" fill="none" />
+            <path key={d} d={d} className="map-arc" />
           ))}
           {pins.map((pin) => {
-            const p = xy(pin.coords)
+            const tipW = Math.min(168, 8 + pin.city.length * 7.2)
+            const flip = pin.x > REGION_MAP.width * 0.72
+            const tx = flip ? pin.x - tipW - 10 : pin.x + 10
             return (
-              <circle
-                key={pin.id}
-                cx={p.x}
-                cy={p.y}
-                r={pin.demo ? 1.5 : 1.8}
-                className={pin.demo ? 'map-dot demo' : 'map-dot'}
-              />
+              <a key={pin.id} href={pin.href} className={pin.demo ? 'map-mark demo' : 'map-mark'}>
+                <title>{pin.label}</title>
+                <circle className="halo" cx={pin.x} cy={pin.y} r={7} />
+                <circle className="dot" cx={pin.x} cy={pin.y} r={3.2} />
+                <g className="tip" transform={`translate(${tx.toFixed(1)} ${(pin.y - 18).toFixed(1)})`}>
+                  <rect width={tipW} height="18" rx="6" />
+                  <text x="8" y="12">
+                    {pin.city}
+                    {pin.demo ? ' · Demo' : ''}
+                  </text>
+                </g>
+              </a>
             )
           })}
         </svg>
-        {pins.map((pin, index) => {
-          const p = xy(pin.coords)
-          const shared = pins
-            .slice(0, index)
-            .filter((other) => other.city === pin.city).length
-          const left = ((p.x - FRAME.x) / FRAME.w) * 100
-          const top = ((p.y - FRAME.y) / FRAME.h) * 100 + shared * 2.2
-          const className = pin.demo ? 'map-pin map-pin-demo' : 'map-pin'
-          const style = { left: `${left}%`, top: `${top}%` }
-          return pin.demo ? (
-            <Link
-              key={pin.id}
-              href={{ pathname: '/proyectos/[slug]', params: { slug: pin.href } }}
-              className={className}
-              aria-label={pin.label}
-              style={style}
-            >
-              <span className="map-pin-label">{pin.city}</span>
-            </Link>
-          ) : (
-            <a
-              key={pin.id}
-              href={pin.href}
-              className={className}
-              aria-label={pin.label}
-              style={style}
-            >
-              <span className="map-pin-label">{pin.city}</span>
-            </a>
-          )
-        })}
       </div>
-      <ul className="map-cities">
-        {pins.map((pin) =>
-          pin.demo ? (
-            <li key={pin.id}>
-              <Link href={{ pathname: '/proyectos/[slug]', params: { slug: pin.href } }}>
-                {pin.city}
-                <span className="is-demo">{en ? 'Demo' : 'Demo'}</span>
-              </Link>
-            </li>
-          ) : (
-            <li key={pin.id}>
-              <a href={pin.href}>
-                {pin.city}
-                <span className="is-real">{en ? 'Client' : 'Cliente'}</span>
-              </a>
-            </li>
-          )
-        )}
-      </ul>
-      <figcaption>
-        <span>
-          <i className="swatch real" />
-          {en ? 'Client city' : 'Ciudad de cliente'}
-        </span>
-        <span>
-          <i className="swatch demo" />
-          {en ? 'Demo / Concept' : 'Proyecto demo / Concepto'}
-        </span>
-        {outside.size > 0 ? (
-          <span>
-            {en
-              ? `Outside this frame: ${[...outside].join(', ')}.`
-              : `Fuera de este encuadre: ${[...outside].join(', ')}.`}
-          </span>
-        ) : null}
-      </figcaption>
+      <div className="map-legend">
+        {groups.map((group) => (
+          <section key={group.id}>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((pin) => (
+                <li key={pin.id}>
+                  <a href={pin.href}>
+                    <i className={pin.demo ? 'demo' : 'real'} />
+                    <span>{pin.city}</span>
+                    <em>{pin.demo ? 'Demo' : en ? 'Client' : 'Cliente'}</em>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      {outside.size > 0 ? (
+        <figcaption>
+          {en
+            ? `Outside this frame: ${[...outside].join(', ')}.`
+            : `Fuera de este encuadre: ${[...outside].join(', ')}.`}
+        </figcaption>
+      ) : null}
     </figure>
   )
 }

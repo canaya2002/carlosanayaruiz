@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { Link } from '@/i18n/navigation'
+import { ProductMock, type MockVariant } from '@/components/visuals/product-mock'
 
 export interface GalleryCard {
   id: string
@@ -12,6 +13,9 @@ export interface GalleryCard {
   country: 'MEX' | 'USA' | 'OTHER'
   kind: 'demo' | 'cliente'
   summary: string
+  mock: MockVariant
+  tone: string
+  locale: 'es' | 'en'
 }
 
 interface Labels {
@@ -109,15 +113,18 @@ export function ProjectGallery({
 function CardBody({ card, labels }: { card: GalleryCard; labels: Labels }) {
   return (
     <>
-      <span className={card.kind === 'demo' ? 'badge demo' : 'badge'}>
-        {card.kind === 'demo' ? labels.demo : labels.client}
+      <ProductMock variant={card.mock} tone={card.tone} locale={card.locale} />
+      <span className="gallery-copy">
+        <span className={card.kind === 'demo' ? 'badge demo' : 'badge'}>
+          {card.kind === 'demo' ? labels.demo : labels.client}
+        </span>
+        <strong>{card.name}</strong>
+        <em>
+          {card.city}
+          {card.country === 'USA' ? ' · USA' : card.country === 'MEX' ? ' · MX' : ''}
+        </em>
+        <p>{card.summary}</p>
       </span>
-      <strong>{card.name}</strong>
-      <em>
-        {card.city}
-        {card.country === 'USA' ? ' · USA' : card.country === 'MEX' ? ' · MX' : ''}
-      </em>
-      <p>{card.summary}</p>
     </>
   )
 }
