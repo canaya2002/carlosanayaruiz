@@ -46,9 +46,9 @@ export type Experience = ExperienceRecord & EmploymentPeriod
 /**
  * Source of truth: the CV Carlos sent (December 2026).
  *
- * Not on that CV, and therefore not here: Master Loyalty Group, a PMP
- * credential (the CV lists exam prep, 35 PDU, not the PMI certification),
- * and the Power BI / Product Owner bullets that used to sit under Amazon.
+ * Not on that CV, and therefore not here: Master Loyalty Group, and the
+ * Power BI / Product Owner bullets that used to sit under Amazon.
+ * PMP and Scrum Master are credentials he confirmed; they are not rows here.
  * Those contradicted the SDE II line and are not in the CV.
  *
  * The freelance practice overlaps the Solis and Amazon dates. The CV says

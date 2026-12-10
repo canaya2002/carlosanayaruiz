@@ -157,6 +157,18 @@ export default async function AboutPage({ params }: Props) {
   // El PMP no trae fecha en ningún registro de aquí, e inventarla sería peor
   // que omitirla — así que `date` es nullable y la fila dice "vigente".
   const credentials = [
+    {
+      id: 'pmp',
+      name: 'PMP',
+      issuer: 'Project Management Institute',
+      date: null as string | null,
+    },
+    {
+      id: 'scrum-master',
+      name: 'Scrum Master',
+      issuer: '',
+      date: null as string | null,
+    },
     ...certifications.map((award) => ({
       id: award.id,
       name: award.title,
@@ -181,8 +193,8 @@ export default async function AboutPage({ params }: Props) {
         ]
       : []),
     {
-      term: en ? 'Certification' : 'Certificación',
-      detail: 'PMP · Project Management Institute',
+      term: en ? 'Certifications' : 'Certificaciones',
+      detail: 'PMP · Scrum Master',
     },
   ]
 
@@ -577,7 +589,9 @@ export default async function AboutPage({ params }: Props) {
                   >
                     <div>
                       <h3 className="text-d3 text-ink">{credential.name}</h3>
-                      <p className="mt-1 text-ink-muted">{credential.issuer}</p>
+                      {credential.issuer ? (
+                        <p className="mt-1 text-ink-muted">{credential.issuer}</p>
+                      ) : null}
                     </div>
                     <p className="stamp tabular-nums">
                       {credential.date ? (

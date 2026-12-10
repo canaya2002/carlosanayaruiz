@@ -455,13 +455,25 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
      *
      * Ahora sale de `data/education.ts` y `data/awards.ts` —las mismas fuentes
      * que pintan /certificaciones y /cv— así que no puede volver a divergir. El
-     * PMP sigue escrito a mano y es lo correcto: no vive en ningún `data/*.ts`
-     * porque no tiene folio ni fecha de emisión, y esa ausencia está decidida.
+     * PMP y Scrum Master van a mano: Carlos confirmó ambas. No hay folio ni
+     * fecha en el repo, así que no se inventan `identifier` ni `validFrom`.
+     * El curso de Udemy de 35 PDU sigue siendo otra cosa y no se declara aquí.
      */
     hasCredential: [
-      /* El CV lista «PMP Exam Prep, 35 PDU», no la credencial del PMI.
-         El curso vive en data/courses.ts. No se declara aquí como
-         certificación: sería afirmar un título que el documento no trae. */
+      {
+        '@type': 'EducationalOccupationalCredential' as const,
+        name: 'PMP',
+        credentialCategory: 'Professional Certification',
+        recognizedBy: {
+          '@type': 'Organization',
+          name: 'Project Management Institute',
+        },
+      },
+      {
+        '@type': 'EducationalOccupationalCredential' as const,
+        name: 'Scrum Master',
+        credentialCategory: 'Professional Certification',
+      },
       ...getAwards(locale)
         .filter((award) => award.kind === 'certification')
         .map((award) => ({

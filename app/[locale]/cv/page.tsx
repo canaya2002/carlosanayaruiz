@@ -346,6 +346,18 @@ export default async function CvPage({ params }: Props) {
    * fila dice "vigente" en lugar de un mes que nadie confirmó.
    */
   const credentials = [
+    {
+      id: 'pmp',
+      name: 'PMP',
+      issuer: 'Project Management Institute',
+      date: null as string | null,
+    },
+    {
+      id: 'scrum-master',
+      name: 'Scrum Master',
+      issuer: '',
+      date: null as string | null,
+    },
     ...certifications.map((award) => ({
       id: award.id,
       name: award.title,
@@ -832,7 +844,9 @@ export default async function CvPage({ params }: Props) {
                     <h3 className="mt-3 max-w-[44ch] text-d3 text-ink">
                       {credential.name}
                     </h3>
-                    <p className="mt-1.5 text-ink-muted">{credential.issuer}</p>
+                    {credential.issuer ? (
+                      <p className="mt-1.5 text-ink-muted">{credential.issuer}</p>
+                    ) : null}
                   </li>
                 ))}
               </ul>

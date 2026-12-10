@@ -102,8 +102,8 @@ export default async function BooksPage({ params }: Props) {
       slug: 'certificaciones',
       title: en ? 'Certifications' : 'Certificaciones',
       desc: en
-        ? 'What is actually certified — TOEFL iBT included — and what each one covers. PMP exam prep is a course, not the PMI credential.'
-        : 'Lo que está certificado de verdad, TOEFL iBT incluido, y qué cubre cada una. La preparación PMP es un curso, no la credencial del PMI.',
+        ? 'What is actually certified — TOEFL iBT included — and what each one covers. PMP and Scrum Master are listed; the Udemy PMP course is exam prep, separate from the credential.'
+        : 'Lo que está certificado de verdad, TOEFL iBT incluido, y qué cubre cada una. Constan PMP y Scrum Master; el curso de Udemy es preparación, aparte de la credencial.',
       href: '/certificaciones',
     },
     {
