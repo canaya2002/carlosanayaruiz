@@ -14,71 +14,41 @@ import path from 'node:path'
 const PUBLIC = path.resolve(process.cwd(), 'public')
 const SOURCE = path.join(PUBLIC, 'carlos-anaya-ruiz-software.png')
 
-// Brand tokens, kept in sync with app/globals.css.
-const BRAND = '#1e3a8f' // oklch(0.475 0.155 258) -> sRGB
-const ACCENT = '#c8791f' // oklch(0.585 0.135 55)
-const PAPER = '#fbfaf8'
+// Coral del CTA y papel claro. No es azul.
+const BRAND = '#b8432a'
+const PAPER = '#f4efe6'
 
-/**
- * The mark: three stacked bars of decreasing width inside a rounded square —
- * a ranked result list with position one highlighted in the accent colour.
- * Pure geometry, so it rasterises identically everywhere (no font
- * dependency) and stays legible down to 16px.
- */
-function markSvg({ size = 512, padScale = 1, background = BRAND } = {}) {
-  const s = size
-  // Maskable icons must keep content inside a 80% safe zone.
-  const inset = (s * (1 - padScale)) / 2
-  const box = s * padScale
-  const barX = inset + box * 0.215
-  const barH = box * 0.085
-  const radius = barH / 2
-  const gap = box * 0.115
-  const firstY = inset + box * 0.285
-  const widths = [box * 0.57, box * 0.44, box * 0.3]
-  const fills = [ACCENT, PAPER, PAPER]
-  const opacities = [1, 0.92, 0.55]
+/** Monograma CA. Misma geometría que docs/logo-options/01-monograma-ca.svg. */
+function caPaths() {
+  return (
+    `<path d="M27.2 20.2c-6.4 1.7-10.4 6.6-10.4 11.8s4 10.1 10.4 11.8" fill="none" stroke="${PAPER}" stroke-width="4.4" stroke-linecap="round"/>` +
+    `<path d="M34.4 44.2 39.6 21.4 44.8 44.2" fill="none" stroke="${PAPER}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M36.1 35.4h7" fill="none" stroke="${PAPER}" stroke-width="3.6" stroke-linecap="round"/>`
+  )
+}
 
-  const bars = widths
-    .map(
-      (w, i) =>
-        `<rect x="${barX.toFixed(2)}" y="${(firstY + i * (barH + gap)).toFixed(2)}" ` +
-        `width="${w.toFixed(2)}" height="${barH.toFixed(2)}" rx="${radius.toFixed(2)}" ` +
-        `fill="${fills[i]}" opacity="${opacities[i]}"/>`
-    )
-    .join('')
-
+function markSvg({ size = 512, background = BRAND } = {}) {
+  const bg =
+    background === 'none'
+      ? ''
+      : `<circle cx="32" cy="32" r="32" fill="${background}"/>`
   return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">` +
-      `<rect width="${s}" height="${s}" rx="${(s * 0.2188).toFixed(2)}" fill="${background}"/>` +
-      bars +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">` +
+      bg +
+      caPaths() +
       `</svg>`
   )
 }
 
-/** Same mark, square-cornered and full-bleed, for the maskable variant. */
+/** Máscara de Android: el círculo queda dentro del 80 % seguro. */
 function maskableSvg(size = 512) {
-  const s = size
-  const barX = s * 0.29
-  const barH = s * 0.068
-  const gap = s * 0.092
-  const firstY = s * 0.328
-  const widths = [s * 0.456, s * 0.352, s * 0.24]
-  const fills = [ACCENT, PAPER, PAPER]
-  const opacities = [1, 0.92, 0.55]
-  const bars = widths
-    .map(
-      (w, i) =>
-        `<rect x="${barX.toFixed(2)}" y="${(firstY + i * (barH + gap)).toFixed(2)}" ` +
-        `width="${w.toFixed(2)}" height="${barH.toFixed(2)}" rx="${(barH / 2).toFixed(2)}" ` +
-        `fill="${fills[i]}" opacity="${opacities[i]}"/>`
-    )
-    .join('')
   return Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">` +
-      `<rect width="${s}" height="${s}" fill="${BRAND}"/>` +
-      bars +
-      `</svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">` +
+      `<rect width="64" height="64" fill="${BRAND}"/>` +
+      `<g transform="translate(6.4 6.4) scale(0.8)">` +
+      `<circle cx="32" cy="32" r="32" fill="${BRAND}"/>` +
+      caPaths() +
+      `</g></svg>`
   )
 }
 

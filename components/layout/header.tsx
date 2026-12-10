@@ -4,8 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { clsx } from 'clsx'
 import { Link, usePathname } from '@/i18n/navigation'
-import { SOCIAL_LINKS } from '@/lib/constants'
 import { LanguageSwitcher } from '@/components/language-switcher'
+import { Mark } from '@/components/brand/mark'
+import { AgendaCta } from '@/components/agenda-cta'
 import type { Pathname, StaticPathname } from '@/i18n/routing'
 
 /**
@@ -477,10 +478,7 @@ export function Header() {
                 página, en el héroe, junto a la medición que de verdad está
                 corriendo. Dos latidos costaban el doble de presupuesto y
                 competían entre sí por la atención. */}
-            <span
-              aria-hidden="true"
-              className="size-[0.4375rem] shrink-0 rounded-full bg-threshold"
-            />
+            <Mark className="size-8 shrink-0 text-brand-strong" />
             {/* `text-base` en el ancho mas estrecho y `text-xl` desde sm.
                 A 360px la fila tiene 320px utiles y con text-lg pedia 336:
                 el nombre medía 157px y el grupo de controles 119, mas 12 de
@@ -595,15 +593,15 @@ export function Header() {
                 más no lo hacía. `.btn-primary.btn-compact`, ver globals.css.
                 Sigue oculto por debajo de `sm`: a 360 la fila no tiene sitio
                 y ahí el héroe ya lleva el suyo. */}
-            <a
-              href={SOCIAL_LINKS.calendar}
+            <AgendaCta
+              location="nav"
               className="btn-primary btn-compact press hidden sm:inline-flex"
             >
               {t('hireMe')}
               <span className="btn-arrow" aria-hidden="true">
                 →
               </span>
-            </a>
+            </AgendaCta>
 
             <button
               ref={menuButtonRef}
@@ -770,15 +768,13 @@ export function Header() {
               que separar—, pero al pie de un panel apilado a todo el ancho es
               exactamente su sitio. Y trae sus 44 px de objetivo táctil, que es
               lo único que este control necesita cumplir. */}
-          <a
-            href={SOCIAL_LINKS.calendar}
-            onClick={() => setMenuOpen(false)}
+          <AgendaCta
+            location="menu"
+            onNavigate={() => setMenuOpen(false)}
             className="pull-tab press mt-8 w-full"
           >
-            {/* Sin flecha a mano: la pinta `.pull-tab::after`. Puesta dos
-                veces daba «Contrátame → →». */}
             {t('hireMe')}
-          </a>
+          </AgendaCta>
         </nav>
       </div>
     </header>

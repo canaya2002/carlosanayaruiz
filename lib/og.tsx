@@ -82,42 +82,27 @@ export interface OgCardProps {
   locale: Locale
 }
 
-/** La marca de tres barras, en línea para que la tarjeta no pida imágenes. */
+/** Monograma CA. Mismo dibujo que public/icon.svg. Satori no pinta SVG. */
 function Mark({ size = 56 }: { size?: number }) {
-  const bar = (w: number, color: string, opacity: number) => (
-    <div
-      style={{
-        width: w,
-        height: size * 0.085,
-        borderRadius: size,
-        background: color,
-        opacity,
-      }}
-    />
-  )
+  const ink = C.ground
   return (
     <div
       style={{
         display: 'flex',
         width: size,
         height: size,
-        borderRadius: size * 0.28,
-        // El gradiente firma, escrito completo porque Satori no resuelve
-        // `var()`. Espejo de --grad-fill, NO del gradiente vivo: las tres
-        // barras blancas son el contenido de la marca y sobre --sky medirían
-        // 2.77:1. Con estos stops pasan 5.3:1, y además coincide con el chip
-        // "CA" del header, que también usa .grad-fill.
-        backgroundImage: `linear-gradient(135deg, ${C.brandStrong} 0%, ${C.skyInk} 58%, ${C.cyanInk} 100%)`,
-        flexDirection: 'column',
+        borderRadius: size,
+        background: '#b8432a',
+        alignItems: 'center',
         justifyContent: 'center',
-        alignItems: 'flex-start',
-        paddingLeft: size * 0.215,
-        gap: size * 0.115,
+        color: ink,
+        fontFamily: 'Sora',
+        fontWeight: 700,
+        fontSize: size * 0.34,
+        letterSpacing: '-0.04em',
       }}
     >
-      {bar(size * 0.57, '#ffffff', 1)}
-      {bar(size * 0.44, '#ffffff', 0.78)}
-      {bar(size * 0.3, '#ffffff', 0.5)}
+      CA
     </div>
   )
 }

@@ -64,14 +64,14 @@ function page(locale: Locale): string {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(copy.lead)}" />
 </head>
-<body style="margin:0;background:#12100e;color:#ebe6d9;font-family:Georgia,serif">
+<body style="margin:0;background:#f4efe6;color:#2a221c;font-family:Georgia,serif">
 <header style="padding:1.25rem 1.5rem">
-<a href="${esc(home)}" style="color:#ebe6d9;text-decoration:none">Carlos Anaya Ruiz</a>
+<a href="${esc(home)}" style="color:#2a221c;text-decoration:none">Carlos Anaya Ruiz</a>
 </header>
 <main id="main-content" style="max-width:42rem;padding:3rem 1.5rem 4rem">
 <p style="letter-spacing:0.16em;text-transform:uppercase;font-family:ui-monospace,monospace;font-size:0.75rem">${esc(copy.title)}</p>
 <h1 style="font-size:2.5rem;line-height:1.05;margin:1.5rem 0 0">${esc(copy.heading)}</h1>
-<p style="max-width:40rem;line-height:1.5;color:#b3aea0">${esc(copy.lead)}</p>
+<p style="max-width:40rem;line-height:1.5;color:#5c534a">${esc(copy.lead)}</p>
 <p>
 <a href="${esc(primaryHref)}">${esc(primaryLabel)}</a>
 <a href="${esc(secondaryHref)}" style="margin-left:1.5rem">${esc(secondaryLabel)}</a>
@@ -82,7 +82,7 @@ ${extra}
 <a href="mailto:${esc(NAP.email)}">${en ? 'report the broken link' : 'reportar el enlace roto'}</a>
 </nav>
 </main>
-<footer style="padding:1.5rem;border-top:1px solid #2a2620">
+<footer style="padding:1.5rem;border-top:1px solid #d9cec0">
 <a href="${esc(home)}">Carlos Anaya Ruiz</a>
 </footer>
 </body>

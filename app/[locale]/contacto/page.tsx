@@ -270,13 +270,6 @@ export default async function ContactPage({ params }: Props) {
                   >
                     {NAP.email} →
                   </a>
-                  <a
-                    className="link-stylus inline-flex min-h-11 items-center"
-                    href={`https://wa.me/${NAP.phone.slice(1)}`}
-                    data-numeric=""
-                  >
-                    {NAP.phoneDisplay} →
-                  </a>
                 </p>
 
                 <p className="stamp mt-8">{t('responseTime')}</p>
@@ -438,19 +431,6 @@ export default async function ContactPage({ params }: Props) {
                         className="link-stylus inline-flex min-h-11 items-center [overflow-wrap:anywhere]"
                       >
                         {NAP.email}
-                      </a>
-                    </dd>
-                  </div>
-
-                  <div className="band">
-                    <dt className="stamp">{en ? 'Phone' : 'Teléfono'}</dt>
-                    <dd className="mt-2">
-                      <a
-                        href={`https://wa.me/${NAP.phone.slice(1)}`}
-                        data-numeric=""
-                        className="link-stylus inline-flex min-h-11 items-center"
-                      >
-                        {NAP.phoneDisplay}
                       </a>
                     </dd>
                   </div>

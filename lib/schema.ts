@@ -434,7 +434,6 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
         ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City: custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Formerly Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines.'
         : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México: software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo ni compromiso. Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines.',
     email: `mailto:${NAP.email}`,
-    telephone: NAP.phone,
     nationality: { '@type': 'Country', name: 'Mexico' },
     knowsLanguage: KNOWS_LANGUAGE,
     knowsAbout: KNOWS_ABOUT,
@@ -561,7 +560,6 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
     },
     founder: { '@id': ID.person },
     employee: { '@id': ID.person },
-    telephone: NAP.phone,
     email: `mailto:${NAP.email}`,
     areaServed: areaServed(locale),
     availableLanguage: AVAILABLE_LANGUAGES,
@@ -575,24 +573,14 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
 
        `contactOption` no lleva `TollFree` ni nada parecido: no aplica, y
        marcar lo que no es cierto es peor que no marcar. */
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        contactType:
-          locale === 'en' ? 'Sales enquiries' : 'Consultas de negocio',
-        email: `mailto:${NAP.email}`,
-        telephone: NAP.phone,
-        url: routeUrl('contacto', locale),
-        availableLanguage: AVAILABLE_LANGUAGES,
-      },
-      {
-        '@type': 'ContactPoint',
-        contactType: locale === 'en' ? 'Instant messaging' : 'Mensajería',
-        telephone: NAP.phone,
-        url: `https://wa.me/${NAP.phone.replace(/\D/g, '')}`,
-        availableLanguage: AVAILABLE_LANGUAGES,
-      },
-    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType:
+        locale === 'en' ? 'Sales enquiries' : 'Consultas de negocio',
+      email: `mailto:${NAP.email}`,
+      url: routeUrl('contacto', locale),
+      availableLanguage: AVAILABLE_LANGUAGES,
+    },
     hasOfferCatalog: offerCatalog(locale),
     sameAs: SAME_AS,
   }

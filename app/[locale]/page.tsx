@@ -5,20 +5,16 @@ import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { Greeting } from '@/components/instrument/greeting'
-import { Morph } from '@/components/instrument/morph'
-import { Dial } from '@/components/instrument/dial'
 import { Rail } from '@/components/instrument/rail'
 import { Marks } from '@/components/instrument/marks'
-import { Ribbon } from '@/components/instrument/ribbon'
+import { AgendaCta } from '@/components/agenda-cta'
 import { BlogStrip } from '@/components/sections/blog-strip'
 import { DocStrip } from '@/components/instrument/doc-strip'
 import { getServices, servicePath } from '@/data/services'
-import { getSkillCategories } from '@/data/skills'
 import { getExperiences, type Experience } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
 import { getEducation } from '@/data/education'
-import { SEO_IMAGES, SOCIAL_LINKS } from '@/lib/constants'
+import { SEO_IMAGES } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateHomeGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
@@ -37,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Carlos Anaya Ruiz — Custom software for businesses in Mexico'
-      : 'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
+      ? 'Carlos Anaya Ruiz — Software for small businesses'
+      : 'Carlos Anaya Ruiz — Software para pymes',
     description: en
       ? 'Freelance developer in Mexico City. Custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment.'
       : 'Desarrollador freelance en CDMX. Software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo ni compromiso.',
@@ -150,10 +146,27 @@ export default async function HomePage({ params }: Props) {
    * orden importa menos que el movimiento. Los 56 nombres completos viven
    * en /sobre-mi, que es donde alguien los va a leer de verdad.
    */
-  const stack = getSkillCategories(lc).flatMap((c) => c.skills)
-
-  /** a–e: canales paralelos de un registrador multipluma, no pasos 01/02/03. */
-  const channelId = (i: number) => String.fromCharCode(97 + i)
+  const tools = en
+    ? [
+        'Python',
+        'TypeScript',
+        'Next.js',
+        'Supabase / PostgreSQL',
+        'AWS',
+        'WhatsApp Business',
+        'Claude API',
+        'Technical SEO',
+      ]
+    : [
+        'Python',
+        'TypeScript',
+        'Next.js',
+        'Supabase / PostgreSQL',
+        'AWS',
+        'WhatsApp Business',
+        'Claude API',
+        'SEO técnico',
+      ]
 
   return (
     <>
@@ -203,26 +216,26 @@ export default async function HomePage({ params }: Props) {
                 se compone detrás de la esquina derecha del titular. Sin esto
                 la figura absoluta, que va después en el DOM, se pintaría
                 encima de las letras. */}
-            <h1 className="relative z-[1] max-w-[20ch] text-hero text-ink">
-              <Greeting locale={lc} />{' '}
-              {/* El espacio entre los dos `span` de bloque es deliberado: sin
-                  él `textContent` concatena «sitiotarda». `innerText` lo
-                  resuelve solo, pero no todo lo que lee un documento pasa
-                  por el motor de layout. */}
-              <span className="block">
-                {en
-                  ? 'I build the first version'
-                  : 'Te construyo la primera versión'}
-              </span>{' '}
-              {/* El cierre MUTA: cinco frases que cierran la misma oración y
-                  cada una dice algo que este trabajo mide de verdad. Viven en
-                  una sola celda de grid, así que el titular no refluye —cero
-                  CLS— y solo la canónica es texto indexable. Ver
-                  components/instrument/morph.tsx. */}
-              <span className="block">
-                <Morph locale={lc} />
-              </span>
+            <h1 className="relative z-[1] max-w-[18ch] pr-[7.5rem] font-display text-[clamp(1.85rem,1.05rem+2.8vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:pr-0">
+              {en
+                ? 'Portals and automations for businesses in Mexico. The first version, at no cost.'
+                : 'Portales y automatizaciones para empresas en México. La primera versión, sin costo.'}
             </h1>
+
+            <p className="relative z-[1] mt-6 flex flex-col items-stretch gap-3 pr-[7.5rem] sm:flex-row sm:flex-wrap sm:items-center sm:pr-0">
+              <AgendaCta className="btn-primary" location="hero">
+                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                <span className="btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </AgendaCta>
+              <a className="btn-secondary" href="#pruebas">
+                {en ? 'See an example' : 'Ver un ejemplo'}
+                <span className="btn-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </p>
 
             {/* La columna del retrato crece en TRES saltos y no en uno: a
                 1024 exactos, un retrato de 36rem dejaría la columna de texto
@@ -238,52 +251,30 @@ export default async function HomePage({ params }: Props) {
                   `view()` antes de que nadie toque la rueda. El `<h1>` queda
                   fuera a propósito — es el candidato a LCP. */}
               <div className="hero-in flex flex-col">
-                <p className="max-w-[46ch] font-human text-lead text-ink-muted">
+                <p className="max-w-[46ch] text-ink-muted">
                   {t('lead')}
                 </p>
+                <ul className="mt-6 max-w-[42ch] space-y-2 text-[1.05rem] leading-snug text-ink">
+                  <li>
+                    {en
+                      ? 'A portal where your clients check their own file.'
+                      : 'Un portal donde tus clientes consultan su expediente.'}
+                  </li>
+                  <li>
+                    {en
+                      ? 'An automation that builds Monday’s report on its own.'
+                      : 'Una automatización que arma sola el reporte del lunes.'}
+                  </li>
+                  <li>
+                    {en
+                      ? 'A screen with the numbers you already use to decide.'
+                      : 'Una pantalla con los números que ya usas para decidir.'}
+                  </li>
+                </ul>
 
                 {/* El primario es latón y el otro solo su canto: con dos
                     trazos iguales el ojo no sabía cuál de los dos era el
                     paso siguiente. */}
-                <p className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
-                  <a className="btn-primary" href={SOCIAL_LINKS.calendar}>
-                    {en ? 'book a call' : 'agendar una llamada'}
-                    <span className="btn-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </a>
-                  <Link className="btn-secondary" href="/servicios">
-                    {en ? 'see the work' : 'ver el trabajo'}
-                    <span className="btn-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </p>
-
-                {/* La medición de esta visita. Es el signature del sitio y
-                    vive solo aquí: en cada página sería decoración.
-
-                    El alto va RESERVADO: `<Marks>` no pinta nada hasta que
-                    el primer observer responde y sus tres filas llegan una a
-                    una, así que la nota de abajo bajaba 190–220 px después
-                    del primer pintado. Medido con Lighthouse móvil y red
-                    real: CLS 0.0178, todo de `.stamp`. La reserva sale de
-                    medir `.readout` ya completa: 223 px a 320, 205 a 390,
-                    189 a 1280. */}
-                <div className="mt-11 min-h-[14rem] min-[22.5rem]:min-h-[13rem] sm:min-h-[12rem]">
-                  <Marks
-                    label={
-                      en ? 'reading · this visit' : 'lectura · esta visita'
-                    }
-                    live={en ? 'live' : 'en vivo'}
-                    note={
-                      en
-                        ? "the rule is Google's threshold. what is left of it is headroom."
-                        : 'la regla es el umbral de Google. lo que sobra es margen.'
-                    }
-                  />
-                </div>
-
                 <p className="stamp mt-auto pt-9">{t('locationNote')}</p>
               </div>
 
@@ -344,7 +335,7 @@ export default async function HomePage({ params }: Props) {
             </h2>
             <ol className="mt-12 max-w-[54rem]">
               <li className="band">
-                <p className="stamp">{en ? 'the call' : 'la llamada'}</p>
+                <p className="stamp">{en ? '1 · the call' : '1 · la llamada'}</p>
                 <p className="mt-2 max-w-[52ch] text-ink-muted">
                   {en
                     ? 'You tell me the process, the portal, or the tool. We write down what the first version includes. No commitment.'
@@ -353,17 +344,17 @@ export default async function HomePage({ params }: Props) {
               </li>
               <li className="band">
                 <p className="stamp">
-                  {en ? 'the first version' : 'la primera versión'}
+                    {en ? '2 · the first version' : '2 · la primera versión'}
                 </p>
                 <p className="mt-2 max-w-[52ch] text-ink-muted">
                   {en
-                    ? 'I build it. There is no cost. Python, Next.js, or whatever the job actually needs.'
-                    : 'La construyo yo. No tiene costo. Python, Next.js, o lo que el trabajo pida de verdad.'}
+                    ? 'I build it. There is no cost. You can click through it before anyone pays.'
+                    : 'La construyo yo. No tiene costo. La puedes abrir y probar antes de que nadie pague.'}
                 </p>
               </li>
               <li className="band">
                 <p className="stamp">
-                  {en ? 'if it is useful' : 'si te sirve'}
+                  {en ? '3 · if it is useful' : '3 · si te sirve'}
                 </p>
                 <p className="mt-2 max-w-[52ch] text-ink-muted">
                   {en
@@ -372,22 +363,91 @@ export default async function HomePage({ params }: Props) {
                 </p>
               </li>
             </ol>
+            <p className="mt-8 max-w-[52ch] text-ink-muted">
+              {en
+                ? 'Not included: the full system, or ongoing maintenance. That, if we continue, is the closed scope.'
+                : 'No incluye el sistema completo ni el mantenimiento. Eso, si seguimos, va en el alcance cerrado.'}
+            </p>
             <p className="mt-10">
-              <a className="btn-primary" href={SOCIAL_LINKS.calendar}>
-                {en ? 'book a call' : 'agendar una llamada'}
+              <AgendaCta className="btn-primary" location="how">
+                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
                 <span className="btn-arrow" aria-hidden="true">
                   →
                 </span>
-              </a>
+              </AgendaCta>
             </p>
+            <div className="mt-16 max-w-[40rem]">
+              <p className="stamp">
+                {en ? 'this page, measured' : 'esta página, medida'}
+              </p>
+              <p className="mt-3 max-w-[48ch] text-ink-muted">
+                {en
+                  ? 'The bars are how fast this visit loaded. Green means it is inside Google’s limit.'
+                  : 'Las barras son lo que tardó en cargar esta visita. En verde, va dentro del límite de Google.'}
+              </p>
+              <div className="mt-6 min-h-[12rem]">
+                <Marks
+                  label={en ? 'this visit' : 'esta visita'}
+                  live={en ? 'live' : 'en vivo'}
+                  note={
+                    en
+                      ? 'The mark is Google’s limit. What is left of it is spare time.'
+                      : 'La marca es el límite de Google. Lo que queda a la izquierda es tiempo de sobra.'
+                  }
+                />
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="pruebas"
+            className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10"
+          >
+            <p className="stamp">{en ? 'proof' : 'pruebas'}</p>
+            <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
+              {en ? 'Work you can check.' : 'Trabajo que se puede comprobar.'}
+            </h2>
+            <ul className="mt-10 max-w-[46rem]">
+              <li className="band">
+                <p className="text-d3 text-ink">
+                  {en
+                    ? 'USD $10,000 less in operating costs each month'
+                    : 'USD $10,000 menos al mes en costos operativos'}
+                </p>
+              </li>
+              <li className="band">
+                <p className="text-d3 text-ink">
+                  {en
+                    ? '500+ documents a week filed automatically'
+                    : 'Más de 500 documentos por semana, archivados automáticamente'}
+                </p>
+              </li>
+              <li className="band">
+                <p className="text-d3 text-ink">
+                  {en
+                    ? 'An immigration practice moved from page 4 to page 1 on Google. Organic traffic rose 51%.'
+                    : 'Un despacho de inmigración pasó de la página 4 a la página 1 en Google. El tráfico orgánico subió 51 %.'}
+                </p>
+              </li>
+              <li className="band">
+                <p className="text-d3 text-ink">
+                  {en
+                    ? 'SEO for 10 companies'
+                    : 'SEO para 10 empresas'}
+                </p>
+              </li>
+              <li className="band">
+                <p className="text-ink-muted">
+                  {en
+                    ? 'Formerly Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines. Engineering graduate, Tecnológico de Monterrey.'
+                    : 'Ex Amazon (Software Development Engineer II), ex Gerente Nacional de TI en Wan Hai Lines. Egresado del Tec de Monterrey.'}
+                </p>
+              </li>
+            </ul>
           </section>
 
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">
-              {en
-                ? 'scale change · 1 s ───▸ 1 year'
-                : 'cambio de escala · 1 s ───▸ 1 año'}
-            </p>
+            <p className="stamp">{en ? 'where I have worked' : 'dónde he trabajado'}</p>
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {tr('title')}
             </h2>
@@ -454,8 +514,8 @@ export default async function HomePage({ params }: Props) {
 
               <p className="gap mt-6 pt-3 font-mono text-[length:var(--text-grad)] tracking-[0.09em]">
                 {en
-                  ? 'gaps between bands are real and are not filled in.'
-                  : 'los huecos entre bandas son reales y no se rellenan.'}
+                  ? 'Empty stretches are years without a full-time role.'
+                  : 'Los tramos vacíos son años sin un puesto de planta.'}
               </p>
 
               {/* LOS DOCUMENTOS, CORRIENDO.
@@ -495,38 +555,20 @@ export default async function HomePage({ params }: Props) {
             </div>
           </section>
 
-          {/* ═══ LA CINTA DEL STACK ══════════════════════════════
-              Dos carriles en direcciones opuestas. El cruce es lo que da la
-              sensación de profundidad —dos planos moviéndose distinto— sin
-              una sola sombra y sin una sola caja. */}
           <section
-            className="overflow-hidden border-t border-hairline pb-12 pt-7"
+            className="border-t border-hairline px-(--gutter) py-14 sm:px-10"
             aria-labelledby="stack-heading"
           >
-            <h2 id="stack-heading" className="sr-only">
-              {en ? 'Stack and tools' : 'Stack y herramientas'}
+            <h2 id="stack-heading" className="stamp">
+              {en ? 'what I build with' : 'con qué lo armo'}
             </h2>
-            <Ribbon
-              items={stack.slice(0, Math.ceil(stack.length / 2))}
-              label={en ? 'Stack and tools' : 'Stack y herramientas'}
-            />
-            {/* EL STACK SE REPARTE entre los dos carriles; antes los dos
-                recibían el array COMPLETO. `Ribbon` además duplica su contenido
-                internamente para cerrar el bucle, así que la portada servía 664
-                elementos `.ribbon-item` para 166 etiquetas distintas: cada
-                nombre cuatro veces, y unas 896 palabras que son la mitad del
-                texto principal de la página. Para un buscador eso es el mismo
-                término repetido cuatro veces en la URL de mayor autoridad.
-                Repartido, cada etiqueta sale dos veces (la copia del bucle) en
-                vez de cuatro, y las dos pistas siguen corriendo a distinta
-                velocidad porque `reverse` no cambia. */}
-            <div className="mt-3">
-              <Ribbon
-                items={stack.slice(Math.ceil(stack.length / 2))}
-                label={en ? 'Stack, second rail' : 'Stack, segundo carril'}
-                reverse
-              />
-            </div>
+            <ul className="mt-6 flex max-w-[46rem] flex-wrap gap-x-6 gap-y-3">
+              {tools.map((name) => (
+                <li key={name} className="text-d3 text-ink">
+                  {name}
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* ═══ CANALES ═════════════════════════════════════════
@@ -542,9 +584,7 @@ export default async function HomePage({ params }: Props) {
                 un instrumento que rotula cinco plumas y dibuja cuatro está
                 mintiendo, y es el tipo de mentira que nadie revisa. */}
             <p className="stamp">
-              {en
-                ? `channels a–${channelId(services.length - 1)} · parallel`
-                : `canales a–${channelId(services.length - 1)} · paralelos`}
+              {en ? 'what I can build' : 'qué te puedo armar'}
             </p>
             {/* «titleHome» y no «title»: /servicios ya usa ese encabezado
                 con esta misma lista y este mismo dial, y dos URLs con el
@@ -562,28 +602,21 @@ export default async function HomePage({ params }: Props) {
                 que el centrado lo hace el motor. A partir de 80rem va al lado
                 de la lista; por debajo, DEBAJO de ella y más chico. Se ve
                 siempre. */}
-            <div className="mt-12 grid gap-x-14 gap-y-16 xl:grid-cols-[minmax(0,54rem)_minmax(14rem,1fr)] xl:items-center">
-            <ul>
+            <ul className="mt-12 max-w-[54rem]">
               {services.map((service, i) => (
                 <li key={service.id}>
                   <Link
                     href={servicePath(service, lc) as never}
                     className="channel group"
-                    /* Lo que el dial lee con `:has()` para saber qué anillo
-                       encender. No es decorativo: es el único enlace entre la
-                       fila y el disco, y no cuesta un byte de JavaScript. */
-                    data-ch={channelId(i)}
                   >
-                    <span className="channel-id">ch {channelId(i)}</span>
+                    <span className="channel-id" aria-hidden="true">
+                      {i + 1}
+                    </span>
                     <span>
                       <span className="text-d3">{service.title}</span>
                       <span className="channel-note mt-1 block max-w-[52ch] text-sm">
-                        {service.description}
+                        {service.headline}
                       </span>
-                      {/* La pluma: al pasar el puntero, una línea se escribe
-                          de izquierda a derecha bajo la fila. No hay caja que
-                          se encienda ni tarjeta que se eleve — avanza el
-                          trazo, que es lo que hace un registrador. */}
                       <span className="channel-pen mt-3" aria-hidden="true" />
                     </span>
                     <span
@@ -596,25 +629,11 @@ export default async function HomePage({ params }: Props) {
                 </li>
               ))}
             </ul>
-
-              {/* EL DIAL. La cara del tambor, en SVG en línea: 72 marcas de
-                  bisel, un arco por canal con su etiqueta, retícula polar y el
-                  husillo. Dos velocidades —barrido 7 s, bisel 44 s al revés— y
-                  responde a la lista con `:has()`. Cero JavaScript.
-                  Ver components/instrument/dial.tsx. */}
-              <Dial
-                channels={services.map((service, i) => ({
-                  id: service.id,
-                  ch: channelId(i),
-                }))}
-                idle={`a–${channelId(services.length - 1)}`}
-              />
-            </div>
           </section>
 
           {/* ═══ EL OPERADOR ═════════════════════════════════════ */}
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">{en ? 'the operator' : 'el operador'}</p>
+            <p className="stamp">{en ? 'who I am' : 'quién soy'}</p>
 
             {/* ── QUÉ CAMBIÓ Y POR QUÉ ──
                 La frase es lo más fuerte que dice el sitio y estaba metida en
@@ -793,7 +812,7 @@ export default async function HomePage({ params }: Props) {
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
             <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
               <div>
-                <p className="stamp">{en ? 'index' : 'índice del registro'}</p>
+                <p className="stamp">{en ? 'questions' : 'preguntas'}</p>
                 <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
                   {en ? 'Before you write' : 'Antes de escribirme'}
                 </h2>
@@ -805,12 +824,12 @@ export default async function HomePage({ params }: Props) {
                     : 'Las preguntas que salen en cada primer correo. Si la tuya no está, mándala.'}
                 </p>
                 <p className="mt-6">
-                  <a className="btn-primary" href={SOCIAL_LINKS.calendar}>
-                    {en ? 'book a call' : 'agendar una llamada'}
+                  <AgendaCta className="btn-primary" location="faq">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
                     <span className="btn-arrow" aria-hidden="true">
                       →
                     </span>
-                  </a>
+                  </AgendaCta>
                 </p>
               </div>
             </div>
@@ -856,9 +875,9 @@ export default async function HomePage({ params }: Props) {
                 </p>
               </div>
               <p className="lg:text-right">
-                <a className="link-stylus text-d3" href={SOCIAL_LINKS.calendar}>
-                  {t('ctaPrimary')} →
-                </a>
+                <AgendaCta className="link-stylus text-d3" location="close">
+                  {en ? 'Book 15 minutes' : 'Agenda 15 minutos'} →
+                </AgendaCta>
               </p>
             </div>
           </section>
