@@ -38,8 +38,8 @@ import type { Locale } from '@/data/types'
  * `<title>` y con el OG, a propósito.
  */
 const HOME: Record<Locale, string> = {
-  es: 'tarda en existir.',
-  en: 'takes to exist.',
+  es: 'sin costo.',
+  en: 'at no cost.',
 }
 
 /**
@@ -50,18 +50,8 @@ const HOME: Record<Locale, string> = {
  * demás.
  */
 const CYCLE: Record<Locale, readonly string[]> = {
-  es: [
-    'tarda en responder.',
-    'le cuesta a Google.',
-    'pierde cada mes.',
-    'no te está contando.',
-  ],
-  en: [
-    'takes to answer.',
-    'costs you on Google.',
-    'loses every month.',
-    'is not telling you.',
-  ],
+  es: ['para tu pyme.', 'a tu medida.', 'en Python.', 'desde CDMX.'],
+  en: ['for your firm.', 'to your measure.', 'in Python.', 'from CDMX.'],
 }
 
 export function Morph({ locale }: { locale: Locale }) {

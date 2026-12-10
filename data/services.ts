@@ -51,9 +51,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'seo-tecnico',
       route: 'seoTecnico',
-      title: 'Consultoría SEO Técnica',
-      headline: 'Auditorías, datos estructurados, Core Web Vitals y arquitectura de información',
-      description: 'Consultoría SEO técnico en México. Audito, optimizo y arquitecto sitios web para buscadores: datos estructurados (Schema.org/JSON-LD), Core Web Vitals, indexación, hreflang, arquitectura de información y estrategia de rendimiento.',
+      title: 'SEO técnico para pymes',
+      headline: 'Indexación, datos estructurados y Core Web Vitals, sobre el código',
+      description: 'SEO técnico para pymes en México. En Law Offices of Manuel Solis llevé «abogado de inmigración» de la página 4 a la página 1 y el tráfico orgánico subió 51 %. No prometo posiciones: el recrawl lo decide Google. El trabajo es indexación, datos estructurados, Core Web Vitals, hreflang y arquitectura.',
       benefits: [
         'Rastreo del sitio completo, cruzado con Search Console: qué se indexa, qué no y qué compite consigo mismo',
         'Los datos estructurados que ya existen: qué tipos hay, cuáles validan y cuáles no producen ningún resultado',
@@ -120,9 +120,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'nextjs-firebase',
       route: 'desarrolloWeb',
-      title: 'Aplicaciones Web con Next.js y Firebase',
-      headline: 'Desarrollo de aplicaciones web modernas, rápidas e indexables',
-      description: 'Construyo aplicaciones web de alto rendimiento con Next.js y Firebase — optimizadas para SEO técnico, Core Web Vitals y escalabilidad. Desde landing pages hasta plataformas SaaS completas con SSR/ISR, autenticación y base de datos en tiempo real.',
+      title: 'Software a la medida y portales',
+      headline: 'Portales de clientes, herramientas internas y la primera versión',
+      description: 'Desarrollo de software a la medida para pymes en México: portales de clientes y de empleados, herramientas internas y la primera versión de un sistema. Esa primera versión no tiene costo ni compromiso. El stack con el que más entrego es Python, Next.js y TypeScript.',
       benefits: [
         'Rendimiento Lighthouse 90+ en performance, SEO y accesibilidad',
         'SSR/ISR: el contenido va en el HTML servido y se revalida sin redesplegar',
@@ -192,9 +192,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'ai-automation',
       route: 'automatizacionIa',
-      title: 'Automatización con IA y Chatbots',
-      headline: 'Chatbots inteligentes y automatización de procesos con IA',
-      description: 'Creo soluciones de automatización con inteligencia artificial para tu negocio: chatbots con LLMs (GPT, Gemini), flujos automatizados, integración de APIs y sistemas de procesamiento inteligente que reducen costos operativos y mejoran la experiencia del cliente.',
+      title: 'Automatización e IA para pymes',
+      headline: 'Procesos que hoy se hacen a mano, corriendo solos',
+      description: 'Automatización para pymes: flujos que quitan trabajo manual, asistentes con control de datos y documentos que salen del dato que ya tienes. En Law Offices of Manuel Solis el intake genera borradores de briefs, apelaciones, motions y memos para revisión del equipo legal, y el costo operativo bajó USD $10,000 al mes.',
       benefits: [
         'Chatbots con contexto y memoria que entienden tu negocio',
         'Integración segura con tus sistemas existentes (CRM, ERP, APIs)',
@@ -260,9 +260,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'dashboards',
       route: 'dashboards',
-      title: 'Dashboards Responsivos',
-      headline: 'Dashboards interactivos y data-driven para tu plataforma',
-      description: 'Diseño y desarrollo dashboards responsivos que transforman datos en decisiones. Interfaces limpias, visualizaciones interactivas y arquitectura optimizada para performance — conectados a tus fuentes de datos en tiempo real.',
+      title: 'Herramientas internas',
+      headline: 'Tableros y herramientas conectados a los datos que ya usas',
+      description: 'Herramientas internas para pymes: tableros y pantallas conectados a los datos que ya usas, para que el número no dependa de un export. En la práctica independiente armo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO.',
       benefits: [
         'Visualización de datos clara con gráficas interactivas',
         'Diseño responsivo que funciona en cualquier dispositivo',
@@ -330,9 +330,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'seo-tecnico',
       route: 'seoTecnico',
-      title: 'Technical SEO Consulting',
-      headline: 'Audits, structured data, Core Web Vitals, and information architecture',
-      description: 'Technical SEO consulting in Mexico. I audit, optimize, and architect websites for search engines: structured data (Schema.org/JSON-LD), Core Web Vitals, indexation, hreflang, information architecture, and performance strategy.',
+      title: 'Technical SEO for small businesses',
+      headline: 'Indexation, structured data, and Core Web Vitals, in the code',
+      description: 'Technical SEO for small and mid-size businesses in Mexico. At Law Offices of Manuel Solis I moved “immigration lawyer” from page 4 to page 1 and organic traffic rose 51%. I do not promise rankings: Google decides when it recrawls. The work is indexation, structured data, Core Web Vitals, hreflang, and architecture.',
       benefits: [
         'A full crawl cross-referenced with Search Console: what gets indexed, what does not, and what competes with itself',
         'The structured data already in place: which types exist, which validate, and which produce nothing',
@@ -399,9 +399,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'nextjs-firebase',
       route: 'desarrolloWeb',
-      title: 'Modern Web Apps with Next.js & Firebase',
-      headline: 'Fast, indexable, modern web application development',
-      description: 'I build high-performance web applications with Next.js and Firebase — optimized for technical SEO, Core Web Vitals, and scalability. From landing pages to full SaaS platforms with SSR/ISR, authentication, and real-time database.',
+      title: 'Custom software and portals',
+      headline: 'Client portals, internal tools, and the first version',
+      description: 'Custom software for small and mid-size businesses in Mexico: client and employee portals, internal tools, and the first version of a system. That first version has no cost and no commitment. The stack I ship most often is Python, Next.js, and TypeScript.',
       benefits: [
         'Lighthouse 90+ scores in performance, SEO, and accessibility',
         'SSR/ISR: content ships in the served HTML and revalidates without a redeploy',
@@ -471,9 +471,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'ai-automation',
       route: 'automatizacionIa',
-      title: 'AI Automation & Chatbots',
-      headline: 'Intelligent chatbots and AI-powered process automation',
-      description: 'I create AI automation solutions for your business: chatbots powered by LLMs (GPT, Gemini), automated workflows, API integrations, and intelligent processing systems that reduce operational costs and improve customer experience.',
+      title: 'Automation and AI for small businesses',
+      headline: 'Work that is done by hand today, running on its own',
+      description: 'Automation for small and mid-size businesses: flows that remove manual work, assistants with data controls, and documents generated from data you already have. At Law Offices of Manuel Solis, intake produces drafts of briefs, appeals, motions, and memos for the legal team to review, and operating cost fell by USD $10,000 a month.',
       benefits: [
         'Context-aware chatbots that understand your business',
         'Secure integration with your existing systems (CRM, ERP, APIs)',
@@ -539,9 +539,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'dashboards',
       route: 'dashboards',
-      title: 'Responsive Dashboards',
-      headline: 'Interactive, data-driven dashboards for your platform',
-      description: 'I design and develop responsive dashboards that turn data into decisions. Clean interfaces, interactive visualizations, and performance-optimized architecture — connected to your data sources in real time.',
+      title: 'Internal tools',
+      headline: 'Dashboards and tools wired to the data you already use',
+      description: 'Internal tools for small and mid-size businesses: screens connected to the data you already have, so the number does not depend on an export. In the independent practice I build live audits, reports, and dashboards on Search Console, GA4, and DataForSEO.',
       benefits: [
         'Clear data visualization with interactive charts',
         'Responsive design that works on any device',

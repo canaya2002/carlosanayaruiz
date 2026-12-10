@@ -310,12 +310,12 @@ export default async function BlogPostPage({ params }: Props) {
                       lib/schema.ts, que es lo que este bloque dice hacer
                       visible. */}
                   <p className="mt-2 max-w-[58ch] text-sm text-ink-muted">
-                    Ingeniero en Tecnologías Computacionales por el Tecnológico
-                    de Monterrey. Consultor de SEO técnico e ingeniero
-                    full-stack; antes en Amazon, Master
-                    Loyalty Group y Wan Hai Lines. Trabajo en la intersección
-                    entre ingeniería y buscadores: datos estructurados, Core
-                    Web Vitals y rendimiento web.
+                    Egresado de Ingeniería del Tecnológico de Monterrey
+                    (especialidad en Ciberseguridad). Desarrollador de software
+                    freelance en Ciudad de México. Ex Software Development
+                    Engineer II en Amazon y ex Gerente Nacional de TI en Wan
+                    Hai Lines. Software a la medida, portales y automatización
+                    para pymes; la primera versión, sin costo ni compromiso.
                   </p>
                   <p className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
                     <Link className="link-stylus" href="/contacto">

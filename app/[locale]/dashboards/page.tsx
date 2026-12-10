@@ -267,8 +267,8 @@ export default async function DashboardsPage({ params }: Props) {
               </p>
               <p className="text-ink-muted">
                 {en
-                  ? 'At Amazon I built a BI system in Power BI with a star schema and complex DAX queries, integrating sources through SQL and REST APIs. Before that, as a project manager at Master Loyalty Group, I stood up Power BI dashboards with DirectQuery to Azure DevOps and SQL Server. What both taught me is that the chart is not the hard part: the hard part is agreeing on the definition of each metric and wiring it to the right source so nobody has to refresh it by hand.'
-                  : 'En Amazon construí un sistema de BI en Power BI con esquema de estrella y consultas DAX complejas, integrando fuentes vía SQL y APIs REST. Antes de eso, como project manager en Master Loyalty Group, monté dashboards en Power BI con DirectQuery a Azure DevOps y SQL Server. Lo que aprendí en ambos casos es que la gráfica no es la parte difícil: la parte difícil es acordar la definición de cada métrica y conectarla a la fuente correcta para que nadie tenga que actualizarla a mano.'}
+                  ? 'In the independent practice I automate audits, reports, and live dashboards on Search Console, GA4, and DataForSEO. The chart is not the hard part: the hard part is agreeing on the definition of each metric and wiring it to the right source so nobody has to refresh it by hand.'
+                  : 'En la práctica independiente automatizo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO. La gráfica no es la parte difícil: la parte difícil es acordar la definición de cada métrica y conectarla a la fuente correcta para que nadie tenga que actualizarla a mano.'}
               </p>
               {/* La única frase en serif de la sección: es la tesis, y está en
                   primera persona. El resto del cuerpo va en la de palo. */}

@@ -125,17 +125,6 @@ export default async function CertificationsPage({ params }: Props) {
   )
 
   const credentials: Credential[] = [
-    // El PMP no vive en ningún `data/*.ts`: está en el `hasCredential` del
-    // grafo de lib/schema.ts y en la página Sobre mí. Se escribe igual que
-    // allá, sin fecha, porque ningún registro la tiene.
-    {
-      id: 'pmp',
-      name: 'Project Management Professional (PMP)',
-      issuer: 'Project Management Institute',
-      kind: 'professional',
-      date: null,
-      detail: t('pmpDetail'),
-    },
     ...examCertifications.map<Credential>((award) => ({
       id: award.id,
       name: award.title,

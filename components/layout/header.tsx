@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { clsx } from 'clsx'
 import { Link, usePathname } from '@/i18n/navigation'
+import { SOCIAL_LINKS } from '@/lib/constants'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import type { Pathname, StaticPathname } from '@/i18n/routing'
 
@@ -594,15 +595,15 @@ export function Header() {
                 más no lo hacía. `.btn-primary.btn-compact`, ver globals.css.
                 Sigue oculto por debajo de `sm`: a 360 la fila no tiene sitio
                 y ahí el héroe ya lleva el suyo. */}
-            <Link
-              href="/contacto"
+            <a
+              href={SOCIAL_LINKS.calendar}
               className="btn-primary btn-compact press hidden sm:inline-flex"
             >
               {t('hireMe')}
               <span className="btn-arrow" aria-hidden="true">
                 →
               </span>
-            </Link>
+            </a>
 
             <button
               ref={menuButtonRef}
@@ -769,15 +770,15 @@ export function Header() {
               que separar—, pero al pie de un panel apilado a todo el ancho es
               exactamente su sitio. Y trae sus 44 px de objetivo táctil, que es
               lo único que este control necesita cumplir. */}
-          <Link
-            href="/contacto"
+          <a
+            href={SOCIAL_LINKS.calendar}
             onClick={() => setMenuOpen(false)}
             className="pull-tab press mt-8 w-full"
           >
             {/* Sin flecha a mano: la pinta `.pull-tab::after`. Puesta dos
                 veces daba «Contrátame → →». */}
             {t('hireMe')}
-          </Link>
+          </a>
         </nav>
       </div>
     </header>

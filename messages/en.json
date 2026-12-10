@@ -11,7 +11,7 @@
     "blog": "Blog",
     "books": "Resources",
     "contact": "Contact",
-    "hireMe": "Hire me",
+    "hireMe": "Book a call",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menu": "Menu"
@@ -32,18 +32,18 @@
     "label": "Language"
   },
   "hero": {
-    "eyebrow": "Technical SEO consultant · Remote",
-    "lead": "I'm Carlos Anaya Ruiz. I audit, rebuild, and migrate Next.js sites. What I fix is concrete: indexation, structured data, Core Web Vitals, and migrations that don't drop organic traffic.",
+    "eyebrow": "Freelance developer · Mexico City",
+    "lead": "I'm Carlos Anaya Ruiz. Custom software, client portals, and automation for small and mid-size businesses in Mexico. I build the first version at no cost and with no commitment.",
     "ctaPrimary": "Book a call",
     "ctaTertiary": "See my background",
     "locationNote": "GMT-6. Remote work.",
-    "operatorLead": "I write the code and I also answer for the organic traffic that code produces. That mix is the service.",
-    "operatorNote": "I implement the fixes in your repository, or hand them over specified for your team to apply and review the pull requests. You decide who executes."
+    "operatorLead": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Formerly a Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines.",
+    "operatorNote": "At Law Offices of Manuel Solis I led the digital infrastructure: legal AI automation, the internal portal, and manuelsolis.com. Operating cost fell by USD $10,000 a month, and “immigration lawyer” moved from page 4 to page 1."
   },
   "trust": {
-    "companies": "Amazon · Master Loyalty Group · Wan Hai Lines",
+    "companies": "Amazon · Wan Hai Lines · Law Offices of Manuel Solis",
     "companiesLabel": "Previously at",
-    "engineerLabel": "Computer Science Engineer",
+    "engineerLabel": "Engineering graduate, Tecnológico de Monterrey",
     "metrics": {
       "yearsLabel": "Years of experience",
       "certifiedLabel": "Certified",
@@ -118,7 +118,7 @@
   "services": {
     "eyebrow": "Services",
     "title": "Four ways to work together",
-    "titleHome": "Technical SEO, development, AI, dashboards",
+    "titleHome": "Custom software, automation, internal tools, and SEO",
     "subtitle": "All of them start by measuring and end with something you can verify yourself.",
     "viewService": "View this service",
     "process": "How I work",
@@ -143,8 +143,8 @@
   },
   "servicePages": {
     "seoTecnico": {
-      "title": "Technical SEO Consultant in Mexico",
-      "subtitle": "Audits, structured data, Core Web Vitals, and migrations. I work on the code, not on a generic checklist.",
+      "title": "Technical SEO for small businesses",
+      "subtitle": "Indexation, structured data, and Core Web Vitals. On one real site, “immigration lawyer” moved from page 4 to page 1. I do not promise rankings.",
       "whyTitle": "Why this matters",
       "whatTitle": "What I actually do",
       "deliverablesTitle": "What you get",
@@ -156,8 +156,8 @@
       "ctaNote": "I reply in under 24 hours, Mexico time (GMT-6)."
     },
     "desarrolloWeb": {
-      "title": "Web Development with Next.js and Firebase",
-      "subtitle": "Apps that render on the server, load fast on 4G, and can be crawled without running a line of JavaScript.",
+      "title": "Custom software and portals",
+      "subtitle": "Client portals, internal tools, and the first version of a system. That first version has no cost and no commitment.",
       "whyTitle": "Why this matters",
       "whatTitle": "What I build",
       "deliverablesTitle": "What you get",
@@ -169,8 +169,8 @@
       "ctaNote": "You get scope, timeline, and price in writing before I write a line of code."
     },
     "automatizacionIA": {
-      "title": "AI Automation and Chatbots",
-      "subtitle": "Chatbots with real context and workflows that remove manual work. With spend limits, conversation logs, and a human who can step in.",
+      "title": "Automation and AI for small businesses",
+      "subtitle": "Flows that remove manual work, and documents generated from data you already have. A person can review before anything goes out.",
       "whyTitle": "Why this matters",
       "whatTitle": "What I automate",
       "deliverablesTitle": "What you get",
@@ -182,8 +182,8 @@
       "ctaNote": "If the process shouldn't be automated, I'll say so on the first call."
     },
     "dashboards": {
-      "title": "Dashboards and Business Analytics",
-      "subtitle": "A dashboard leadership opens on Monday and understands without a walkthrough. Wired to your data, not to last week's export.",
+      "title": "Internal tools",
+      "subtitle": "Screens wired to the data you already use, so the number does not depend on an export.",
       "whyTitle": "Why this matters",
       "whatTitle": "What I build",
       "deliverablesTitle": "What you get",
@@ -197,8 +197,8 @@
   },
   "about": {
     "title": "About",
-    "subtitle": "Computer science engineer. Technical SEO consultant. PMP certified.",
-    "lead": "I studied Computer Science Engineering at Tecnológico de Monterrey, with a specialization in advanced AI for data science. Four years on, I do an uncommon mix: I write the code, and I'm also accountable for the organic traffic that code produces.",
+    "subtitle": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty).",
+    "lead": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). I build custom software, portals, and automations for small and mid-size businesses in Mexico, and I build the first version at no cost and with no commitment.",
     "summary": "Professional summary",
     "experience": "Experience",
     "education": "Education",
@@ -295,7 +295,7 @@
     "lastUpdated": "Last updated"
   },
   "footer": {
-    "description": "Remote technical SEO consulting and web development. Audits, migrations, Next.js, and structured data, so your site is legible to search engines and to language models alike.",
+    "description": "Custom software, portals, and automation for small and mid-size businesses in Mexico. The first version is free, with no commitment. Remote from Mexico City.",
     "clientArea": "Already a client? Client area",
     "navigation": "Navigation",
     "blog": "Blog",
@@ -303,10 +303,10 @@
     "services": "Services",
     "legal": "Legal",
     "seoTecnico": "Technical SEO",
-    "desarrolloWeb": "Web Development",
-    "automatizacionIA": "AI Automation",
+    "desarrolloWeb": "Custom software",
+    "automatizacionIA": "Automation",
     "dashboards": "Dashboards",
-    "dashboardsLabel": "Dashboards",
+    "dashboardsLabel": "Internal tools",
     "allRightsReserved": "All rights reserved.",
     "builtWith": "Built with Next.js and Tailwind, deployed on Vercel. Hand-written, no templates."
   },
@@ -326,12 +326,12 @@
     "printedFrom": "Printable version of",
     "summary": "Professional summary",
     "experience": "Professional experience",
-    "experienceNote": "Three roles, with the dates, the place and the stack each one actually used.",
+    "experienceNote": "The roles from the CV, with dates and place. Where the CV gives no month, the year is printed.",
     "currentRole": "Current role",
     "projectLink": "Open the project page",
     "education": "Education",
     "certifications": "Certifications",
-    "certificationsNote": "The PMP has no issue date on record yet, so its row prints no month. It appears on its own once it is there.",
+    "certificationsNote": "The CV lists PMP exam prep (35 PDU), not the PMI credential. That prep course is in the courses section. With no folio, it is not printed as a certification.",
     "viewCertifications": "View the certifications",
     "viewFolder": "Open the credentials folder",
     "awards": "Awards and recognitions",
@@ -463,7 +463,7 @@
   },
   "stack": {},
   "homeCta": {
-    "title": "Tell me where the traffic is leaking.",
-    "lead": "Describe the site and what changed. I reply in under 24 hours with a first read on what is likely going on."
+    "title": "Tell me what needs building.",
+    "lead": "The first version has no cost and no commitment. Book the call and we write down what it includes."
   }
 }

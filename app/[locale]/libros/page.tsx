@@ -86,8 +86,8 @@ export default async function BooksPage({ params }: Props) {
       slug: 'sobre-mi',
       title: en ? 'Background' : 'Trayectoria',
       desc: en
-        ? 'Tec de Monterrey engineering, PMP certification, Amazon, Master Loyalty Group, Wan Hai Lines.'
-        : 'Ingeniería por el Tec de Monterrey, certificación PMP, Amazon, Master Loyalty Group, Wan Hai Lines.',
+        ? 'Engineering graduate of Tecnológico de Monterrey, Amazon, Wan Hai Lines, and Law Offices of Manuel Solis.'
+        : 'Egresado de Ingeniería del Tec de Monterrey, Amazon, Wan Hai Lines y Law Offices of Manuel Solis.',
       href: '/sobre-mi',
     },
     {
@@ -102,8 +102,8 @@ export default async function BooksPage({ params }: Props) {
       slug: 'certificaciones',
       title: en ? 'Certifications' : 'Certificaciones',
       desc: en
-        ? 'What is actually certified, PMP and TOEFL iBT included, and what each one covers.'
-        : 'Lo que está certificado de verdad, PMP y TOEFL iBT incluidos, y qué cubre cada una.',
+        ? 'What is actually certified — TOEFL iBT included — and what each one covers. PMP exam prep is a course, not the PMI credential.'
+        : 'Lo que está certificado de verdad, TOEFL iBT incluido, y qué cubre cada una. La preparación PMP es un curso, no la credencial del PMI.',
       href: '/certificaciones',
     },
     {

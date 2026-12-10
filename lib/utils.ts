@@ -20,9 +20,14 @@ export function formatDate(date: string, locale: Locale = 'es'): string {
   })
 }
 
-export function formatShortDate(date: string, locale: Locale = 'es'): string {
+export function formatShortDate(
+  date: string,
+  locale: Locale = 'es',
+  /** The CV gave a year and no month. Do not print "Ene." */
+  yearOnly = false
+): string {
   const parts = date.split('-')
-  if (parts.length < 2) return date
+  if (parts.length < 2 || yearOnly) return parts[0] ?? date
   const [year, month] = parts
   const monthsEs = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
   const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

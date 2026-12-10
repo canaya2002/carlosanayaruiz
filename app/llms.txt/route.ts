@@ -107,7 +107,7 @@ function buildDocument(): string {
     '## Entity',
     '',
     `- Name: ${NAP.name}`,
-    '- Role: Technical SEO consultant and full-stack engineer',
+    '- Role: Freelance software developer, Mexico City. Custom software, client portals, and automation for small and mid-size businesses. First version at no cost and with no commitment.',
     `- Practice: ${SITE_CONFIG.businessName}`,
     '- Work mode: Remote (GMT-6), Mexico',
     `- Timezone: ${NAP.timeZone} (GMT-6)`,
@@ -128,7 +128,7 @@ function buildDocument(): string {
     )
   }
   push(
-    '- Project Management Professional (PMP), Project Management Institute',
+    '- PMP exam prep, 35 PDU (not the PMI credential)',
     '- TOEFL iBT, score 92',
     ''
   )

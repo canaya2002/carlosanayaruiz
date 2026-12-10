@@ -272,12 +272,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: locale as Locale,
     route: 'cv',
     title: en
-      ? 'CV — Engineer, PMP, technical SEO'
-      : 'CV — Ingeniero, PMP, SEO técnico',
+      ? 'CV — Freelance developer, Mexico City'
+      : 'CV — Desarrollador freelance, CDMX',
     /* 202 caracteres antes: Google recorta en ~160. */
     description: en
-      ? 'Full CV of Carlos Anaya Ruiz: Tec de Monterrey engineer, PMP, TOEFL iBT 92 and four years at Amazon, Master Loyalty Group and Wan Hai Lines.'
-      : 'CV completo de Carlos Anaya Ruiz: ingeniero por el Tec de Monterrey, PMP, TOEFL iBT 92 y cuatro años en Amazon, Master Loyalty Group y Wan Hai Lines.',
+      ? 'CV of Carlos Anaya Ruiz: engineering graduate of Tecnológico de Monterrey, ex Amazon SDE II, Wan Hai Lines, and Law Offices of Manuel Solis.'
+      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey, ex Amazon SDE II, Wan Hai Lines y Law Offices of Manuel Solis.',
   })
 }
 
@@ -347,12 +347,6 @@ export default async function CvPage({ params }: Props) {
    * fila dice "vigente" en lugar de un mes que nadie confirmó.
    */
   const credentials = [
-    {
-      id: 'pmp',
-      name: 'Project Management Professional (PMP)',
-      issuer: 'Project Management Institute',
-      date: null as string | null,
-    },
     ...certifications.map((award) => ({
       id: award.id,
       name: award.title,
@@ -709,8 +703,14 @@ export default async function CvPage({ params }: Props) {
                     <li key={exp.id} data-print-keep="" className="band py-8">
                       <p className="stamp flex flex-wrap items-baseline gap-x-5 gap-y-2 tabular-nums">
                         <span>
-                          <time dateTime={exp.startDate}>
-                            {formatShortDate(exp.startDate, locale)}
+                          <time
+                            dateTime={
+                              exp.yearOnly
+                                ? exp.startDate.slice(0, 4)
+                                : exp.startDate
+                            }
+                          >
+                            {formatShortDate(exp.startDate, locale, exp.yearOnly)}
                           </time>
                           {' – '}
                           {exp.endDate ? (

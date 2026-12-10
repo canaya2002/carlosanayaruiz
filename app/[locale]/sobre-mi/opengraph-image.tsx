@@ -20,8 +20,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType: OG_CONTENT_TYPE,
       alt:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — professional profile: Tecnológico de Monterrey engineer, PMP certified'
-          : 'Carlos Anaya Ruiz — perfil profesional: ingeniero por el Tec de Monterrey, certificado PMP',
+          ? 'Carlos Anaya Ruiz — freelance software developer in Mexico City'
+          : 'Carlos Anaya Ruiz — desarrollador de software freelance en Ciudad de México',
     },
   ]
 }
@@ -36,13 +36,13 @@ export default async function Image({ params }: Params) {
     // Not the page h1 (which is the name): the card has to say why the
     // profile is worth opening.
     title: en
-      ? 'The engineer who answers for the traffic, not just the code'
-      : 'El ingeniero que responde por el tráfico, no solo por el código',
+      ? 'The first version, at no cost and with no commitment'
+      : 'La primera versión, sin costo y sin compromiso',
     subtitle: en
-      ? 'Tec de Monterrey engineer, PMP certified. Director of Technology at Law Offices of Manuel Solis; previously Amazon and Wan Hai Lines.'
-      : 'Ingeniero por el Tec de Monterrey, certificado PMP. Director de Tecnologías en Law Offices of Manuel Solis; antes Amazon y Wan Hai Lines.',
+      ? 'Engineering graduate of Tecnológico de Monterrey. Ex Amazon SDE II, Wan Hai Lines, and Law Offices of Manuel Solis.'
+      : 'Egresado de Ingeniería del Tecnológico de Monterrey. Ex Amazon SDE II, Wan Hai Lines y Law Offices of Manuel Solis.',
     facts: en
-      ? ['Tec de Monterrey', 'PMP certified', 'TOEFL iBT 92']
-      : ['Tec de Monterrey', 'Certificado PMP', 'TOEFL iBT 92'],
+      ? ['Tecnológico de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92']
+      : ['Tec de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92'],
   })
 }

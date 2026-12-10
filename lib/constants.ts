@@ -3,7 +3,7 @@ import { Locale } from '@/data/types'
 export const SITE_CONFIG = {
   name: 'Carlos Anaya Ruiz',
   /** Legal/trading name used for the practice, distinct from the person. */
-  businessName: 'Carlos Anaya Ruiz — Consultoría SEO Técnico & Desarrollo Web',
+  businessName: 'Carlos Anaya Ruiz — Software a la medida para pymes',
   /**
    * ⚠ HOST CANÓNICO. Tiene que ser el host que REALMENTE sirve 200.
    *
@@ -91,6 +91,11 @@ export const SOCIAL_LINKS = {
    * compiten por el mismo formulario, y la que pierde es la que paga.
    */
   clientPortal: 'https://carlosanayaweb.com',
+  /**
+   * La llamada. URL pública, no es un secreto. `NEXT_PUBLIC_CAL_LINK` puede
+   * sustituir el tramo después de cal.com/; si falta, esta es la cita.
+   */
+  calendar: 'https://cal.com/carlos-r-kmbjhd/reunion-con-carlos',
 } as const
 
 /**
@@ -195,8 +200,8 @@ export const SEO_IMAGES = {
   avatarHeight: 800,
   /** Alt text per locale — describes the person and the role, no stuffing. */
   avatarAlt: {
-    es: 'Carlos Anaya Ruiz, consultor SEO técnico y desarrollador full-stack',
-    en: 'Carlos Anaya Ruiz, technical SEO consultant and full-stack developer',
+    es: 'Carlos Anaya Ruiz, desarrollador de software freelance en Ciudad de México',
+    en: 'Carlos Anaya Ruiz, freelance software developer in Mexico City',
   } as Record<Locale, string>,
   /**
    * El retrato de medio cuerpo. Es un RECORTE con canal alfa —fondo
@@ -311,16 +316,16 @@ export function getSiteConfig(locale: Locale) {
   > = {
     es: {
       title:
-        'Carlos Anaya Ruiz — Consultor SEO Técnico en México | Next.js, Schema y Core Web Vitals',
+        'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
       description:
-        'Consultor SEO técnico e ingeniero full-stack. Auditorías técnicas, datos estructurados, Core Web Vitals y migraciones sin pérdida de tráfico. Ingeniero por el Tec de Monterrey, certificado PMP, ex-Amazon.',
+        'Desarrollador freelance en CDMX. Software a la medida, portales de clientes y automatización para pymes en México. La primera versión, sin costo ni compromiso. Ex Amazon (SDE II).',
       ogLocale: 'es_MX',
     },
     en: {
       title:
-        'Carlos Anaya Ruiz — Technical SEO Consultant in Mexico | Next.js, Schema & Core Web Vitals',
+        'Carlos Anaya Ruiz — Custom software for businesses in Mexico',
       description:
-        'Technical SEO consultant and full-stack engineer. Technical audits, structured data, Core Web Vitals, and migrations without traffic loss. Tec de Monterrey engineer, PMP certified, ex-Amazon.',
+        'Freelance developer in Mexico City. Custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Ex Amazon (SDE II).',
       ogLocale: 'en_US',
     },
   }

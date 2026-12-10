@@ -354,6 +354,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:locale(es|en)/proyectos/master-loyalty-group',
+        destination: '/:locale/proyectos',
+        permanent: true,
+      },
+      {
+        source: '/:locale(es|en)/projects/master-loyalty-group',
+        destination: '/:locale/projects',
+        permanent: true,
+      },
+      {
         source: '/:seg((?!idea/)[^/]+)/',
         destination: '/:seg',
         permanent: true,
@@ -369,8 +379,8 @@ const nextConfig: NextConfig = {
   /**
    * `public/` no sirve el índice de un directorio. `/idea/<slug>` (y con
    * barra) reescribe al `index.html` de esa carpeta. Una maqueta nueva es
-   * solo `public/idea/<slug>/index.html`. `afterFiles`: un archivo real
-   * (el propio index.html, el README) gana y no se reescribe.
+   * solo `public/idea/<slug>/index.html`. Un array aquí es `afterFiles`:
+   * un archivo real (el propio index.html, el README) gana y no se reescribe.
    */
   async rewrites() {
     return [

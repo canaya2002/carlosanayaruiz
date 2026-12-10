@@ -63,14 +63,15 @@ const identity = {
 const personalData: Localized<PersonalInfo> = {
   es: {
     ...identity,
-    title: 'Consultor SEO Técnico e Ingeniero Full-Stack',
-    location: `Remoto · ${NAP.countryName} (GMT-6)`,
-    summary: `Ingeniero en Tecnologías Computacionales por el Tecnológico de Monterrey, con más de 5 años de experiencia entre proyectos de software, SEO técnico y desarrollo full-stack. Certificado PMP y con práctica en metodologías ágiles (Scrum).
+    title: 'Desarrollador de software freelance',
+    location: `Ciudad de México · Remoto (GMT-6)`,
+    summary: `Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollo software, portales de clientes y automatizaciones a la medida para pymes en México, y construyo la primera versión sin costo ni compromiso.
 
-Trabajo en la intersección entre ingeniería y buscadores: arquitectura de información, datos estructurados (Schema.org/JSON-LD), Core Web Vitals, internacionalización (i18n/hreflang) y rendimiento web. He liderado equipos multidisciplinarios en Amazon, Master Loyalty Group y Wan Hai Lines.`,
+Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines. En Law Offices of Manuel Solis dirigí la infraestructura digital y la automatización legal con IA.`,
     shortBio:
-      'Ingeniero de software y consultor SEO técnico, en línea para todo México. Construyo sitios rápidos e indexables con Next.js, Firebase y datos estructurados.',
-    seoTagline: 'SEO Técnico · Next.js · Firebase · Automatización con IA · Dashboards',
+      'Desarrollador de software freelance en Ciudad de México. Software a la medida, portales y automatización para pymes. La primera versión, sin costo ni compromiso.',
+    seoTagline:
+      'Software a la medida · Portales · Automatización para pymes · Python · Next.js',
     languages: [
       { name: 'Español', cefr: 'C2', native: true, level: 'Nativo (C2)', proficiency: cefrProficiency('C2') },
       { name: 'Inglés', cefr: 'C1', native: false, level: 'Profesional (C1 – TOEFL 92)', proficiency: cefrProficiency('C1') },
@@ -79,14 +80,15 @@ Trabajo en la intersección entre ingeniería y buscadores: arquitectura de info
   },
   en: {
     ...identity,
-    title: 'Technical SEO Consultant & Full-Stack Engineer',
-    location: `Remote · ${NAP.countryNameEn} (GMT-6)`,
-    summary: `Computer Science Engineer from Tecnológico de Monterrey with 5+ years of experience across software projects, technical SEO, and full-stack development. PMP certified, working in agile (Scrum) teams.
+    title: 'Freelance software developer',
+    location: `Mexico City · Remote (GMT-6)`,
+    summary: `Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). I build custom software, client portals, and automations for small and mid-size businesses in Mexico, and I build the first version at no cost and with no commitment.
 
-I work at the intersection of engineering and search: information architecture, structured data (Schema.org/JSON-LD), Core Web Vitals, internationalization (i18n/hreflang), and web performance. I have led multidisciplinary teams at Amazon, Master Loyalty Group, and Wan Hai Lines.`,
+Formerly a Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines. At Law Offices of Manuel Solis I led the digital infrastructure and the legal AI automation.`,
     shortBio:
-      'Software engineer and technical SEO consultant, working remotely. I build fast, indexable sites with Next.js, Firebase, and structured data.',
-    seoTagline: 'Technical SEO · Next.js · Firebase · AI Automation · Dashboards',
+      'Freelance software developer in Mexico City. Custom software, portals, and automation for small and mid-size businesses. The first version is free, with no commitment.',
+    seoTagline:
+      'Custom software · Client portals · Automation for SMEs · Python · Next.js',
     languages: [
       { name: 'English', cefr: 'C1', native: false, level: 'Professional (C1 – TOEFL 92)', proficiency: cefrProficiency('C1') },
       { name: 'Spanish', cefr: 'C2', native: true, level: 'Native (C2)', proficiency: cefrProficiency('C2') },

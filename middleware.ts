@@ -47,6 +47,7 @@ export const config = {
    *                is excluded exactly (`idea(?:/|$)`), so /ideas still
    *                localises. The file itself is public/idea/<slug>/index.html
    *                and next.config.ts rewrites the clean URL onto it.
+   *                X-Robots-Tag is noindex. These URLs stay out of the sitemap.
    *
    * The empty match is allowed, so "/" still hits the middleware and
    * redirects to /es.
