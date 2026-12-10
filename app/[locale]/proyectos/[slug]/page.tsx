@@ -13,8 +13,8 @@ import {
   type CompanyKind,
   type CountryCode,
 } from '@/data/companies'
-import { getDemoSlugs, getDemos } from '@/data/demos'
-import { DemoScreen } from '@/components/projects/demo-screen'
+import { getDemoMock, getDemoSlugs, getDemos } from '@/data/demos'
+import { ProductMock, toneFor } from '@/components/visuals/product-mock'
 import { routing } from '@/i18n/routing'
 import { NAP, ROUTES, SITE_CONFIG, getSiteConfig } from '@/lib/constants'
 import { generateBreadcrumbSchema, type JsonLdNode } from '@/lib/schema'
@@ -389,10 +389,12 @@ export default async function ProjectPage({ params }: Props) {
                 </h1>
 
                 {company.kind === 'demo' ? (
-                  <DemoScreen
-                    slug={company.slug}
-                    title={company.name}
+                  <ProductMock
+                    variant={getDemoMock(company.slug)}
+                    tone={toneFor(company.slug)}
                     locale={en ? 'en' : 'es'}
+                    size="hero"
+                    title={company.name}
                   />
                 ) : null}
 

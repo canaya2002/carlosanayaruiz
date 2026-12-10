@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { Rail } from '@/components/instrument/rail'
+import { WorkScene } from '@/components/visuals/work-scene'
 import { BlogStrip } from '@/components/sections/blog-strip'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { Dial } from '@/components/instrument/dial'
@@ -160,6 +161,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 <h1 className="mt-6 max-w-[12ch] text-hero text-ink">
                   {th('title')}
                 </h1>
+                <WorkScene kind="services" locale={en ? 'en' : 'es'} />
 
                 <p className="mt-8 max-w-[44ch] text-lead text-ink-muted">
                   {th('subtitle')}

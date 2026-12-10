@@ -22,7 +22,7 @@ Checked on the production build of this branch (`next start`), then the same rou
 
 1. Blog hero on a phone painted a dark block over the title. The motif is now three short rules in the corner.
 2. Home hero on a phone was almost white. The violet field now sits behind the headline, and the ink still clears WCAG AA on that field.
-3. The presence map was a world outline with every pin on Mexico City. It is now a USA + Mexico frame. Solid pins are cities from the engagement log. Amber pins are the demos. Bogotá, Buenos Aires and Santiago are named as outside the frame instead of being dropped silently.
+3. Pins and land did not share a projection, so Houston, Austin, Phoenix and Los Angeles fell in the water. Both now use one geoAlbers fit of the continental United States and Mexico. Arcs leave Mexico City. On a phone the city list is grouped by country and scrolls.
 4. The mobile menu did not lock page scroll, so the sticky agenda bar competed with the last rows. Opening the sheet now locks the document and releasing it restores the previous overflow.
 5. Open Graph generation crashed the build when a demo locale was missing. `getDemos` falls back to Spanish.
 

@@ -9,7 +9,8 @@ import { Ribbon } from '@/components/instrument/ribbon'
 import { MediaSlot } from '@/components/instrument/media-slot'
 import { PresenceMap } from '@/components/map/presence-map'
 import { ProjectGallery } from '@/components/projects/gallery'
-import { getDemos } from '@/data/demos'
+import { getDemoMock, getDemos } from '@/data/demos'
+import { toneFor, type MockVariant } from '@/components/visuals/product-mock'
 import {
   ENGAGEMENTS,
   ENGAGEMENT_COUNT,
@@ -416,6 +417,9 @@ export default async function ProyectosPage({ params }: Props) {
                   country: demo.country,
                   kind: 'demo' as const,
                   summary: demo.summary,
+                  mock: getDemoMock(demo.slug),
+                  tone: toneFor(demo.slug),
+                  locale: en ? ('en' as const) : ('es' as const),
                 })),
                 ...ENGAGEMENTS.map((row) => ({
                   id: row.id,
@@ -430,6 +434,13 @@ export default async function ProyectosPage({ params }: Props) {
                       : 'OTHER') as 'MEX' | 'USA' | 'OTHER',
                   kind: 'cliente' as const,
                   summary: row.delivered,
+                  mock: (row.kind === 'dashboard' || row.kind === 'seo'
+                    ? 'board'
+                    : row.kind === 'sitio-web'
+                      ? 'portal'
+                      : 'tracker') as MockVariant,
+                  tone: toneFor(row.id),
+                  locale: en ? ('en' as const) : ('es' as const),
                 })),
               ]}
               labels={{
