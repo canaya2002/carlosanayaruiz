@@ -277,7 +277,7 @@ export default async function HomePage({ params }: Props) {
                 <p className="max-w-[46ch] text-ink-muted">
                   {t('lead')}
                 </p>
-                <ul className="mt-6 max-w-[42ch] space-y-2 text-[1.05rem] leading-snug text-ink">
+                <ul className="offer-examples">
                   <li>
                     {en
                       ? 'A portal where your clients check their own file.'
