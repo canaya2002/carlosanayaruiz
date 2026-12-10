@@ -109,8 +109,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Los cinco nombres son los que de verdad están en data/companies.ts. Si se
     // agrega un cliente, esta línea se queda corta, pero nunca se vuelve falsa.
     description: en
-      ? 'A map and a card per project: Amazon, Wan Hai Lines, Law Offices of Manuel Solis, Blacknel, DialStrat, and the rest, each with role and dates.'
-      : 'Mapa y ficha de cada proyecto: Amazon, Wan Hai Lines, Law Offices of Manuel Solis, Blacknel, DialStrat y el resto, con rol y periodo.',
+      ? 'A map and a card per project: Amazon, Wan Hai Lines, a US immigration law firm, Blacknel, DialStrat, and the rest, each with role and dates.'
+      : 'Mapa y ficha de cada proyecto: Amazon, Wan Hai Lines, un despacho de inmigración en EE. UU., Blacknel, DialStrat y el resto, con rol y periodo.',
   })
 }
 

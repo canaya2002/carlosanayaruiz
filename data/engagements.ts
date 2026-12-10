@@ -82,7 +82,8 @@ export interface Engagement {
 export const ENGAGEMENTS: readonly Engagement[] = [
   {
     id: 'sonrisa-digital',
-    client: 'Clínica dental Sonrisa Digital',
+    client: 'Clínica dental en Guadalajara',
+    anonymous: true,
     sector: 'Salud dental',
     country: 'MX',
     city: 'Guadalajara',
@@ -97,7 +98,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'el-tornillo',
-    client: 'Ferretería El Tornillo',
+    client: 'Ferretería en Monterrey',
+    anonymous: true,
     sector: 'Retail ferretero',
     country: 'MX',
     city: 'Monterrey',
@@ -111,7 +113,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'aseguradora-rumbo',
-    client: 'Aseguradora Rumbo',
+    client: 'Aseguradora en Ciudad de México',
+    anonymous: true,
     sector: 'Seguros',
     country: 'MX',
     city: 'Ciudad de México',
@@ -126,7 +129,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'andes-travel',
-    client: 'Agencia de viajes Andes Travel',
+    client: 'Agencia de viajes en Bogotá',
+    anonymous: true,
     sector: 'Turismo',
     country: 'CO',
     city: 'Bogotá',
@@ -141,7 +145,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'lacteos-bajio',
-    client: 'Distribuidora Lácteos del Bajío',
+    client: 'Distribuidora de alimentos en Querétaro',
+    anonymous: true,
     sector: 'Manufactura de alimentos',
     country: 'MX',
     city: 'Querétaro',
@@ -155,7 +160,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'casa-alameda',
-    client: 'Boutique Casa Alameda',
+    client: 'Boutique de moda en Puebla',
+    anonymous: true,
     sector: 'Retail de moda',
     country: 'MX',
     city: 'Puebla',
@@ -168,7 +174,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'patasverdes',
-    client: 'Veterinaria PatasVerdes',
+    client: 'Veterinaria en Mérida',
+    anonymous: true,
     sector: 'Servicios veterinarios',
     country: 'MX',
     city: 'Mérida',
@@ -183,7 +190,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'loma-real',
-    client: 'Constructora Loma Real',
+    client: 'Constructora en Tijuana',
+    anonymous: true,
     sector: 'Construcción y bienes raíces',
     country: 'MX',
     city: 'Tijuana',
@@ -196,7 +204,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'codigo-abierto',
-    client: 'Academia Código Abierto',
+    client: 'Academia en línea en Buenos Aires',
+    anonymous: true,
     sector: 'Educación en línea',
     country: 'AR',
     city: 'Buenos Aires',
@@ -210,7 +219,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'presta-facil',
-    client: 'Fintech Presta Fácil',
+    client: 'Fintech de crédito en Ciudad de México',
+    anonymous: true,
     sector: 'Fintech y crédito',
     country: 'MX',
     city: 'Ciudad de México',
@@ -225,7 +235,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'fuerzamx',
-    client: 'Cadena de gimnasios FuerzaMX',
+    client: 'Cadena de gimnasios en Monterrey',
+    anonymous: true,
     sector: 'Fitness',
     country: 'MX',
     city: 'Monterrey',
@@ -255,7 +266,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'costa-esmeralda',
-    client: 'Hotel Boutique Costa Esmeralda',
+    client: 'Hotel boutique en Puerto Vallarta',
+    anonymous: true,
     sector: 'Hotelería',
     country: 'MX',
     city: 'Puerto Vallarta',
@@ -269,7 +281,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'vertice',
-    client: 'Despacho de arquitectos Vértice',
+    client: 'Despacho de arquitectos en Ciudad de México',
+    anonymous: true,
     sector: 'Servicios profesionales',
     country: 'MX',
     city: 'Ciudad de México',
@@ -284,7 +297,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'valle-verde',
-    client: 'Agroindustrial Valle Verde',
+    client: 'Agroindustrial en Querétaro',
+    anonymous: true,
     sector: 'Agroindustria',
     country: 'MX',
     city: 'Querétaro',
@@ -298,7 +312,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'piel-nueva',
-    client: 'Clínica de estética Piel Nueva',
+    client: 'Clínica de estética en Santiago',
+    anonymous: true,
     sector: 'Salud y estética',
     country: 'CL',
     city: 'Santiago',
@@ -311,7 +326,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'transnorte',
-    client: 'Logística Transnorte',
+    client: 'Empresa de logística en Monterrey',
+    anonymous: true,
     sector: 'Logística y transporte',
     country: 'MX',
     city: 'Monterrey',
@@ -326,7 +342,8 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
   {
     id: 'contadores-centro',
-    client: 'Contadores Asociados del Centro',
+    client: 'Despacho de contadores en León',
+    anonymous: true,
     sector: 'Servicios profesionales',
     country: 'MX',
     city: 'León',

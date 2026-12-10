@@ -67,7 +67,7 @@ const personalData: Localized<PersonalInfo> = {
     location: `Ciudad de México · Remoto (GMT-6)`,
     summary: `Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollo software, portales de clientes y automatizaciones a la medida para pymes en México, y construyo la primera versión sin costo ni compromiso.
 
-Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines. En Law Offices of Manuel Solis dirigí la infraestructura digital y la automatización legal con IA.`,
+Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines. En un despacho de inmigración en EE. UU. dirigí la infraestructura digital y la automatización legal con IA.`,
     shortBio:
       'Desarrollador de software freelance en Ciudad de México. Software a la medida, portales y automatización para pymes. La primera versión, sin costo ni compromiso.',
     seoTagline:
@@ -84,7 +84,7 @@ Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan
     location: `Mexico City · Remote (GMT-6)`,
     summary: `Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). I build custom software, client portals, and automations for small and mid-size businesses in Mexico, and I build the first version at no cost and with no commitment.
 
-Formerly a Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines. At Law Offices of Manuel Solis I led the digital infrastructure and the legal AI automation.`,
+Formerly a Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines. At a US immigration law firm I led the digital infrastructure and the legal AI automation.`,
     shortBio:
       'Freelance software developer in Mexico City. Custom software, portals, and automation for small and mid-size businesses. The first version is free, with no commitment.',
     seoTagline:

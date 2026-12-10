@@ -364,6 +364,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/:locale(es|en)/proyectos/law-offices-manuel-solis',
+        destination: '/:locale/proyectos/despacho-inmigracion-eeuu',
+        permanent: true,
+      },
+      {
+        source: '/:locale(es|en)/projects/law-offices-manuel-solis',
+        destination: '/:locale/projects/despacho-inmigracion-eeuu',
+        permanent: true,
+      },
+      {
         source: '/:seg((?!idea/)[^/]+)/',
         destination: '/:seg',
         permanent: true,

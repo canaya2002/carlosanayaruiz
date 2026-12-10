@@ -38,10 +38,10 @@
     "ctaTertiary": "Conoce mi trayectoria",
     "locationNote": "GMT-6. Trabajo remoto, en línea para todo México.",
     "operatorLead": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines.",
-    "operatorNote": "En Law Offices of Manuel Solis dirigí la infraestructura digital: automatización legal con IA, el portal interno y manuelsolis.com. El costo operativo bajó USD $10,000 al mes y «abogado de inmigración» pasó de la página 4 a la página 1."
+    "operatorNote": "En un despacho de inmigración en EE. UU. dirigí la infraestructura digital: automatización legal con IA, el portal interno y el sitio de la firma. El costo operativo bajó USD $10,000 al mes y «abogado de inmigración» pasó de la página 4 a la página 1."
   },
   "trust": {
-    "companies": "Amazon · Wan Hai Lines · Law Offices of Manuel Solis",
+    "companies": "Amazon · Wan Hai Lines · despacho de inmigración en EE. UU.",
     "companiesLabel": "Experiencia previa",
     "engineerLabel": "Egresado de Ingeniería, Tec de Monterrey",
     "metrics": {
@@ -261,8 +261,8 @@
     "aviso": "Aviso de privacidad",
     "ok": "Llegó. Te respondo en menos de 24 horas.",
     "invalido": "Falta algo o el correo no se ve bien. Revisa el nombre, el correo y el mensaje.",
-    "sinConfigurar": "La recepción del formulario todavía no está conectada. Mándame un WhatsApp o escríbeme directo y llega igual.",
-    "error": "Algo falló de mi lado. Inténtalo en un momento, o mándame un WhatsApp.",
+    "sinConfigurar": "La recepción del formulario todavía no está conectada. Escríbeme al correo y llega igual.",
+    "error": "Algo falló de mi lado. Inténtalo en un momento, o escríbeme al correo.",
     "asuntos": [
       "Todavía no sé",
       "SEO técnico",

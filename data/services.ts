@@ -53,7 +53,7 @@ const servicesData: Localized<Service[]> = {
       route: 'seoTecnico',
       title: 'SEO técnico para pymes',
       headline: 'Indexación, datos estructurados y Core Web Vitals, sobre el código',
-      description: 'SEO técnico para pymes en México. En Law Offices of Manuel Solis llevé «abogado de inmigración» de la página 4 a la página 1 y el tráfico orgánico subió 51 %. No prometo posiciones: el recrawl lo decide Google. El trabajo es indexación, datos estructurados, Core Web Vitals, hreflang y arquitectura.',
+      description: 'SEO técnico para pymes en México. En un despacho de inmigración en EE. UU. llevé «abogado de inmigración» de la página 4 a la página 1 y el tráfico orgánico subió 51 %. No prometo posiciones: el recrawl lo decide Google. El trabajo es indexación, datos estructurados, Core Web Vitals, hreflang y arquitectura.',
       benefits: [
         'Rastreo del sitio completo, cruzado con Search Console: qué se indexa, qué no y qué compite consigo mismo',
         'Los datos estructurados que ya existen: qué tipos hay, cuáles validan y cuáles no producen ningún resultado',
@@ -194,7 +194,7 @@ const servicesData: Localized<Service[]> = {
       route: 'automatizacionIa',
       title: 'Automatización e IA para pymes',
       headline: 'Procesos que hoy se hacen a mano, corriendo solos',
-      description: 'Automatización para pymes: flujos que quitan trabajo manual, asistentes con control de datos y documentos que salen del dato que ya tienes. En Law Offices of Manuel Solis el intake genera borradores de briefs, apelaciones, motions y memos para revisión del equipo legal, y el costo operativo bajó USD $10,000 al mes.',
+      description: 'Automatización para pymes: flujos que quitan trabajo manual, asistentes con control de datos y documentos que salen del dato que ya tienes. En un despacho de inmigración en EE. UU. el intake genera borradores de briefs, apelaciones, motions y memos para revisión del equipo legal, y el costo operativo bajó USD $10,000 al mes.',
       benefits: [
         'Chatbots con contexto y memoria que entienden tu negocio',
         'Integración segura con tus sistemas existentes (CRM, ERP, APIs)',
@@ -332,7 +332,7 @@ const servicesData: Localized<Service[]> = {
       route: 'seoTecnico',
       title: 'Technical SEO for small businesses',
       headline: 'Indexation, structured data, and Core Web Vitals, in the code',
-      description: 'Technical SEO for small and mid-size businesses in Mexico. At Law Offices of Manuel Solis I moved “immigration lawyer” from page 4 to page 1 and organic traffic rose 51%. I do not promise rankings: Google decides when it recrawls. The work is indexation, structured data, Core Web Vitals, hreflang, and architecture.',
+      description: 'Technical SEO for small and mid-size businesses in Mexico. At a US immigration law firm I moved “immigration lawyer” from page 4 to page 1 and organic traffic rose 51%. I do not promise rankings: Google decides when it recrawls. The work is indexation, structured data, Core Web Vitals, hreflang, and architecture.',
       benefits: [
         'A full crawl cross-referenced with Search Console: what gets indexed, what does not, and what competes with itself',
         'The structured data already in place: which types exist, which validate, and which produce nothing',
@@ -473,7 +473,7 @@ const servicesData: Localized<Service[]> = {
       route: 'automatizacionIa',
       title: 'Automation and AI for small businesses',
       headline: 'Work that is done by hand today, running on its own',
-      description: 'Automation for small and mid-size businesses: flows that remove manual work, assistants with data controls, and documents generated from data you already have. At Law Offices of Manuel Solis, intake produces drafts of briefs, appeals, motions, and memos for the legal team to review, and operating cost fell by USD $10,000 a month.',
+      description: 'Automation for small and mid-size businesses: flows that remove manual work, assistants with data controls, and documents generated from data you already have. At a US immigration law firm, intake produces drafts of briefs, appeals, motions, and memos for the legal team to review, and operating cost fell by USD $10,000 a month.',
       benefits: [
         'Context-aware chatbots that understand your business',
         'Secure integration with your existing systems (CRM, ERP, APIs)',

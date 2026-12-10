@@ -143,8 +143,8 @@ const companiesData: Localized<Company[]> = {
       docs: [],
     },
     {
-      slug: 'law-offices-manuel-solis',
-      name: 'Law Offices of Manuel Solis',
+      slug: 'despacho-inmigracion-eeuu',
+      name: 'Despacho de inmigración en EE. UU.',
       kind: 'empleo',
       country: 'MEX',
       city: 'Ciudad de México',
@@ -154,9 +154,9 @@ const companiesData: Localized<Company[]> = {
       endDate: '2026-12',
       summary:
         'Infraestructura digital de la firma y automatización legal con IA. Software Developer de junio a octubre de 2025; manager hasta diciembre de 2026.',
-      seoTitle: 'Manuel Solis — Software Development Manager',
+      seoTitle: 'Despacho de inmigración — Software Development Manager',
       seoDescription:
-        'Software Development Manager en Law Offices of Manuel Solis: automatización legal con IA, portal interno, PACER y manuelsolis.com en Next.js.',
+        'Software Development Manager en un despacho de inmigración en EE. UU.: automatización legal con IA, portal interno, PACER y el sitio de la firma en Next.js.',
       detail: [
         'Dirigí la infraestructura digital de la firma de inmigración (oficinas en varios estados de EE. UU.): sitio, sistemas internos, nube, datos, SEO e IA. Los proyectos se gestionaron con Scrum. Entré como Software Developer en junio de 2025 y pasé a Software Development Manager en octubre, en menos de cuatro meses. El puesto cerró en diciembre de 2026.',
         'Reduje los costos operativos en USD $10,000 mensuales con automatización de flujos, optimización de infraestructura y eliminación de procesos redundantes.',
@@ -167,12 +167,11 @@ const companiesData: Localized<Company[]> = {
         'Construí Norah, asistente interno de IA con reglas anti-alucinación y control de datos por rol, y reemplacé Recall.ai con un sistema propio de inteligencia de reuniones (Teams, Zoom, NVIDIA Parakeet, Claude).',
         'Audité la cuenta de AWS (24 servicios, 8 regiones): hallé la causa de un alza de 44 % en la factura, eliminé recursos huérfanos y validé en staging la migración a MySQL 8.4 con menos de 3 minutos de inactividad.',
         'Llevé «abogado de inmigración» de la página 4 a la página 1 de Google y el tráfico orgánico subió 51 %. SEO Autopilot (DataForSEO y Search Console) reemplazó a SEMrush.',
-        'Reconstruí manuelsolis.com en Next.js, TypeScript y Supabase, con una API de captación de leads cubierta por 32 pruebas automatizadas, y construí Solislead, la plataforma de captación por WhatsApp.',
+        'Reconstruí el sitio de la firma en Next.js, TypeScript y Supabase, con una API de captación de leads cubierta por 32 pruebas automatizadas, y construí una plataforma de captación por WhatsApp.',
       ],
       stack: ['Next.js', 'TypeScript', 'Supabase', 'Claude API', 'AWS', 'Python'],
       shots: [],
       docs: [],
-      url: 'https://manuelsolis.com',
     },
     {
       slug: 'amazon',
@@ -417,8 +416,8 @@ const companiesData: Localized<Company[]> = {
       docs: [],
     },
     {
-      slug: 'law-offices-manuel-solis',
-      name: 'Law Offices of Manuel Solis',
+      slug: 'despacho-inmigracion-eeuu',
+      name: 'US immigration law firm',
       kind: 'empleo',
       country: 'MEX',
       city: 'Mexico City',
@@ -428,9 +427,9 @@ const companiesData: Localized<Company[]> = {
       endDate: '2026-12',
       summary:
         'Digital infrastructure and legal AI automation for the firm. Software Developer from June to October 2025; manager through December 2026.',
-      seoTitle: 'Manuel Solis — Software Development Manager',
+      seoTitle: 'US immigration firm — Software Development Manager',
       seoDescription:
-        'Software Development Manager at Law Offices of Manuel Solis: legal AI automation, an internal portal, PACER, and manuelsolis.com in Next.js.',
+        "Software Development Manager at a US immigration law firm: legal AI automation, an internal portal, PACER, and the firm's site in Next.js.",
       detail: [
         'I led the digital infrastructure of the immigration firm (offices in several US states): the site, internal systems, cloud, data, SEO, and AI. Projects ran in Scrum. I joined as a Software Developer in June 2025 and became Software Development Manager in October, in under four months. The role ended in December 2026.',
         'I cut operating costs by USD $10,000 a month through workflow automation, infrastructure changes, and removing redundant processes.',
@@ -441,12 +440,11 @@ const companiesData: Localized<Company[]> = {
         'I built Norah, an internal AI assistant with anti-hallucination rules and role-based data access, and replaced Recall.ai with an in-house meeting-intelligence system (Teams, Zoom, NVIDIA Parakeet, Claude).',
         'I audited the AWS account (24 services, 8 regions), found the cause of a 44% bill increase, removed orphaned resources, and validated the move to MySQL 8.4 in staging with under 3 minutes of downtime.',
         'I moved “immigration lawyer” from page 4 to page 1 on Google and organic traffic rose 51%. SEO Autopilot (DataForSEO and Search Console) replaced SEMrush.',
-        'I rebuilt manuelsolis.com in Next.js, TypeScript, and Supabase, with a lead-capture API covered by 32 automated tests, and built Solislead, the WhatsApp lead platform.',
+        "I rebuilt the firm's site in Next.js, TypeScript, and Supabase, with a lead-capture API covered by 32 automated tests, and built a WhatsApp lead platform.",
       ],
       stack: ['Next.js', 'TypeScript', 'Supabase', 'Claude API', 'AWS', 'Python'],
       shots: [],
       docs: [],
-      url: 'https://manuelsolis.com',
     },
     {
       slug: 'amazon',

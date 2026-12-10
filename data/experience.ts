@@ -84,7 +84,7 @@ const experienceData: Localized<Experience[]> = {
     },
     {
       id: 'solis-manager',
-      company: 'Law Offices of Manuel Solis',
+      company: 'Despacho de inmigración en EE. UU.',
       position: 'Software Development Manager',
       location: 'Ciudad de México',
       country: 'MX',
@@ -102,7 +102,7 @@ const experienceData: Localized<Experience[]> = {
         'Construí Norah, asistente interno con reglas anti-alucinación, y reemplacé Recall.ai con un sistema propio de inteligencia de reuniones',
         'Audité AWS (24 servicios, 8 regiones), encontré la causa de un alza de 44 % en la factura y validé la migración a MySQL 8.4 con menos de 3 minutos de inactividad',
         'Llevé «abogado de inmigración» de la página 4 a la página 1 de Google y el tráfico orgánico subió 51 %',
-        'Reconstruí manuelsolis.com en Next.js, TypeScript y Supabase, y construí Solislead, la captación de leads por WhatsApp',
+        'Reconstruí el sitio de la firma en Next.js, TypeScript y Supabase, y construí una plataforma de captación por WhatsApp',
       ],
       technologies: [
         'Next.js',
@@ -115,7 +115,7 @@ const experienceData: Localized<Experience[]> = {
     },
     {
       id: 'solis-dev',
-      company: 'Law Offices of Manuel Solis',
+      company: 'Despacho de inmigración en EE. UU.',
       position: 'Software Developer',
       location: 'Ciudad de México',
       country: 'MX',
@@ -199,7 +199,7 @@ const experienceData: Localized<Experience[]> = {
     },
     {
       id: 'solis-manager',
-      company: 'Law Offices of Manuel Solis',
+      company: 'US immigration law firm',
       position: 'Software Development Manager',
       location: 'Mexico City',
       country: 'MX',
@@ -217,7 +217,7 @@ const experienceData: Localized<Experience[]> = {
         'Built Norah, an internal assistant with anti-hallucination rules, and replaced Recall.ai with an in-house meeting-intelligence system',
         'Audited AWS (24 services, 8 regions), found the cause of a 44% bill increase, and validated the move to MySQL 8.4 with under 3 minutes of downtime',
         'Moved “immigration lawyer” from page 4 to page 1 on Google and organic traffic rose 51%',
-        'Rebuilt manuelsolis.com in Next.js, TypeScript, and Supabase, and built Solislead, the WhatsApp lead platform',
+        "Rebuilt the firm's site in Next.js, TypeScript, and Supabase, and built a WhatsApp lead platform",
       ],
       technologies: [
         'Next.js',
@@ -230,7 +230,7 @@ const experienceData: Localized<Experience[]> = {
     },
     {
       id: 'solis-dev',
-      company: 'Law Offices of Manuel Solis',
+      company: 'US immigration law firm',
       position: 'Software Developer',
       location: 'Mexico City',
       country: 'MX',
