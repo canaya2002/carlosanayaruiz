@@ -1,28 +1,11 @@
-import { NextResponse, type NextRequest } from 'next/server'
+import type { NextRequest } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
-import { SOCIAL_LINKS } from './lib/constants'
 
 const handleI18n = createMiddleware(routing)
 
-/**
- * `/agenda`, `/es/agenda` y `/en/agenda` salen a Cal.com con 307.
- * Solo se reenvían los parámetros `utm_*`. No entra al sitemap.
- */
-function agendaRedirect(request: NextRequest): NextResponse | null {
-  const path = request.nextUrl.pathname.replace(/\/+$/, '') || '/'
-  if (path !== '/agenda' && path !== '/es/agenda' && path !== '/en/agenda') {
-    return null
-  }
-  const dest = new URL(SOCIAL_LINKS.calendar)
-  request.nextUrl.searchParams.forEach((value, key) => {
-    if (key.startsWith('utm_') && value) dest.searchParams.set(key, value)
-  })
-  return NextResponse.redirect(dest, 307)
-}
-
 export default function middleware(request: NextRequest) {
-  return agendaRedirect(request) ?? handleI18n(request)
+  return handleI18n(request)
 }
 
 /**

@@ -100,7 +100,7 @@ export default async function ContactPage({ params }: Props) {
         {
           question: 'How do I know my message arrived?',
           answer:
-            'The form tells you on the same screen, right below the button, as soon as it finishes sending. If something fails on my side it tells you that too, instead of pretending it went through, and the direct email address and WhatsApp are right there as an alternative. I do not promise delivery of an email I do not control end to end — that is why there is a second channel.',
+            'The form tells you on the same screen, right below the button, as soon as it finishes sending. If something fails on my side it tells you that too, instead of pretending it went through, and the direct email address is right there as an alternative. I do not promise delivery of an email I do not control end to end — that is why the address is on the page.',
         },
         {
           question:
@@ -128,7 +128,7 @@ export default async function ContactPage({ params }: Props) {
         {
           question: '¿Cómo sé que mi mensaje llegó?',
           answer:
-            'El formulario te lo dice en la misma pantalla, debajo del botón, en cuanto termina de enviarse. Si algo falla de mi lado también te lo dice, en vez de fingir que salió, y ahí mismo tienes el correo directo y WhatsApp como alternativa. No prometo la entrega de un correo que no controlo de punta a punta: por eso hay un segundo canal.',
+            'El formulario te lo dice en la misma pantalla, debajo del botón, en cuanto termina de enviarse. Si algo falla de mi lado también te lo dice, en vez de fingir que salió, y ahí mismo tienes el correo directo como alternativa. No prometo la entrega de un correo que no controlo de punta a punta: por eso la dirección está en la página.',
         },
         {
           question: 'No sé cuál de tus servicios necesito. ¿Escribo igual?',

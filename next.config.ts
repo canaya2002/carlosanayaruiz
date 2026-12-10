@@ -114,7 +114,9 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
   // Next can instantiate workers from a blob URL.
   'worker-src': ["'self'", 'blob:'],
   // Nothing on this site embeds a third party. The preview toolbar does.
-  'frame-src': isPreview ? ["'self'", 'https://vercel.live'] : ["'self'"],
+  'frame-src': isPreview
+    ? ["'self'", 'https://vercel.live', 'https://cal.com', 'https://app.cal.com']
+    : ["'self'", 'https://cal.com', 'https://app.cal.com'],
   // No Flash/Java/applets, ever.
   'object-src': ["'none'"],
   // Stops an injected <base> from re-pointing every relative URL.

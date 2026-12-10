@@ -295,8 +295,8 @@ export default async function TermsPage({ params }: Props) {
               <p>
                 The acknowledgement appears on the same screen. If the message
                 got through, the form says so; if reception is not connected or
-                something fails, it says that too and offers you WhatsApp, which
-                does not depend on the same chain.
+                something fails, it says that too and gives you the direct email
+                address, which does not depend on the same chain.
               </p>
               <p>
                 What I do not promise is the delivery of an email: it can be
@@ -549,8 +549,8 @@ export default async function TermsPage({ params }: Props) {
               <p>
                 El acuse aparece en la misma pantalla. Si el mensaje quedó, el
                 formulario lo dice; si la recepción no está conectada o algo
-                falla, también lo dice y te ofrece WhatsApp, que no depende de
-                la misma cadena.
+                falla, también lo dice y te deja el correo directo, que no depende
+                de la misma cadena.
               </p>
               <p>
                 Lo que no prometo es la entrega de un correo: puede tardar o

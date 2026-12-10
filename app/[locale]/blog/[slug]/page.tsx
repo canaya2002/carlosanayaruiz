@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
+import { hreflangCluster } from '@/lib/locale-path'
 import Image from 'next/image'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
@@ -38,10 +39,10 @@ import { SITE_CONFIG } from '@/lib/constants'
  * cron que manda el correo corre a la misma hora y su primer paso es pedir la
  * revalidación de esta ruta, así que en la práctica sale al minuto.
  *
- * ── EL BLOG ES SOLO EN ESPAÑOL, Y /en REDIRIGE ──
- * Servir estas 99 743 palabras en español bajo /en y declararlas `en-US` en
- * hreflang es un error que Search Console reporta. La redirección consolida
- * la señal en una sola URL en vez de repartirla entre dos.
+ * ── EL CUERPO ESTÁ EN ESPAÑOL, Y /en/blog LO SIRVE IGUAL ──
+ * Traducir el corpus no es una decisión de código. /en/blog existe para que
+ * el enlace del nav en inglés no apunte a una redirección, y la página dice
+ * que los artículos están escritos en español.
  * ════════════════════════════════════════════════════════════════
  */
 
@@ -112,7 +113,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
        * Solo es-MX y x-default. NO se declara en-US: no existe versión en
        * inglés, y anunciar una que redirige es un par no recíproco.
        */
-      languages: { 'es-MX': url, 'x-default': url },
+      languages: hreflangCluster(`/es/blog/${post.slug}`),
       /* Autodescubrimiento del feed. Lo llevaba el ÍNDICE del blog y no los
          artículos, que es al revés de donde sirve: un lector llega a un
          artículo desde una búsqueda, no al índice. */
@@ -157,13 +158,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-
-  /* El blog existe solo en español: /en/blog/... consolida en /es/blog/...
-     308 y no 307: un 307 le dice a Google que la URL original sigue siendo la
-     válida, así que /en/blog/* se quedaba en el índice sin consolidar. Un 308
-     permanente sí transfiere la señal. */
-  if (locale !== 'es') permanentRedirect(`/es/blog/${slug}`)
-
   setRequestLocale(locale)
 
   const post = getPostBySlug(slug)

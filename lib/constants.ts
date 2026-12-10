@@ -263,6 +263,7 @@ export const ROUTES = {
   dashboards: { es: '/dashboards', en: '/dashboards' },
   sobreMi: { es: '/sobre-mi', en: '/about' },
   contacto: { es: '/contacto', en: '/contact' },
+  agenda: { es: '/agenda', en: '/agenda' },
   libros: { es: '/libros', en: '/books' },
   proyectos: { es: '/proyectos', en: '/projects' },
   premios: { es: '/premios', en: '/awards' },

@@ -1,0 +1,115 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// Local `next start` is HTTP. The production CSP asks the browser to upgrade
+// every request to HTTPS, and WebKit does, then the TLS handshake fails and
+// the page never hydrates. Production is already HTTPS, so stripping the
+// directive only matters on this server.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/*', async (route) => {
+    if (route.request().resourceType() !== 'document') {
+      await route.continue()
+      return
+    }
+    const response = await route.fetch()
+    const headers = { ...response.headers() }
+    const csp = headers['content-security-policy']
+    if (csp?.includes('upgrade-insecure-requests')) {
+      headers['content-security-policy'] = csp.replace(
+        /;?\s*upgrade-insecure-requests/g,
+        ''
+      )
+      await route.fulfill({ response, headers })
+      return
+    }
+    await route.fulfill({ response })
+  })
+})
+
+test.afterEach(async ({ page }) => {
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
+})
+
+const DESTINATIONS = ['Servicios', 'Trayectoria', 'Sobre mí', 'Recursos'] as const
+
+async function assertLandsAtTop(page: Page, click: () => Promise<void>) {
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await click()
+  await page.waitForTimeout(1500)
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(50)
+}
+
+test.describe('client navigation lands at the top', () => {
+  for (const label of DESTINATIONS) {
+    test(`desktop ${label}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 })
+      await page.goto('/es')
+      await assertLandsAtTop(page, () =>
+        page.locator('header').getByRole('link', { name: label, exact: true }).click()
+      )
+    })
+
+    test(`mobile ${label}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto('/es')
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+      await page.getByRole('button', { name: 'Abrir menú' }).click()
+      await page.locator('#header-mobile-menu').getByRole('link', { name: label, exact: true }).click()
+      await page.waitForTimeout(1500)
+      expect(await page.evaluate(() => window.scrollY)).toBeLessThan(50)
+    })
+  }
+})
+
+test('caret click keeps a hover-opened menu open', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/es')
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' })
+  const caret = page.getByRole('button', { name: 'Servicios: abrir submenú' })
+  await nav.getByRole('link', { name: 'Servicios', exact: true }).hover()
+  await expect(caret).toHaveAttribute('aria-expanded', 'true')
+  await caret.click()
+  await expect(caret).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('mobile menu hides the sticky bar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/es/contacto')
+  await page.getByRole('button', { name: 'Abrir menú' }).click()
+  await expect(page.locator('.sticky-agenda')).toBeHidden()
+})
+
+test('map keeps the projection aspect ratio', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/es/proyectos')
+  const box = await page.locator('.region-map-frame').boundingBox()
+  expect(box).not.toBeNull()
+  expect(box!.width / box!.height).toBeGreaterThan(1.5)
+  expect(box!.width / box!.height).toBeLessThan(1.7)
+  const dot = await page.locator('.map-hit-dot').first().boundingBox()
+  expect(dot).not.toBeNull()
+  expect(dot!.width).toBeGreaterThanOrEqual(10)
+})
+
+test('agenda is a page on this site', async ({ page }) => {
+  const response = await page.goto('/es/agenda')
+  expect(response?.status()).toBeLessThan(400)
+  expect(page.url()).toContain('/es/agenda')
+  await expect(page.locator('iframe.agenda-frame')).toHaveAttribute(
+    'src',
+    /cal\.com\/carlos-r-kmbjhd\/reunion-con-carlos/
+  )
+})
+
+test('contact does not offer WhatsApp', async ({ page }) => {
+  await page.goto('/es/contacto')
+  await expect(page.locator('body')).not.toContainText(/whatsapp/i)
+  await page.goto('/en/contact')
+  await expect(page.locator('body')).not.toContainText(/whatsapp/i)
+})
+
+test('english blog index is a real page', async ({ page }) => {
+  const response = await page.goto('/en/blog')
+  expect(response?.status()).toBeLessThan(400)
+  expect(page.url()).toContain('/en/blog')
+  await expect(page.locator('body')).toContainText('These articles are written in Spanish.')
+})
