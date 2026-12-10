@@ -6,6 +6,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
+import { CountOutcome, LoadCounter } from '@/components/home/motion'
 import { ENGAGEMENTS } from '@/data/engagements'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -57,6 +58,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
+function Words({ text }: { text: string }) {
+  const words = text.split(' ')
+  return words.map((word, i) => (
+    <span key={`${word}-${i}`}>
+      <span className="hero-word" style={{ animationDelay: `${i * 42}ms` }}>
+        {word}
+      </span>
+      {i < words.length - 1 ? ' ' : null}
+    </span>
+  ))
+}
+
 function Icon({ d }: { d: string }) {
   return (
     <svg viewBox="0 0 24 24" className="saas-icon" aria-hidden="true">
@@ -85,16 +98,42 @@ export default async function HomePage({ params }: Props) {
   const label = (id: string, fallback: string) =>
     en ? (CLIENT_EN[id] ?? fallback) : fallback
 
+  const chips = [
+    ...new Set([
+      ...experiences
+        .filter((item) => item.id !== 'independiente')
+        .map((item) => item.company),
+      ...ENGAGEMENTS.map((item) => label(item.id, item.client)),
+    ]),
+  ]
+  const ready = en ? 'done' : 'listo'
+  const tasks = en
+    ? ['File reviewed', 'Monday report sent', 'Client approval']
+    : ['Expediente revisado', 'Reporte del lunes enviado', 'Aprobación del cliente']
+
   return (
-    <>
+    <div className="saas-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(generateHomeGraph(lc, faq)),
         }}
       />
+      <span className="saas-blob saas-blob-a" aria-hidden="true" />
+      <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
       <section className="saas-hero">
+        <div className="hero-waves" aria-hidden="true">
+          <Image
+            src="/visuals/hero-waves.webp"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 959px) 100vw, 58vw"
+            className="hero-waves-img"
+          />
+          <span className="hero-glow" />
+        </div>
         <div className="saas-hero-copy">
           <p className="saas-who">
             <Image
@@ -103,14 +142,17 @@ export default async function HomePage({ params }: Props) {
               width={40}
               height={40}
               className="saas-avatar"
-              priority
             />
             <span>Carlos Anaya Ruiz</span>
           </p>
           <h1 className="hero-offer">
-            {en
-              ? 'Portals and automations for businesses in Mexico. The first version, at no cost.'
-              : 'Portales y automatizaciones para empresas en México. La primera versión, sin costo.'}
+            <Words
+              text={
+                en
+                  ? 'Portals and automations for businesses in Mexico. The first version, at no cost.'
+                  : 'Portales y automatizaciones para empresas en México. La primera versión, sin costo.'
+              }
+            />
           </h1>
           <p className="saas-lead">
             {en
@@ -132,73 +174,93 @@ export default async function HomePage({ params }: Props) {
           </p>
         </div>
 
-        <aside className="portal-mock" aria-hidden="true">
-          <div className="portal-top">
-            <span className="portal-dots" />
-            <strong>{en ? 'Client portal' : 'Portal de clientes'}</strong>
-            <span className="portal-live">{en ? 'Live' : 'Al día'}</span>
-          </div>
-          <ul className="portal-list">
-            <li><i className="ok" />{en ? 'File reviewed' : 'Expediente revisado'}</li>
-            <li><i className="ok" />{en ? 'Report sent Monday' : 'Reporte del lunes enviado'}</li>
-            <li><i className="wait" />{en ? 'One approval pending' : 'Una aprobación pendiente'}</li>
-          </ul>
-          <div className="portal-chart">
-            <span style={{ height: '42%' }} />
-            <span style={{ height: '68%' }} />
-            <span style={{ height: '54%' }} />
-            <span style={{ height: '86%' }} />
-            <span style={{ height: '73%' }} />
-          </div>
-        </aside>
-      </section>
-
-      <section className="saas-section" aria-labelledby="clientes">
-        <h2 id="clientes">{en ? 'Clients, by sector' : 'Han confiado en mí'}</h2>
-        <ul className="saas-chips">
-          {[
-            ...new Set([
-              ...experiences
-                .filter((item) => item.id !== 'independiente')
-                .map((item) => item.company),
-              ...ENGAGEMENTS.map((item) => label(item.id, item.client)),
-            ]),
-          ].map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="saas-section" aria-labelledby="construyo">
-        <h2 id="construyo">{en ? 'What I build' : 'Qué construyo'}</h2>
-        <div className="saas-grid saas-grid-4">
-          {services.map((service, i) => (
-            <Link
-              key={service.id}
-              href={servicePath(service, lc) as never}
-              className="saas-card"
-            >
-              <Icon d={ICONS[i] ?? ICONS[0]} />
-              <h3>{service.title}</h3>
-              <p>{service.headline}</p>
-            </Link>
-          ))}
+        <div className="portal-parallax">
+          <aside className="portal-mock" aria-hidden="true">
+            <div className="portal-top">
+              <span className="portal-dots" />
+              <strong>{en ? 'Client portal' : 'Portal de clientes'}</strong>
+              <span className="portal-live">{en ? 'Live' : 'Al día'}</span>
+            </div>
+            <ul className="portal-list">
+              {tasks.map((task, i) => (
+                <li key={task} style={{ ['--i' as string]: i }}>
+                  <i />
+                  <span>{task}</span>
+                  <b>{ready}</b>
+                </li>
+              ))}
+            </ul>
+            <div className="portal-chart">
+              {['42%', '68%', '54%', '86%', '73%'].map((height, i) => (
+                <span key={height} style={{ height, ['--i' as string]: i }} />
+              ))}
+            </div>
+            <LoadCounter to={12} label={en ? 'open' : 'abiertos'} />
+          </aside>
         </div>
       </section>
 
-      <section className="saas-section" id="resultados" aria-labelledby="resultados-title">
+      <section className="saas-section reveal" aria-labelledby="clientes">
+        <h2 id="clientes">{en ? 'Clients, by sector' : 'Han confiado en mí'}</h2>
+        <div className="marquee">
+          <ul>
+            {chips.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+            {chips.map((name) => (
+              <li key={`${name}-2`} aria-hidden="true" data-clone="">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="saas-section reveal" aria-labelledby="construyo">
+        <h2 id="construyo">{en ? 'What I build' : 'Qué construyo'}</h2>
+        <div className="saas-build">
+          <div className="saas-grid saas-grid-2">
+            {services.map((service, i) => (
+              <Link
+                key={service.id}
+                href={servicePath(service, lc) as never}
+                className="saas-card reveal-item"
+              >
+                <Icon d={ICONS[i] ?? ICONS[0]} />
+                <h3>{service.title}</h3>
+                <p>{service.headline}</p>
+              </Link>
+            ))}
+          </div>
+          <figure className="ecosystem">
+            <Image
+              src="/visuals/ecosystem.webp"
+              alt={
+                en
+                  ? 'Illustration of a client portal, a dashboard, and an automation'
+                  : 'Ilustración de un portal de clientes, un tablero y una automatización'
+              }
+              width={1152}
+              height={864}
+              sizes="(min-width: 960px) 440px, 92vw"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="saas-section reveal" id="resultados" aria-labelledby="resultados-title">
         <h2 id="resultados-title">{en ? 'Measured results' : 'Resultados medidos'}</h2>
         <div className="saas-grid saas-grid-3">
           {measured.map((item) => (
-            <article key={item.id} className="saas-card">
+            <article key={item.id} className="saas-card reveal-item">
               <p className="saas-kicker">{label(item.id, item.client)}</p>
-              <p className="saas-metric">{item.outcome}</p>
+              <CountOutcome text={item.outcome ?? ''} />
             </article>
           ))}
         </div>
       </section>
 
-      <section className="saas-section" aria-labelledby="como">
+      <section className="saas-section reveal" aria-labelledby="como">
         <h2 id="como">{en ? 'How it works' : 'Cómo funciona'}</h2>
         <ol className="saas-steps">
           <li>
@@ -236,7 +298,7 @@ export default async function HomePage({ params }: Props) {
         </p>
       </section>
 
-      <section className="saas-section" aria-labelledby="trayectoria">
+      <section className="saas-section reveal" aria-labelledby="trayectoria">
         <h2 id="trayectoria">{en ? 'Experience' : 'Trayectoria'}</h2>
         <ol className="saas-timeline">
           {experiences.map((item) => (
@@ -260,7 +322,7 @@ export default async function HomePage({ params }: Props) {
         <p className="saas-note">PMP · Scrum Master</p>
       </section>
 
-      <section className="saas-section" aria-labelledby="faq">
+      <section className="saas-section reveal" aria-labelledby="faq">
         <h2 id="faq">{en ? 'Questions' : 'Preguntas'}</h2>
         <div className="saas-faq">
           {faq.map((item) => (
@@ -271,6 +333,13 @@ export default async function HomePage({ params }: Props) {
           ))}
         </div>
         <div className="saas-cta">
+          <Image
+            src="/visuals/cta-mesh.webp"
+            alt=""
+            fill
+            sizes="(min-width: 1120px) 1120px, 100vw"
+            className="saas-cta-bg"
+          />
           <h2>
             {en
               ? 'The first version, at no cost.'
@@ -282,6 +351,6 @@ export default async function HomePage({ params }: Props) {
           </AgendaCta>
         </div>
       </section>
-    </>
+    </div>
   )
 }

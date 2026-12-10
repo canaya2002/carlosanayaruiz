@@ -5786,7 +5786,7 @@ h1.hero-offer {
 .saas-icon { width: 1.6rem; height: 1.6rem; color: #4f46e5; }
 .saas-kicker { color: #64748b; font-size: 0.8rem; margin: 0 0 0.45rem; }
 .saas-metric { margin: 0; font-size: 1.15rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
-.saas-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.saas-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
 .saas-steps li {
   background: #fff;
   border: 1px solid #e5e7eb;
@@ -5839,3 +5839,226 @@ h1.hero-offer {
 .saas-cta h2 { margin: 0; color: #fff; font-size: 1.6rem; }
 .saas-cta .btn-primary { background: #fff; color: #111827; }
 .dial { overflow: clip; contain: paint; }
+
+/* ══ Premium motion. Transform and opacity only. ══ */
+.saas-page { position: relative; overflow-x: clip; }
+.saas-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(79 70 229 / 0.28) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 70% 18%, #000 0%, transparent 62%);
+}
+.saas-blob {
+  position: absolute;
+  z-index: 0;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(79 70 229 / 0.16), transparent 68%);
+}
+.saas-blob-a { top: 38rem; left: -8rem; }
+.saas-blob-b { top: 92rem; right: -10rem; }
+.saas-hero,
+.saas-section { position: relative; z-index: 1; }
+.saas-hero {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding: 3.5rem max(1rem, calc((100% - 1120px) / 2)) 2.5rem;
+  overflow: hidden;
+}
+.hero-waves {
+  position: absolute;
+  z-index: 0;
+  top: -6%;
+  right: 0;
+  width: min(62vw, 52rem);
+  height: 118%;
+  pointer-events: none;
+}
+.hero-waves-img { object-fit: cover; object-position: right center; }
+.hero-glow {
+  position: absolute;
+  right: 12%;
+  top: 18%;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(99 102 241 / 0.38), transparent 68%);
+}
+.saas-hero-copy, .portal-parallax { position: relative; z-index: 1; }
+.portal-parallax { align-self: center; }
+.portal-list li { justify-content: flex-start; }
+.portal-list b {
+  margin-left: auto;
+  color: #4f46e5;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.portal-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+  color: #334155;
+  font-size: 0.8rem;
+}
+.portal-count .count-val { font-size: 1.35rem; font-weight: 650; color: #111827; letter-spacing: -0.03em; }
+.count-num { display: inline-grid; position: relative; }
+.count-sizer, .count-val { grid-area: 1 / 1; font-variant-numeric: tabular-nums; }
+.count-sizer { visibility: hidden; }
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee ul {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee li {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  color: #334155;
+  white-space: nowrap;
+}
+.saas-build { display: grid; gap: 1.25rem; align-items: center; }
+.ecosystem { margin: 0; }
+.ecosystem img { width: 100%; height: auto; }
+.saas-cta { position: relative; overflow: hidden; isolation: isolate; background: #1e1b4b; }
+.saas-cta-bg { object-fit: cover; z-index: -1; }
+.saas-grid-2 { grid-template-columns: 1fr; }
+
+@media (max-width: 959px) {
+  .hero-waves { top: auto; bottom: -8%; right: -18%; width: 130%; height: 48%; }
+  .saas-hero { padding-top: 2.4rem; }
+}
+@media (min-width: 960px) {
+  .saas-build { grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr); }
+  .saas-grid-2 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-waves-img { animation: waves-drift 18s ease-in-out infinite; }
+  .hero-glow { animation: glow-pulse 8s ease-in-out infinite; }
+  .hero-word {
+    display: inline-block;
+    margin-right: 0.27em;
+    animation: word-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .portal-mock { animation: portal-float 7s ease-in-out infinite; }
+  @supports (animation-timeline: scroll()) {
+    .portal-parallax { animation: portal-parallax linear both; animation-timeline: scroll(root block); }
+  }
+  .portal-list i { background: #cbd5e1; animation: dot-on 0.35s ease forwards; animation-delay: calc(0.45s + var(--i) * 0.5s); }
+  .portal-list b { opacity: 0; animation: tick-on 0.35s ease forwards; animation-delay: calc(0.45s + var(--i) * 0.5s); }
+  .portal-chart span {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: bar-grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(0.35s + var(--i) * 90ms);
+  }
+  .marquee ul { animation: chip-run 46s linear infinite; }
+  .marquee:hover ul { animation-play-state: paused; }
+  .saas-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+  .saas-icon { transition: transform 0.35s ease; }
+  .saas-card:hover { transform: translateY(-6px) rotate(-0.35deg); box-shadow: 0 18px 40px rgb(79 70 229 / 0.12); }
+  .saas-card:hover .saas-icon { transform: translateY(-2px) scale(1.08); }
+  .saas-steps::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    background: #c7d2fe;
+    transform-origin: left top;
+    animation: draw-y linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+    left: 1.95rem;
+    top: 2rem;
+    bottom: 2rem;
+    width: 2px;
+    transform: scaleY(0);
+  }
+  .saas-steps li { position: relative; z-index: 1; }
+  .btn-primary { position: relative; overflow: hidden; transition: transform 0.25s ease, background-color 0.16s ease; }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / 0.42) 50%, transparent 68%);
+    transform: translateX(-130%);
+    animation: btn-shine 5.5s ease-in-out infinite;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .saas-cta .btn-primary::after {
+    background: linear-gradient(110deg, transparent 32%, rgb(79 70 229 / 0.16) 50%, transparent 68%);
+  }
+  .saas-blob { animation: blob-drift 22s ease-in-out infinite; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 28%; }
+    .reveal-item { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 36%; }
+    .reveal-item:nth-child(2) { animation-range: entry 4% entry 42%; }
+    .reveal-item:nth-child(3) { animation-range: entry 8% entry 46%; }
+    .reveal-item:nth-child(4) { animation-range: entry 10% entry 50%; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+  .saas-steps::before {
+    left: 12%;
+    right: 12%;
+    top: 1.95rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform: scaleX(0);
+    animation-name: draw-x;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee ul { flex-wrap: wrap; width: auto; }
+  .marquee li[data-clone] { display: none; }
+  .portal-list b { opacity: 1; }
+  .portal-list i { background: #4f46e5; }
+  .saas-steps::before { display: none; }
+}
+
+@keyframes waves-drift {
+  50% { transform: translate3d(-1.2%, 1.4%, 0) scale(1.035); }
+}
+@keyframes glow-pulse {
+  50% { opacity: 0.55; transform: translate3d(-8px, 10px, 0); }
+}
+@keyframes portal-float {
+  50% { transform: translateY(-10px); }
+}
+@keyframes portal-parallax {
+  to { transform: translateY(-28px); }
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dot-on { to { background: #4f46e5; } }
+@keyframes tick-on { to { opacity: 1; } }
+@keyframes bar-grow { to { transform: scaleY(1); } }
+@keyframes chip-run { to { transform: translateX(-50%); } }
+@keyframes reveal-up {
+  from { opacity: 0.72; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw-x { to { transform: scaleX(1); } }
+@keyframes draw-y { to { transform: scaleY(1); } }
+@keyframes btn-shine { 0%, 55% { transform: translateX(-130%); } 80%, 100% { transform: translateX(130%); } }
+@keyframes blob-drift { 50% { transform: translate3d(18px, -12px, 0); } }
