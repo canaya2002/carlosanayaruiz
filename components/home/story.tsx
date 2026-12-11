@@ -86,6 +86,12 @@ export function Story({ en }: { en: boolean }) {
             </header>
             <p><b>12</b><span>{en ? 'open' : 'abiertos'}</span></p>
             <p><b>24 h</b><span>{en ? 'reply' : 'respuesta'}</span></p>
+            <div className="story-bars" aria-hidden="true">
+              <i style={{ height: '48%' }} />
+              <i style={{ height: '72%' }} />
+              <i style={{ height: '60%' }} />
+              <i style={{ height: '88%' }} />
+            </div>
           </article>
           <article className="story-card">
             <header>
