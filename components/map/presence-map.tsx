@@ -1,4 +1,4 @@
-import { ENGAGEMENTS } from '@/data/engagements'
+import { ENGAGEMENTS, cityName } from '@/data/engagements'
 import { getDemos } from '@/data/demos'
 import { REGION_MAP } from '@/data/region-map'
 import { projectCity } from '@/lib/region-project'
@@ -75,7 +75,7 @@ function CentralInset({ pins, en }: { pins: Pin[]; en: boolean }) {
               style={{ left: `${left}%`, top: `${top}%` }}
             >
               <span className="map-hit-dot" />
-              <span>{pin.id}</span>
+              <span>{cityName(pin.id, en ? 'en' : 'es')}</span>
             </a>
           )
         })}
@@ -206,7 +206,9 @@ export function PresenceMap({ locale }: { locale: Locale }) {
             const demo = pin.items.some((item) => item.demo)
             const client = pin.items.some((item) => !item.demo)
             const href = pin.items.find((item) => !item.demo)?.href ?? pin.items[0].href
-            const label = pin.items.map((item) => `${item.city}: ${item.text}`).join(', ')
+            const label = pin.items
+              .map((item) => `${cityName(item.city, en ? 'en' : 'es')}: ${item.text}`)
+              .join(', ')
             return (
               <a
                 key={pin.id}
@@ -222,7 +224,7 @@ export function PresenceMap({ locale }: { locale: Locale }) {
                 <span className="map-hit-tip">
                   {pin.items.map((item) => (
                     <span key={`${item.city}-${item.text}`}>
-                      {item.city}
+                      {cityName(item.city, en ? 'en' : 'es')}
                       {item.demo ? ' · Demo' : ''}
                     </span>
                   ))}
@@ -242,7 +244,7 @@ export function PresenceMap({ locale }: { locale: Locale }) {
                 <li key={`${item.city}-${item.text}`}>
                   <a href={item.href}>
                     <i className={item.demo ? 'demo' : 'real'} />
-                    <span>{item.city}</span>
+                    <span>{cityName(item.city, en ? 'en' : 'es')}</span>
                     <em>{item.demo ? 'Demo' : en ? 'Client' : 'Cliente'}</em>
                   </a>
                 </li>
@@ -254,7 +256,7 @@ export function PresenceMap({ locale }: { locale: Locale }) {
       {outside.size > 0 ? (
         <figcaption>
           {en
-            ? `Outside this frame: ${[...outside].join(', ')}.`
+            ? `Outside this frame: ${[...outside].map((city) => cityName(city, 'en')).join(', ')}.`
             : `Fuera de este encuadre: ${[...outside].join(', ')}.`}
         </figcaption>
       ) : null}

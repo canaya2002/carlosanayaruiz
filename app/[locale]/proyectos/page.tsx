@@ -17,6 +17,8 @@ import { toneFor, type MockVariant } from '@/components/visuals/product-mock'
 import {
   ENGAGEMENTS,
   PUBLIC_ENGAGEMENTS,
+  cityName,
+  engagementView,
   ENGAGEMENT_YEARS,
   engagementsByKind,
   type EngagementKind,
@@ -282,19 +284,24 @@ export default async function ProyectosPage({ params }: Props) {
     numberOfItems: PUBLIC_ENGAGEMENTS.length,
     itemListElement: [...PUBLIC_ENGAGEMENTS]
       .sort((a, b) => b.year - a.year || b.weeks - a.weeks)
-      .map((e, index) => ({
+      .map((e, index) => {
+        const view = engagementView(e, en ? 'en' : 'es')
+        return {
         '@type': 'ListItem',
         position: index + 1,
         item: {
           '@type': 'Service',
-          name: e.delivered,
+          name: view.delivered,
           serviceType: KIND_LABEL[en ? 'en' : 'es'][e.kind],
-          description: e.delivered,
+          description: view.outcome
+            ? `${view.delivered}. ${view.outcome}`
+            : view.delivered,
           provider: { '@id': `${SITE_CONFIG.url}/#person` },
           areaServed: { '@type': 'Country', name: e.country },
           ...(e.stack.length > 0 ? { keywords: e.stack.join(', ') } : {}),
         },
-      })),
+      }
+      }),
   }
 
   const schema: SchemaGraph = {
@@ -429,7 +436,7 @@ export default async function ProyectosPage({ params }: Props) {
                   id: demo.slug,
                   href: demo.slug,
                   name: demo.name,
-                  city: demo.city ?? '',
+                  city: cityName(demo.city ?? '', en ? 'en' : 'es'),
                   country: demo.country,
                   kind: 'demo' as const,
                   summary: demo.summary,
@@ -437,19 +444,21 @@ export default async function ProyectosPage({ params }: Props) {
                   tone: toneFor(demo.slug),
                   locale: en ? ('en' as const) : ('es' as const),
                 })),
-                ...PUBLIC_ENGAGEMENTS.map((row) => ({
+                ...PUBLIC_ENGAGEMENTS.map((row) => {
+                  const view = engagementView(row, en ? 'en' : 'es')
+                  return {
                   id: row.id,
                   href: '#encargos',
                   hash: true,
-                  name: row.client,
-                  city: row.city,
+                  name: view.client,
+                  city: view.city,
                   country: (row.country === 'MX'
                     ? 'MEX'
                     : row.country === 'US'
                       ? 'USA'
                       : 'OTHER') as 'MEX' | 'USA' | 'OTHER',
                   kind: 'cliente' as const,
-                  summary: row.delivered,
+                  summary: view.delivered,
                   mock: (row.kind === 'dashboard' || row.kind === 'seo'
                     ? 'board'
                     : row.kind === 'sitio-web'
@@ -457,7 +466,8 @@ export default async function ProyectosPage({ params }: Props) {
                       : 'tracker') as MockVariant,
                   tone: toneFor(row.id),
                   locale: en ? ('en' as const) : ('es' as const),
-                })),
+                  }
+                }),
               ]}
               labels={{
                 title: en ? 'Gallery' : 'Galería',
@@ -708,7 +718,9 @@ export default async function ProyectosPage({ params }: Props) {
                 <ol className="offer-grid mt-14">
                   {[...PUBLIC_ENGAGEMENTS]
                     .sort((a, b) => b.year - a.year || b.weeks - a.weeks)
-                    .map((e) => (
+                    .map((e) => {
+                      const view = engagementView(e, en ? 'en' : 'es')
+                      return (
                       <li key={e.id} className="band">
                         <p className="stamp tabular-nums">
                           {e.year}
@@ -719,7 +731,7 @@ export default async function ProyectosPage({ params }: Props) {
                         </p>
 
                         <h3 className="mt-2 max-w-[44ch] text-d3 text-ink">
-                          {e.client}
+                          {view.client}
                           {e.anonymous ? (
                             <span className="stamp ml-3 align-middle">
                               {en ? 'name under NDA' : 'nombre bajo acuerdo'}
@@ -728,20 +740,20 @@ export default async function ProyectosPage({ params }: Props) {
                         </h3>
 
                         <p className="mt-2 max-w-[62ch] text-ink-muted">
-                          {e.delivered}
+                          {view.delivered}
                         </p>
 
                         {/* El resultado, cuando se midió. Va con su rótulo
                             porque una cifra sin etiqueta es un número suelto, y
                             en tinta plena porque es el dato que el visitante
                             vino a buscar. */}
-                        {e.outcome ? (
+                        {view.outcome ? (
                           <p className="mt-4">
                             <span className="stamp">
                               {en ? 'illustrative example' : 'ejemplo ilustrativo'}
                             </span>
                             <span className="mt-1.5 block max-w-[62ch] text-ink">
-                              {e.outcome}
+                              {view.outcome}
                             </span>
                           </p>
                         ) : null}
@@ -759,9 +771,9 @@ export default async function ProyectosPage({ params }: Props) {
                         </span>
 
                         <p className="stamp mt-4">
-                          {e.sector}
+                          {view.sector}
                           {' · '}
-                          {e.city}
+                          {view.city}
                           {', '}
                           {e.country}
                           {e.stack.length > 0 ? ` · ${e.stack.join(', ')}` : ''}
@@ -785,7 +797,8 @@ export default async function ProyectosPage({ params }: Props) {
                           </p>
                         ) : null}
                       </li>
-                    ))}
+                      )
+                    })}
                 </ol>
               </div>
 
@@ -819,7 +832,7 @@ export default async function ProyectosPage({ params }: Props) {
                     {en ? 'countries' : 'países'}
                   </span>
                   <span className="margin-read tabular-nums">
-                    México
+                    {en ? 'Mexico' : 'México'}
                   </span>
                 </div>
 

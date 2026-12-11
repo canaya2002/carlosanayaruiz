@@ -22,6 +22,7 @@ import { generatePageMetadata } from '@/lib/seo'
 import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { cityName } from '@/data/engagements'
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
@@ -332,7 +333,9 @@ export default async function ProjectPage({ params }: Props) {
     { label: t('countryLabel'), value: t(COUNTRY_KEY[company.country]) },
     // La ciudad solo aparece si está en los datos. Los tres empleos no la
     // tienen registrada y aquí no se rellena con una plausible.
-    ...(company.city ? [{ label: t('cityLabel'), value: company.city }] : []),
+    ...(company.city
+      ? [{ label: t('cityLabel'), value: cityName(company.city, en ? 'en' : 'es') }]
+      : []),
     {
       label: t('periodLabel'),
       value: sameMonth ? start : `${start} – ${end}`,
@@ -370,14 +373,7 @@ export default async function ProjectPage({ params }: Props) {
             {/* ── LA HOJA TIENE DOS MÁRGENES ── */}
             <div className="ledger">
               <div className="min-w-0">
-                <MediaSlot
-                  id={`proyecto-${company.slug}-logo`}
-                  compact
-                  sizes="176px"
-                  className="w-36 sm:w-44"
-                />
-
-                <p className="stamp mt-8">
+                <p className="stamp">
                   {t(KIND_KEY[company.kind])}
                   {' · '}
                   {t(COUNTRY_KEY[company.country])}
@@ -593,40 +589,34 @@ export default async function ProjectPage({ params }: Props) {
               Qué falta y dónde va sigue estando en `docs/MEDIA.md`, que se
               genera del MISMO dato — que es donde esa instrucción sirve, porque
               es el documento que lee el dueño y no el prospecto. */}
-          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">{company.name}</p>
+          {company.shots.length > 0 ? (
+            <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
+              <p className="stamp">{company.name}</p>
 
-            <h2 className="mt-5 text-d1 text-ink">{t('galleryTitle')}</h2>
+              <h2 className="mt-5 text-d1 text-ink">{t('galleryTitle')}</h2>
 
-            <p className="mt-6 max-w-[74ch] text-ink-muted">
-              {t('galleryLead')}
-            </p>
-
-            {company.shots.length === 0 ? (
-              <p className="gap mt-6 max-w-[74ch] pt-4 text-sm">
-                {t('noShots')}
-              </p>
-            ) : (
               <ol className="reveal-stagger mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                {gallery.map((item, i) => (
-                  <li key={item.key}>
-                    <figure className="m-0">
-                      <MediaSlot
-                        id={`proyecto-${company.slug}-captura-${i + 1}`}
-                        compact
-                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                        className="w-full"
-                      />
-                      <figcaption className="mt-4 flex items-baseline gap-3">
-                        <span className="stamp tabular-nums">{i + 1}</span>
-                        <span className="text-sm text-ink">{item.caption}</span>
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
+                {gallery
+                  .filter((item) => item.filled)
+                  .map((item, i) => (
+                    <li key={item.key}>
+                      <figure className="m-0">
+                        <MediaSlot
+                          id={`proyecto-${company.slug}-captura-${i + 1}`}
+                          compact
+                          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                          className="w-full"
+                        />
+                        <figcaption className="mt-4 flex items-baseline gap-3">
+                          <span className="stamp tabular-nums">{i + 1}</span>
+                          <span className="text-sm text-ink">{item.caption}</span>
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
               </ol>
-            )}
-          </section>
+            </section>
+          ) : null}
 
           {/* ═══ DOCUMENTOS ══════════════════════════════════════
               `docs` está vacío en las cinco entradas y public/pdf no tiene
@@ -752,11 +742,6 @@ export default async function ProjectPage({ params }: Props) {
               </a>
             </p>
 
-            <p className="gap mt-12 max-w-[74ch] pt-4 text-sm">
-              {en
-                ? 'This page is written from what the data file actually records: role, dates, country. Nothing here is a client I cannot name.'
-                : 'Esta página está escrita con lo que consta en el archivo de datos: rol, fechas, país. Nada de aquí es un cliente que no pueda nombrar.'}
-            </p>
           </section>
         </div>
       </div>
