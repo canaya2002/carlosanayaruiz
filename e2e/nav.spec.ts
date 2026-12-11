@@ -231,6 +231,13 @@ test('nav and footer links resolve', async ({ page, request }) => {
   expect((await request.get('/en/resources')).status()).toBeLessThan(400)
 })
 
+test('home keeps a poster and a scroll story', async ({ page }) => {
+  await page.goto('/es')
+  await expect(page.locator('.product-stage')).toBeVisible()
+  await expect(page.locator('.story')).toBeVisible()
+  await expect(page.locator('.bento')).toBeVisible()
+})
+
 test('inner pages close with an ink band', async ({ page }) => {
   await page.goto('/es/servicios')
   await expect(page.locator('.route-finish')).toBeVisible()
