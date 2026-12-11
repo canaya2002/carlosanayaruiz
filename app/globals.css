@@ -8243,10 +8243,10 @@ html:is(
     padding-top: 0.75rem;
     padding-bottom: 0.35rem;
   }
-  .glass-hero { position: relative; min-height: 34rem; height: 100%; }
-  .glass-shift { width: min(100%, 40rem); margin-left: auto; }
-  .glass-hero .plate-art { width: 100%; }
-  .ui-shift {
+  .hero-screen .glass-hero { position: relative; min-height: 34rem; height: 100%; }
+  .hero-screen .glass-shift { width: min(100%, 40rem); margin-left: auto; }
+  .hero-screen .glass-hero .plate-art { width: 100%; }
+  .hero-screen .ui-shift {
     left: 0;
     right: auto;
     top: auto;
@@ -8300,6 +8300,68 @@ html:is(
   .story-art { grid-column: 2; grid-row: 1; }
   .story .app-ui { min-height: 24rem; height: auto; }
   .story .bar-chart { height: 8.5rem; flex: none; }
+  .hero-in:has(.ledger > .margin > .wow-stage) {
+    min-height: calc(100svh - 4.6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-in:has(.wow-stage) .ledger {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(24rem, 38rem);
+    align-items: center;
+    gap: 1.25rem 1.5rem;
+    width: 100%;
+  }
+  .hero-in:has(.wow-stage) .margin {
+    position: relative;
+    width: auto;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .hero-in.hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(24rem, 36rem);
+    align-items: start;
+    column-gap: 1.5rem;
+    min-height: calc(100svh - 4.55rem);
+  }
+  .hero-in > .wow-stage { grid-column: 2; grid-row: 1 / span 6; align-self: start; margin-top: 1.5rem; }
+  .hero-in:has(> .wow-stage) > .ledger { display: block; grid-column: 1; }
+  .wow-stage { position: relative; width: 100%; min-height: 32rem; isolation: isolate; }
+  .wow-stage .glass-hero { position: relative; min-height: 32rem; height: auto; }
+  .wow-stage .glass-shift { width: min(100%, 36rem); margin-left: auto; margin-right: 0; }
+  .wow-stage .plate-art,
+  .wow-stage .flow-plate { width: 100%; }
+  .wow-stage .ui-shift {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: 1.25rem;
+    width: min(70%, 22rem);
+  }
+  .wow-stage .portal-mock { transform: rotateY(-12deg) rotateX(5deg); }
+  .margin .portrait-frame {
+    position: absolute;
+    z-index: 4;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 6.75rem;
+    margin: 0;
+  }
+  .agenda-wrap { width: min(1360px, calc(100% - 3rem)); margin-top: 0.5rem; }
+  .agenda-page.hero-split {
+    gap: 1.25rem 1.5rem;
+    padding: 1.25rem 0 0;
+    border-radius: 0;
+    background: transparent;
+    color: #0b0b14;
+  }
+  .agenda-page .wow-stage { grid-column: 2; grid-row: 1; }
+  .agenda-page .agenda-copy { grid-column: 1; grid-row: 1; }
+  .agenda-page .agenda-frame { grid-column: 1 / -1; min-height: 70vh; background: #fff; }
+  .agenda-page :is(h1, p, li, a, .stamp) { color: #0b0b14; }
   .story .app-ui .app-pane { opacity: 0; pointer-events: none; }
   .story[data-step="0"] .app-ui .pane-portal,
   .story[data-step="1"] .app-ui .pane-flow,
@@ -8316,4 +8378,74 @@ html:is(
   .story-art { width: min(100%, 16rem); margin: 0 auto -2.5rem; }
   .story-window { position: relative; z-index: 1; width: 100%; }
   .story .app-ui { min-height: 22rem; height: 24rem; }
+  .hero-in:has(.wow-stage),
+  .hero-in:has(> .wow-stage) { min-height: 0; display: block; padding-top: 0.85rem; }
+  .hero-in:has(.wow-stage) .ledger,
+  .hero-in:has(> .wow-stage) > .ledger { display: flex; flex-direction: column; }
+  .hero-in:has(.wow-stage) .margin { order: -1; }
+  .hero-in > .wow-stage { grid-column: auto; grid-row: auto; }
+  .wow-stage { min-height: 0; height: auto; overflow: visible; }
+  .wow-stage .glass-hero { min-height: 0; }
+  .wow-stage .glass-shift { width: min(100%, 18.75rem); margin-inline: auto; justify-content: center; }
+  .wow-stage .plate-art,
+  .wow-stage .flow-plate { width: 100%; }
+  .wow-stage .ui-shift {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: min(100%, 19.5rem);
+    margin: -5.5rem auto 0;
+    transform: none;
+  }
+  .wow-stage .portal-mock { transform: none; max-height: 16.5rem; overflow: hidden; }
+  .margin .portrait-frame {
+    position: absolute;
+    z-index: 5;
+    top: 0.35rem;
+    right: 0.55rem;
+    width: 4.4rem;
+    margin: 0;
+  }
+  .agenda-page.hero-in { display: grid; grid-template-columns: 1fr; min-height: 0; background: transparent; }
+  .agenda-page .wow-stage,
+  .agenda-page .agenda-copy,
+  .agenda-page .agenda-frame { grid-column: auto; grid-row: auto; }
+}
+.hero-in:has(.wow-stage) .margin > :not(.wow-stage):not(.portrait-frame),
+.hero-in:has(.wow-stage) .scene { display: none; }
+.visual-cards,
+.reveal-stagger:has(> .band),
+.reveal-stagger:has(> li.band) { display: grid; gap: 0.85rem; }
+.visual-cards { margin-top: 1.5rem; }
+.visual-cards > .band,
+.visual-cards > details.band,
+.visual-cards > li.band,
+.reveal-stagger > .band,
+.reveal-stagger > li.band {
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.3rem;
+  border: 1px solid #e7e5e0;
+  border-top: 1px solid #e7e5e0;
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 14px 32px rgb(11 11 20 / 0.05);
+}
+@media (min-width: 900px) {
+  .visual-cards,
+  .reveal-stagger:has(> li.band),
+  .reveal-stagger:has(> .band) { grid-template-columns: 1fr 1fr; }
+  aside .visual-cards { grid-template-columns: 1fr; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .visual-cards > *,
+    .reveal-stagger > li.band,
+    .hero-in ~ section h2 {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
 }

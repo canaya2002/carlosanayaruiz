@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
+import { HeroStage } from '@/components/visuals/hero-stage'
 import { Span } from '@/components/instrument/span'
 import { getAwards, type AwardId, type AwardKind } from '@/data/awards'
 import { getCompanyBySlug } from '@/data/companies'
@@ -235,6 +236,7 @@ export default async function AwardsPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
+                <HeroStage kind="board" en={en} />
                 {/* EL TRAMO. Tres entradas contra un eje de años: una fecha
                     no se lee dentro de una tarjeta, se lee por posición.
                     La marca larga es la más reciente — graduación mayor, no

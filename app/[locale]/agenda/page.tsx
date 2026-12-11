@@ -6,6 +6,7 @@ import { routing } from '@/i18n/routing'
 import { SOCIAL_LINKS } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import type { Locale } from '@/data/types'
+import { HeroStage } from '@/components/visuals/hero-stage'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -45,7 +46,7 @@ export default async function AgendaPage({ params }: Props) {
 
   return (
     <section className="agenda-wrap">
-      <div className="agenda-page">
+      <div className="agenda-page hero-in hero-split">
         <div className="agenda-copy">
           <p className="stamp">{en ? '15 minutes' : '15 minutos'}</p>
           <h1>{en ? 'Book a call' : 'Agenda una llamada'}</h1>
@@ -63,6 +64,7 @@ export default async function AgendaPage({ params }: Props) {
             {en ? 'Open the calendar in a new page' : 'Abrir el calendario en otra página'}
           </a>
         </div>
+        <HeroStage kind="contact" en={en} />
         <iframe
           className="agenda-frame"
           src={src}

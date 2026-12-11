@@ -443,7 +443,7 @@ export default async function ContactPage({ params }: Props) {
                     enlaces reales —en un móvil el número marca— y los dos
                     pasan el piso táctil de 44 px sin necesitar una caja que se
                     ilumine detrás. */}
-                <dl className="mt-8">
+                <dl className="visual-cards mt-8">
                   <div className="band">
                     <dt className="stamp">{t('directEmail')}</dt>
                     <dd className="mt-2">
