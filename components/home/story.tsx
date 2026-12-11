@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { ProductUi } from '@/components/visuals/product-ui'
+import { GlassPlate } from '@/components/visuals/renders'
 
 const LINES = [
   { es: 'Portales.', en: 'Portals.' },
@@ -54,57 +56,12 @@ export function Story({ en }: { en: boolean }) {
           </div>
         </div>
         <div className="story-stage">
-          <article className="story-card">
-            <header>
-              <strong>{en ? 'Portal' : 'Portal'}</strong>
-              <em>Demo</em>
-            </header>
-            <ul>
-              <li><b>AR</b><span>{en ? 'Ana R. · file' : 'Ana R. · expediente'}</span></li>
-              <li><b>ML</b><span>{en ? 'Marco L. · note' : 'Marco L. · nota'}</span></li>
-              <li><b>JG</b><span>{en ? 'Julia G. · approval' : 'Julia G. · aprobación'}</span></li>
-              <li><b>CP</b><span>{en ? 'Carmen P. · invoice' : 'Carmen P. · factura'}</span></li>
-            </ul>
-          </article>
-          <article className="story-card">
-            <header>
-              <strong>{en ? 'Flow' : 'Flujo'}</strong>
-              <em>Demo</em>
-            </header>
-            <div className="story-flow">
-              <span>{en ? 'Form' : 'Formulario'}</span>
-              <i />
-              <span>{en ? 'Rule' : 'Regla'}</span>
-              <i />
-              <span>{en ? 'Board' : 'Tablero'}</span>
-            </div>
-          </article>
-          <article className="story-card">
-            <header>
-              <strong>{en ? 'Board' : 'Tablero'}</strong>
-              <em>Demo</em>
-            </header>
-            <p><b>12</b><span>{en ? 'open' : 'abiertos'}</span></p>
-            <p><b>24 h</b><span>{en ? 'reply' : 'respuesta'}</span></p>
-            <div className="story-bars" aria-hidden="true">
-              <i style={{ height: '48%' }} />
-              <i style={{ height: '72%' }} />
-              <i style={{ height: '60%' }} />
-              <i style={{ height: '88%' }} />
-            </div>
-          </article>
-          <article className="story-card">
-            <header>
-              <strong>SEO</strong>
-              <em>Demo</em>
-            </header>
-            <div className="story-bars" aria-hidden="true">
-              <i style={{ height: '42%' }} />
-              <i style={{ height: '68%' }} />
-              <i style={{ height: '54%' }} />
-              <i style={{ height: '86%' }} />
-            </div>
-          </article>
+          <div className="story-art" aria-hidden="true">
+            <GlassPlate sizes="(max-width: 800px) 300px, 420px" />
+          </div>
+          <aside className="portal-mock story-window" aria-hidden="true">
+            <ProductUi kind="portal" en={en} />
+          </aside>
         </div>
       </div>
     </section>
