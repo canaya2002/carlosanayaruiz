@@ -98,9 +98,9 @@ function buildDocument(): string {
     '',
     `Canonical site: ${SITE_CONFIG.url}`,
     'Primary language: Spanish (es-MX, x-default). English (en-US) at the `/en`',
-    'prefix. Every page exists in both locales EXCEPT the blog, which is',
-    'Spanish-only: /en/blog* redirects (308) to /es/blog*, and those pages',
-    'declare only es-MX and x-default.',
+    'prefix. The blog articles exist only in Spanish. /en/blog is an English',
+    'index that links to /es/blog. /en/blog/{slug} redirects (308) to the',
+    'Spanish article, which declares only es-MX and x-default.',
     ''
   )
 
@@ -115,7 +115,6 @@ function buildDocument(): string {
     `- Email: ${NAP.email}`,
     `- LinkedIn: ${SOCIAL_LINKS.linkedin}`,
     `- GitHub: ${SOCIAL_LINKS.github}`,
-    `- GitHub (secondary): ${SOCIAL_LINKS.githubAlt}`,
     '- Languages: Spanish (native), English (C1, TOEFL iBT 92), French (A2)',
     ''
   )

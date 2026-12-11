@@ -263,7 +263,6 @@ const homeCrumb = (locale: Locale): BreadcrumbItem => ({
 const SAME_AS: string[] = [
   SOCIAL_LINKS.linkedin,
   SOCIAL_LINKS.github,
-  SOCIAL_LINKS.githubAlt,
 ]
 
 /** Topical expertise. Shared by #person and #business so they never drift. */

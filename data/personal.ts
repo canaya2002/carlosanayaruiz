@@ -55,7 +55,7 @@ const identity = {
   phone: NAP.phone,
   phoneDisplay: NAP.phoneDisplay,
   linkedin: SOCIAL_LINKS.linkedin,
-  github: [SOCIAL_LINKS.github, SOCIAL_LINKS.githubAlt] as const,
+  github: [SOCIAL_LINKS.github] as const,
   website: SITE_CONFIG.url,
   certsDriveLink: SOCIAL_LINKS.certsDrive,
 } as const

@@ -75,7 +75,6 @@ export const WHATSAPP_URL = 'https://wa.me/525569201203'
 export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/carlos-anaya-ruiz-732abb249/',
   github: 'https://github.com/canaya2002',
-  githubAlt: 'https://github.com/CArlos12002',
   email: NAP.email,
   phone: NAP.phone,
   certsDrive:

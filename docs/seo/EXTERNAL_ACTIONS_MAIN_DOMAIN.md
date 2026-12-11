@@ -116,7 +116,7 @@ URL: `https://www.linkedin.com/in/carlos-anaya-ruiz-732abb249/`
 ### Situacion actual
 
 Existen 2 perfiles de GitHub:
-- `https://github.com/CArlos12002` — Enlazado en el sitio (footer, home, sobre-mi, contacto)
+- `https://github.com/canaya2002` — Enlazado en el sitio (footer, home, sobre-mi, contacto)
 - `https://github.com/canaya2002` — Definido en `SOCIAL_LINKS.github2` pero NO enlazado en ningun componente visible. Es el usuario git del repositorio.
 
 ### Estrategia de consolidacion
@@ -130,15 +130,15 @@ Existen 2 perfiles de GitHub:
    - Agregar sitio web: `https://carlosanayaruiz.com`
    - Agregar foto de perfil: la misma del sitio.
    - Pinear el repositorio `carlosanayaruiz` como proyecto destacado.
-4. En el perfil `CArlos12002`:
+4. En el perfil `canaya2002`:
    - Agregar nota en la bio apuntando al perfil principal: "Moved to @canaya2002"
    - O hacer un fork visible del sitio ahi tambien.
 
-**Opcion B: Usar `CArlos12002` como perfil principal**
+**Opcion B: Usar `canaya2002` como perfil principal**
 
-1. Mover/transferir repositorios activos a `CArlos12002`.
+1. Mover/transferir repositorios activos a `canaya2002`.
 2. Actualizar `SOCIAL_LINKS.github2` para que no se use.
-3. Configurar git en local para commitear como `CArlos12002`.
+3. Configurar git en local para commitear como `canaya2002`.
 
 ### Accion inmediata independiente de la opcion
 

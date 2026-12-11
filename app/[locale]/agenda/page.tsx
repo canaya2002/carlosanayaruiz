@@ -31,7 +31,12 @@ export default async function AgendaPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const en = locale === 'en'
-  const src = `${SOCIAL_LINKS.calendar}?embed=true&theme=dark&locale=${en ? 'en' : 'es'}`
+  // Cal.com ignores `locale` on the default English path. The Spanish
+  // booker is the /es/ prefix. `locale=` stays so the page still asks
+  // for a language in the query. `timeFormat=24` is read when Cal supports it.
+  const src = en
+    ? `${SOCIAL_LINKS.calendar}?embed=true&theme=dark&locale=en`
+    : `https://cal.com/es/carlos-r-kmbjhd/reunion-con-carlos?embed=true&theme=dark&locale=es&timeFormat=24`
   const points = en
     ? [
         'What you want built, in one sentence.',
@@ -60,7 +65,7 @@ export default async function AgendaPage({ params }: Props) {
               <li key={point}>{point}</li>
             ))}
           </ol>
-          <a className="agenda-fallback" href={SOCIAL_LINKS.calendar}>
+          <a className="agenda-fallback" href={src.replace(/[?].*/, '')}>
             {en ? 'Open the calendar in a new page' : 'Abrir el calendario en otra página'}
           </a>
         </div>

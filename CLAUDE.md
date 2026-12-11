@@ -1823,7 +1823,7 @@ las cuatro acaban a la misma altura y desaparece la franja muerta que quedaba de
 ## La evidencia que se retiró, y la cinta de documentos que la reemplazó
 
 Durante una ronda la portada, /seo-tecnico y la ficha del despacho publicaron tres
-capturas del panel de Google Search Console de **`manuelsolis.com`**: 30.5K clics,
+capturas del panel de Google Search Console del despacho de inmigración en EE. UU.: 30.5K clics,
 1.4M impresiones, 133 URLs buenas. Eran auténticas y estaban bien atribuidas.
 
 **El dueño las cortó, y tenía razón:**

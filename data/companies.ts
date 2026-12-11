@@ -135,6 +135,7 @@ const companiesData: Localized<Company[]> = {
       yearOnly: true,
       summary:
         'Automatización, IA y SEO técnico para pymes. En curso desde 2024.',
+      seoTitle: 'Freelance — automatización, IA y SEO',
       seoDescription:
         'Desarrollador freelance en CDMX: automatización, IA y SEO técnico para pymes. Diez empresas activas al mes y la primera versión sin costo.',
       detail: [
@@ -159,7 +160,7 @@ const companiesData: Localized<Company[]> = {
       endDate: '2026-12',
       summary:
         'Infraestructura digital de la firma y automatización legal con IA. Software Developer de junio a octubre de 2025; manager hasta diciembre de 2026.',
-      seoTitle: 'Despacho de inmigración — Software Development Manager',
+      seoTitle: 'Despacho de inmigración — manager',
       seoDescription:
         'Software Development Manager en un despacho de inmigración en EE. UU.: automatización legal con IA, portal interno, PACER y el sitio de la firma en Next.js.',
       detail: [

@@ -1,41 +1,13 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useId, useState } from 'react'
 import { enviarMensaje, type EnvioEstado } from '@/app/[locale]/lead-action'
 import { Link } from '@/i18n/navigation'
 
 /**
- * ════════════════════════════════════════════════════════════════
- * EL FORMULARIO — cinco renglones, ninguna caja
- *
- * Sustituye al compositor de `mailto:` que había: aquel abría la aplicación
- * de correo del visitante, y quien no la tiene configurada —la mayoría en
- * móvil, con webmail— se quedaba sin poder enviar. Este recibe de verdad.
- *
- * ── LA FORMA ──
- * Cada campo es un RENGLÓN con su rótulo mono encima y su regla debajo, como
- * la casilla de un formulario impreso. No hay un solo borde de cuatro lados,
- * que es la regla del sistema, y el foco lo marca la regla al encenderse.
- *
- * ── POR QUÉ LOS CAMPOS SON ESTOS ──
- * El formulario existe para ESTRUCTURAR el mensaje. Alguien que ve un campo
- * «la URL» y otro «qué está pasando y desde cuándo» escribe un correo con el
- * que se puede trabajar; un `mailto:` a secas produce «hola, info?». El
- * campo del sitio es opcional pero es el más útil de los cinco.
- *
- * ── SIN CONFIGURAR NO MIENTE ──
- * Si falta la clave de Resend, el formulario NO dice «enviado»: dice que la
- * recepción no está conectada y ofrece los otros dos canales, que no
- * dependen de nada. Un formulario que finge en producción durante seis meses
- * es peor que no tenerlo.
- *
- * ── EL RUNTIME ──
- * Es un componente de cliente por el mismo motivo que el boletín: el
- * resultado tiene que aparecer donde se escribió, sin recargar y sin sacar a
- * nadie de la página. El runtime de React ya viaja porque el nav es de
- * cliente, así que esto añade el código del componente, no un runtime. Los
- * textos entran por props ya traducidos.
- * ════════════════════════════════════════════════════════════════
+ * Five rows. Validation is inline and localized: the native bubble is
+ * English even on /es, so the form uses noValidate and its own messages.
+ * A failed Server Action request stays on this form and keeps the input.
  */
 
 export interface LeadCopy {
@@ -50,13 +22,32 @@ export interface LeadCopy {
   submit: string
   enviando: string
   nota: string
-  /** El enlace al aviso, junto al botón: se pone a disposición ANTES de que
-   *  alguien mande sus datos, no después. */
   aviso: string
   ok: string
   invalido: string
   sinConfigurar: string
   error: string
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function hints(locale: string) {
+  const en = locale === 'en'
+  return {
+    nombre: en ? 'Name is required.' : 'El nombre es obligatorio.',
+    emailRequired: en ? 'Email is required.' : 'El correo es obligatorio.',
+    emailFormat: en
+      ? 'Enter a valid email address.'
+      : 'Escribe un correo con un formato válido.',
+    mensaje: en ? 'A message is required.' : 'El mensaje es obligatorio.',
+    sitio: en
+      ? 'Enter a full URL, starting with https://.'
+      : 'Escribe una URL completa, que empiece por https://.',
+    network: en
+      ? 'The connection failed. Your entries are still in the form.'
+      : 'Falló la conexión. Tus datos siguen en el formulario.',
+    retry: en ? 'Try again' : 'Reintentar',
+  }
 }
 
 export function LeadForm({
@@ -67,23 +58,21 @@ export function LeadForm({
 }: {
   copy: LeadCopy
   locale: string
-  /** De qué página salió. Va en el asunto del correo. */
   origen: string
-  /** Las opciones del selector. La primera es la que queda elegida. */
   asuntos: readonly string[]
 }) {
-  const [estado, action, enviando] = useActionState<EnvioEstado, FormData>(
-    enviarMensaje,
-    null
-  )
+  const [estado, setEstado] = useState<EnvioEstado>(null)
+  const [enviando, setEnviando] = useState(false)
+  const [network, setNetwork] = useState(false)
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const base = useId()
+  const v = hints(locale)
 
   const mensaje = estado
     ? {
         ok: copy.ok,
         'datos-invalidos': copy.invalido,
         'sin-configurar': copy.sinConfigurar,
-        /* Un bot recibe el mismo texto que un envío correcto: uno que recibe
-           un error reintenta, uno que recibe un éxito se va. */
         rechazado: copy.ok,
         error: copy.error,
       }[estado]
@@ -92,36 +81,100 @@ export function LeadForm({
   const listo = estado === 'ok' || estado === 'rechazado'
   const paso = listo
 
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const next: Record<string, string> = {}
+    const nombre = String(data.get('nombre') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const cuerpo = String(data.get('mensaje') ?? '').trim()
+    const sitio = String(data.get('sitio') ?? '').trim()
+    if (!nombre) next.nombre = v.nombre
+    if (!email) next.email = v.emailRequired
+    else if (!EMAIL.test(email)) next.email = v.emailFormat
+    if (!cuerpo) next.mensaje = v.mensaje
+    if (sitio) {
+      try {
+        const url = new URL(sitio)
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') next.sitio = v.sitio
+      } catch {
+        next.sitio = v.sitio
+      }
+    }
+    setErrors(next)
+    if (Object.keys(next).length > 0) {
+      setNetwork(false)
+      return
+    }
+    setEnviando(true)
+    setNetwork(false)
+    try {
+      const result = await enviarMensaje(null, data)
+      setEstado(result)
+    } catch {
+      setNetwork(true)
+      setEstado(null)
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  function field(name: 'nombre' | 'email' | 'sitio' | 'mensaje') {
+    const id = `${base}-${name}`
+    const err = errors[name]
+    return { id, errId: `${id}-error`, err }
+  }
+
+  const nombre = field('nombre')
+  const email = field('email')
+  const sitio = field('sitio')
+  const cuerpo = field('mensaje')
+
   return (
-    <form action={action} className="lead-card max-w-[40rem]">
+    <form noValidate onSubmit={onSubmit} className="lead-card max-w-[40rem]">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="origen" value={origen} />
 
-      <label className="field-row">
+      <label className="field-row" htmlFor={nombre.id}>
         <span className="field-label">{copy.nombre}</span>
         <input
+          id={nombre.id}
           type="text"
           name="nombre"
-          required
           maxLength={90}
           autoComplete="name"
           className="field-input"
           disabled={listo}
+          aria-invalid={nombre.err ? true : undefined}
+          aria-describedby={nombre.err ? nombre.errId : undefined}
         />
+        {nombre.err ? (
+          <p id={nombre.errId} className="field-note" data-state="fail" role="alert">
+            {nombre.err}
+          </p>
+        ) : null}
       </label>
 
-      <label className="field-row">
+      <label className="field-row" htmlFor={email.id}>
         <span className="field-label">{copy.email}</span>
         <input
+          id={email.id}
           type="email"
           name="email"
-          required
           maxLength={254}
           autoComplete="email"
           inputMode="email"
           className="field-input"
           disabled={listo}
+          aria-invalid={email.err ? true : undefined}
+          aria-describedby={email.err ? email.errId : undefined}
         />
+        {email.err ? (
+          <p id={email.errId} className="field-note" data-state="fail" role="alert">
+            {email.err}
+          </p>
+        ) : null}
       </label>
 
       <label className="field-row">
@@ -129,9 +182,6 @@ export function LeadForm({
           {copy.asunto}
           <span className="field-hint">{copy.asuntoHint}</span>
         </span>
-        {/* Un `<select>` nativo y no un desplegable propio: el del sistema
-            operativo ya sabe funcionar con teclado, con lector de pantalla y
-            con el pulgar en un móvil. Reimplementarlo es empeorarlo. */}
         <select name="asunto" className="field-input" disabled={listo}>
           {asuntos.map((a) => (
             <option key={a} value={a}>
@@ -141,12 +191,13 @@ export function LeadForm({
         </select>
       </label>
 
-      <label className="field-row">
+      <label className="field-row" htmlFor={sitio.id}>
         <span className="field-label">
           {copy.sitio}
           <span className="field-hint">{copy.sitioHint}</span>
         </span>
         <input
+          id={sitio.id}
           type="url"
           name="sitio"
           maxLength={300}
@@ -154,27 +205,38 @@ export function LeadForm({
           placeholder="https://"
           className="field-input"
           disabled={listo}
+          aria-invalid={sitio.err ? true : undefined}
+          aria-describedby={sitio.err ? sitio.errId : undefined}
         />
+        {sitio.err ? (
+          <p id={sitio.errId} className="field-note" data-state="fail" role="alert">
+            {sitio.err}
+          </p>
+        ) : null}
       </label>
 
-      <label className="field-row">
+      <label className="field-row" htmlFor={cuerpo.id}>
         <span className="field-label">
           {copy.mensaje}
           <span className="field-hint">{copy.mensajeHint}</span>
         </span>
         <textarea
+          id={cuerpo.id}
           name="mensaje"
-          required
           rows={5}
           maxLength={4000}
           className="field-input field-area"
           disabled={listo}
+          aria-invalid={cuerpo.err ? true : undefined}
+          aria-describedby={cuerpo.err ? cuerpo.errId : undefined}
         />
+        {cuerpo.err ? (
+          <p id={cuerpo.errId} className="field-note" data-state="fail" role="alert">
+            {cuerpo.err}
+          </p>
+        ) : null}
       </label>
 
-      {/* El cebo. `aria-hidden` + `tabIndex={-1}` lo saca del lector de
-          pantalla y del tabulado; `.sr-only` no serviría porque eso SÍ lo lee
-          un lector de pantalla. */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="lead-organizacion">Organización</label>
         <input
@@ -189,19 +251,21 @@ export function LeadForm({
       <div className="mt-9 flex flex-wrap items-baseline gap-x-8 gap-y-4">
         {!listo ? (
           <button type="submit" className="field-send" disabled={enviando}>
-            {enviando ? copy.enviando : `${copy.submit} →`}
+            {enviando ? copy.enviando : network ? `${v.retry} →` : `${copy.submit} →`}
           </button>
         ) : null}
 
-        {/* `aria-live` porque la página no recarga: sin esto un lector de
-            pantalla no anunciaría el resultado. */}
         <p
           className="field-note max-w-[46ch]"
-          data-state={estado ? (paso ? 'pass' : 'fail') : undefined}
+          data-state={network || (estado && !paso) ? 'fail' : estado ? 'pass' : undefined}
           role="status"
           aria-live="polite"
         >
-          {mensaje ?? (
+          {network ? (
+            v.network
+          ) : mensaje ? (
+            mensaje
+          ) : (
             <>
               {copy.nota}{' '}
               <Link className="link-stylus" href="/privacidad">
