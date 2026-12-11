@@ -20,6 +20,7 @@ import { generateProfilePageGraph } from '@/lib/schema'
 import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { PageInk } from '@/components/visuals/page-ink'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -382,6 +383,23 @@ export default async function AboutPage({ params }: Props) {
               </div>
             </div>
           </section>
+
+          <PageInk
+            en={en}
+            kind="board"
+            title={en ? 'Replies within 24 hours.' : 'Responde en menos de 24 h.'}
+            body={
+              en
+                ? 'Mexico City. PMP and Scrum Master. Spanish and English. Amazon, IBM and Wan Hai Lines are on the record.'
+                : 'Ciudad de México. PMP y Scrum Master. Español e inglés. Amazon, IBM y Wan Hai Lines están en el registro.'
+            }
+            action={
+              <AgendaCta className="btn-primary" location="about-ink">
+                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </AgendaCta>
+            }
+          />
 
           {/* ═══ HECHOS DE PERFIL ════════════════════════════════
               Cuatro filas, no cuatro paneles. El término a la izquierda y el

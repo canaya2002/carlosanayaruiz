@@ -4,14 +4,11 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
-import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
-import { LoadCounter } from '@/components/home/motion'
 import { Showcase } from '@/components/home/showcase'
+import { ProductUi } from '@/components/visuals/product-ui'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
-import { getServices, servicePath } from '@/data/services'
-import { SEO_IMAGES } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateHomeGraph } from '@/lib/schema'
 import type { Locale } from '@/data/types'
@@ -52,34 +49,16 @@ function Words({ text, markFrom }: { text: string; markFrom: number }) {
   ))
 }
 
-function Icon({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className="saas-icon" aria-hidden="true">
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const ICONS = [
-  'M4 6h16v12H4zM4 10h16',
-  'M5 19V5M5 19h14M9 15l3-4 2 2 4-5',
-  'M8 7h8M8 12h8M8 17h5',
-  'M4 18V6M8 18v-5M12 18V9M16 18v-8M20 18V4',
-]
-
 export default async function HomePage({ params }: Props) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const en = locale === 'en'
   const lc = locale as Locale
-  const services = getServices(lc)
   const experiences = getExperiences(lc)
   const faq = getSiteFaq(lc)
-  const ready = en ? 'done' : 'listo'
-  const tasks = en
-    ? ['File reviewed', 'Monday report sent', 'Client approval']
-    : ['Expediente revisado', 'Reporte del lunes enviado', 'Aprobación del cliente']
+  const startYear = Math.min(...experiences.map((item) => Number(item.startDate.slice(0, 4))))
+  const years = new Date().getUTCFullYear() - startYear
 
   return (
     <div className="saas-page">
@@ -130,71 +109,83 @@ export default async function HomePage({ params }: Props) {
               {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
               <span className="btn-arrow" aria-hidden="true">→</span>
             </AgendaCta>
-            <a className="btn-secondary" href="#resultados">
+            <a className="btn-secondary" href="#trabajo">
               {en ? 'See an example' : 'Ver un ejemplo'}
               <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
           </div>
-          <p className="saas-trust">
-            Ex Amazon · IBM · Wan Hai Lines · PMP · Scrum Master
-          </p>
         </div>
 
         <div className="portal-parallax product-stage">
+          <aside className="portal-mock hero-window" aria-hidden="true">
+            <ProductUi kind="portal" en={en} />
+          </aside>
           <figure className="hero-portrait">
             <Image
               src="/carlos-anaya-ruiz.jpg"
               alt=""
               width={800}
               height={800}
-              sizes="(min-width: 960px) 280px, 42vw"
+              sizes="(min-width: 1100px) 184px, 42vw"
               className="hero-portrait-img"
             />
+            <figcaption>
+              <b>Carlos Anaya Ruiz</b>
+              <span>{en ? 'Mexico City' : 'Ciudad de México'}</span>
+            </figcaption>
           </figure>
-          <aside className="portal-mock" aria-hidden="true">
-            <div className="portal-top">
-              <span className="portal-dots" />
-              <strong>{en ? 'Client portal' : 'Portal de clientes'}</strong>
-              <span className="portal-live">{en ? 'Live' : 'Al día'}</span>
-            </div>
-            <ul className="portal-list">
-              {tasks.map((task, i) => (
-                <li key={task} style={{ ['--i' as string]: i }}>
-                  <i />
-                  <span>{task}</span>
-                  <b>{ready}</b>
-                </li>
-              ))}
+          <aside className="kanban-card" aria-hidden="true">
+            <p>{en ? 'This week' : 'Esta semana'}</p>
+            <ul>
+              <li>{en ? 'Scope' : 'Alcance'}</li>
+              <li className="on">{en ? 'First version' : 'Primera versión'}</li>
+              <li>{en ? 'Review' : 'Revisión'}</li>
             </ul>
-            <div className="portal-chart">
-              {['42%', '68%', '54%', '86%', '73%'].map((height, i) => (
-                <span key={height} style={{ height, ['--i' as string]: i }} />
-              ))}
-            </div>
-            <LoadCounter to={12} label={en ? 'open' : 'abiertos'} />
           </aside>
           <p className="toast-card" aria-hidden="true">
             <i />
             {en ? 'Approval received' : 'Aprobación recibida'}
           </p>
-          <span className="stage-cursor" aria-hidden="true" />
         </div>
       </section>
 
       <div className="stack-marquee" aria-hidden="true">
         <ul>
-          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n'].map(
+          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n', 'OpenAI'].map(
             (name) => (
               <li key={name}>{name}</li>
             )
           )}
-          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n'].map(
+          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n', 'OpenAI'].map(
             (name) => (
               <li key={`${name}-2`}>{name}</li>
             )
           )}
         </ul>
       </div>
+
+      <section className="saas-section experience-strip" id="resultados" aria-labelledby="resultados-title">
+        <h2 id="resultados-title">{en ? 'Experience' : 'Experiencia'}</h2>
+        <ol className="stat-row">
+          <li>
+            <strong>{years}</strong>
+            <span>{en ? `years, since ${startYear}` : `años, desde ${startYear}`}</span>
+          </li>
+          <li>
+            <strong>3</strong>
+            <span>Amazon · IBM · Wan Hai Lines</span>
+          </li>
+          <li>
+            <strong>2</strong>
+            <span>PMP · Scrum Master</span>
+          </li>
+        </ol>
+        <ul className="wordmarks" aria-hidden="true">
+          {['Amazon', 'IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master'].map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </section>
 
       <Showcase en={en} />
 
@@ -210,40 +201,14 @@ export default async function HomePage({ params }: Props) {
               ? 'No cost and no commitment. If it is useful, the next step is a closed scope in writing.'
               : 'Sin costo y sin compromiso. Si sirve, lo que sigue es un alcance cerrado, por escrito.'}
           </p>
+          <AgendaCta className="btn-primary" location="band">
+            {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+            <span className="btn-arrow" aria-hidden="true">→</span>
+          </AgendaCta>
         </div>
-        <AgendaCta className="btn-primary" location="band">
-          {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-          <span className="btn-arrow" aria-hidden="true">→</span>
-        </AgendaCta>
-      </section>
-
-      <section className="saas-section reveal" aria-labelledby="construyo">
-        <h2 id="construyo">{en ? 'What I build' : 'Qué construyo'}</h2>
-        <div className="saas-grid saas-grid-4">
-          {services.map((service, i) => (
-            <Link
-              key={service.id}
-              href={servicePath(service, lc) as never}
-              className="saas-card reveal-item"
-            >
-              <Icon d={ICONS[i] ?? ICONS[0]} />
-              <h3>{service.title}</h3>
-              <p>{service.headline}</p>
-            </Link>
-          ))}
+        <div className="ink-window" aria-hidden="true">
+          <ProductUi kind="board" en={en} />
         </div>
-      </section>
-
-      <section className="saas-section reveal" id="resultados" aria-labelledby="resultados-title">
-        <h2 id="resultados-title">{en ? 'What is on the record' : 'Lo que sí está en el expediente'}</h2>
-        <ul className="fact-row">
-          {(en
-            ? ['Ex Amazon', 'IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master', 'Mexico City']
-            : ['Ex Amazon', 'IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master', 'Ciudad de México']
-          ).map((fact) => (
-            <li key={fact}>{fact}</li>
-          ))}
-        </ul>
       </section>
 
       <section className="saas-section profile-block">
@@ -275,7 +240,12 @@ export default async function HomePage({ params }: Props) {
         <h2 id="como">{en ? 'How it works' : 'Cómo funciona'}</h2>
         <ol className="saas-steps">
           <li>
-            <span>1</span>
+            <span>01</span>
+            <div className="step-ui step-call" aria-hidden="true">
+              <b>CA</b>
+              <b>15</b>
+              <i />
+            </div>
             <h3>{en ? 'The call' : 'La llamada'}</h3>
             <p>
               {en
@@ -284,7 +254,12 @@ export default async function HomePage({ params }: Props) {
             </p>
           </li>
           <li>
-            <span>2</span>
+            <span>02</span>
+            <div className="step-ui step-build" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
             <h3>{en ? 'The first version' : 'La primera versión'}</h3>
             <p>
               {en
@@ -293,7 +268,11 @@ export default async function HomePage({ params }: Props) {
             </p>
           </li>
           <li>
-            <span>3</span>
+            <span>03</span>
+            <div className="step-ui step-scope" aria-hidden="true">
+              <i />
+              <em />
+            </div>
             <h3>{en ? 'If it is useful' : 'Si te sirve'}</h3>
             <p>
               {en

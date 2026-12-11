@@ -9,6 +9,8 @@ import { Ribbon } from '@/components/instrument/ribbon'
 import { MediaSlot } from '@/components/instrument/media-slot'
 import { PresenceMap } from '@/components/map/presence-map'
 import { ProjectGallery } from '@/components/projects/gallery'
+import { PageInk } from '@/components/visuals/page-ink'
+import { AgendaCta } from '@/components/agenda-cta'
 import { getDemoMock, getDemos } from '@/data/demos'
 import { toneFor, type MockVariant } from '@/components/visuals/product-mock'
 import {
@@ -380,6 +382,23 @@ export default async function ProyectosPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <PageInk
+            en={en}
+            kind="portal"
+            title={en ? 'A file you can open.' : 'Un expediente que se puede abrir.'}
+            body={
+              en
+                ? 'Named employers are Amazon, IBM and Wan Hai Lines, plus an anonymized U.S. immigration firm. Figures on the rows below are illustrative examples.'
+                : 'Los empleos con nombre son Amazon, IBM y Wan Hai Lines, más un despacho de inmigración en EE. UU. Las cifras de las filas de abajo son ejemplos ilustrativos.'
+            }
+            action={
+              <AgendaCta className="btn-primary" location="projects-ink">
+                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </AgendaCta>
+            }
+          />
 
           {/* ═══ EL MAPA ═════════════════════════════════════════
               Geografía real —contornos de Natural Earth—, no un SVG

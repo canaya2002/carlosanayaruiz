@@ -1,33 +1,45 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Link } from '@/i18n/navigation'
+import { ProductUi, type UiKind } from '@/components/visuals/product-ui'
 
-const ITEMS = [
+const ITEMS: {
+  es: string
+  en: string
+  note: { es: string; en: string }
+  ui: UiKind
+  href: '/seo-tecnico' | '/desarrollo-web' | '/automatizacion-ia' | '/dashboards'
+}[] = [
   {
     es: 'SEO técnico',
     en: 'Technical SEO',
     note: { es: 'Qué indexa y qué tarda.', en: 'What gets indexed, and how fast.' },
     ui: 'seo',
+    href: '/seo-tecnico',
   },
   {
     es: 'Portal de clientes',
     en: 'Client portal',
     note: { es: 'El expediente, en una pantalla.', en: 'The file, on one screen.' },
     ui: 'portal',
+    href: '/desarrollo-web',
   },
   {
     es: 'Automatización',
     en: 'Automation',
     note: { es: 'De un evento a una acción.', en: 'From an event to an action.' },
     ui: 'flow',
+    href: '/automatizacion-ia',
   },
   {
     es: 'Tablero',
     en: 'Dashboard',
     note: { es: 'Las cifras que sí se usan.', en: 'The numbers people actually use.' },
     ui: 'board',
+    href: '/dashboards',
   },
-] as const
+]
 
 export function Showcase({ en }: { en: boolean }) {
   const [active, setActive] = useState(0)
@@ -36,13 +48,14 @@ export function Showcase({ en }: { en: boolean }) {
     if (nodes.length === 0) return
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          const index = Number((entry.target as HTMLElement).dataset.showI)
-          if (!Number.isNaN(index)) setActive(index)
-        }
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (!visible) return
+        const index = Number((visible.target as HTMLElement).dataset.showI)
+        if (!Number.isNaN(index)) setActive(index)
       },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0.01 }
+      { rootMargin: '-40% 0px -40% 0px', threshold: [0.2, 0.6] }
     )
     nodes.forEach((node) => observer.observe(node))
     return () => observer.disconnect()
@@ -51,102 +64,37 @@ export function Showcase({ en }: { en: boolean }) {
   const item = ITEMS[active]
 
   return (
-    <section className="showcase" aria-labelledby="showcase-title">
-      <div className="showcase-copy">
-        <h2 id="showcase-title">{en ? 'Four kinds of work' : 'Cuatro tipos de trabajo'}</h2>
-        <ol>
-          {ITEMS.map((row, index) => (
-            <li key={row.ui} data-show-i={index}>
-              <button
-                type="button"
-                aria-pressed={active === index}
-                onClick={() => setActive(index)}
-              >
-                <strong>{en ? row.en : row.es}</strong>
-                <span>{en ? row.note.en : row.note.es}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="showcase-stage">
-        <div className="showcase-window" data-ui={item.ui}>
-          <header>
-            <span />
-            <span />
-            <span />
-            <strong>{en ? item.en : item.es}</strong>
-          </header>
-          <Seo ui={item.ui} en={en} />
-          <Portal ui={item.ui} en={en} />
-          <Flow ui={item.ui} />
-          <Board ui={item.ui} en={en} />
+    <section className="showcase" id="trabajo" aria-labelledby="showcase-title">
+      <div className="showcase-pin">
+        <div className="showcase-copy">
+          <h2 id="showcase-title">{en ? 'Four kinds of work' : 'Cuatro tipos de trabajo'}</h2>
+          <ol>
+            {ITEMS.map((row, index) => (
+              <li key={row.ui}>
+                <button
+                  type="button"
+                  aria-pressed={active === index}
+                  onClick={() => setActive(index)}
+                >
+                  <strong>{en ? row.en : row.es}</strong>
+                  <span>{en ? row.note.en : row.note.es}</span>
+                </button>
+                <Link href={row.href}>{en ? 'Open' : 'Abrir'}</Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="showcase-stage">
+          <div className="showcase-window">
+            <ProductUi kind={item.ui} en={en} />
+          </div>
         </div>
       </div>
-    </section>
-  )
-}
-
-function Seo({ ui, en }: { ui: string; en: boolean }) {
-  if (ui !== 'seo') return null
-  return (
-    <div className="ui-seo">
-      <p>{en ? 'Indexed urls' : 'URLs indexadas'}</p>
-      <div className="ui-bars" aria-hidden="true">
-        {['46%', '62%', '58%', '80%', '74%', '91%'].map((h) => (
-          <i key={h} style={{ height: h }} />
+      <div className="showcase-track" aria-hidden="true">
+        {ITEMS.map((row, index) => (
+          <div key={row.ui} data-show-i={index} />
         ))}
       </div>
-      <ul>
-        <li>robots.txt</li>
-        <li>sitemap</li>
-        <li>canonical</li>
-      </ul>
-    </div>
-  )
-}
-
-function Portal({ ui, en }: { ui: string; en: boolean }) {
-  if (ui !== 'portal') return null
-  return (
-    <ul className="ui-portal">
-      <li>
-        <b />
-        {en ? 'File reviewed' : 'Expediente revisado'}
-      </li>
-      <li>
-        <b />
-        {en ? 'Monday note sent' : 'Nota del lunes enviada'}
-      </li>
-      <li>
-        <b />
-        {en ? 'Waiting on approval' : 'Espera aprobación'}
-      </li>
-    </ul>
-  )
-}
-
-function Flow({ ui }: { ui: string }) {
-  if (ui !== 'flow') return null
-  return (
-    <div className="ui-flow" aria-hidden="true">
-      <span>Evento</span>
-      <i />
-      <span>Regla</span>
-      <i />
-      <span>Acción</span>
-    </div>
-  )
-}
-
-function Board({ ui, en }: { ui: string; en: boolean }) {
-  if (ui !== 'board') return null
-  return (
-    <div className="ui-board">
-      <p>128</p>
-      <span>{en ? 'open items' : 'abiertos'}</span>
-      <p>24 h</p>
-      <span>{en ? 'typical reply' : 'respuesta habitual'}</span>
-    </div>
+    </section>
   )
 }
