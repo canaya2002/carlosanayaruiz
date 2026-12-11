@@ -388,7 +388,7 @@ export default async function AboutPage({ params }: Props) {
               {en ? 'identity · on record' : 'identidad · en registro'}
             </p>
 
-            <dl className="visual-cards mt-10">
+            <dl className="fact-bento mt-10">
               {facts.map((fact) => (
                 <div
                   key={fact.term}
@@ -418,19 +418,14 @@ export default async function AboutPage({ params }: Props) {
               ))}
             </div>
 
-            <dl className="visual-cards mt-14">
+            <dl className="count-grid">
               {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="band grid gap-x-8 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline"
-                >
+                <div key={stat.label} className="count-tile tilt-card">
+                  <dd className="count-num m-0">{stat.value}</dd>
                   <dt>
-                    <span className="text-d3">{stat.label}</span>
-                    <span className="stamp mt-2 block">{stat.hint}</span>
+                    <span>{stat.label}</span>
+                    <span className="stamp mt-1 block">{stat.hint}</span>
                   </dt>
-                  <dd className="m-0 font-mono text-d2 tabular-nums">
-                    {stat.value}
-                  </dd>
                 </div>
               ))}
             </dl>
@@ -450,7 +445,7 @@ export default async function AboutPage({ params }: Props) {
               {t('experience')}
             </h2>
 
-            <ol className="reveal-stagger visual-cards mt-12">
+            <ol className="role-line mt-12">
               {experiences.map((exp) => (
                 <li key={exp.id} className="band">
                   <p className="stamp tabular-nums">
@@ -480,7 +475,7 @@ export default async function AboutPage({ params }: Props) {
                   </p>
 
                   {exp.highlights.length > 0 ? (
-                    <ul className="mt-5 max-w-[68ch] space-y-2">
+                    <ul className="chip-row">
                       {exp.highlights.map((highlight) => (
                         <li
                           key={highlight}

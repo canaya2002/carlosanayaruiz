@@ -16,7 +16,7 @@ export function MotionRoot() {
     const desktop = window.matchMedia('(min-width: 1100px)').matches
     if (reduce) return
     if (!desktop) {
-      const nodes = document.querySelectorAll<HTMLElement>('.stat-row strong, .kpi-row b')
+      const nodes = document.querySelectorAll<HTMLElement>('.stat-row strong, .kpi-row b, .count-num')
       const io = new IntersectionObserver((entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue

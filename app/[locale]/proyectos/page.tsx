@@ -705,7 +705,7 @@ export default async function ProyectosPage({ params }: Props) {
                     descendente por año y, dentro del año, por duración: un
                     registrador escribe hacia abajo y lo más nuevo sale
                     primero. */}
-                <ol className="reveal-stagger visual-cards mt-14">
+                <ol className="offer-grid mt-14">
                   {[...PUBLIC_ENGAGEMENTS]
                     .sort((a, b) => b.year - a.year || b.weeks - a.weeks)
                     .map((e) => (

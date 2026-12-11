@@ -113,9 +113,9 @@ export function startMotion(): () => void {
     )
   })
 
-  document.querySelectorAll<HTMLElement>('.stat-row strong, .kpi-row b').forEach(tick)
+  document.querySelectorAll<HTMLElement>('.stat-row strong, .kpi-row b, .count-num').forEach(tick)
 
-  const line = document.querySelector<HTMLElement>('.saas-timeline')
+  const line = document.querySelector<HTMLElement>('.saas-timeline, .role-line')
   if (line) {
     gsap.fromTo(
       line,

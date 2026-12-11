@@ -8382,24 +8382,36 @@ html:is(
   .hero-in:has(> .wow-stage) { min-height: 0; display: block; padding-top: 0.85rem; }
   .hero-in:has(.wow-stage) .ledger,
   .hero-in:has(> .wow-stage) > .ledger { display: flex; flex-direction: column; }
-  .hero-in:has(.wow-stage) .margin { order: -1; }
+  .hero-in:has(.wow-stage) .margin { order: 2; position: static; }
   .hero-in > .wow-stage { grid-column: auto; grid-row: auto; }
-  .wow-stage { min-height: 0; height: auto; overflow: visible; }
+  .hero-in:has(.wow-stage),
+  .hero-split { position: relative; }
+  .hero-in .wow-stage,
+  .hero-split > .wow-stage {
+    position: absolute;
+    z-index: 0;
+    top: 0.15rem;
+    right: 0;
+    width: 11.5rem;
+    height: 9.5rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hero-in:has(.wow-stage) :is(h1, p, a, ul, .stamp),
+  .hero-split :is(h1, p, a, ul, .stamp) { position: relative; z-index: 1; }
+  .hero-in h1.text-hero,
+  .hero-split h1.text-hero {
+    font-size: clamp(1.7rem, 0.55rem + 5.6vw, 2.35rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .wow-stage { min-height: 0; height: auto; overflow: hidden; }
   .wow-stage .glass-hero { min-height: 0; }
   .wow-stage .glass-shift { width: min(100%, 18.75rem); margin-inline: auto; justify-content: center; }
   .wow-stage .plate-art,
   .wow-stage .flow-plate { width: 100%; }
-  .wow-stage .ui-shift {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-    width: min(100%, 19.5rem);
-    margin: -5.5rem auto 0;
-    transform: none;
-  }
-  .wow-stage .portal-mock { transform: none; max-height: 16.5rem; overflow: hidden; }
+  .wow-stage .ui-shift { display: none; }
+  .wow-stage .portal-mock { transform: none; }
   .margin .portrait-frame {
     position: absolute;
     z-index: 5;
@@ -8448,4 +8460,247 @@ html:is(
       animation-range: entry 0% cover 32%;
     }
   }
+}
+
+/* ══ v10.1. Sections under the hero, same weight as the home bento. ══ */
+main section h2.text-d1 {
+  font-size: clamp(2.5rem, 1.15rem + 2.5vw, 4.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+.count-grid,
+.fact-bento,
+.offer-grid,
+.cover-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.6rem;
+}
+.count-tile,
+.fact-bento > .band,
+.offer-grid > article,
+.offer-grid > li,
+.cover-grid .channel {
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(79 70 229 / 0.06);
+}
+.count-tile { min-height: 11.5rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.45rem; }
+.count-num {
+  font-size: clamp(4.5rem, 2.8rem + 2.2vw, 6rem);
+  font-weight: 720;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  font-variant-numeric: tabular-nums;
+  color: #3730a3;
+  background-image: linear-gradient(115deg, #312e81, #4f46e5 42%, #6d28d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.fact-bento > .band { display: block; }
+.fact-bento dt { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; }
+.fact-bento dd { margin: 0.45rem 0 0; font-size: 1.2rem; letter-spacing: -0.03em; font-weight: 650; }
+.role-line {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.6rem 0 0;
+  padding: 0 0 0 1.6rem;
+  list-style: none;
+}
+.role-line::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.28rem;
+  width: 2px;
+  transform-origin: top;
+  background: linear-gradient(#4f46e5, #c4b5fd);
+}
+.role-line > li {
+  position: relative;
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 14px 36px rgb(11 11 20 / 0.05);
+}
+.role-line > li::before {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  left: -1.55rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 99px;
+  background: #4f46e5;
+  box-shadow: 0 0 0 4px #f6f5f2;
+}
+.role-line > li > p.text-ink {
+  margin-top: 0.2rem;
+  font-size: clamp(1.35rem, 1rem + 0.6vw, 1.7rem);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+.role-line > li > p.text-ink-muted { display: none; }
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chip-row li {
+  display: inline-flex;
+  align-items: center;
+  max-width: 22rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: #efeaff;
+  color: #312e81;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.chip-row li > span:first-child { display: none; }
+.chip-row li:nth-child(n + 4) { display: none; }
+.offer-grid > article,
+.offer-grid > li,
+.offer-grid > details { position: relative; overflow: hidden; }
+.offer-grid > details {
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(79 70 229 / 0.06);
+}
+.offer-grid > article > p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.offer-grid > article::before,
+.offer-grid > li::before,
+.offer-grid > details::before {
+  content: "";
+  display: block;
+  height: 4.6rem;
+  margin: -1.15rem -1.2rem 0.9rem;
+  background:
+    linear-gradient(#6d28d9, #4f46e5) 8% 100% / 14% 42% no-repeat,
+    linear-gradient(#6d28d9, #4f46e5) 28% 100% / 14% 68% no-repeat,
+    linear-gradient(#6d28d9, #4f46e5) 48% 100% / 14% 50% no-repeat,
+    linear-gradient(#6d28d9, #4f46e5) 68% 100% / 14% 86% no-repeat,
+    #f4f1ff;
+}
+.offer-grid .band {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-block: 0.28rem;
+}
+.offer-grid ul li:nth-child(n + 4) { display: none; }
+.glass-desk { display: grid; gap: 1.15rem; align-items: start; }
+.glass-form {
+  padding: 1.2rem 1.25rem 1.4rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.4rem;
+  background: rgb(255 255 255 / 0.78);
+  box-shadow: 0 22px 50px rgb(79 70 229 / 0.08);
+}
+.glass-side { position: relative; }
+.glass-side::before {
+  content: "";
+  display: block;
+  height: 13rem;
+  margin: 0 0 1rem;
+  border-radius: 1.3rem;
+  background: url('/3d/hero-glass-stack.jpg') center 42% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+.stepper {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stepper > li {
+  margin: 0;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.2rem;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(11 11 20 / 0.05);
+}
+.stepper .stamp { font-size: 1.8rem; color: #4338ca; letter-spacing: 0; }
+.cover-grid { list-style: none; padding: 0; }
+.cover-grid .channel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 16rem;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+.cover-grid .channel > :nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+.cover-grid .channel::before {
+  content: "";
+  display: block;
+  width: calc(100% + 2.4rem);
+  height: 7.2rem;
+  margin: -1.15rem -1.2rem 0.85rem;
+  background: url('/3d/flow-3d.jpg') center / cover no-repeat;
+}
+.cover-grid li:nth-child(3n + 2) .channel::before { background-image: url('/3d/hero-glass-stack.jpg'); }
+.cover-grid li:nth-child(3n) .channel::before { background-image: url('/3d/ink-band-3d.jpg'); background-position: 70% center; }
+.cover-grid .channel:hover { transform: rotate(-1deg) translateY(-4px); }
+@media (min-width: 800px) {
+  .count-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fact-bento,
+  .offer-grid { grid-template-columns: 1fr 1fr; }
+  .cover-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .glass-desk { grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.72fr); }
+  .stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .role-line::before {
+      transform: scaleY(0);
+      animation: tl-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 80%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-grid .channel:hover,
+  .count-tile:hover { transform: none; }
+}
+@media (max-width: 1099px) {
+  .hero-in:has(.wow-stage) aside.margin {
+    position: absolute;
+    top: 7.4rem;
+    right: 0;
+    z-index: 0;
+    width: 8rem;
+    height: 7rem;
+    transform: none;
+    pointer-events: none;
+  }
+  .hero-in .wow-stage .ui-shift { display: none; }
 }

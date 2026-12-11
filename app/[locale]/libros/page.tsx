@@ -384,7 +384,7 @@ export default async function BooksPage({ params }: Props) {
               {t('freeResourcesDesc')}
             </p>
 
-            <ul className="mt-12">
+            <ul className="cover-grid mt-12">
               {resources.map((resource, i) => (
                 <li key={resource.slug}>
                   <Link href={resource.href} className="channel group">
