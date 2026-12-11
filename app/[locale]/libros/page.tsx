@@ -64,12 +64,14 @@ export default async function BooksPage({ params }: Props) {
    */
   const resources: {
     slug: string
+    kind: string
     title: string
     desc: string
     href: StaticPathname
   }[] = [
     {
       slug: 'seo-tecnico',
+      kind: en ? 'Service' : 'Servicio',
       title: en ? 'Technical SEO consulting' : 'Consultoría SEO técnica',
       desc: en
         ? 'How I work an audit: indexation, rendering, Core Web Vitals, structured data.'
@@ -78,6 +80,7 @@ export default async function BooksPage({ params }: Props) {
     },
     {
       slug: 'servicios',
+      kind: en ? 'Catalog' : 'Catálogo',
       title: en ? 'All services' : 'Todos los servicios',
       desc: en
         ? 'Technical SEO, web development, AI automation, and dashboards.'
@@ -86,6 +89,7 @@ export default async function BooksPage({ params }: Props) {
     },
     {
       slug: 'sobre-mi',
+      kind: en ? 'Background' : 'Trayectoria',
       title: en ? 'Background' : 'Trayectoria',
       desc: en
         ? 'Engineering graduate of Tecnológico de Monterrey, Amazon, Wan Hai Lines, and a US immigration law firm.'
@@ -94,6 +98,7 @@ export default async function BooksPage({ params }: Props) {
     },
     {
       slug: 'proyectos',
+      kind: en ? 'Work' : 'Trabajo',
       title: en ? 'Projects' : 'Proyectos',
       desc: en
         ? 'A map and a card per project, each with the role, the dates and the stack.'
@@ -102,6 +107,7 @@ export default async function BooksPage({ params }: Props) {
     },
     {
       slug: 'certificaciones',
+      kind: en ? 'Credentials' : 'Credenciales',
       title: en ? 'Certifications' : 'Certificaciones',
       desc: en
         ? 'What is actually certified — TOEFL iBT included — and what each one covers. PMP and Scrum Master are listed; the Udemy PMP course is exam prep, separate from the credential.'
@@ -110,6 +116,7 @@ export default async function BooksPage({ params }: Props) {
     },
     {
       slug: 'cv',
+      kind: 'CV',
       title: en ? 'Full CV' : 'CV completo',
       desc: en
         ? 'The whole track record on one page: roles, education, certifications, and stack.'
@@ -136,9 +143,6 @@ export default async function BooksPage({ params }: Props) {
     ...books.flatMap((book) => book.tags),
     ...resources.map((resource) => resource.title),
   ]
-
-  /** a–f: canales paralelos, no pasos 01/02/03. */
-  const channelId = (i: number) => String.fromCharCode(97 + i)
 
   return (
     <>
@@ -385,10 +389,10 @@ export default async function BooksPage({ params }: Props) {
             </p>
 
             <ul className="cover-grid mt-12">
-              {resources.map((resource, i) => (
+              {resources.map((resource) => (
                 <li key={resource.slug}>
                   <Link href={resource.href} className="channel group">
-                    <span className="channel-id">ch {channelId(i)}</span>
+                    <span className="channel-id">{resource.kind}</span>
                     <span>
                       <span className="text-d3">{resource.title}</span>
                       <span className="channel-note mt-1 block max-w-[52ch] text-sm">

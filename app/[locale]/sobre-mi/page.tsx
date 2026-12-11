@@ -6,7 +6,6 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { Span } from '@/components/instrument/span'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { getPersonalInfo } from '@/data/personal'
 import { getExperiences } from '@/data/experience'
@@ -113,32 +112,6 @@ export default async function AboutPage({ params }: Props) {
   const experiences = getExperiences(locale)
   const education = getEducation(locale)
 
-  /* EL TRAMO de la trayectoria: los empleos y los estudios en el MISMO
-     eje, que es lo que hace legible una carrera — un grado y un puesto
-     no son categorías distintas cuando lo que se mide es el tiempo.
-     Ninguna fecha está escrita a mano: salen de los dos archivos de
-     datos, así que una entrada nueva aparece sola. */
-  const spanEntries = [
-    ...experiences.map((experience) => ({
-      date: experience.startDate,
-      what: experience.company,
-    })),
-    ...education.map((item) => ({
-      date: item.startDate,
-      what: item.institution,
-    })),
-  ]
-
-  /* El CIERRE del tramo, calculado del mismo dato. Sin esto la lectura decía
-     «2019–2023» —el inicio más reciente— mientras la Trayectoria de esta misma
-     página dice «nov 2023 – abr 2025». Un empleo en curso (`endDate: null`)
-     cierra en hoy, que es lo que significa estar en curso. */
-  const rangeEnd = [
-    ...experiences.map((e) => e.endDate ?? new Date().toISOString().slice(0, 7)),
-    ...education.map((e) => e.endDate),
-  ]
-    .sort()
-    .at(-1)
   const skillCategories = getSkillCategories(locale)
   const awards = getAwards(locale)
 
@@ -354,15 +327,6 @@ export default async function AboutPage({ params }: Props) {
             </div>
           </section>
 
-          <section className="border-t border-hairline px-(--gutter) py-14 sm:px-10">
-            <Span
-              entries={spanEntries}
-              rangeEnd={rangeEnd}
-              label={en ? 'the span' : 'el tramo'}
-              spanLabel={en ? 'jobs and degrees, one axis' : 'empleos y estudios'}
-            />
-          </section>
-
           <PageInk
             en={en}
             kind="board"
@@ -388,17 +352,31 @@ export default async function AboutPage({ params }: Props) {
               {en ? 'identity · on record' : 'identidad · en registro'}
             </p>
 
-            <dl className="fact-bento mt-10">
+            <div className="fact-stage">
+              <figure className="fact-portrait">
+                <Image
+                  src="/carlos-anaya-ruiz.jpg"
+                  alt={SEO_IMAGES.portraitBwAlt[locale]}
+                  width={800}
+                  height={800}
+                  sizes="(min-width: 900px) 280px, 88vw"
+                  className="portrait-shot"
+                />
+                <figcaption>
+                  <b>{personal.name}</b>
+                  <span>{personal.location}</span>
+                </figcaption>
+              </figure>
               {facts.map((fact) => (
-                <div
-                  key={fact.term}
-                  className="band grid gap-x-8 gap-y-1 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:items-baseline"
-                >
-                  <dt className="stamp">{fact.term}</dt>
-                  <dd className="m-0 max-w-[52ch] text-ink">{fact.detail}</dd>
-                </div>
+                <article key={fact.term} className="fact-tile">
+                  <span className="fact-mark" aria-hidden="true">
+                    {fact.term.slice(0, 1)}
+                  </span>
+                  <h3>{fact.term}</h3>
+                  <p>{fact.detail}</p>
+                </article>
               ))}
-            </dl>
+            </div>
           </section>
 
           {/* ═══ RESUMEN — LA PLACA ══════════════════════════════
@@ -410,13 +388,22 @@ export default async function AboutPage({ params }: Props) {
             <p className="stamp">{en ? 'profile' : 'perfil'}</p>
             <h2 className="mt-5 max-w-[18ch] text-d1">{t('summary')}</h2>
 
-            <div className="visual-cards mt-10">
-              {personal.summary.split('\n\n').map((paragraph) => (
-                <p key={paragraph.slice(0, 32)} className="band m-0">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+            <p className="statement">
+              {en ? (
+                <>
+                  Engineering graduate of <em>Tecnológico de Monterrey</em>. I
+                  build <em>custom software</em>, client portals and
+                  automations, and the <em>first version</em> is free, with no
+                  commitment.
+                </>
+              ) : (
+                <>
+                  Egresado del <em>Tecnológico de Monterrey</em>. Desarrollo{' '}
+                  <em>software a la medida</em>, portales y automatizaciones, y
+                  la <em>primera versión</em> no tiene costo ni compromiso.
+                </>
+              )}
+            </p>
 
             <dl className="count-grid">
               {stats.map((stat) => (
