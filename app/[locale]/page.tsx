@@ -75,6 +75,7 @@ export default async function HomePage({ params }: Props) {
       <span className="saas-blob saas-blob-a" aria-hidden="true" />
       <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
+      <div className="hero-screen">
       <section className="saas-hero">
         <div className="hero-aurora" aria-hidden="true">
           <span />
@@ -175,6 +176,7 @@ export default async function HomePage({ params }: Props) {
             )
           )}
         </ul>
+      </div>
       </div>
 
       <Story en={en} />
