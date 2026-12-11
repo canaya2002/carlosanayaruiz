@@ -90,7 +90,7 @@ export default async function RevisionFichaGraciasPage({ params }: Props) {
             </p>
           </div>
 
-          {guiaPublicada ? (
+          {guiaPublicada && locale !== 'en' ? (
             <p className="mt-12">
               <span className="stamp block">{copy.guide}</span>
               <Link
@@ -98,8 +98,6 @@ export default async function RevisionFichaGraciasPage({ params }: Props) {
                   pathname: '/blog/[slug]',
                   params: { slug: guiaPublicada.slug },
                 }}
-                locale="es"
-                hrefLang="es"
                 className="link-stylus mt-3 inline-flex min-h-11 items-center"
               >
                 {guiaPublicada.title} →

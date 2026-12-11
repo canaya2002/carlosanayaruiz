@@ -32,6 +32,29 @@ import {
 import { routeUrl } from '@/lib/constants'
 import type { StaticPathname } from '@/i18n/routing'
 
+const PRICE_INCLUDES: Record<PriceId, { es: string[]; en: string[] }> = {
+  first: {
+    es: ['Un proceso', 'Alcance por escrito', '5 días hábiles', 'Máximo 2 en paralelo'],
+    en: ['One process', 'Scope in writing', '5 business days', 'At most 2 at once'],
+  },
+  automation: {
+    es: ['Un flujo que hoy se hace a mano', 'Conectado a lo que ya usas', 'Alcance escrito antes de empezar'],
+    en: ['One flow done by hand today', 'Connected to what you already use', 'Scope written before anyone starts'],
+  },
+  dashboard: {
+    es: ['Las cifras que ya tienes', 'Una sola lectura', 'Exportación'],
+    en: ['The figures you already have', 'One reading', 'An export'],
+  },
+  portal: {
+    es: ['El cliente ve su estado', 'O arma una cotización', 'Sin una llamada'],
+    en: ['The client sees their status', 'Or builds a quote', 'Without a call'],
+  },
+  support: {
+    es: ['Cambios pequeños', 'El sistema que ya está en marcha', 'No es el primer proyecto a plazos'],
+    en: ['Small changes', 'The system that is already running', 'Not the first project in installments'],
+  },
+}
+
 function moneyTiles(locale: Locale) {
   const en = locale === 'en'
   return [
@@ -149,7 +172,9 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                   {en ? 'You see it working before you pay.' : 'Lo ves funcionar antes de pagar.'}
                 </h1>
                 <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">
-                  {en ? PRICE_ANCHOR.en : PRICE_ANCHOR.es}
+                  {en
+                    ? 'Five starting prices, in MXN, before VAT. The scope is written before anyone starts.'
+                    : 'Cinco precios de entrada, en MXN, antes de IVA. El alcance se escribe antes de empezar.'}
                 </p>
                 <p className="mt-10">
                   <AgendaCta location="pricing" className="link-stylus">
@@ -178,14 +203,22 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
             <h2 className="max-w-[18ch] text-d1 text-ink">
               {en ? 'Starting prices' : 'Precios de entrada'}
             </h2>
-            <ol className="mt-10 max-w-3xl">
+            <p className="mt-6 max-w-[46rem] text-lead text-ink">
+              {en ? PRICE_ANCHOR.en : PRICE_ANCHOR.es}
+            </p>
+            <ol className="offer-grid price-grid">
               {PRICES.map((price) => {
                 const copy = en ? price.en : price.es
+                const included = PRICE_INCLUDES[price.id][en ? 'en' : 'es']
                 return (
-                  <li key={price.id} className="band">
-                    <p className="stamp">{priceLabel(price, locale)}</p>
-                    <h3 className="mt-2 text-d3 text-ink">{copy.name}</h3>
-                    <p className="mt-2 max-w-[62ch] text-ink-muted">{copy.detail}</p>
+                  <li key={price.id} className="band" data-lead={price.id === 'first' ? '' : undefined}>
+                    <p className="price-amount">{priceLabel(price, locale)}</p>
+                    <h3 className="mt-3 text-d3 text-ink">{copy.name}</h3>
+                    <p className="mt-4 flex flex-col gap-1.5 text-sm text-ink">
+                      {included.map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                    </p>
                   </li>
                 )
               })}
@@ -423,15 +456,24 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
                 <HeroStage kind="services" en={en} />
               </aside>
             </div>
-            <ul className="mt-14 max-w-3xl">
+            <ul className="cover-grid mt-14">
               {INDUSTRIES.map((row) => {
                 const copy = en ? row.en : row.es
                 return (
-                  <li key={row.id} className="band">
-                    <Link href={routeHref(row.route)} className="link-stylus text-d3">
-                      {copy.name}
+                  <li key={row.id}>
+                    <Link href={routeHref(row.route)} className="channel group">
+                      <span className="channel-id">{en ? 'Industry' : 'Industria'}</span>
+                      <span>
+                        <span className="text-d3">{copy.name}</span>
+                        <span className="channel-note mt-1 block text-sm">
+                          {copy.pains[0]}
+                        </span>
+                        <span className="channel-pen mt-3" aria-hidden="true" />
+                      </span>
+                      <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-1">
+                        →
+                      </span>
                     </Link>
-                    <p className="mt-2 max-w-[62ch] text-ink-muted">{copy.description}</p>
                   </li>
                 )
               })}
