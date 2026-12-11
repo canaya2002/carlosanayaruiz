@@ -1,10 +1,29 @@
-import type { NextRequest } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
+import { BLOG_POSTS } from '@/data/blog'
+import { isPublished } from '@/lib/blog-order'
 
 const handleI18n = createMiddleware(routing)
 
 export default function middleware(request: NextRequest) {
+  const match = request.nextUrl.pathname.match(/^\/(es|en)\/blog\/([^/]+)$/)
+  if (match) {
+    const locale = match[1]
+    const slug = match[2]
+    const post = BLOG_POSTS.find((row) => row.slug === slug)
+    const live = post ? isPublished(post, Date.now()) : false
+    if (!live) {
+      const url = request.nextUrl.clone()
+      url.pathname = `/${locale}/__missing`
+      return NextResponse.rewrite(url)
+    }
+    if (locale === 'en') {
+      const url = request.nextUrl.clone()
+      url.pathname = `/es/blog/${slug}`
+      return NextResponse.redirect(url, 308)
+    }
+  }
   return handleI18n(request)
 }
 
