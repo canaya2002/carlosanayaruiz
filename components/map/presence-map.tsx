@@ -57,13 +57,21 @@ function CentralInset({ pins, en }: { pins: Pin[]; en: boolean }) {
           const demo = pin.items.some((item) => item.demo)
           const client = pin.items.some((item) => !item.demo)
           const href = pin.items.find((item) => !item.demo)?.href ?? pin.items[0].href
-          const left = 14 + ((pin.x - minX) / dx) * 72
-          const top = 16 + ((pin.y - minY) / dy) * 62
+          const along = (pin.x - minX) / dx
+          const left = 16 + along * 68
+          const top = 18 + ((pin.y - minY) / dy) * 58
+          const flip = along > 0.5
           return (
             <a
               key={pin.id}
               href={href}
-              className={demo && !client ? 'map-inset-pin demo' : 'map-inset-pin'}
+              className={
+                flip
+                  ? 'map-inset-pin flip'
+                  : demo && !client
+                    ? 'map-inset-pin demo'
+                    : 'map-inset-pin'
+              }
               style={{ left: `${left}%`, top: `${top}%` }}
             >
               <span className="map-hit-dot" />
