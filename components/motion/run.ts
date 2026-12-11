@@ -25,19 +25,46 @@ function splitHeading(el: HTMLElement) {
 }
 
 function tick(el: HTMLElement) {
-  const raw = el.textContent?.trim() ?? ''
+  if (el.dataset.countArmed === '1' || el.children.length > 0) return
+  const raw = (el.dataset.countFinal ?? el.textContent ?? '').trim()
   const match = raw.match(/^(\d+)/)
   if (!match) return
+  el.dataset.countFinal = raw
+  el.dataset.countArmed = '1'
   const target = Number(match[1])
   const rest = raw.slice(match[1].length)
+  const finalText = `${target}${rest}`
   const proxy = { n: 0 }
-  gsap.to(proxy, {
-    n: target,
-    duration: 1.1,
-    ease: 'power2.out',
-    scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-    onUpdate: () => {
-      el.textContent = `${Math.round(proxy.n)}${rest}`
+  let tween: gsap.core.Tween | null = null
+
+  const snap = () => {
+    if (el.dataset.countDone === '1') return
+    el.dataset.countDone = '1'
+    tween?.eventCallback('onInterrupt', null)
+    tween?.kill()
+    el.textContent = finalText
+  }
+
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 90%',
+    end: 'bottom top',
+    onEnter: () => {
+      if (el.dataset.countDone === '1' || tween) return
+      tween = gsap.to(proxy, {
+        n: target,
+        duration: 1.1,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (el.dataset.countDone === '1') return
+          el.textContent = `${Math.round(proxy.n)}${rest}`
+        },
+        onComplete: snap,
+        onInterrupt: snap,
+      })
+    },
+    onLeave: () => {
+      if (tween && el.dataset.countDone !== '1') snap()
     },
   })
 }
@@ -228,6 +255,11 @@ export function startMotion(): () => void {
   ScrollTrigger.refresh()
 
   return () => {
+    document.querySelectorAll<HTMLElement>('[data-count-final]').forEach((el) => {
+      if (el.dataset.countDone === '1') return
+      el.textContent = el.dataset.countFinal ?? el.textContent
+      el.dataset.countDone = '1'
+    })
     cleanups.forEach((fn) => fn())
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
   }

@@ -11,20 +11,30 @@ export function LoadCounter({ to, label }: { to: number; label: string }) {
   const [n, setN] = useState(to)
 
   useLayoutEffect(() => {
-    if (reduceMotion()) return
+    if (reduceMotion()) {
+      setN(to)
+      return
+    }
     const start = performance.now()
     let frame = 0
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / 900)
+      if (p >= 1) {
+        setN(to)
+        return
+      }
       const eased = 1 - (1 - p) ** 3
       setN(Math.round(to * eased))
-      if (p < 1) frame = requestAnimationFrame(tick)
+      frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame((now) => {
       setN(0)
       tick(now)
     })
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(frame)
+      setN(to)
+    }
   }, [to])
 
   return (
@@ -51,25 +61,44 @@ export function CountOutcome({ text }: { text: string }) {
     const el = ref.current
     if (!el) return
     let frame = 0
+    let started = false
+    const snap = () => {
+      cancelAnimationFrame(frame)
+      setT(1)
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return
-        io.disconnect()
-        const start = performance.now()
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / 900)
-          setT(1 - (1 - p) ** 3)
-          if (p < 1) frame = requestAnimationFrame(tick)
+        if (!entry) return
+        if (entry.isIntersecting) {
+          if (started) return
+          started = true
+          const start = performance.now()
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / 900)
+            if (p >= 1) {
+              setT(1)
+              io.disconnect()
+              return
+            }
+            setT(1 - (1 - p) ** 3)
+            frame = requestAnimationFrame(tick)
+          }
+          setT(0)
+          frame = requestAnimationFrame(tick)
+          return
         }
-        setT(0)
-        frame = requestAnimationFrame(tick)
+        if (started) {
+          snap()
+          io.disconnect()
+        }
       },
-      { threshold: 0.45 }
+      { threshold: 0.35 }
     )
     io.observe(el)
     return () => {
       io.disconnect()
       cancelAnimationFrame(frame)
+      setT(1)
     }
   }, [])
 

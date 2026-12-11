@@ -17,27 +17,58 @@ export function MotionRoot() {
     if (reduce) return
     if (!desktop) {
       const nodes = document.querySelectorAll<HTMLElement>('.stat-row strong, .kpi-row b, .count-num')
+      const frames = new Map<HTMLElement, number>()
+      const snap = (el: HTMLElement) => {
+        const finalText = el.dataset.countFinal
+        if (!finalText || el.dataset.countDone === '1') return
+        const frame = frames.get(el)
+        if (frame !== undefined) cancelAnimationFrame(frame)
+        frames.delete(el)
+        el.dataset.countDone = '1'
+        el.textContent = finalText
+      }
       const io = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue
           const el = entry.target as HTMLElement
-          const raw = el.textContent ?? ''
+          if (el.children.length > 0) {
+            io.unobserve(el)
+            continue
+          }
+          if (!el.dataset.countFinal) {
+            const raw = (el.textContent ?? '').trim()
+            if (!/^(\d+)/.test(raw)) continue
+            el.dataset.countFinal = raw
+          }
+          const raw = el.dataset.countFinal
           const match = raw.match(/^(\d+)/)
           if (!match) continue
           const target = Number(match[1])
           const rest = raw.slice(match[1].length)
+          const finalText = `${target}${rest}`
+          el.dataset.countFinal = finalText
+          if (!entry.isIntersecting) {
+            if (frames.has(el)) snap(el)
+            continue
+          }
+          if (el.dataset.countDone === '1' || frames.has(el)) continue
           const start = performance.now()
           const frame = (now: number) => {
             const progress = Math.min(1, (now - start) / 900)
+            if (progress >= 1) {
+              snap(el)
+              return
+            }
             el.textContent = `${Math.round(target * progress)}${rest}`
-            if (progress < 1) requestAnimationFrame(frame)
+            frames.set(el, requestAnimationFrame(frame))
           }
-          requestAnimationFrame(frame)
-          io.unobserve(el)
+          frames.set(el, requestAnimationFrame(frame))
         }
-      }, { threshold: 0.5 })
+      }, { threshold: 0.35 })
       nodes.forEach((node) => io.observe(node))
-      return () => io.disconnect()
+      return () => {
+        io.disconnect()
+        nodes.forEach((node) => snap(node))
+      }
     }
     let cancelled = false
     let stop = () => {}
