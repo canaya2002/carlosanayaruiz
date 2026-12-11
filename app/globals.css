@@ -6109,13 +6109,27 @@ h1.hero-offer {
   --vibe-b: #7c3aed;
   --vibe-c: #eef2ff;
 }
-html:is([data-vibe="services"], :has([data-vibe-id="services"])) { --vibe-a: #0f766e; --vibe-b: #06b6d4; --vibe-c: #ecfeff; }
-html:is([data-vibe="path"], :has([data-vibe-id="path"])) { --vibe-a: #c2410c; --vibe-b: #f59e0b; --vibe-c: #fff7ed; }
-html:is([data-vibe="about"], :has([data-vibe-id="about"])) { --vibe-a: #be123c; --vibe-b: #fb7185; --vibe-c: #fff1f2; }
-html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) { --vibe-a: #44403c; --vibe-b: #a8a29e; --vibe-c: #faf7f2; }
-html:is([data-vibe="resources"], :has([data-vibe-id="resources"])) { --vibe-a: #047857; --vibe-b: #34d399; --vibe-c: #ecfdf5; }
-html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) { --vibe-a: #312e81; --vibe-b: #818cf8; --vibe-c: #0b1020; }
-html:is([data-vibe="legal"], :has([data-vibe-id="legal"])) { --vibe-a: #334155; --vibe-b: #94a3b8; --vibe-c: #f8fafc; }
+/* v7: one palette on every page. Layout changes. Hue does not. */
+html:is(
+  [data-vibe="services"],
+  [data-vibe="path"],
+  [data-vibe="about"],
+  [data-vibe="blog"],
+  [data-vibe="resources"],
+  [data-vibe="contact"],
+  [data-vibe="legal"],
+  :has([data-vibe-id="services"]),
+  :has([data-vibe-id="path"]),
+  :has([data-vibe-id="about"]),
+  :has([data-vibe-id="blog"]),
+  :has([data-vibe-id="resources"]),
+  :has([data-vibe-id="contact"]),
+  :has([data-vibe-id="legal"])
+) {
+  --vibe-a: #4f46e5;
+  --vibe-b: #6d28d9;
+  --vibe-c: #f6f5f2;
+}
 
 .vibe-canvas {
   position: fixed;
@@ -6582,6 +6596,190 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
 .scene strong { font-size: 0.95rem; letter-spacing: -0.02em; }
 .scene i { width: 2.4rem; height: 0.35rem; border-radius: 99px; background: linear-gradient(90deg, #4f46e5, transparent); transform-origin: left; }
 .trust-band { padding-top: 2rem; }
+
+/* ══ v7. One ink, one violet, every page. ══ */
+body { background: #f6f5f2; color: #0b0b14; }
+h1.hero-offer {
+  max-width: 13ch;
+  font-size: clamp(2.35rem, 1rem + 4.1vw, 5.15rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.hero-word.swash { color: #4f46e5; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-word.swash {
+    background-image: linear-gradient(100deg, #4f46e5, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.saas-lead { font-size: 1.125rem; max-width: 38rem; color: #3f3d48; }
+.btn-primary {
+  background-image: linear-gradient(120deg, #4f46e5, #6d28d9);
+  background-color: #4f46e5;
+  color: #fff;
+  border-radius: 999px;
+}
+.saas-card,
+.saas-steps li {
+  background: #fff;
+  border: 1px solid #e7e5e0;
+  box-shadow: 0 12px 32px rgb(11 11 20 / 0.05);
+  animation: none;
+}
+.saas-card:hover { transform: translateY(-3px); }
+.hero-in {
+  background: #f6f5f2;
+  color: #0b0b14;
+}
+.hero-in::after { opacity: 0; }
+.hero-in h1,
+html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1,
+html:not(:is([data-vibe="contact"], :has([data-vibe-id="contact"]))) .hero-in h1 {
+  background: none;
+  color: #0b0b14;
+  -webkit-text-fill-color: #0b0b14;
+  animation: none;
+  letter-spacing: -0.035em;
+  font-weight: 740;
+  line-height: 1.02;
+}
+html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in {
+  background: #f6f5f2;
+  color: #0b0b14;
+}
+html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in :is(h1, h2, h3, p, li, span, a, dt, dd, small) {
+  color: #0b0b14;
+}
+.portrait-frame {
+  background: linear-gradient(145deg, #4f46e5, #ddd6fe 42%, #fff);
+  box-shadow: 0 18px 40px rgb(79 70 229 / 0.18);
+}
+.product-stage { position: relative; min-height: 28rem; }
+.hero-portrait {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42%;
+  margin: 0;
+  z-index: 1;
+}
+.hero-portrait-img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.4rem;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  object-position: center 12%;
+  box-shadow: 0 24px 50px rgb(11 11 20 / 0.16);
+}
+.product-stage .portal-mock {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 26rem);
+  margin-left: auto;
+  box-shadow: 0 28px 60px rgb(11 11 20 / 0.12);
+}
+.kanban-card {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: 0.5rem;
+  width: 11rem;
+  padding: 0.75rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  border: 1px solid #e7e5e0;
+  box-shadow: 0 16px 36px rgb(11 11 20 / 0.1);
+}
+.kanban-card p { margin: 0 0 0.4rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6b6876; }
+.kanban-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.kanban-card li {
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.4rem;
+  background: #f6f5f2;
+  font-size: 0.78rem;
+}
+.kanban-card li.on { background: #efeaff; color: #3b2f86; }
+.toast-card {
+  position: absolute;
+  z-index: 4;
+  left: 8%;
+  top: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: #0b0b14;
+  color: #f6f5f2;
+  font-size: 0.78rem;
+  box-shadow: 0 12px 28px rgb(11 11 20 / 0.2);
+}
+.toast-card i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 99px;
+  background: #a78bfa;
+}
+.stage-cursor {
+  position: absolute;
+  z-index: 5;
+  left: 46%;
+  top: 58%;
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: #4f46e5;
+  box-shadow: 0 0 0 6px rgb(79 70 229 / 0.2);
+}
+.saas-section h2 {
+  font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem);
+  letter-spacing: -0.035em;
+  font-weight: 720;
+}
+.saas-cta {
+  background:
+    radial-gradient(420px 180px at 80% 0%, rgb(109 40 217 / 0.55), transparent 60%),
+    #0b0b14;
+}
+@media (min-width: 960px) {
+  .product-stage { min-height: 32rem; }
+  .hero-portrait { width: 46%; bottom: 0; }
+  .kanban-card { top: 4.5rem; width: 10.5rem; }
+  .toast-card { left: 4%; top: 0.4rem; }
+}
+@media (max-width: 959px) {
+  .product-stage { min-height: 0; display: grid; gap: 0.8rem; }
+  .hero-portrait { position: relative; width: min(16rem, 72%); }
+  .hero-portrait-img { aspect-ratio: 4 / 5; }
+  .product-stage .portal-mock { margin-left: 0; width: 100%; }
+  .kanban-card, .toast-card, .stage-cursor { position: relative; left: auto; right: auto; top: auto; width: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product-stage .portal-mock { animation: portal-float 7s ease-in-out infinite; }
+  .kanban-card { animation: portal-float 9s ease-in-out infinite reverse; }
+  .toast-card { animation: toast-in 6s ease-in-out infinite; }
+  .stage-cursor { animation: cursor-drift 8s ease-in-out infinite; }
+  .hero-word { animation: word-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes toast-in {
+  0%, 15% { opacity: 0; transform: translateY(8px); }
+  30%, 70% { opacity: 1; transform: none; }
+  85%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes cursor-drift {
+  50% { transform: translate3d(28px, 18px, 0); }
+}
+@media (max-width: 430px) {
+  h1.hero-offer { font-size: clamp(2.05rem, 1.1rem + 4.4vw, 2.65rem); max-width: 14ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kanban-card, .toast-card, .stage-cursor, .hero-word { animation: none; }
+}
 @media (min-width: 960px) {
   .trust-band { padding-top: 2.5rem; }
   .scene { grid-template-columns: 1fr 1fr; }
