@@ -59,11 +59,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-function Words({ text }: { text: string }) {
+function Words({ text, markFrom }: { text: string; markFrom: number }) {
   const words = text.split(' ')
   return words.map((word, i) => (
     <span key={`${word}-${i}`}>
-      <span className="hero-word" style={{ animationDelay: `${i * 42}ms` }}>
+      <span
+        className={i >= markFrom ? 'hero-word swash' : 'hero-word'}
+        style={{ animationDelay: `${i * 42}ms` }}
+      >
         {word}
       </span>
       {i < words.length - 1 ? ' ' : null}
@@ -143,6 +146,7 @@ export default async function HomePage({ params }: Props) {
           </p>
           <h1 className="hero-offer">
             <Words
+              markFrom={10}
               text={
                 en
                   ? 'Portals and automations for businesses in Mexico. The first version, at no cost.'
@@ -170,7 +174,25 @@ export default async function HomePage({ params }: Props) {
           </p>
         </div>
 
-        <div className="portal-parallax">
+        <div className="portal-parallax product-stage">
+          <figure className="hero-portrait">
+            <Image
+              src="/carlos-anaya-ruiz.jpg"
+              alt=""
+              width={800}
+              height={800}
+              sizes="(min-width: 960px) 280px, 42vw"
+              className="hero-portrait-img"
+            />
+          </figure>
+          <aside className="kanban-card" aria-hidden="true">
+            <p>{en ? 'This week' : 'Esta semana'}</p>
+            <ul>
+              <li>{en ? 'Scope' : 'Alcance'}</li>
+              <li className="on">{en ? 'First version' : 'Primera versión'}</li>
+              <li>{en ? 'Review' : 'Revisión'}</li>
+            </ul>
+          </aside>
           <aside className="portal-mock" aria-hidden="true">
             <div className="portal-top">
               <span className="portal-dots" />
@@ -193,6 +215,11 @@ export default async function HomePage({ params }: Props) {
             </div>
             <LoadCounter to={12} label={en ? 'open' : 'abiertos'} />
           </aside>
+          <p className="toast-card" aria-hidden="true">
+            <i />
+            {en ? 'Approval received' : 'Aprobación recibida'}
+          </p>
+          <span className="stage-cursor" aria-hidden="true" />
         </div>
       </section>
 
