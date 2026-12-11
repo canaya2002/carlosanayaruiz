@@ -12,6 +12,8 @@ import { NAP, SOCIAL_LINKS } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateContactPageGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
+import { PageInk } from '@/components/visuals/page-ink'
+import { AgendaCta } from '@/components/agenda-cta'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -338,6 +340,23 @@ export default async function ContactPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <PageInk
+            en={en}
+            kind="flow"
+            title={en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'}
+            body={
+              en
+                ? 'Tell me the portal, the tool, or the process. What the first version includes is written down before I start.'
+                : 'Cuéntame el portal, la herramienta o el proceso. Qué entra en la primera versión queda por escrito antes de empezar.'
+            }
+            action={
+              <AgendaCta className="btn-primary" location="contact-ink">
+                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </AgendaCta>
+            }
+          />
 
           {/* ═══ EL MENSAJE ══════════════════════════════════════
               El formulario trae su propio h2, sus propias regiones aria-live y

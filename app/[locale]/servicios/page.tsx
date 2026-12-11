@@ -14,6 +14,8 @@ import { generatePageMetadata } from '@/lib/seo'
 import { generateServicesHubGraph } from '@/lib/schema'
 import type { Locale, Localized } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { PageInk } from '@/components/visuals/page-ink'
+import { AgendaCta } from '@/components/agenda-cta'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -238,6 +240,23 @@ export default async function ServicesHubPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <PageInk
+            en={en}
+            kind="seo"
+            title={en ? 'The work, on one screen.' : 'El trabajo, en una pantalla.'}
+            body={
+              en
+                ? 'Indexing, a client portal, an automation, or an internal tool. The first version is something you can open.'
+                : 'Indexación, un portal de clientes, una automatización o una herramienta interna. La primera versión es algo que se puede abrir.'
+            }
+            action={
+              <AgendaCta className="btn-primary" location="services-ink">
+                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </AgendaCta>
+            }
+          />
 
           {/* ═══ CANALES ═════════════════════════════════════════
               La placa despejada, una sola vez por página y reservada para lo
