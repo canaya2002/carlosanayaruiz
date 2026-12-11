@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
+import { HeroStage } from '@/components/visuals/hero-stage'
 import { Span } from '@/components/instrument/span'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { getAwards } from '@/data/awards'
@@ -395,6 +396,7 @@ export default async function CertificationsPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
+                <HeroStage kind="seo" en={en} />
                 <Span
                   entries={spanEntries}
                   label={en ? 'the span' : 'el tramo'}
@@ -618,7 +620,7 @@ export default async function CertificationsPage({ params }: Props) {
             {/* Los que no tienen documento a la mano van igual, como fila: el
                 curso existe y sus horas cuentan. Sin enlace de verificación,
                 porque sin folio no se puede ofrecer. */}
-            <ol className="mt-16">
+            <ol className="visual-cards mt-16">
               {COURSES.filter((course) => !course.image).map((course) => (
                 <li key={course.id} className="band">
                   <p className="stamp tabular-nums">

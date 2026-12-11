@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
+import { HeroStage } from '@/components/visuals/hero-stage'
 import { Span } from '@/components/instrument/span'
 import { PrintButton } from './print-button'
 import { getPersonalInfo } from '@/data/personal'
@@ -519,12 +520,13 @@ export default async function CvPage({ params }: Props) {
                 Un CV empieza por quién lo firma. El nombre es el h1 —no el
                 cargo, no una frase de venta— y todo lo demás son filas de
                 registro colgando de él. */}
-            <section className="hero-in relative px-(--gutter) pt-16 sm:px-10">
+            <section className="hero-in hero-split relative px-(--gutter) pt-16 sm:px-10">
               <p className="stamp">{t('eyebrow')}</p>
 
               <h1 className="mt-6 max-w-[14ch] text-hero text-ink">
                 {personal.name}
               </h1>
+              <HeroStage kind="portal" en={locale === 'en'} />
 
               <p className="mt-6 max-w-[34ch] text-d2 text-ink-muted">
                 {personal.title}

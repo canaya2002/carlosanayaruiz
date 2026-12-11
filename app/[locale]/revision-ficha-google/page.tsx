@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
+import { HeroStage } from '@/components/visuals/hero-stage'
 import { ReviewForm } from '@/components/sections/review-form'
 import {
   getReviewCopy,
@@ -171,6 +172,7 @@ export default async function RevisionFichaPage({ params }: Props) {
               </div>
 
               <aside className="margin margin-sticky">
+                <HeroStage kind="seo" en={en} />
                 <div className="margin-row">
                   <span className="margin-key">{copy.termTitle}</span>
                   <span className="margin-read">

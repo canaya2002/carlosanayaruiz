@@ -284,32 +284,22 @@ export default async function AboutPage({ params }: Props) {
               La persona es la entidad de la que habla esta página, así que
               el nombre es el h1 y "Sobre mí" es la etiqueta de arriba. */}
           <section className="hero-in px-(--gutter) pt-16 sm:px-10">
-            <p className="stamp">{t('title')}</p>
+            <div className="ledger">
+              <div className="min-w-0">
+                <p className="stamp">{t('title')}</p>
 
-            <h1 className="mt-6 max-w-[11ch] text-hero text-ink">
-              {personal.name}
-            </h1>
+                <h1 className="mt-6 max-w-[11ch] text-hero text-ink">
+                  {personal.name}
+                </h1>
 
-            {/* El retrato va DESPUÉS del texto en el DOM, pero en móvil sube
-                al primer lugar de la rejilla A TAMAÑO DE AVATAR (7.5rem): así
-                se ve en la primera pantalla sin comérsela. A partir de md
-                vuelve a su columna y a sus 15rem. */}
-            <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] md:gap-14">
-              <div>
-                <p className="max-w-[40ch] text-lead text-ink">
+                <p className="mt-8 max-w-[40ch] text-lead text-ink">
                   {t('subtitle')}
                 </p>
 
-                {/* Primera persona: es el único lugar de la página donde la
-                    serif tiene permiso. */}
                 <p className="mt-8 max-w-[52ch] font-human text-lead text-ink-muted">
                   {t('lead')}
                 </p>
 
-                {/* Los dos pasos siguientes, en latón. Antes la página no
-                    tenía un solo CTA fuera del nav: lo único en la primera
-                    pantalla eran cuatro enlaces de perfil. `whitespace-normal`
-                    en el secundario porque a 390 px no cabe en una línea. */}
                 <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
                   <AgendaCta className="btn-primary" location="about">
                     {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
@@ -336,9 +326,6 @@ export default async function AboutPage({ params }: Props) {
                         {...(profile.external
                           ? {
                               target: '_blank',
-                              // rel="me" más `sameAs` en el schema Person es
-                              // lo que reconcilia estos perfiles en una sola
-                              // entidad.
                               rel: 'me noopener noreferrer',
                             }
                           : {})}
@@ -350,40 +337,30 @@ export default async function AboutPage({ params }: Props) {
                 </ul>
               </div>
 
-              {/* `.figure-bw` y no `.portrait`: la plancha clara y la trama de
-                  rayas de 3 px existían para salvar una foto de 800 px con
-                  fondo de oficina. Llegó una de estudio en blanco y negro, así
-                  que la muleta se fue y lo que queda es la regla del sistema —
-                  la foto se disuelve en el material. */}
-              <figure className="portrait-frame m-0 order-first w-[8.5rem] md:order-none md:w-[15rem]">
-                <Image
-                  src="/carlos-anaya-ruiz.jpg"
-                  alt={SEO_IMAGES.portraitBwAlt[locale]}
-                  width={800}
-                  height={800}
-                  sizes="(min-width: 768px) 240px, 136px"
-                  className="portrait-shot"
-                  loading="eager"
-                />
-              </figure>
-              <HeroStage kind="about" en={en} />
-
-              {/* EL TRAMO, debajo del retrato. Esta cabecera ya repartía
-                  texto y foto en dos columnas, así que aquí no hacía falta
-                  otra rejilla: le faltaba el INSTRUMENTO. Un eje con los
-                  empleos y los estudios juntos dice de un vistazo lo que
-                  tres bandas de prosa dicen en tres pantallas. */}
-              <div className="mt-10 border-t border-hairline pt-5">
-                <Span
-                  entries={spanEntries}
-                  rangeEnd={rangeEnd}
-                  label={en ? 'the span' : 'el tramo'}
-                  spanLabel={
-                    en ? 'jobs and degrees, one axis' : 'empleos y estudios'
-                  }
-                />
-              </div>
+              <aside className="margin">
+                <figure className="portrait-frame m-0">
+                  <Image
+                    src="/carlos-anaya-ruiz.jpg"
+                    alt={SEO_IMAGES.portraitBwAlt[locale]}
+                    width={800}
+                    height={800}
+                    sizes="108px"
+                    className="portrait-shot"
+                    loading="eager"
+                  />
+                </figure>
+                <HeroStage kind="about" en={en} />
+              </aside>
             </div>
+          </section>
+
+          <section className="border-t border-hairline px-(--gutter) py-14 sm:px-10">
+            <Span
+              entries={spanEntries}
+              rangeEnd={rangeEnd}
+              label={en ? 'the span' : 'el tramo'}
+              spanLabel={en ? 'jobs and degrees, one axis' : 'empleos y estudios'}
+            />
           </section>
 
           <PageInk
@@ -411,7 +388,7 @@ export default async function AboutPage({ params }: Props) {
               {en ? 'identity · on record' : 'identidad · en registro'}
             </p>
 
-            <dl className="mt-10">
+            <dl className="visual-cards mt-10">
               {facts.map((fact) => (
                 <div
                   key={fact.term}
@@ -433,13 +410,15 @@ export default async function AboutPage({ params }: Props) {
             <p className="stamp">{en ? 'profile' : 'perfil'}</p>
             <h2 className="mt-5 max-w-[18ch] text-d1">{t('summary')}</h2>
 
-            <div className="mt-10 max-w-[62ch] space-y-6">
+            <div className="visual-cards mt-10">
               {personal.summary.split('\n\n').map((paragraph) => (
-                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                <p key={paragraph.slice(0, 32)} className="band m-0">
+                  {paragraph}
+                </p>
               ))}
             </div>
 
-            <dl className="mt-14">
+            <dl className="visual-cards mt-14">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
@@ -471,21 +450,7 @@ export default async function AboutPage({ params }: Props) {
               {t('experience')}
             </h2>
 
-            {/* ⚠ Aquí iban dos huecos de foto —`sobre-mi-trabajo` y
-                `sobre-mi-escritorio`— que pedían un retrato del dueño
-                trabajando y una foto de su escritorio. Se retiraron por
-                decisión suya, así que sus registros ya no existen en
-                `data/media-slots.ts` y el envoltorio se fue con ellos: un
-                `<div className="mt-12 grid …">` sin hijos deja su margen
-                superior en pie y eso es exactamente el «espacio vacío» que este
-                proyecto ya arregló dos veces.
-
-                Es la misma trampa que la galería de /proyectos/[slug]: borrar el
-                registro del hueco NO basta, porque `<MediaSlot>` devuelve `null`
-                para un id inexistente y el contenedor sobrevive. Si vuelves a
-                añadir un hueco aquí, añade también su contenedor. */}
-
-            <ol className="reveal-stagger mt-12">
+            <ol className="reveal-stagger visual-cards mt-12">
               {experiences.map((exp) => (
                 <li key={exp.id} className="band">
                   <p className="stamp tabular-nums">
@@ -686,7 +651,7 @@ export default async function AboutPage({ params }: Props) {
             {/* El largo de la barra es la cantidad real de herramientas del
                 grupo contra la del grupo más grande. Es una medición, así que
                 la cifra va impresa al lado y la barra no puede mentir. */}
-            <ol className="mt-14">
+            <ol className="visual-cards mt-14">
               {skillCategories.map((category) => (
                 <li key={category.category} className="band">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -760,7 +725,7 @@ export default async function AboutPage({ params }: Props) {
               {t('awards')}
             </h2>
 
-            <ol className="reveal-stagger mt-12">
+            <ol className="reveal-stagger visual-cards mt-12">
               {recognitions.map((award) => (
                 <li key={award.id} className="band">
                   <p className="stamp tabular-nums">
