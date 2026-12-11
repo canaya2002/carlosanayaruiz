@@ -17,6 +17,7 @@ export function ScrollToTop() {
       if (window.location.hash) return
       root.classList.add('nav-snap')
       window.scrollTo(0, 0)
+      window.dispatchEvent(new Event('nav-snap'))
     }
     snap()
     const frame = requestAnimationFrame(snap)

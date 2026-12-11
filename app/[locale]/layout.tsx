@@ -18,6 +18,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/react'
 import { StickyAgenda } from '@/components/agenda-cta'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
+import { MotionRoot } from '@/components/motion/root'
+import { RouteFinish } from '@/components/visuals/route-finish'
 import { VibeStage } from '@/components/vibe/stage'
 
 /**
@@ -279,7 +281,9 @@ export default async function LocaleLayout({
             <ScrollToTop />
             <main id="main-content" className="flex-1">
               {children}
+              <RouteFinish locale={locale as Locale} />
             </main>
+            <MotionRoot />
             <Footer />
           </div>
           <StickyAgenda

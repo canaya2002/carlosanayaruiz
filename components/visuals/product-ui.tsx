@@ -19,8 +19,9 @@ export function ProductUi({ kind, en }: { kind: UiKind; en: boolean }) {
             <div className="app-top">
               <span className="app-dots" />
               <span className="app-search" />
-              <span className="demo-chip">{en ? 'Demo project' : 'Proyecto demo'}</span>
-            </div>
+            <span className="demo-chip">{en ? 'Demo project' : 'Proyecto demo'}</span>
+          </div>
+          <span className="live-toast">{en ? 'Updated' : 'Actualizado'}</span>
             {id === 'seo' ? <Seo en={en} /> : null}
             {id === 'portal' ? <Portal en={en} /> : null}
             {id === 'flow' ? <Flow en={en} /> : null}

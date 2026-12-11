@@ -93,7 +93,7 @@ export function LeadForm({
   const paso = listo
 
   return (
-    <form action={action} className="max-w-[38rem]">
+    <form action={action} className="lead-card max-w-[40rem]">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="origen" value={origen} />
 

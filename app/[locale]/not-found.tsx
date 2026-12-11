@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
+import { ProductUi } from '@/components/visuals/product-ui'
 import { NAP } from '@/lib/constants'
 import { isRevisionOpen } from '@/data/revision-ficha'
 import type { StaticPathname } from '@/i18n/routing'
@@ -85,6 +86,9 @@ export default function LocaleNotFound() {
         <section className="hero-in flex flex-col px-(--gutter) pt-12 pb-16 sm:px-10 sm:pt-16 lg:min-h-[calc(100svh-4.5rem)] lg:justify-center lg:py-16">
           <p className="stamp">{t.title}</p>
           <h1 className="mt-6 max-w-[18ch] text-hero text-ink">{t.heading}</h1>
+          <div className="not-found-stage" aria-hidden="true">
+            <ProductUi kind="board" en={en} />
+          </div>
           <div
             className="mt-8 flex max-w-[54rem] items-center gap-4 sm:mt-12"
             role="img"
