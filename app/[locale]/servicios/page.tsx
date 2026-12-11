@@ -362,7 +362,7 @@ export default async function ServicesHubPage({ params }: Props) {
               {th('chooseHelp')}
             </p>
 
-            <div className="visual-cards mt-12">
+            <div className="offer-grid mt-12">
               {services.map((service, i) => (
                 <details
                   key={service.id}
@@ -425,7 +425,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 : 'Todos, uno al lado del otro'}
             </h2>
 
-            <div className="visual-cards mt-14">
+            <div className="offer-grid mt-14">
               {services.map((service, i) => {
                 const href = servicePath(service, locale) as StaticPathname
 

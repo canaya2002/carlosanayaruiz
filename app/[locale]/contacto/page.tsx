@@ -392,8 +392,8 @@ export default async function ContactPage({ params }: Props) {
                 : 'el mensaje · canales directos'}
             </p>
 
-            <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-20">
-              <div className="min-w-0">
+            <div className="glass-desk mt-12">
+              <div className="glass-form min-w-0">
                 {/* El formulario RECIBE de verdad: Server Action → Resend, y
                     una copia en Supabase solo si está configurado. Antes era
                     un compositor de `mailto:` y quien no tiene cliente de
@@ -423,7 +423,7 @@ export default async function ContactPage({ params }: Props) {
                 />
               </div>
 
-              <aside aria-labelledby="contact-direct" className="min-w-0">
+              <aside aria-labelledby="contact-direct" className="glass-side min-w-0">
                 {/* ⚠ Aquí iba el hueco `contacto-retrato`, un segundo retrato
                     del dueño para decir «esta es la persona que va a leer tu
                     mensaje». Se retiró por decisión suya junto con los dos de
@@ -534,7 +534,7 @@ export default async function ContactPage({ params }: Props) {
                 {en ? 'After you press send' : 'Después de que le das enviar'}
               </h2>
 
-              <ol className="reveal-stagger mt-12">
+              <ol className="stepper mt-12">
                 {steps.map((step, index) => (
                   <li
                     key={step.title}
