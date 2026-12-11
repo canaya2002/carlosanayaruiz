@@ -2,26 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 
-function Pane({ label }: { label: string }) {
-  return (
-    <div className="story-pane">
-      <header>
-        <i />
-        <i />
-        <i />
-        <strong>{label}</strong>
-        <em>Demo</em>
-      </header>
-      <div className="mini-bars">
-        <span style={{ height: '46%' }} />
-        <span style={{ height: '72%' }} />
-        <span style={{ height: '58%' }} />
-        <span style={{ height: '88%' }} />
-      </div>
-    </div>
-  )
-}
-
 const LINES = [
   { es: 'Portales.', en: 'Portals.' },
   { es: 'Automatizaciones.', en: 'Automations.' },
@@ -45,6 +25,8 @@ export function Story({ en }: { en: boolean }) {
       const total = node.offsetHeight - window.innerHeight
       const progress = total <= 0 ? 1 : Math.min(1, Math.max(0, -box.top / total))
       node.style.setProperty('--p', progress.toFixed(3))
+      const step = String(Math.min(3, Math.floor(progress * 3.99)))
+      if (node.dataset.step !== step) node.dataset.step = step
     }
     const onScroll = () => {
       cancelAnimationFrame(frame)
@@ -59,26 +41,63 @@ export function Story({ en }: { en: boolean }) {
   }, [])
 
   return (
-    <section className="story" ref={ref} aria-labelledby="story-title">
+    <section className="story" ref={ref} data-step="0" aria-labelledby="story-title">
       <div className="story-pin">
-        <p className="story-kicker">{en ? 'Four kinds of work' : 'Cuatro tipos de trabajo'}</p>
-        <h2 id="story-title">
-          {LINES.map((line, index) => (
-            <span key={line.en} style={{ ['--i' as string]: index }}>
-              {en ? line.en : line.es}
-            </span>
-          ))}
-        </h2>
-        <div className="story-stage" aria-hidden="true">
-          <div className="story-device">
-            <Pane label={en ? 'Portal' : 'Portal'} />
+        <div className="story-copy">
+          <h2 id="story-title">
+            {LINES.map((line) => (
+              <span key={line.en}>{en ? line.en : line.es}</span>
+            ))}
+          </h2>
+          <div className="story-progress" aria-hidden="true">
+            <span />
           </div>
-          <div className="story-layer story-layer-a">
-            <Pane label={en ? 'Flow' : 'Flujo'} />
-          </div>
-          <div className="story-layer story-layer-b">
-            <Pane label={en ? 'Board' : 'Tablero'} />
-          </div>
+        </div>
+        <div className="story-stage">
+          <article className="story-card">
+            <header>
+              <strong>{en ? 'Portal' : 'Portal'}</strong>
+              <em>Demo</em>
+            </header>
+            <ul>
+              <li><b>AR</b><span>{en ? 'Ana R. · file' : 'Ana R. · expediente'}</span></li>
+              <li><b>ML</b><span>{en ? 'Marco L. · note' : 'Marco L. · nota'}</span></li>
+              <li><b>JG</b><span>{en ? 'Julia G. · approval' : 'Julia G. · aprobación'}</span></li>
+            </ul>
+          </article>
+          <article className="story-card">
+            <header>
+              <strong>{en ? 'Flow' : 'Flujo'}</strong>
+              <em>Demo</em>
+            </header>
+            <div className="story-flow">
+              <span>{en ? 'Form' : 'Formulario'}</span>
+              <i />
+              <span>{en ? 'Rule' : 'Regla'}</span>
+              <i />
+              <span>{en ? 'Board' : 'Tablero'}</span>
+            </div>
+          </article>
+          <article className="story-card">
+            <header>
+              <strong>{en ? 'Board' : 'Tablero'}</strong>
+              <em>Demo</em>
+            </header>
+            <p><b>12</b><span>{en ? 'open' : 'abiertos'}</span></p>
+            <p><b>24 h</b><span>{en ? 'reply' : 'respuesta'}</span></p>
+          </article>
+          <article className="story-card">
+            <header>
+              <strong>SEO</strong>
+              <em>Demo</em>
+            </header>
+            <div className="story-bars" aria-hidden="true">
+              <i style={{ height: '42%' }} />
+              <i style={{ height: '68%' }} />
+              <i style={{ height: '54%' }} />
+              <i style={{ height: '86%' }} />
+            </div>
+          </article>
         </div>
       </div>
     </section>

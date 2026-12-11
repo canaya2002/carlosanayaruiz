@@ -7,7 +7,6 @@ import { routing } from '@/i18n/routing'
 import { AgendaCta } from '@/components/agenda-cta'
 import { Showcase } from '@/components/home/showcase'
 import { ProductUi } from '@/components/visuals/product-ui'
-import { HeroCanvas } from '@/components/three/hero-canvas'
 import { Story } from '@/components/home/story'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
@@ -149,7 +148,6 @@ export default async function HomePage({ params }: Props) {
             <i />
             {en ? 'Approval received' : 'Aprobación recibida'}
           </p>
-          <HeroCanvas />
         </div>
       </section>
 
