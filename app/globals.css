@@ -8353,7 +8353,7 @@ html:is(
   .agenda-wrap { width: min(1360px, calc(100% - 3rem)); margin-top: 0.5rem; }
   .agenda-page.hero-split {
     gap: 1.25rem 1.5rem;
-    padding: 1.25rem 0 0;
+    padding: 1.5rem 1.5rem 0;
     border-radius: 0;
     background: transparent;
     color: #0b0b14;
