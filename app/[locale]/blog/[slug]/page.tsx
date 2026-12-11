@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
-import { notFound } from 'next/navigation'
-import { hreflangCluster } from '@/lib/locale-path'
+import { notFound, permanentRedirect } from 'next/navigation'
 import Image from 'next/image'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
@@ -68,7 +67,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const post = getPostBySlug(slug)
-  if (!post || !isPublished(post)) return { title: 'No encontrado' }
+  if (!post || !isPublished(post)) {
+    return {
+      title: locale === 'en' ? 'Not found' : 'No encontrado',
+      robots: { index: false, follow: false },
+    }
+  }
+  if (locale === 'en') permanentRedirect(`/es/blog/${slug}`)
 
   const url = postUrl(post)
 
@@ -113,7 +118,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
        * Solo es-MX y x-default. NO se declara en-US: no existe versión en
        * inglés, y anunciar una que redirige es un par no recíproco.
        */
-      languages: hreflangCluster(`/es/blog/${post.slug}`),
+      languages: {
+        'es-MX': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
+        'x-default': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
+      },
       /* Autodescubrimiento del feed. Lo llevaba el ÍNDICE del blog y no los
          artículos, que es al revés de donde sirve: un lector llega a un
          artículo desde una búsqueda, no al índice. */
@@ -165,6 +173,9 @@ export default async function BlogPostPage({ params }: Props) {
   // una URL con 200 y un marcador se indexa como contenido pobre y luego hay
   // que pelear para que Google la reemplace por la versión real.
   if (!post || !isPublished(post)) notFound()
+  // El cuerpo está en español. /en/blog/{slug} no es una traducción: va al
+  // artículo en /es, con canónico propio. El índice /en/blog se queda.
+  if (locale === 'en') permanentRedirect(`/es/blog/${slug}`)
 
   const { html, headings, faq } = await loadArticle(post)
   const related = getRelated(post)

@@ -60,10 +60,15 @@ const DESCRIPTION =
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const url = blogUrl()
+  const en = locale === 'en'
+  const title = en ? 'Articles in Spanish' : TITLE
+  const description = en
+    ? 'These articles are written in Spanish. Each link opens the Spanish article: applied AI, security, development, and technical SEO.'
+    : DESCRIPTION
+  const url = en ? `${SITE_CONFIG.url}/en/blog` : blogUrl()
   return {
-    title: TITLE,
-    description: DESCRIPTION,
+    title,
+    description,
     alternates: {
       canonical: url,
       languages: hreflangCluster('/es/blog'),
@@ -76,16 +81,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
        la compartan, y era la que se compartía mal. */
     twitter: {
       card: 'summary_large_image',
-      title: TITLE,
-      description: DESCRIPTION,
+      title,
+      description,
     },
     openGraph: {
       type: 'website',
       url,
-      title: TITLE,
-      description: DESCRIPTION,
+      title,
+      description,
       siteName: SITE_CONFIG.name,
-      locale: 'es_MX',
+      locale: en ? 'en_US' : 'es_MX',
     },
   }
 }
@@ -125,10 +130,14 @@ export default async function BlogIndexPage({ params }: Props) {
           <section className="hero-in relative px-(--gutter) pt-16 pb-16 sm:px-10">
             <div className="ledger">
               <div className="min-w-0">
-                <p className="stamp">el registro · publicación continua</p>
+                <p className="stamp">
+                  {locale === 'en'
+                    ? 'the register · articles in Spanish'
+                    : 'el registro · publicación continua'}
+                </p>
 
                 <h1 className="mt-6 max-w-[16ch] text-hero text-ink">
-                  Blog técnico
+                  {locale === 'en' ? 'Articles in Spanish' : 'Blog técnico'}
                 </h1>
                 {locale === 'en' ? (
                   <p className="mt-4 max-w-[52ch] text-sm text-ink-muted">
@@ -137,13 +146,15 @@ export default async function BlogIndexPage({ params }: Props) {
                 ) : null}
 
                 <p className="mt-10 max-w-[52ch] font-human text-lead text-ink-muted">
-                  {DESCRIPTION}
+                  {locale === 'en'
+                    ? 'Each card below is a Spanish article. The link opens it at /es/blog.'
+                    : DESCRIPTION}
                 </p>
 
                 <p className="mt-8 max-w-[62ch] text-ink-muted">
-                  Cien artículos escritos y programados. Cada uno compite por
-                  una sola búsqueda y ninguno repite la de otro; las guías
-                  principales son el hub de su clúster.
+                  {locale === 'en'
+                    ? 'One hundred articles are written and scheduled. The titles and summaries stay in Spanish, because that is the language they were written in.'
+                    : 'Cien artículos escritos y programados. Cada uno compite por una sola búsqueda y ninguno repite la de otro; las guías principales son el hub de su clúster.'}
                 </p>
               </div>
 
@@ -157,7 +168,9 @@ export default async function BlogIndexPage({ params }: Props) {
                   covers={posts.flatMap((post) => (post.cover ? [post.cover] : []))}
                 />
                 <div className="margin-row">
-                  <span className="margin-key">publicados</span>
+                  <span className="margin-key">
+                    {locale === 'en' ? 'published' : 'publicados'}
+                  </span>
                   <span className="margin-read">
                     {posts.length}
                     <span className="ml-1.5 text-[length:var(--text-grad)] tracking-[0.12em] text-ink-subtle">
@@ -165,21 +178,31 @@ export default async function BlogIndexPage({ params }: Props) {
                     </span>
                   </span>
                   <span className="margin-val">
-                    la serie completa está escrita.
+                    {locale === 'en'
+                      ? 'the full series is written.'
+                      : 'la serie completa está escrita.'}
                   </span>
                 </div>
 
                 <div className="margin-row">
-                  <span className="margin-key">cadencia</span>
-                  <span className="margin-val !text-ink">cada semana</span>
-                  <span className="margin-val">08:00, hora de México</span>
+                  <span className="margin-key">
+                    {locale === 'en' ? 'cadence' : 'cadencia'}
+                  </span>
+                  <span className="margin-val !text-ink">
+                    {locale === 'en' ? 'every week' : 'cada semana'}
+                  </span>
+                  <span className="margin-val">
+                    {locale === 'en' ? '08:00, Mexico City' : '08:00, hora de México'}
+                  </span>
                 </div>
 
                 {/* El siguiente en salir. Es un dato que ya existe, y decirlo
                     da una razón para volver. */}
                 {siguiente ? (
                   <div className="margin-row">
-                    <span className="margin-key">siguiente</span>
+                    <span className="margin-key">
+                      {locale === 'en' ? 'next' : 'siguiente'}
+                    </span>
                     <span className="margin-val !text-ink">
                       <time dateTime={siguiente.publishedAt}>
                         {formatPostDate(siguiente.publishedAt)}
@@ -215,9 +238,11 @@ export default async function BlogIndexPage({ params }: Props) {
                   {/* Sin ternario de idioma: esta ruta es SOLO española —el
                       tipo de `locale` ya está estrechado a 'es' aquí— así que
                       comparar con 'en' no compila. */}
-                  <span className="margin-key">también escribo</span>
+                  <span className="margin-key">
+                    {locale === 'en' ? 'also writing' : 'también escribo'}
+                  </span>
                   <Link className="btn-secondary mt-3" href="/libros">
-                    el libro{' '}
+                    {locale === 'en' ? 'the book ' : 'el libro '}
                     <span className="btn-arrow" aria-hidden="true">
                       →
                     </span>
@@ -263,7 +288,13 @@ export default async function BlogIndexPage({ params }: Props) {
                   >
                     <p className="stamp">
                       {delCluster.length}{' '}
-                      {delCluster.length === 1 ? 'artículo' : 'artículos'}
+                      {locale === 'en'
+                        ? delCluster.length === 1
+                          ? 'article in Spanish'
+                          : 'articles in Spanish'
+                        : delCluster.length === 1
+                          ? 'artículo'
+                          : 'artículos'}
                     </p>
                     <h2
                       id={`c-${cluster.replace(/\s+/g, '-')}`}
@@ -280,6 +311,8 @@ export default async function BlogIndexPage({ params }: Props) {
                             pathname: '/blog/[slug]',
                             params: { slug: post.slug },
                           }}
+                          locale="es"
+                          hrefLang="es"
                           className="entry group"
                         >
                           {post.cover ? (
@@ -309,7 +342,9 @@ export default async function BlogIndexPage({ params }: Props) {
                                 {formatPostDate(post.publishedAt)}
                               </time>
                               {post.tipo === 'pillar'
-                                ? ' · guía principal'
+                                ? locale === 'en'
+                                  ? ' · main guide'
+                                  : ' · guía principal'
                                 : ''}
                             </span>
 
@@ -329,7 +364,8 @@ export default async function BlogIndexPage({ params }: Props) {
                             </span>
 
                             <span className="stamp mt-3 block">
-                              {post.readingMinutes} min de lectura
+                              {post.readingMinutes}{' '}
+                              {locale === 'en' ? 'min read · Spanish' : 'min de lectura'}
                             </span>
                           </span>
                         </Link>
