@@ -205,3 +205,18 @@ test('english blog index is a real page', async ({ page }) => {
   expect(page.url()).toContain('/en/blog')
   await expect(page.locator('body')).toContainText('These articles are written in Spanish.')
 })
+
+test('showcase window follows the pressed service', async ({ page }) => {
+  await page.goto('/es')
+  const button = page.locator('.showcase button').nth(3)
+  await button.scrollIntoViewIfNeeded()
+  await button.click()
+  await expect(page.locator('.showcase-window .app-ui')).toHaveAttribute('data-kind', 'board')
+})
+
+test('inner pages close with an ink band', async ({ page }) => {
+  await page.goto('/es/servicios')
+  await expect(page.locator('.route-finish')).toBeVisible()
+  await page.goto('/es')
+  await expect(page.locator('.route-finish')).toBeHidden()
+})

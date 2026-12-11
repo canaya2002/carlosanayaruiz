@@ -46,8 +46,16 @@ export function Showcase({ en }: { en: boolean }) {
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-show-i]'))
     if (nodes.length === 0) return
+    const root = document.querySelector('.showcase')
+    let last = window.scrollY
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - last) > 90) root?.removeAttribute('data-lock')
+      last = window.scrollY
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
     const observer = new IntersectionObserver(
       (entries) => {
+        if (root?.getAttribute('data-lock') === '1') return
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
@@ -58,7 +66,10 @@ export function Showcase({ en }: { en: boolean }) {
       { rootMargin: '-40% 0px -40% 0px', threshold: [0.2, 0.6] }
     )
     nodes.forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   const item = ITEMS[active]
@@ -68,13 +79,24 @@ export function Showcase({ en }: { en: boolean }) {
       <div className="showcase-pin">
         <div className="showcase-copy">
           <h2 id="showcase-title">{en ? 'Four kinds of work' : 'Cuatro tipos de trabajo'}</h2>
+          <div className="showcase-meter" aria-hidden="true"><span /></div>
           <ol>
             {ITEMS.map((row, index) => (
               <li key={row.ui}>
                 <button
                   type="button"
                   aria-pressed={active === index}
-                  onClick={() => setActive(index)}
+                  onPointerDown={(event) => {
+                  if (event.nativeEvent.isTrusted) {
+                    document.querySelector('.showcase')?.setAttribute('data-lock', '1')
+                  }
+                }}
+                onClick={(event) => {
+                  if (event.nativeEvent.isTrusted) {
+                    document.querySelector('.showcase')?.setAttribute('data-lock', '1')
+                  }
+                  setActive(index)
+                }}
                 >
                   <strong>{en ? row.en : row.es}</strong>
                   <span>{en ? row.note.en : row.note.es}</span>
