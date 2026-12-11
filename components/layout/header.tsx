@@ -63,7 +63,6 @@ interface GroupSource {
 
 /** Inicio va primero, luego los dos grupos, luego estos. */
 const NAV_ITEMS: readonly NavItem[] = [
-  { href: '/precios', key: 'pricing' },
   { href: '/sobre-mi', key: 'about' },
   { href: '/blog', key: 'blog' },
   { href: '/libros', key: 'books' },
@@ -234,11 +233,14 @@ export function Header() {
       hub: '/servicios',
       label: t('services'),
       active: inServices,
-      items: SERVICE_ITEMS.map((item) => ({
-        href: item.href,
-        label: tf(item.key),
-        ch: item.ch,
-      })),
+      items: [
+        ...SERVICE_ITEMS.map((item) => ({
+          href: item.href,
+          label: tf(item.key),
+          ch: item.ch,
+        })),
+        { href: '/precios' as const, label: t('pricing') },
+      ],
       all: { href: '/servicios', label: ts('allServices') },
       width: 'w-[19rem]',
     },

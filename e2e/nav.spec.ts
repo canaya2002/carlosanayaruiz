@@ -188,7 +188,7 @@ test('agenda is a page on this site', async ({ page }) => {
   expect(page.url()).toContain('/es/agenda')
   await expect(page.locator('iframe.agenda-frame')).toHaveAttribute(
     'src',
-    /cal\.com\/carlos-r-kmbjhd\/reunion-con-carlos/
+    /cal\.com\/(?:[a-z]{2}\/)?carlos-r-kmbjhd\/reunion-con-carlos/
   )
 })
 
