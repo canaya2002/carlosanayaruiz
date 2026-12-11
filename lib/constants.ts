@@ -264,7 +264,7 @@ export const ROUTES = {
   sobreMi: { es: '/sobre-mi', en: '/about' },
   contacto: { es: '/contacto', en: '/contact' },
   agenda: { es: '/agenda', en: '/agenda' },
-  libros: { es: '/libros', en: '/books' },
+  libros: { es: '/recursos', en: '/resources' },
   proyectos: { es: '/proyectos', en: '/projects' },
   premios: { es: '/premios', en: '/awards' },
   certificaciones: { es: '/certificaciones', en: '/certifications' },

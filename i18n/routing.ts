@@ -75,7 +75,7 @@ export const routing = defineRouting({
     '/sobre-mi': { es: '/sobre-mi', en: '/about' },
     '/contacto': { es: '/contacto', en: '/contact' },
     '/agenda': { es: '/agenda', en: '/agenda' },
-    '/libros': { es: '/libros', en: '/books' },
+    '/libros': { es: '/recursos', en: '/resources' },
 
     // Trayectoria: proyectos (con su ruta dinamica por empresa), premios,
     // certificaciones y CV.

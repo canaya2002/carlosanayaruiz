@@ -15,6 +15,7 @@ import { generateServicesHubGraph } from '@/lib/schema'
 import type { Locale, Localized } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
+import { HeroStage } from '@/components/visuals/hero-stage'
 import { AgendaCta } from '@/components/agenda-cta'
 
 interface Props {
@@ -187,6 +188,7 @@ export default async function ServicesHubPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
+                <HeroStage kind="services" en={en} />
                 <div className="margin-row">
                   <span className="margin-key">
                     {en ? 'channels' : 'canales'}

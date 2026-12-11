@@ -7,6 +7,7 @@ import { MediaSlot } from '@/components/instrument/media-slot'
 import { anySlotFilled } from '@/data/media-slots'
 import { Rail } from '@/components/instrument/rail'
 import { WorkScene } from '@/components/visuals/work-scene'
+import { HeroStage } from '@/components/visuals/hero-stage'
 import { BlogStrip } from '@/components/sections/blog-strip'
 import { Pens } from '@/components/instrument/pens'
 import { ContactChannels } from '@/components/sections/contact-channels'
@@ -256,6 +257,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
                   del servicio, así que no puede desmentir al cuerpo de la
                   página. */}
               <aside className="margin margin-sticky">
+                <HeroStage kind="portal" en={en} />
                 <Pens
                   steps={service.process}
                   label={en ? 'the register' : 'el registro'}

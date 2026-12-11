@@ -117,9 +117,9 @@ export function Dial({
             {/* El cuerpo: hollín con la luz entrando por arriba a la
                 izquierda, igual que el resto del volumen del sistema. */}
             <radialGradient id="dial-body" cx="34%" cy="26%" r="78%">
-              <stop offset="0%" stopColor="#2b2721" />
-              <stop offset="42%" stopColor="#1a1714" />
-              <stop offset="100%" stopColor="#100e0c" />
+              <stop offset="0%" stopColor="#f7f5ff" />
+              <stop offset="55%" stopColor="#ece9f8" />
+              <stop offset="100%" stopColor="#ddd8f3" />
             </radialGradient>
           </defs>
 

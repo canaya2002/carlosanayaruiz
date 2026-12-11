@@ -63,26 +63,51 @@ function page(locale: Locale): string {
 <meta name="robots" content="noindex" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(copy.lead)}" />
+<style>
+  body{margin:0;background:#f6f5f2;color:#0b0b14;font-family:system-ui,sans-serif}
+  a{color:#0b0b14}
+  header,footer{padding:1.1rem 1.4rem}
+  header a{font-weight:700;text-decoration:none}
+  main{display:grid;gap:1.5rem;max-width:68rem;margin:0 auto;padding:2.5rem 1.4rem 4rem}
+  @media(min-width:800px){main{grid-template-columns:1.1fr .9fr;align-items:center}}
+  h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:.98;letter-spacing:-.04em;margin:.4rem 0 0}
+  p{max-width:38rem;line-height:1.5;color:#3f3d48}
+  .actions a{display:inline-block;margin:.4rem 1rem .4rem 0;padding:.7rem 1rem;border-radius:999px;background:#4f46e5;color:#fff;text-decoration:none;font-weight:650}
+  .actions a.ghost{background:#fff;color:#0b0b14;border:1px solid #e7e5e0}
+  nav{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem}
+  .win{overflow:hidden;border:1px solid #e7e5e0;border-radius:1rem;background:#fff;box-shadow:0 18px 40px rgb(11 11 20 / .08)}
+  .win header{display:flex;gap:.35rem;padding:.7rem .8rem;border-bottom:1px solid #eeeae4}
+  .win i{width:.45rem;height:.45rem;border-radius:99px;background:#ddd8d0}
+  .bars{display:flex;align-items:end;gap:.4rem;height:8rem;padding:1rem}
+  .bars b{flex:1;border-radius:.3rem .3rem .1rem .1rem;background:linear-gradient(#7c3aed,#4f46e5)}
+  footer{border-top:1px solid #e7e5e0}
+</style>
 </head>
-<body style="margin:0;background:#f4efe6;color:#2a221c;font-family:Georgia,serif">
-<header style="padding:1.25rem 1.5rem">
-<a href="${esc(home)}" style="color:#2a221c;text-decoration:none">Carlos Anaya Ruiz</a>
+<body>
+<header>
+<a href="${esc(home)}">Carlos Anaya Ruiz</a>
 </header>
-<main id="main-content" style="max-width:42rem;padding:3rem 1.5rem 4rem">
-<p style="letter-spacing:0.16em;text-transform:uppercase;font-family:ui-monospace,monospace;font-size:0.75rem">${esc(copy.title)}</p>
-<h1 style="font-size:2.5rem;line-height:1.05;margin:1.5rem 0 0">${esc(copy.heading)}</h1>
-<p style="max-width:40rem;line-height:1.5;color:#5c534a">${esc(copy.lead)}</p>
-<p>
+<main id="main-content">
+<div>
+<p>${esc(copy.title)}</p>
+<h1>${esc(copy.heading)}</h1>
+<p>${esc(copy.lead)}</p>
+<p class="actions">
 <a href="${esc(primaryHref)}">${esc(primaryLabel)}</a>
-<a href="${esc(secondaryHref)}" style="margin-left:1.5rem">${esc(secondaryLabel)}</a>
+<a class="ghost" href="${esc(secondaryHref)}">${esc(secondaryLabel)}</a>
 </p>
 <nav aria-label="${en ? 'Other pages' : 'Otras páginas'}">
 <a href="${esc(services)}">${esc(nav.services)}</a>
 ${extra}
 <a href="mailto:${esc(NAP.email)}">${en ? 'report the broken link' : 'reportar el enlace roto'}</a>
 </nav>
+</div>
+<div class="win" aria-hidden="true">
+<header><i></i><i></i><i></i></header>
+<div class="bars"><b style="height:42%"></b><b style="height:68%"></b><b style="height:50%"></b><b style="height:86%"></b><b style="height:74%"></b></div>
+</div>
 </main>
-<footer style="padding:1.5rem;border-top:1px solid #d9cec0">
+<footer>
 <a href="${esc(home)}">Carlos Anaya Ruiz</a>
 </footer>
 </body>

@@ -18,6 +18,7 @@ import {
 } from '@/lib/blog'
 import { generateBlogIndexGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
+import { HeroStage } from '@/components/visuals/hero-stage'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -150,6 +151,11 @@ export default async function BlogIndexPage({ params }: Props) {
                   La lectura de la serie. Todas las cifras se cuentan del
                   dato: si mañana entra un artículo, cambian solas. */}
               <aside className="margin margin-sticky">
+                <HeroStage
+                  kind="board"
+                  en={locale === 'en'}
+                  covers={posts.flatMap((post) => (post.cover ? [post.cover] : []))}
+                />
                 <div className="margin-row">
                   <span className="margin-key">publicados</span>
                   <span className="margin-read">

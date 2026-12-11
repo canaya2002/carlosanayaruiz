@@ -13,6 +13,7 @@ import { generatePageMetadata } from '@/lib/seo'
 import { generateContactPageGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
 import { PageInk } from '@/components/visuals/page-ink'
+import { HeroStage } from '@/components/visuals/hero-stage'
 import { AgendaCta } from '@/components/agenda-cta'
 
 interface Props {
@@ -284,6 +285,7 @@ export default async function ContactPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
+                <HeroStage kind="contact" en={en} />
                 {/* ¿ERES CLIENTE? La pregunta que reparte el tráfico de esta
                     página. Va PRIMERA en el margen a propósito: quien ya
                     trabaja conmigo no tiene que leer una página de venta
