@@ -1,0 +1,563 @@
+import type { Metadata } from 'next'
+import { hasLocale } from 'next-intl'
+import { notFound } from 'next/navigation'
+import { setRequestLocale } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
+import { Rail } from '@/components/instrument/rail'
+import { HeroStage } from '@/components/visuals/hero-stage'
+import { AgendaCta } from '@/components/agenda-cta'
+import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { routing } from '@/i18n/routing'
+import type { Locale } from '@/data/types'
+import { getDemos } from '@/data/demos'
+import {
+  INDUSTRIES,
+  PRICE_ANCHOR,
+  PRICE_TRICK,
+  PRICES,
+  industryById,
+  priceById,
+  priceLabel,
+  type Industry,
+  type IndustryId,
+  type PriceId,
+} from '@/data/offers'
+import { generatePageMetadata } from '@/lib/seo'
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateWebPageSchema,
+  type JsonLdNode,
+} from '@/lib/schema'
+import { routeUrl } from '@/lib/constants'
+import type { StaticPathname } from '@/i18n/routing'
+
+function moneyTiles(locale: Locale) {
+  const en = locale === 'en'
+  return [
+    { value: '0', label: en ? 'First version, MXN' : 'Primera versión, MXN', hint: en ? 'one process' : 'un proceso' },
+    { value: '5', label: en ? 'Business days' : 'Días hábiles', hint: en ? 'for that first version' : 'de esa primera versión' },
+    { value: '2', label: en ? 'At the same time' : 'A la vez', hint: en ? 'maximum in parallel' : 'máximo en paralelo' },
+  ]
+}
+
+export function PriceLine({ id, en }: { id: PriceId; en: boolean }) {
+  const price = priceById(id)
+  const copy = en ? price.en : price.es
+  return (
+    <p className="mt-6 max-w-[54ch] text-sm text-ink">
+      <span className="stamp mr-3">{en ? 'from' : 'desde'}</span>
+      <span className="font-mono tabular-nums">{priceLabel(price, en ? 'en' : 'es')}</span>
+      <span className="text-ink-muted"> — {copy.name}. </span>
+      <Link className="link-stylus" href="/precios">
+        {en ? 'All prices' : 'Todos los precios'}
+      </Link>
+    </p>
+  )
+}
+
+export async function pricingMetadata(params: Promise<{ locale: string }>): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  const en = locale === 'en'
+  return generatePageMetadata({
+    locale: locale as Locale,
+    route: 'precios',
+    title: en ? 'Pricing, from $0' : 'Precios, desde $0',
+    description: en
+      ? 'First version at $0 MXN. Automation from $15,000, a dashboard from $25,000, a portal from $45,000, support from $2,500 a month. Plus VAT. Scope in writing.'
+      : 'Primera versión a $0 MXN. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000, soporte desde $2,500 al mes. Más IVA. Alcance por escrito.',
+  })
+}
+
+export async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  if (!hasLocale(routing.locales, raw)) notFound()
+  setRequestLocale(raw)
+  const locale = raw as Locale
+  const en = locale === 'en'
+  const trick = en ? PRICE_TRICK.en : PRICE_TRICK.es
+  const faq = [
+    trick,
+    {
+      question: en ? 'What does “from” mean?' : '¿Qué quiere decir «desde»?',
+      answer: en
+        ? 'It is the floor for that kind of work, in MXN, before VAT. A written scope can be higher. It is not a quote for your process until we write the scope.'
+        : 'Es el piso de ese tipo de trabajo, en MXN, antes de IVA. Un alcance escrito puede ser más alto. No es la cotización de tu proceso hasta que el alcance está escrito.',
+    },
+    {
+      question: en ? 'When does monthly support start?' : '¿Cuándo empieza el soporte mensual?',
+      answer: en
+        ? 'After something is already running. It is from $2,500 MXN a month, plus VAT, for small changes. It is not a way to buy the first build in installments.'
+        : 'Cuando ya hay algo en marcha. Es desde $2,500 MXN al mes, más IVA, para cambios pequeños. No es una forma de pagar la primera construcción a plazos.',
+    },
+  ]
+  const pageUrl = routeUrl('precios', locale)
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      generateWebPageSchema({
+        locale,
+        route: 'precios',
+        name: en ? 'Pricing' : 'Precios',
+        description: en ? PRICE_ANCHOR.en : PRICE_ANCHOR.es,
+        hasBreadcrumb: true,
+      }),
+      generateBreadcrumbSchema(
+        [
+          { name: en ? 'Home' : 'Inicio', route: 'home' },
+          { name: en ? 'Pricing' : 'Precios', route: 'precios' },
+        ],
+        locale,
+        pageUrl
+      ),
+      generateFAQSchema(faq, { locale, pageUrl }),
+      {
+        '@type': 'OfferCatalog',
+        name: en ? 'Published starting prices' : 'Precios de entrada publicados',
+        itemListElement: PRICES.map((price) => ({
+          '@type': 'Offer',
+          name: en ? price.en.name : price.es.name,
+          priceCurrency: 'MXN',
+          price: String(price.amount),
+          ...(price.amount > 0
+            ? {
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: String(price.amount),
+                  priceCurrency: 'MXN',
+                  valueAddedTaxIncluded: false,
+                },
+              }
+            : {}),
+        })),
+      } satisfies JsonLdNode,
+    ],
+  }
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      <div className="grid" style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}>
+        <Rail />
+        <div className="min-w-0">
+          <section className="hero-in relative px-(--gutter) pt-16 pb-16 sm:px-10">
+            <div className="ledger">
+              <div className="min-w-0">
+                <p className="stamp">{en ? 'prices · MXN, before VAT' : 'precios · MXN, antes de IVA'}</p>
+                <h1 className="mt-6 max-w-[14ch] text-hero text-ink">
+                  {en ? 'You see it working before you pay.' : 'Lo ves funcionar antes de pagar.'}
+                </h1>
+                <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">
+                  {en ? PRICE_ANCHOR.en : PRICE_ANCHOR.es}
+                </p>
+                <p className="mt-10">
+                  <AgendaCta location="pricing" className="link-stylus">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'} →
+                  </AgendaCta>
+                </p>
+              </div>
+              <aside className="margin margin-sticky">
+                <HeroStage kind="services" en={en} />
+              </aside>
+            </div>
+            <dl className="count-grid mt-14">
+              {moneyTiles(locale).map((stat) => (
+                <div key={stat.label} className="count-tile">
+                  <dd className="count-num m-0">{stat.value}</dd>
+                  <dt>
+                    <span>{stat.label}</span>
+                    <span className="stamp mt-1 block">{stat.hint}</span>
+                  </dt>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10">
+            <h2 className="max-w-[18ch] text-d1 text-ink">
+              {en ? 'Starting prices' : 'Precios de entrada'}
+            </h2>
+            <ol className="mt-10 max-w-3xl">
+              {PRICES.map((price) => {
+                const copy = en ? price.en : price.es
+                return (
+                  <li key={price.id} className="band">
+                    <p className="stamp">{priceLabel(price, locale)}</p>
+                    <h3 className="mt-2 text-d3 text-ink">{copy.name}</h3>
+                    <p className="mt-2 max-w-[62ch] text-ink-muted">{copy.detail}</p>
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
+            <p className="stamp">FAQ</p>
+            <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">{trick.question}</h2>
+            <div className="mt-10">
+              {faq.map((item) => (
+                <details key={item.question} className="band group" open={item.question === trick.question}>
+                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink">
+                    <span>{item.question}</span>
+                    <span aria-hidden="true" className="stamp shrink-0 group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 max-w-[62ch] text-ink-muted">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+      <PreFooterCta />
+    </>
+  )
+}
+
+export async function industryMetadata(
+  params: Promise<{ locale: string }>,
+  id: IndustryId
+): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  const row = industryById(id)
+  const copy = locale === 'en' ? row.en : row.es
+  return generatePageMetadata({
+    locale: locale as Locale,
+    route: row.route,
+    title: copy.name,
+    description: copy.description,
+  })
+}
+
+export async function IndustryView({
+  params,
+  id,
+}: {
+  params: Promise<{ locale: string }>
+  id: IndustryId
+}) {
+  const { locale: raw } = await params
+  if (!hasLocale(routing.locales, raw)) notFound()
+  setRequestLocale(raw)
+  const locale = raw as Locale
+  const en = locale === 'en'
+  const row = industryById(id)
+  const copy = en ? row.en : row.es
+  const demos = getDemos(locale).filter((demo) => copy.demos.includes(demo.slug))
+  const pageUrl = routeUrl(row.route, locale)
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      generateWebPageSchema({
+        locale,
+        route: row.route,
+        name: copy.title,
+        description: copy.description,
+        hasBreadcrumb: true,
+      }),
+      generateBreadcrumbSchema(
+        [
+          { name: en ? 'Home' : 'Inicio', route: 'home' },
+          { name: en ? 'Industries' : 'Industrias', route: 'industrias' },
+          { name: copy.name, route: row.route },
+        ],
+        locale,
+        pageUrl
+      ),
+      generateFAQSchema(copy.faq, { locale, pageUrl }),
+    ],
+  }
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      <div className="grid" style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}>
+        <Rail />
+        <div className="min-w-0">
+          <section className="hero-in relative px-(--gutter) pt-16 pb-16 sm:px-10">
+            <div className="ledger">
+              <div className="min-w-0">
+                <p className="stamp">{en ? 'industry · Mexico' : 'industria · México'}</p>
+                <h1 className="mt-6 max-w-[16ch] text-hero text-ink">{copy.title}</h1>
+                <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">{copy.description}</p>
+                <ul className="mt-8 max-w-[58ch] space-y-3 text-ink-muted">
+                  {copy.pains.map((pain) => (
+                    <li key={pain}>{pain}</li>
+                  ))}
+                </ul>
+                <p className="mt-10">
+                  <AgendaCta location="industry" className="link-stylus">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'} →
+                  </AgendaCta>
+                </p>
+              </div>
+              <aside className="margin margin-sticky">
+                <HeroStage kind={row.plate === 'flow' ? 'flow' : row.plate === 'board' ? 'board' : 'portal'} en={en} />
+              </aside>
+            </div>
+          </section>
+
+          <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
+            <h2 className="max-w-[18ch] text-d1 text-ink">
+              {en ? 'What I would build' : 'Lo que construyo'}
+            </h2>
+            <ol className="offer-grid mt-10">
+              {copy.builds.map((build) => (
+                <li key={build.name} className="band">
+                  <h3 className="text-d3 text-ink">{build.name}</h3>
+                  <p className="mt-2 text-ink-muted">{build.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {demos.length > 0 ? (
+            <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
+              <p className="stamp">{en ? 'Demo project' : 'Proyecto demo'}</p>
+              <h2 className="mt-5 max-w-[20ch] text-d1 text-ink">
+                {en ? 'Concepts, not clients' : 'Conceptos, no clientes'}
+              </h2>
+              <p className="mt-4 max-w-[58ch] text-ink-muted">
+                {en
+                  ? 'These pages are product concepts. They are not a company I delivered this for, and they do not carry a result.'
+                  : 'Estas fichas son conceptos de producto. No son una empresa a la que se lo haya entregado, y no traen un resultado.'}
+              </p>
+              <ul className="mt-8 max-w-3xl">
+                {demos.map((demo) => (
+                  <li key={demo.slug} className="band">
+                    <Link
+                      className="link-stylus"
+                      href={{ pathname: '/proyectos/[slug]', params: { slug: demo.slug } }}
+                    >
+                      {demo.name}
+                    </Link>
+                    <p className="stamp mt-2">{en ? 'Demo project' : 'Proyecto demo'}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
+            <h2 className="text-d1 text-ink">{en ? 'Price anchors' : 'Precios de entrada'}</h2>
+            <ul className="mt-8 max-w-3xl">
+              {copy.prices.map((priceId) => {
+                const price = priceById(priceId)
+                const label = en ? price.en.name : price.es.name
+                return (
+                  <li key={priceId} className="band">
+                    <p className="stamp">{priceLabel(price, locale)}</p>
+                    <p className="mt-2 text-ink">{label}</p>
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="mt-6">
+              <Link className="link-stylus" href="/precios">
+                {en ? 'Full price list' : 'Lista completa de precios'} →
+              </Link>
+            </p>
+          </section>
+
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
+            <p className="stamp">FAQ</p>
+            <div className="mt-8">
+              {copy.faq.map((item) => (
+                <details key={item.question} className="band group" open>
+                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink">
+                    <span>{item.question}</span>
+                    <span aria-hidden="true" className="stamp shrink-0 group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 max-w-[62ch] text-ink-muted">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+      <PreFooterCta />
+    </>
+  )
+}
+
+export async function industriesMetadata(params: Promise<{ locale: string }>): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  const en = locale === 'en'
+  return generatePageMetadata({
+    locale: locale as Locale,
+    route: 'industrias',
+    title: en ? 'Industries' : 'Industrias',
+    description: en
+      ? 'Software for Mexican distributors, builders, plants, logistics, professional firms, and clinics. First version at no cost.'
+      : 'Software para distribuidores, constructoras, plantas, logística, despachos y clínicas en México. La primera versión, sin costo.',
+  })
+}
+
+export async function IndustriesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  if (!hasLocale(routing.locales, raw)) notFound()
+  setRequestLocale(raw)
+  const locale = raw as Locale
+  const en = locale === 'en'
+  return (
+    <>
+      <div className="grid" style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}>
+        <Rail />
+        <div className="min-w-0">
+          <section className="hero-in relative px-(--gutter) pt-16 pb-20 sm:px-10">
+            <div className="ledger">
+              <div className="min-w-0">
+                <p className="stamp">{en ? 'six industries' : 'seis industrias'}</p>
+                <h1 className="mt-6 max-w-[14ch] text-hero text-ink">
+                  {en ? 'The work, by industry' : 'El trabajo, por industria'}
+                </h1>
+                <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">
+                  {en
+                    ? 'What hurts in a Mexican small business in that trade, and the systems I build for it. No client names and no results I cannot show.'
+                    : 'Lo que duele en una pyme mexicana de ese giro, y los sistemas que construyo para eso. Sin nombres de cliente y sin resultados que no pueda mostrar.'}
+                </p>
+              </div>
+              <aside className="margin margin-sticky">
+                <HeroStage kind="services" en={en} />
+              </aside>
+            </div>
+            <ul className="mt-14 max-w-3xl">
+              {INDUSTRIES.map((row) => {
+                const copy = en ? row.en : row.es
+                return (
+                  <li key={row.id} className="band">
+                    <Link href={routeHref(row.route)} className="link-stylus text-d3">
+                      {copy.name}
+                    </Link>
+                    <p className="mt-2 max-w-[62ch] text-ink-muted">{copy.description}</p>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        </div>
+      </div>
+      <PreFooterCta />
+    </>
+  )
+}
+
+function routeHref(route: Industry['route']): StaticPathname {
+  const map: Record<Industry['route'], StaticPathname> = {
+    distribuidores: '/distribuidores',
+    construccion: '/construccion',
+    manufactura: '/manufactura',
+    logistica: '/logistica',
+    serviciosProfesionales: '/servicios-profesionales',
+    salud: '/salud',
+  }
+  return map[route]
+}
+
+export async function partnersMetadata(params: Promise<{ locale: string }>): Promise<Metadata> {
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+  const en = locale === 'en'
+  return generatePageMetadata({
+    locale: locale as Locale,
+    route: 'aliados',
+    title: en ? 'Partners' : 'Aliados',
+    description: en
+      ? 'For agencies, accounting firms, and Odoo or CONTPAQi partners. I do the technical work. You keep the client. 10% of the first project only if it sells, or white-label.'
+      : 'Para agencias, despachos contables y partners de Odoo o CONTPAQi. Yo hago la parte técnica. Tú conservas al cliente. 10% del primer proyecto solo si hay venta, o marca blanca.',
+  })
+}
+
+export async function PartnersPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  if (!hasLocale(routing.locales, raw)) notFound()
+  setRequestLocale(raw)
+  const locale = raw as Locale
+  const en = locale === 'en'
+  const points = en
+    ? [
+        {
+          name: 'You keep the relationship',
+          detail: 'The client stays yours. I do not go around you, and I do not put my name on the work unless you ask.',
+        },
+        {
+          name: 'I do the technical part',
+          detail: 'The portal, the quote tool, the dashboard, the automation, and the bridge to Excel, CONTPAQi, or Odoo.',
+        },
+        {
+          name: '10% of the first project, only if it sells',
+          detail: 'The referral is 10% of the first project, and only when there is a sale. Nothing on a conversation that does not close. After that first project, the referral ends.',
+        },
+        {
+          name: 'Or white-label',
+          detail: 'The same work under your brand, scoped in writing, instead of a referral. We pick one of the two before anyone starts.',
+        },
+      ]
+    : [
+        {
+          name: 'Tú conservas la relación',
+          detail: 'El cliente sigue siendo tuyo. No lo rodeo, y no pongo mi nombre en el trabajo salvo que lo pidas.',
+        },
+        {
+          name: 'Yo hago la parte técnica',
+          detail: 'El portal, el cotizador, el tablero, la automatización y el puente con Excel, CONTPAQi u Odoo.',
+        },
+        {
+          name: '10% del primer proyecto, solo si hay venta',
+          detail: 'La referencia es el 10% del primer proyecto, y solo cuando se cierra una venta. Nada por una conversación que no cierra. Después de ese primer proyecto, la referencia termina.',
+        },
+        {
+          name: 'O marca blanca',
+          detail: 'El mismo trabajo bajo tu marca, con alcance por escrito, en lugar de la referencia. Se elige una de las dos antes de empezar.',
+        },
+      ]
+
+  return (
+    <>
+      <div className="grid" style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}>
+        <Rail />
+        <div className="min-w-0">
+          <section className="hero-in relative px-(--gutter) pt-16 pb-20 sm:px-10">
+            <div className="ledger">
+              <div className="min-w-0">
+                <p className="stamp">
+                  {en ? 'agencies · accountants · Odoo / CONTPAQi' : 'agencias · contadores · Odoo / CONTPAQi'}
+                </p>
+                <h1 className="mt-6 max-w-[14ch] text-hero text-ink">
+                  {en ? 'You keep the client. I build.' : 'Tú conservas al cliente. Yo construyo.'}
+                </h1>
+                <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">
+                  {en
+                    ? 'For marketing agencies, accounting firms, and Odoo or CONTPAQi partners who need the technical piece and do not want to hand over the relationship.'
+                    : 'Para agencias de marketing, despachos contables y partners de Odoo o CONTPAQi que necesitan la parte técnica y no quieren soltar la relación.'}
+                </p>
+                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+                  <AgendaCta location="partners" className="link-stylus">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'} →
+                  </AgendaCta>
+                  <Link className="link-stylus" href="/contacto">
+                    {en ? 'Write instead' : 'O escríbeme'} →
+                  </Link>
+                </p>
+              </div>
+              <aside className="margin margin-sticky">
+                <HeroStage kind="about" en={en} />
+              </aside>
+            </div>
+            <ol className="offer-grid mt-14">
+              {points.map((point) => (
+                <li key={point.name} className="band">
+                  <h2 className="text-d3 text-ink">{point.name}</h2>
+                  <p className="mt-2 text-ink-muted">{point.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </div>
+      <PreFooterCta />
+    </>
+  )
+}

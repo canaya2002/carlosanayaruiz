@@ -99,6 +99,9 @@ export async function Footer() {
     { href: '/cv', label: tn('cv') },
     { href: '/libros', label: tn('books') },
     { href: '/contacto', label: tn('contact') },
+    { href: '/precios', label: tn('pricing') },
+    { href: '/industrias', label: tn('industries') },
+    { href: '/aliados', label: en ? 'Partners' : 'Aliados' },
   ]
 
   /* Sin ciudad ni coordenadas, a propósito (2026-10-30): el servicio es en

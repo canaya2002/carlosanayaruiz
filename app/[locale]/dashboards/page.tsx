@@ -19,6 +19,7 @@ import { generatePageMetadata } from '@/lib/seo'
 import { generateServicePageGraph, type BreadcrumbItem } from '@/lib/schema'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { PriceLine } from '@/components/sections/catalog-pages'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -187,6 +188,7 @@ export default async function DashboardsPage({ params }: Props) {
                 <p className="mt-10 max-w-[46ch] text-lead text-ink-muted">
                   {t('subtitle')}
                 </p>
+                <PriceLine id="dashboard" en={en} />
                 <WorkScene kind="board" locale={en ? 'en' : 'es'} />
 
                 <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">

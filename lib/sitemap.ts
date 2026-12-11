@@ -108,6 +108,15 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
    * a cien URLs.
    */
   blog: { changeFrequency: 'daily', priority: 0.8 },
+  precios: { changeFrequency: 'monthly', priority: 0.8 },
+  aliados: { changeFrequency: 'monthly', priority: 0.6 },
+  industrias: { changeFrequency: 'monthly', priority: 0.7 },
+  distribuidores: { changeFrequency: 'monthly', priority: 0.8 },
+  construccion: { changeFrequency: 'monthly', priority: 0.8 },
+  manufactura: { changeFrequency: 'monthly', priority: 0.8 },
+  logistica: { changeFrequency: 'monthly', priority: 0.8 },
+  serviciosProfesionales: { changeFrequency: 'monthly', priority: 0.8 },
+  salud: { changeFrequency: 'monthly', priority: 0.8 },
 
   // Legal. Indexable (they are part of a trustworthy business footprint)
   // but they should never outrank anything.

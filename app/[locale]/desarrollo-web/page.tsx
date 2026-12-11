@@ -19,6 +19,7 @@ import { generateServicePageGraph } from '@/lib/schema'
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { PriceLine } from '@/components/sections/catalog-pages'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -227,6 +228,8 @@ export default async function DesarrolloWebPage({ params }: Props) {
                 <p className="mt-10 max-w-[46ch] text-lead text-ink-muted">
                   {t('subtitle')}
                 </p>
+                <PriceLine id="portal" en={en} />
+                <PriceLine id="first" en={en} />
                 <WorkScene kind="build" locale={en ? 'en' : 'es'} />
 
                 <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">

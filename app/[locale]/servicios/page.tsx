@@ -16,6 +16,7 @@ import type { Locale, Localized } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
 import { HeroStage } from '@/components/visuals/hero-stage'
+import { PriceLine } from '@/components/sections/catalog-pages'
 import { AgendaCta } from '@/components/agenda-cta'
 
 interface Props {
@@ -173,6 +174,11 @@ export default async function ServicesHubPage({ params }: Props) {
                 <p className="mt-6 max-w-[54ch] font-human text-ink-muted">
                   {th('lead')}
                 </p>
+                <PriceLine id="first" en={en} />
+                <PriceLine id="automation" en={en} />
+                <PriceLine id="dashboard" en={en} />
+                <PriceLine id="portal" en={en} />
+                <PriceLine id="support" en={en} />
 
                 <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
                   <Link className="link-stylus" href="/contacto">

@@ -275,6 +275,18 @@ export const ROUTES = {
    * filtrando por fecha de publicación.
    */
   blog: { es: '/blog', en: '/blog' },
+  precios: { es: '/precios', en: '/pricing' },
+  aliados: { es: '/aliados', en: '/partners' },
+  industrias: { es: '/industrias', en: '/industries' },
+  distribuidores: { es: '/distribuidores', en: '/distributors' },
+  construccion: { es: '/construccion', en: '/construction' },
+  manufactura: { es: '/manufactura', en: '/manufacturing' },
+  logistica: { es: '/logistica', en: '/logistics' },
+  serviciosProfesionales: {
+    es: '/servicios-profesionales',
+    en: '/professional-services',
+  },
+  salud: { es: '/salud', en: '/healthcare' },
   privacidad: { es: '/privacidad', en: '/privacy' },
   terminos: { es: '/terminos', en: '/terms' },
   /**

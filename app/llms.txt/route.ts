@@ -76,6 +76,18 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   },
   /* No se publica: ver el `continue` del bucle. */
   revisionFichaGracias: { es: 'Solicitud recibida', en: 'Request received' },
+  precios: { es: 'Precios', en: 'Pricing' },
+  aliados: { es: 'Aliados', en: 'Partners' },
+  industrias: { es: 'Industrias', en: 'Industries' },
+  distribuidores: { es: 'Distribuidores', en: 'Distributors' },
+  construccion: { es: 'Construcción', en: 'Construction' },
+  manufactura: { es: 'Manufactura', en: 'Manufacturing' },
+  logistica: { es: 'Logística', en: 'Logistics' },
+  serviciosProfesionales: {
+    es: 'Servicios profesionales',
+    en: 'Professional services',
+  },
+  salud: { es: 'Salud', en: 'Healthcare' },
 }
 
 function buildDocument(): string {

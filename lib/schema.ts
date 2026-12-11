@@ -366,6 +366,14 @@ function offerCatalog(locale: Locale): JsonLdNode {
   const items = getServices(locale).flatMap((service) => {
     if (!isServiceRouteKey(service.route)) return []
     const route = service.route
+    const floor =
+      route === 'automatizacionIa'
+        ? 15000
+        : route === 'dashboards'
+          ? 25000
+          : route === 'desarrolloWeb'
+            ? 45000
+            : undefined
     return [
       {
         '@type': 'Offer',
@@ -374,6 +382,17 @@ function offerCatalog(locale: Locale): JsonLdNode {
           name: service.title,
           url: routeUrl(route, locale),
         },
+        ...(floor
+          ? {
+              priceCurrency: 'MXN',
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                minPrice: String(floor),
+                priceCurrency: 'MXN',
+                valueAddedTaxIncluded: false,
+              },
+            }
+          : {}),
       } satisfies JsonLdNode,
     ]
   })
@@ -547,7 +566,7 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
  * sell and where" resolves to a real node with a contact point, area served
  * and offer catalogue.
  *
- * Deliberately absent: `priceRange` (no published pricing), `aggregateRating`
+ * Deliberately absent: `aggregateRating`
  * and `review` (self-serving review markup is not eligible for stars and we
  * have no review data), `openingHours` (remote, by appointment — hours would
  * be a claim we cannot keep).

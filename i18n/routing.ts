@@ -100,6 +100,18 @@ export const routing = defineRouting({
      * solo existe en uno sería una URL que nunca resuelve.
      */
     '/blog': { es: '/blog', en: '/blog' },
+    '/precios': { es: '/precios', en: '/pricing' },
+    '/aliados': { es: '/aliados', en: '/partners' },
+    '/industrias': { es: '/industrias', en: '/industries' },
+    '/distribuidores': { es: '/distribuidores', en: '/distributors' },
+    '/construccion': { es: '/construccion', en: '/construction' },
+    '/manufactura': { es: '/manufactura', en: '/manufacturing' },
+    '/logistica': { es: '/logistica', en: '/logistics' },
+    '/servicios-profesionales': {
+      es: '/servicios-profesionales',
+      en: '/professional-services',
+    },
+    '/salud': { es: '/salud', en: '/healthcare' },
     '/blog/[slug]': { es: '/blog/[slug]', en: '/blog/[slug]' },
 
     // Legal
