@@ -78,16 +78,84 @@ test('mobile menu hides the sticky bar', async ({ page }) => {
   await expect(page.locator('.sticky-agenda')).toBeHidden()
 })
 
-test('map keeps the projection aspect ratio', async ({ page }) => {
+const MAP_CITIES = [
+  'Guadalajara',
+  'Monterrey',
+  'Ciudad de México',
+  'Querétaro',
+  'Puebla',
+  'Mérida',
+  'Tijuana',
+  'Puerto Vallarta',
+  'León',
+  'Houston',
+  'Los Angeles',
+  'Miami',
+  'Austin',
+  'Phoenix',
+  'Cancún',
+]
+
+test('map keeps one pin per city', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/es/proyectos')
   const box = await page.locator('.region-map-frame').boundingBox()
   expect(box).not.toBeNull()
   expect(box!.width / box!.height).toBeGreaterThan(1.5)
   expect(box!.width / box!.height).toBeLessThan(1.7)
-  const dot = await page.locator('.map-hit-dot').first().boundingBox()
+  const dot = await page.locator('.map-hits .map-hit-dot').first().boundingBox()
   expect(dot).not.toBeNull()
   expect(dot!.width).toBeGreaterThanOrEqual(10)
+  const labels = await page.locator('.map-hits a').evaluateAll((els) =>
+    els.map((el) => el.getAttribute('aria-label') || '')
+  )
+  expect(labels).toHaveLength(MAP_CITIES.length)
+  for (const city of MAP_CITIES) {
+    expect(labels.filter((label) => label.includes(city))).toHaveLength(1)
+  }
+  const guadalajara = labels.find((label) => label.includes('Guadalajara')) || ''
+  expect(guadalajara).not.toMatch(/Querétaro|León|Puerto Vallarta|Puebla/)
+})
+
+test('menu agenda button stays on short screens', async ({ page }) => {
+  for (const [width, height] of [
+    [360, 640],
+    [375, 667],
+    [390, 844],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/es')
+    await page.getByRole('button', { name: 'Abrir menú' }).click()
+    const button = page.locator('#header-mobile-menu .menu-sheet-cta a')
+    const box = await button.boundingBox()
+    expect(box, `${width}x${height}`).not.toBeNull()
+    expect(box!.y).toBeGreaterThanOrEqual(0)
+    expect(box!.y + box!.height).toBeLessThanOrEqual(height + 1)
+    await page.keyboard.press('Escape')
+  }
+})
+
+test('agenda panel is padded and centered', async ({ page }) => {
+  for (const width of [1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/es/agenda')
+    const panel = await page.locator('.agenda-page').boundingBox()
+    const stamp = await page.locator('.agenda-page .stamp').boundingBox()
+    expect(panel).not.toBeNull()
+    expect(stamp).not.toBeNull()
+    expect(stamp!.x).toBeGreaterThan(panel!.x + 12)
+    const rightGap = width - (panel!.x + panel!.width)
+    expect(Math.abs(panel!.x - rightGap)).toBeLessThan(20)
+    const frame = await page.locator('.agenda-frame').boundingBox()
+    expect(frame).not.toBeNull()
+    expect(frame!.x).toBeGreaterThan(panel!.x)
+    expect(frame!.x + frame!.width).toBeLessThanOrEqual(panel!.x + panel!.width + 1)
+  }
+})
+
+test('english agenda asks Cal.com for English', async ({ page }) => {
+  await page.goto('/en/agenda')
+  await expect(page.locator('iframe.agenda-frame')).toHaveAttribute('src', /[?&]locale=en(?:&|$)/)
 })
 
 test('agenda is a page on this site', async ({ page }) => {
