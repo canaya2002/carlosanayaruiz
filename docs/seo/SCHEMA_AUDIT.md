@@ -44,7 +44,7 @@ Objetivo: Google Knowledge Panel.
 | alumniOf | Tecnológico de Monterrey, School of Engineering / Escuela de Ingeniería y Ciencias |
 | worksFor | **ProfessionalService** `@id: .../#business` -- "Carlos Anaya Ruiz — Consultoría SEO & Desarrollo Web", founder ref a `/#person`, areaServed: Mexico + United States |
 | mainEntityOfPage | `{BASE_URL}/{locale}/sobre-mi` |
-| sameAs | LinkedIn, GitHub (CArlos12002), GitHub (canaya2002), Fiverr |
+| sameAs | LinkedIn, GitHub (canaya2002), GitHub (canaya2002), Fiverr |
 | nationality | Country: Mexico |
 | knowsLanguage | Spanish (es), English (en) |
 

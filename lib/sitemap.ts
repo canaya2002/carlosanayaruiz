@@ -108,6 +108,15 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
    * a cien URLs.
    */
   blog: { changeFrequency: 'daily', priority: 0.8 },
+  precios: { changeFrequency: 'monthly', priority: 0.8 },
+  aliados: { changeFrequency: 'monthly', priority: 0.6 },
+  industrias: { changeFrequency: 'monthly', priority: 0.7 },
+  distribuidores: { changeFrequency: 'monthly', priority: 0.8 },
+  construccion: { changeFrequency: 'monthly', priority: 0.8 },
+  manufactura: { changeFrequency: 'monthly', priority: 0.8 },
+  logistica: { changeFrequency: 'monthly', priority: 0.8 },
+  serviciosProfesionales: { changeFrequency: 'monthly', priority: 0.8 },
+  salud: { changeFrequency: 'monthly', priority: 0.8 },
 
   // Legal. Indexable (they are part of a trustworthy business footprint)
   // but they should never outrank anything.
@@ -258,29 +267,26 @@ export function buildSitemapEntries(
    * precisión es verdadera y no inventada — que es la razón por la que el
    * resto del sitemap usa una constante.
    *
-   * El índice y cada artículo también existen en /en/blog. El cuerpo sigue en
-   * español y la página lo dice; el hreflang apunta a esa URL, que responde
-   * 200, así que el par es recíproco.
+   * Cada artículo existe solo en español. /en/blog es el índice en inglés,
+   * que enlaza a /es/blog/{slug}. Listar /en/blog/{slug} como en-US anunciaba
+   * una traducción que no existe. hreflang del artículo: es-MX y x-default.
    *
    * La prioridad distingue pillar de satélite porque la arquitectura de
    * clústeres lo distingue: la pillar es la que debe rankear para el término
    * cabecera.
    */
-  const articulos = publicados.flatMap((post) =>
-    SITE_CONFIG.locales.map((locale) => ({
-      url: `${SITE_CONFIG.url}/${locale}/blog/${post.slug}`,
-      lastModified: post.publishedAt.slice(0, 10),
-      changeFrequency: 'monthly' as ChangeFrequency,
-      priority: post.tipo === 'pillar' ? 0.8 : 0.6,
-      alternates: {
-        languages: {
-          'es-MX': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
-          'en-US': `${SITE_CONFIG.url}/en/blog/${post.slug}`,
-          'x-default': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
-        },
+  const articulos = publicados.map((post) => ({
+    url: `${SITE_CONFIG.url}/es/blog/${post.slug}`,
+    lastModified: post.publishedAt.slice(0, 10),
+    changeFrequency: 'monthly' as ChangeFrequency,
+    priority: post.tipo === 'pillar' ? 0.8 : 0.6,
+    alternates: {
+      languages: {
+        'es-MX': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
+        'x-default': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
       },
-    }))
-  )
+    },
+  }))
 
   return [...paginas, ...fichas, ...indiceBlog, ...articulos]
 }

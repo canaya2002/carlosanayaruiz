@@ -274,7 +274,7 @@ responde 401 sin `CRON_SECRET`.
 
 ### Vercel → Settings → Environment Variables
 
-<https://vercel.com/adminmanuelsolis-projects/carlosanayaruiz/settings/environment-variables>
+Vercel → the project for this site → Settings → Environment Variables.
 
 Están todas ya escritas en tu `.env.local`, que NO se sube a git: cópialas de
 ahí. Marca **Production, Preview y Development** en las tres primeras (llevan

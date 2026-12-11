@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useId } from 'react'
+import { useId, useState } from 'react'
 import { altaBoletin, type AltaEstado } from '@/app/[locale]/newsletter-action'
 
 /**
@@ -60,11 +60,20 @@ export function Newsletter({
   privacyHref: string
   privacyLabel: string
 }) {
-  const [estado, action, enviando] = useActionState<AltaEstado, FormData>(
-    altaBoletin,
-    null
-  )
+  const [estado, setEstado] = useState<AltaEstado>(null)
+  const [enviando, setEnviando] = useState(false)
+  const [network, setNetwork] = useState(false)
+  const [emailError, setEmailError] = useState<string | null>(null)
   const campo = useId()
+  const en = locale === 'en'
+  const emailRequired = en ? 'Email is required.' : 'El correo es obligatorio.'
+  const emailFormat = en
+    ? 'Enter a valid email address.'
+    : 'Escribe un correo con un formato válido.'
+  const networkCopy = en
+    ? 'The connection failed. Your email is still in the field.'
+    : 'Falló la conexión. Tu correo sigue en el campo.'
+  const retry = en ? 'Try again' : 'Reintentar'
 
   const mensaje = estado
     ? {
@@ -100,9 +109,37 @@ export function Newsletter({
           mismo `.btn-primary` de latón del resto del sitio. En línea a
           partir de 40rem; debajo, el botón a todo el ancho. */}
       <form
-        action={action}
+        noValidate
         className="relative mt-8 max-w-[36rem]"
         aria-busy={enviando}
+        onSubmit={async (event) => {
+          event.preventDefault()
+          const form = event.currentTarget
+          const data = new FormData(form)
+          const email = String(data.get('email') ?? '').trim()
+          if (!email) {
+            setEmailError(emailRequired)
+            setNetwork(false)
+            return
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setEmailError(emailFormat)
+            setNetwork(false)
+            return
+          }
+          setEmailError(null)
+          setEnviando(true)
+          setNetwork(false)
+          try {
+            const result = await altaBoletin(null, data)
+            setEstado(result)
+          } catch {
+            setNetwork(true)
+            setEstado(null)
+          } finally {
+            setEnviando(false)
+          }
+        }}
       >
         <input type="hidden" name="locale" value={locale} />
 
@@ -114,12 +151,13 @@ export function Newsletter({
             id={campo}
             type="email"
             name="email"
-            required
             autoComplete="email"
             inputMode="email"
             placeholder={copy.placeholder}
             className="field-box"
             disabled={listo}
+            aria-invalid={emailError ? true : undefined}
+            aria-describedby={emailError ? `${campo}-error` : undefined}
           />
           <button
             type="submit"
@@ -130,7 +168,7 @@ export function Newsletter({
               '···'
             ) : (
               <>
-                {copy.submit}{' '}
+                {network ? retry : copy.submit}{' '}
                 <span className="btn-arrow" aria-hidden="true">
                   →
                 </span>
@@ -157,13 +195,18 @@ export function Newsletter({
 
         {/* `aria-live` porque la página no recarga: sin esto, un lector de
             pantalla no anunciaría el resultado. */}
+        {emailError ? (
+          <p id={`${campo}-error`} className="field-note mt-3" data-state="fail" role="alert">
+            {emailError}
+          </p>
+        ) : null}
         <p
           className="field-note field-note-lg mt-4"
-          data-state={estado ? (paso ? 'pass' : 'fail') : undefined}
+          data-state={network || (estado && !paso) ? 'fail' : estado ? 'pass' : undefined}
           role="status"
           aria-live="polite"
         >
-          {mensaje ?? copy.consent}
+          {network ? networkCopy : (mensaje ?? copy.consent)}
         </p>
 
         {!listo ? (

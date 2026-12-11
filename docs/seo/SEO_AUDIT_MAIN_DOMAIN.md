@@ -352,7 +352,7 @@ El email de contacto publico es `carlosaremployment@hotmail.com`. Este email apa
 **Archivos:** `lib/constants.ts` (lineas 110-111), `data/personal.ts` (linea 40), `lib/schema.ts` (lineas 146-147)
 
 Hay dos URLs de GitHub en el array `sameAs` del Person schema:
-- `https://github.com/CArlos12002` (linea 110)
+- `https://github.com/canaya2002` (linea 110)
 - `https://github.com/canaya2002` (linea 111)
 
 Ambos aparecen en el schema `Person` (lineas 146-147 de `lib/schema.ts`), en los links sociales del hero, y en los datos personales.

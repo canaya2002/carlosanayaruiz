@@ -3,8 +3,8 @@ import { forLocale, type Localized, type Locale, type YearMonth } from './types'
 /** Stable, locale-independent keys. Used as React keys and schema identifiers. */
 export type ExperienceId =
   | 'independiente'
-  | 'solis-manager'
-  | 'solis-dev'
+  | 'inmigracion-manager'
+  | 'inmigracion-dev'
   | 'amazon-sde'
   | 'wanhai-it'
   | 'ibm-intern'
@@ -83,7 +83,7 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'solis-manager',
+      id: 'inmigracion-manager',
       company: 'Despacho de inmigración en EE. UU.',
       position: 'Software Development Manager',
       location: 'Ciudad de México',
@@ -114,7 +114,7 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'solis-dev',
+      id: 'inmigracion-dev',
       company: 'Despacho de inmigración en EE. UU.',
       position: 'Software Developer',
       location: 'Ciudad de México',
@@ -198,7 +198,7 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'solis-manager',
+      id: 'inmigracion-manager',
       company: 'US immigration law firm',
       position: 'Software Development Manager',
       location: 'Mexico City',
@@ -229,7 +229,7 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'solis-dev',
+      id: 'inmigracion-dev',
       company: 'US immigration law firm',
       position: 'Software Developer',
       location: 'Mexico City',

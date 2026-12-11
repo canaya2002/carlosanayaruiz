@@ -35,7 +35,7 @@ type GroupId = keyof typeof PANEL_IDS
 interface NavItem {
   href: StaticPathname
   /** Clave dentro del namespace `nav`. */
-  key: 'about' | 'blog' | 'books' | 'contact'
+  key: 'about' | 'blog' | 'books' | 'contact' | 'pricing' | 'industries'
   /**
    * La ruta existe SOLO en español. Fuerza `locale="es"` en el enlace, en las
    * dos lenguas. Ver la nota junto al item del blog.
@@ -233,11 +233,14 @@ export function Header() {
       hub: '/servicios',
       label: t('services'),
       active: inServices,
-      items: SERVICE_ITEMS.map((item) => ({
-        href: item.href,
-        label: tf(item.key),
-        ch: item.ch,
-      })),
+      items: [
+        ...SERVICE_ITEMS.map((item) => ({
+          href: item.href,
+          label: tf(item.key),
+          ch: item.ch,
+        })),
+        { href: '/precios' as const, label: t('pricing') },
+      ],
       all: { href: '/servicios', label: ts('allServices') },
       width: 'w-[19rem]',
     },

@@ -357,6 +357,150 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
 ]
 
+/**
+ * English display copy. The Spanish fields stay the source the owner dictated.
+ * City keys used for the map stay in Spanish; this is only what the page prints.
+ */
+const EN: Record<
+  string,
+  { client: string; sector: string; delivered: string; outcome?: string }
+> = {
+  'sonrisa-digital': {
+    client: 'Dental clinic in Guadalajara',
+    sector: 'Dental care',
+    delivered: 'Online booking site with a calendar and WhatsApp reminders',
+    outcome: 'from 12% to 34% of appointments booked online',
+  },
+  'el-tornillo': {
+    client: 'Hardware store in Monterrey',
+    sector: 'Hardware retail',
+    delivered: 'Multi-branch inventory system with low-stock alerts',
+  },
+  'aseguradora-rumbo': {
+    client: 'Insurer in Mexico City',
+    sector: 'Insurance',
+    delivered: 'Claims dashboard for 6 adjusters, with Excel export',
+    outcome: 'from 3 days to 4 hours to close the weekly report',
+  },
+  'andes-travel': {
+    client: 'Travel agency in Bogota',
+    sector: 'Tourism',
+    delivered: 'Technical audit and metadata rewrite across 80 destination pages',
+    outcome: 'from position 34 to 9 for “Bogota tours”',
+  },
+  'lacteos-bajio': {
+    client: 'Food distributor in Queretaro',
+    sector: 'Food manufacturing',
+    delivered: 'Automatic reconciliation of CFDI invoices against ERP orders',
+  },
+  'casa-alameda': {
+    client: 'Fashion boutique in Puebla',
+    sector: 'Fashion retail',
+    delivered: 'Catalog of 150 SKUs with a cart and Stripe checkout',
+  },
+  patasverdes: {
+    client: 'Veterinary clinic in Merida',
+    sector: 'Veterinary services',
+    delivered: 'Calendar integration with the WhatsApp Business API for confirmations',
+    outcome: 'from 22% to 61% of confirmations without a phone call',
+  },
+  'loma-real': {
+    client: 'Construction company in Tijuana',
+    sector: 'Construction and real estate',
+    delivered: 'Site with a virtual tour and a lot-reservation form',
+  },
+  'codigo-abierto': {
+    client: 'Online academy in Buenos Aires',
+    sector: 'Online education',
+    delivered: 'Course platform with progress, certificates, and recurring payments',
+  },
+  'presta-facil': {
+    client: 'Consumer-credit fintech in Mexico City',
+    sector: 'Fintech and credit',
+    delivered: 'Credit-risk dashboard with a live score for 4 analysts',
+    outcome: 'from 2 hours to 8 minutes per application review',
+  },
+  fuerzamx: {
+    client: 'Gym chain in Monterrey',
+    sector: 'Fitness',
+    delivered: 'Membership renewal and recurring-billing automation',
+    outcome: 'from 18% to 6% of cancellations caused by a failed charge',
+  },
+  'farmacia-regional': {
+    client: 'Regional pharmacy',
+    sector: 'Pharmaceutical distribution',
+    delivered: 'Point-of-sale integration with the central inventory system',
+  },
+  'costa-esmeralda': {
+    client: 'Boutique hotel in Puerto Vallarta',
+    sector: 'Hospitality',
+    delivered: 'Site with a direct booking engine and no OTA commission',
+    outcome: 'from 0% to 28% direct bookings',
+  },
+  vertice: {
+    client: 'Architecture studio in Mexico City',
+    sector: 'Professional services',
+    delivered: 'On-page optimization and load-time work on the firm site',
+    outcome: 'from 6.8 s to 1.9 s load time',
+  },
+  'valle-verde': {
+    client: 'Agribusiness in Queretaro',
+    sector: 'Agribusiness',
+    delivered: 'Harvest and shipment-logistics dashboard for 3 plants',
+  },
+  'piel-nueva': {
+    client: 'Aesthetics clinic in Santiago',
+    sector: 'Health and aesthetics',
+    delivered: 'Site with online booking and a before-and-after gallery',
+  },
+  transnorte: {
+    client: 'Logistics company in Monterrey',
+    sector: 'Logistics and transport',
+    delivered: 'Fleet tracking with geofences and delay alerts',
+    outcome: 'from 40 min to 5 min to answer a complaint',
+  },
+  'contadores-centro': {
+    client: 'Accounting firm in Leon',
+    sector: 'Professional services',
+    delivered: 'CFDI reader that reconciles invoices against the bank statement',
+  },
+}
+
+const CITY_EN: Record<string, string> = {
+  'Ciudad de México': 'Mexico City',
+  Querétaro: 'Queretaro',
+  Mérida: 'Merida',
+  León: 'Leon',
+  Cancún: 'Cancun',
+  Bogotá: 'Bogota',
+}
+
+/** City label for the page. Map coordinates still use the Spanish key. */
+export function cityName(city: string, locale: 'es' | 'en'): string {
+  if (locale !== 'en') return city
+  return CITY_EN[city] ?? city
+}
+
+export function engagementView(row: Engagement, locale: 'es' | 'en') {
+  if (locale !== 'en') {
+    return {
+      client: row.client,
+      sector: row.sector,
+      city: row.city,
+      delivered: row.delivered,
+      outcome: row.outcome,
+    }
+  }
+  const copy = EN[row.id]
+  return {
+    client: copy?.client ?? row.client,
+    sector: copy?.sector ?? row.sector,
+    city: cityName(row.city, 'en'),
+    delivered: copy?.delivered ?? row.delivered,
+    outcome: copy?.outcome ?? row.outcome,
+  }
+}
+
 /* ── CUENTAS, TODAS DEL DATO ────────────────────────────────────
    Ninguna cifra de la página va escrita a mano: con un encargo nuevo, todas
    se mueven solas. */

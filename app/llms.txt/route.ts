@@ -76,6 +76,18 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   },
   /* No se publica: ver el `continue` del bucle. */
   revisionFichaGracias: { es: 'Solicitud recibida', en: 'Request received' },
+  precios: { es: 'Precios', en: 'Pricing' },
+  aliados: { es: 'Aliados', en: 'Partners' },
+  industrias: { es: 'Industrias', en: 'Industries' },
+  distribuidores: { es: 'Distribuidores', en: 'Distributors' },
+  construccion: { es: 'Construcción', en: 'Construction' },
+  manufactura: { es: 'Manufactura', en: 'Manufacturing' },
+  logistica: { es: 'Logística', en: 'Logistics' },
+  serviciosProfesionales: {
+    es: 'Servicios profesionales',
+    en: 'Professional services',
+  },
+  salud: { es: 'Salud', en: 'Healthcare' },
 }
 
 function buildDocument(): string {
@@ -98,9 +110,9 @@ function buildDocument(): string {
     '',
     `Canonical site: ${SITE_CONFIG.url}`,
     'Primary language: Spanish (es-MX, x-default). English (en-US) at the `/en`',
-    'prefix. Every page exists in both locales EXCEPT the blog, which is',
-    'Spanish-only: /en/blog* redirects (308) to /es/blog*, and those pages',
-    'declare only es-MX and x-default.',
+    'prefix. The blog articles exist only in Spanish. /en/blog is an English',
+    'index that links to /es/blog. /en/blog/{slug} redirects (308) to the',
+    'Spanish article, which declares only es-MX and x-default.',
     ''
   )
 
@@ -115,7 +127,6 @@ function buildDocument(): string {
     `- Email: ${NAP.email}`,
     `- LinkedIn: ${SOCIAL_LINKS.linkedin}`,
     `- GitHub: ${SOCIAL_LINKS.github}`,
-    `- GitHub (secondary): ${SOCIAL_LINKS.githubAlt}`,
     '- Languages: Spanish (native), English (C1, TOEFL iBT 92), French (A2)',
     ''
   )

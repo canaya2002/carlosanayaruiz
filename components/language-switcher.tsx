@@ -30,10 +30,9 @@ import { Locale } from '@/data/types'
 const PROJECT_ROUTE = '/proyectos/[slug]'
 
 /**
- * El artículo del blog es la otra ruta dinámica, y se trata distinto a
- * propósito: el blog existe SOLO en español, así que cambiar de idioma
- * estando en un artículo no puede llevar a una traducción que no existe. El
- * destino es el índice del blog, que sí está en los dos.
+ * El artículo no tiene versión en inglés. El interruptor, desde un artículo
+ * o desde el índice, lleva al índice del otro idioma: /en/blog es una página
+ * en inglés que enlaza los artículos en español, y /es/blog es el índice real.
  */
 const POST_ROUTE = '/blog/[slug]'
 
@@ -54,35 +53,14 @@ export function LanguageSwitcher() {
    * enlace roto en cada ficha de proyecto. El slug se vuelve a inyectar desde
    * `useParams`, que es donde sí está.
    */
-  /**
-   * EN EL BLOG NO SE PINTA, y es la decisión.
-   *
-   * El blog existe solo en español: `/en/blog*` responde 308 a `/es/blog*` a
-   * propósito, y el `<head>` de esas páginas declara solo `es-MX` y
-   * `x-default`. Este control apuntaba a `/blog`, que next-intl localizaba al
-   * locale de destino — así que en un artículo en español, pulsar «English» te
-   * llevaba a `/en/blog`, de ahí a `/es/blog`, y perdías el artículo. Pedías
-   * inglés, recibías español y te quedabas sin lo que estabas leyendo.
-   *
-   * Encima el `<a>` llevaba `hrefLang="en"`, contradiciendo el `<head>` de esa
-   * misma página. Medido: era el único destino interno no-200 de los 52 únicos
-   * del sitio, con 4 emisores hoy y 101 cuando el calendario se cumpla.
-   *
-   * La media tinta —dejar el enlace y quitarle el `hrefLang`— borra la señal
-   * contradictoria y deja un botón «English» que no lleva a inglés. Un control
-   * que no puede cumplir lo que ofrece no se pinta.
-   */
-  if (pathname === POST_ROUTE || pathname === '/blog') return null
-
   const href: LinkHref =
-    pathname === PROJECT_ROUTE && params.slug
-      ? { pathname: PROJECT_ROUTE, params: { slug: params.slug } }
-      : // Si la plantilla llegara sin slug (imposible en una ruta que siempre
-        // lo trae, pero el tipo lo permite), el destino es el hub y no una URL
-        // con corchetes.
-        pathname === PROJECT_ROUTE
-        ? '/proyectos'
-        : pathname
+    pathname === POST_ROUTE || pathname === '/blog'
+      ? '/blog'
+      : pathname === PROJECT_ROUTE && params.slug
+        ? { pathname: PROJECT_ROUTE, params: { slug: params.slug } }
+        : pathname === PROJECT_ROUTE
+          ? '/proyectos'
+          : pathname
 
   return (
     // El padding y el gap se aprietan solo por debajo de sm, donde la etiqueta

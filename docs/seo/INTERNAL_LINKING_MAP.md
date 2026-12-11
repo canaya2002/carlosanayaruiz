@@ -48,7 +48,7 @@ El sitio tiene 8 paginas principales, cada una disponible en 2 locales (es/en) =
 |---------|----------|---------|------|
 | Marca | Logo "Carlos Anaya Ruiz" | `/` | `<Link>` i18n |
 | Social | LinkedIn | `https://linkedin.com/in/carlos-anaya-ruiz-732abb249/` | `<a>` externo, `rel="me"` |
-| Social | GitHub | `https://github.com/CArlos12002` | `<a>` externo, `rel="me"` |
+| Social | GitHub | `https://github.com/canaya2002` | `<a>` externo, `rel="me"` |
 | Social | Email | `mailto:carlosaremployment@hotmail.com` | `<a>` mailto |
 | Servicios | SEO Tecnico | `/seo-tecnico` | `<Link>` i18n |
 | Servicios | Desarrollo Web | `/desarrollo-web` | `<Link>` i18n |
@@ -230,12 +230,12 @@ Incluyendo header, footer, breadcrumbs y contenido. Cada instancia de enlace des
 | Destino | Paginas que lo enlazan | Atributos |
 |---------|----------------------|-----------|
 | LinkedIn (`linkedin.com/in/carlos-anaya-ruiz-732abb249/`) | Home, Sobre Mi, Contacto, Footer (global) | `rel="me noopener noreferrer"`, `target="_blank"` |
-| GitHub (`github.com/CArlos12002`) | Home, Sobre Mi, Contacto, Footer (global) | `rel="me noopener noreferrer"`, `target="_blank"` |
+| GitHub (`github.com/canaya2002`) | Home, Sobre Mi, Contacto, Footer (global) | `rel="me noopener noreferrer"`, `target="_blank"` |
 | Fiverr (`es.fiverr.com/s/995D62d`) | Header (global), Home, SEO, Web, IA, Dash, Contacto, Footer | `rel="noopener noreferrer"`, `target="_blank"` |
 | Email (`carlosaremployment@hotmail.com`) | Home, Sobre Mi, Contacto, Footer (global) | `mailto:` |
 | Google Drive (certificados) | Sobre Mi | `rel="noopener noreferrer"`, `target="_blank"` |
 
-**Nota:** Solo se enlaza `github1` (CArlos12002). El perfil `github2` (canaya2002) esta definido en `SOCIAL_LINKS` pero no se usa en ningun componente visible.
+**Nota:** Solo se enlaza `github1` (canaya2002). El perfil `github2` (canaya2002) esta definido en `SOCIAL_LINKS` pero no se usa en ningun componente visible.
 
 ---
 
