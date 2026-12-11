@@ -2,22 +2,77 @@
 
 import { usePathname } from 'next/navigation'
 
+function Visual({ kind }: { kind: string }) {
+  if (kind === 'bars') {
+    return (
+      <div className="bv-bars" aria-hidden="true">
+        <i style={{ height: '46%' }} />
+        <i style={{ height: '72%' }} />
+        <i style={{ height: '58%' }} />
+        <i style={{ height: '90%' }} />
+      </div>
+    )
+  }
+  if (kind === 'people') {
+    return (
+      <div className="bv-people" aria-hidden="true">
+        <b>AR</b>
+        <b>ML</b>
+        <b>JG</b>
+      </div>
+    )
+  }
+  if (kind === 'week') {
+    return (
+      <div className="bv-week" aria-hidden="true">
+        {['L', 'M', 'X', 'J', 'V'].map((day) => (
+          <span key={day}>{day}</span>
+        ))}
+      </div>
+    )
+  }
+  if (kind === 'flow') {
+    return (
+      <div className="bv-flow" aria-hidden="true">
+        <span />
+        <i />
+        <span />
+        <i />
+        <span />
+      </div>
+    )
+  }
+  if (kind === 'pin') {
+    return (
+      <div className="bv-pin" aria-hidden="true">
+        <i />
+      </div>
+    )
+  }
+  return (
+    <div className="bv-badges" aria-hidden="true">
+      <span>PMP</span>
+      <span>Scrum</span>
+    </div>
+  )
+}
+
 const TILES = {
   es: [
-    { title: 'Primera versión', body: 'Sin costo y sin compromiso. La puedes abrir antes de pagar.' },
-    { title: 'Alcance cerrado', body: 'Si sirve, lo que sigue es un precio fijo, por escrito.' },
-    { title: 'Portal', body: 'El expediente del cliente, en una sola pantalla.' },
-    { title: 'Automatización', body: 'De un evento a una acción, con el flujo a la vista.' },
-    { title: 'Menos de 24 h', body: 'Ciudad de México. Español e inglés.' },
-    { title: 'En el registro', body: 'Amazon, IBM, Wan Hai Lines. PMP y Scrum Master.' },
+    { title: 'Primera versión', body: 'Sin costo. La puedes abrir antes de pagar.', kind: 'bars', size: 'tall' },
+    { title: 'Portal', body: 'El expediente, en una pantalla.', kind: 'people', size: '' },
+    { title: 'Menos de 24 h', body: 'Ciudad de México.', kind: 'week', size: '' },
+    { title: 'Automatización', body: 'De un evento a una acción.', kind: 'flow', size: 'wide' },
+    { title: 'CDMX', body: 'Español e inglés.', kind: 'pin', size: '' },
+    { title: 'En el registro', body: 'Amazon, IBM, Wan Hai Lines.', kind: 'badges', size: '' },
   ],
   en: [
-    { title: 'First version', body: 'No cost and no commitment. You can open it before you pay.' },
-    { title: 'Closed scope', body: 'If it is useful, the next step is a fixed price, in writing.' },
-    { title: 'Portal', body: 'The client file, on one screen.' },
-    { title: 'Automation', body: 'From an event to an action, with the flow in view.' },
-    { title: 'Within 24 h', body: 'Mexico City. Spanish and English.' },
-    { title: 'On the record', body: 'Amazon, IBM, Wan Hai Lines. PMP and Scrum Master.' },
+    { title: 'First version', body: 'No cost. You can open it before you pay.', kind: 'bars', size: 'tall' },
+    { title: 'Portal', body: 'The file, on one screen.', kind: 'people', size: '' },
+    { title: 'Within 24 h', body: 'Mexico City.', kind: 'week', size: '' },
+    { title: 'Automation', body: 'From an event to an action.', kind: 'flow', size: 'wide' },
+    { title: 'CDMX', body: 'Spanish and English.', kind: 'pin', size: '' },
+    { title: 'On the record', body: 'Amazon, IBM, Wan Hai Lines.', kind: 'badges', size: '' },
   ],
 }
 
@@ -26,10 +81,10 @@ export function BentoGrid({ en }: { en: boolean }) {
   return (
     <section className="bento" aria-label={en ? 'What the work includes' : 'Qué incluye el trabajo'}>
       {tiles.map((tile) => (
-        <article key={tile.title} className="bento-tile tilt-card">
+        <article key={tile.title} className={`bento-tile tilt-card ${tile.size}`}>
+          <Visual kind={tile.kind} />
           <h2>{tile.title}</h2>
           <p>{tile.body}</p>
-          <span className="bento-glow" aria-hidden="true" />
         </article>
       ))}
     </section>
