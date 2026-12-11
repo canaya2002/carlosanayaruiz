@@ -99,7 +99,7 @@
     "title": "Projects and companies",
     "subtitle": "The roles I have held and the projects I built on my own, each with its own page.",
     "lead": "Every entry carries the role, the period with real dates, and the stack it actually used. The map shows where: the pins are the locations with a city on record, and the highlighted countries group the rest.",
-    "mapNote": "The map frames Mexico and the United States. Solid pins are cities from the engagement log. Amber pins are demo projects, marked as concepts and not as delivered work. Bogotá, Buenos Aires and Santiago sit outside the frame.",
+    "mapNote": "The map frames Mexico and the United States. Solid pins are cities from the engagement log. Amber pins are demo projects, marked as concepts and not as delivered work.",
     "byCountry": "By country",
     "kindEmpleo": "Employment",
     "kindCliente": "Client",

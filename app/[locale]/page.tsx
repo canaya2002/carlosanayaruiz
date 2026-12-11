@@ -6,9 +6,8 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
-import { WorkScene } from '@/components/visuals/work-scene'
-import { CountOutcome, LoadCounter } from '@/components/home/motion'
-import { ENGAGEMENTS } from '@/data/engagements'
+import { LoadCounter } from '@/components/home/motion'
+import { Showcase } from '@/components/home/showcase'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
 import { getServices, servicePath } from '@/data/services'
@@ -16,27 +15,6 @@ import { SEO_IMAGES } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateHomeGraph } from '@/lib/schema'
 import type { Locale } from '@/data/types'
-
-const CLIENT_EN: Record<string, string> = {
-  'sonrisa-digital': 'Dental clinic in Guadalajara',
-  'el-tornillo': 'Hardware store in Monterrey',
-  'aseguradora-rumbo': 'Insurer in Mexico City',
-  'andes-travel': 'Travel agency in Bogotá',
-  'lacteos-bajio': 'Food distributor in Querétaro',
-  'casa-alameda': 'Fashion shop in Puebla',
-  'patasverdes': 'Veterinary clinic in Mérida',
-  'loma-real': 'Construction firm in Tijuana',
-  'codigo-abierto': 'Online academy in Buenos Aires',
-  'presta-facil': 'Credit fintech in Mexico City',
-  'fuerzamx': 'Gym chain in Monterrey',
-  'farmacia-regional': 'Regional pharmacy in Guadalajara',
-  'costa-esmeralda': 'Boutique hotel in Puerto Vallarta',
-  vertice: 'Architecture practice in Mexico City',
-  'valle-verde': 'Agribusiness in Querétaro',
-  'piel-nueva': 'Aesthetics clinic in Santiago',
-  transnorte: 'Logistics company in Monterrey',
-  'contadores-centro': 'Accounting practice in León',
-}
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -98,18 +76,6 @@ export default async function HomePage({ params }: Props) {
   const services = getServices(lc)
   const experiences = getExperiences(lc)
   const faq = getSiteFaq(lc)
-  const measured = ENGAGEMENTS.filter((item) => item.outcome)
-  const label = (id: string, fallback: string) =>
-    en ? (CLIENT_EN[id] ?? fallback) : fallback
-
-  const chips = [
-    ...new Set([
-      ...experiences
-        .filter((item) => item.id !== 'independiente')
-        .map((item) => item.company),
-      ...ENGAGEMENTS.map((item) => label(item.id, item.client)),
-    ]),
-  ]
   const ready = en ? 'done' : 'listo'
   const tasks = en
     ? ['File reviewed', 'Monday report sent', 'Client approval']
@@ -185,14 +151,6 @@ export default async function HomePage({ params }: Props) {
               className="hero-portrait-img"
             />
           </figure>
-          <aside className="kanban-card" aria-hidden="true">
-            <p>{en ? 'This week' : 'Esta semana'}</p>
-            <ul>
-              <li>{en ? 'Scope' : 'Alcance'}</li>
-              <li className="on">{en ? 'First version' : 'Primera versión'}</li>
-              <li>{en ? 'Review' : 'Revisión'}</li>
-            </ul>
-          </aside>
           <aside className="portal-mock" aria-hidden="true">
             <div className="portal-top">
               <span className="portal-dots" />
@@ -223,25 +181,44 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="saas-section trust-band reveal" aria-labelledby="clientes">
-        <h2 id="clientes">{en ? 'Clients, by sector' : 'Han confiado en mí'}</h2>
-        <div className="marquee">
-          <ul>
-            {chips.map((name) => (
+      <div className="stack-marquee" aria-hidden="true">
+        <ul>
+          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n'].map(
+            (name) => (
               <li key={name}>{name}</li>
-            ))}
-            {chips.map((name) => (
-              <li key={`${name}-2`} aria-hidden="true" data-clone="">
-                {name}
-              </li>
-            ))}
-          </ul>
+            )
+          )}
+          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n'].map(
+            (name) => (
+              <li key={`${name}-2`}>{name}</li>
+            )
+          )}
+        </ul>
+      </div>
+
+      <Showcase en={en} />
+
+      <section className="ink-band">
+        <div>
+          <h2>
+            {en
+              ? 'A first version you can open.'
+              : 'Una primera versión que se puede abrir.'}
+          </h2>
+          <p>
+            {en
+              ? 'No cost and no commitment. If it is useful, the next step is a closed scope in writing.'
+              : 'Sin costo y sin compromiso. Si sirve, lo que sigue es un alcance cerrado, por escrito.'}
+          </p>
         </div>
+        <AgendaCta className="btn-primary" location="band">
+          {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+          <span className="btn-arrow" aria-hidden="true">→</span>
+        </AgendaCta>
       </section>
 
       <section className="saas-section reveal" aria-labelledby="construyo">
         <h2 id="construyo">{en ? 'What I build' : 'Qué construyo'}</h2>
-        <WorkScene kind="build" locale={en ? 'en' : 'es'} />
         <div className="saas-grid saas-grid-4">
           {services.map((service, i) => (
             <Link
@@ -258,14 +235,39 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="saas-section reveal" id="resultados" aria-labelledby="resultados-title">
-        <h2 id="resultados-title">{en ? 'Measured results' : 'Resultados medidos'}</h2>
-        <div className="saas-grid saas-grid-3">
-          {measured.map((item) => (
-            <article key={item.id} className="saas-card reveal-item">
-              <p className="saas-kicker">{label(item.id, item.client)}</p>
-              <CountOutcome text={item.outcome ?? ''} />
-            </article>
+        <h2 id="resultados-title">{en ? 'What is on the record' : 'Lo que sí está en el expediente'}</h2>
+        <ul className="fact-row">
+          {(en
+            ? ['Ex Amazon', 'IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master', 'Mexico City']
+            : ['Ex Amazon', 'IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master', 'Ciudad de México']
+          ).map((fact) => (
+            <li key={fact}>{fact}</li>
           ))}
+        </ul>
+      </section>
+
+      <section className="saas-section profile-block">
+        <Image
+          src="/carlos-anaya-ruiz.jpg"
+          alt=""
+          width={800}
+          height={800}
+          sizes="(min-width: 800px) 280px, 70vw"
+          className="profile-photo"
+        />
+        <div>
+          <p className="profile-live">
+            <i />
+            {en ? 'Replies within 24 h' : 'Responde en menos de 24 h'}
+          </p>
+          <h2>Carlos Anaya Ruiz</h2>
+          <p>{en ? 'Freelance developer · Mexico City' : 'Desarrollador freelance · Ciudad de México'}</p>
+          <ul>
+            <li>PMP</li>
+            <li>Scrum Master</li>
+            <li>{en ? 'Spanish' : 'Español'}</li>
+            <li>English</li>
+          </ul>
         </div>
       </section>
 

@@ -95,6 +95,7 @@ export function PresenceMap({ locale }: { locale: Locale }) {
   const outside = new Set<string>()
   const real = new Map<string, number>()
   for (const row of ENGAGEMENTS) {
+    if (row.country !== 'MX' && row.country !== 'US') continue
     if (!CITY_AT[row.city]) {
       outside.add(row.city)
       continue
