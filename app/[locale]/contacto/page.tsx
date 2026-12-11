@@ -267,11 +267,10 @@ export default async function ContactPage({ params }: Props) {
                 360 px se salía de la columna. Dejando que rompa, el
                 min-content baja a un carácter y la fila vuelve a caber. */}
                 <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                  <a
-                    className="link-stylus inline-flex min-h-11 items-center [overflow-wrap:anywhere]"
-                    href={`mailto:${NAP.email}`}
-                  >
-                    {NAP.email} →
+                  <a className="mail-line link-stylus inline-flex min-h-11 items-center" href={`mailto:${NAP.email}`}>
+                    {NAP.email.slice(0, NAP.email.indexOf('@') + 1)}
+                    <wbr />
+                    {NAP.email.slice(NAP.email.indexOf('@') + 1)} →
                   </a>
                 </p>
 
@@ -374,8 +373,9 @@ export default async function ContactPage({ params }: Props) {
               Cada canal degrada solo: si no está configurado, su fila no
               existe. Un botón que lleva a un 404 es peor que uno que no está.
               Ver components/sections/contact-channels.tsx. */}
-          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
+          <section className="border-t border-hairline px-(--gutter) py-8 sm:px-10">
             <ContactChannels
+              compact
               locale={locale}
               waMessage={
                 en
@@ -447,11 +447,10 @@ export default async function ContactPage({ params }: Props) {
                   <div className="band">
                     <dt className="stamp">{t('directEmail')}</dt>
                     <dd className="mt-2">
-                      <a
-                        href={`mailto:${NAP.email}`}
-                        className="link-stylus inline-flex min-h-11 items-center [overflow-wrap:anywhere]"
-                      >
-                        {NAP.email}
+                      <a className="mail-line link-stylus inline-flex min-h-11 items-center" href={`mailto:${NAP.email}`}>
+                        {NAP.email.slice(0, NAP.email.indexOf('@') + 1)}
+                        <wbr />
+                        {NAP.email.slice(NAP.email.indexOf('@') + 1)}
                       </a>
                     </dd>
                   </div>

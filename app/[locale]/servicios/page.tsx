@@ -277,7 +277,7 @@ export default async function ServicesHubPage({ params }: Props) {
             <p className="mt-6 max-w-[52ch] text-lead">{ts('subtitle')}</p>
 
             <div className="mt-12 grid gap-x-14 gap-y-16 xl:grid-cols-[minmax(0,54rem)_minmax(14rem,1fr)] xl:items-center">
-              <ul className="reveal-stagger">
+              <ul className="reveal-stagger swipe-row">
                 {services.map((service, i) => (
                   <li key={service.id}>
                     <Link
@@ -362,7 +362,7 @@ export default async function ServicesHubPage({ params }: Props) {
               {th('chooseHelp')}
             </p>
 
-            <div className="offer-grid mt-12">
+            <div className="offer-grid swipe-row mt-12">
               {services.map((service, i) => (
                 <details
                   key={service.id}
@@ -425,7 +425,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 : 'Todos, uno al lado del otro'}
             </h2>
 
-            <div className="offer-grid mt-14">
+            <div className="offer-grid swipe-row mt-14">
               {services.map((service, i) => {
                 const href = servicePath(service, locale) as StaticPathname
 

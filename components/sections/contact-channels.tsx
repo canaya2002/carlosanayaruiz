@@ -37,18 +37,21 @@ export async function ContactChannels({
   title,
   /** Una línea de contexto encima del título. */
   eyebrow,
+  /** En /contacto la banda va justo encima del formulario: menos aire. */
+  compact,
 }: {
   locale: Locale
   waMessage: string
   title?: string
   eyebrow?: string
+  compact?: boolean
 }) {
   const t = await getTranslations('canales')
   const en = locale === 'en'
   void _waMessage
 
   return (
-    <div className="reveal-stagger">
+    <div className={compact ? 'tight-channels' : 'reveal-stagger'}>
       <p className="stamp">{eyebrow ?? t('eyebrow')}</p>
       <h2 className="mt-5 max-w-[20ch] text-d1 text-ink">
         {title ?? t('title')}
@@ -94,8 +97,10 @@ export async function ContactChannels({
           depende de que nada esté configurado. */}
       <p className="stamp mt-8">
         {en ? 'or write to ' : 'o escríbeme a '}
-        <a className="link-stylus" href={`mailto:${NAP.email}`}>
-          {NAP.email}
+        <a className="mail-line link-stylus" href={`mailto:${NAP.email}`}>
+          {NAP.email.slice(0, NAP.email.indexOf('@') + 1)}
+          <wbr />
+          {NAP.email.slice(NAP.email.indexOf('@') + 1)}
         </a>
       </p>
     </div>
