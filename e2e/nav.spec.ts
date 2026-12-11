@@ -115,6 +115,14 @@ test('map keeps one pin per city', async ({ page }) => {
   }
   const guadalajara = labels.find((label) => label.includes('Guadalajara')) || ''
   expect(guadalajara).not.toMatch(/Querétaro|León|Puerto Vallarta|Puebla/)
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/es/proyectos')
+    const fits = await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth
+    )
+    expect(fits, `overflow at ${width}`).toBe(true)
+  }
 })
 
 test('menu agenda button stays on short screens', async ({ page }) => {
@@ -131,6 +139,22 @@ test('menu agenda button stays on short screens', async ({ page }) => {
     expect(box, `${width}x${height}`).not.toBeNull()
     expect(box!.y).toBeGreaterThanOrEqual(0)
     expect(box!.y + box!.height).toBeLessThanOrEqual(height + 1)
+    if (height <= 667) {
+      const cta = await page.locator('.menu-sheet-cta').boundingBox()
+      expect(cta).not.toBeNull()
+      for (const name of ['Inicio', 'Servicios', 'Trayectoria', 'Sobre mí', 'Blog', 'Recursos', 'Contacto']) {
+        const link = await page
+          .locator('#header-mobile-menu')
+          .getByRole('link', { name, exact: true })
+          .boundingBox()
+        expect(link, name).not.toBeNull()
+        expect(link!.y + link!.height).toBeLessThanOrEqual(cta!.y + 1)
+      }
+      const fits = await page
+        .locator('.menu-sheet-nav')
+        .evaluate((el) => el.scrollHeight <= el.clientHeight + 1)
+      expect(fits).toBe(true)
+    }
     await page.keyboard.press('Escape')
   }
 })

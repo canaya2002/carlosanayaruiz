@@ -6617,8 +6617,38 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
   border-top: 1px solid var(--hairline);
 }
 .menu-sheet .drop-row,
-.menu-sheet a.press {
+.menu-sheet a.press,
+.menu-fold-summary {
   min-height: 2.75rem;
+}
+.menu-fold > summary { list-style: none; }
+.menu-fold > summary::-webkit-details-marker { display: none; }
+.menu-fold-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.5rem;
+  cursor: pointer;
+}
+.menu-fold-link {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+.menu-fold[open] .caret {
+  rotate: 225deg;
+  translate: 0 0.09375rem;
+}
+@media (max-height: 720px) {
+  .menu-sheet-nav { padding-block: 0; }
+  .menu-sheet-cta {
+    padding-top: 0.3rem;
+    padding-bottom: max(0.3rem, env(safe-area-inset-bottom));
+  }
+  .menu-sheet .pull-tab { padding-top: 0.35rem; }
 }
 
 .agenda-wrap {
@@ -6671,7 +6701,7 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
   .agenda-frame { height: 100%; min-height: 44rem; }
 }
 
-.map-inset { margin-top: 0.85rem; }
+.map-inset { margin-top: 0.85rem; max-width: 100%; }
 .map-inset > p {
   margin: 0 0 0.35rem;
   font-size: 0.78rem;
@@ -6685,22 +6715,29 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
   border-radius: 1rem;
   background: #eef2ff;
   border: 1px solid #e0e7ff;
+  overflow: hidden;
 }
 .map-inset-pin {
   position: absolute;
   display: flex;
   align-items: center;
   gap: 0.35rem;
+  max-width: 58%;
   min-height: 2.75rem;
-  min-width: 2.75rem;
   transform: translate(0, -50%);
   color: #1e1b4b;
   font-size: 0.78rem;
   text-decoration: none;
 }
+.map-inset-pin.flip {
+  flex-direction: row-reverse;
+  transform: translate(-100%, -50%);
+}
 .map-inset-pin span:last-child {
+  min-width: 0;
   padding: 0.15rem 0.4rem;
   border-radius: 0.35rem;
   background: #fff;
   box-shadow: 0 1px 0 rgb(15 23 42 / 0.08);
+  line-height: 1.15;
 }

@@ -693,51 +693,36 @@ export function Header() {
               />
             </li>
 
-            {/* Los dos grupos van desplegados siempre en móvil: no hay chevron
-                que tocar, así que ningún enlace queda detrás de un gesto. */}
+            {/* Cerrados al abrir el menú. En 360×640 las ocho filas hijas
+                empujaban Sobre mí, Blog, Recursos y Contacto debajo del
+                botón de agenda. El hub sigue siendo un enlace; el caret
+                abre las hijas, que ya están en el HTML. */}
             {groups.map((group) => (
               <li key={group.id} className="border-b border-hairline">
-                <MobileLink
-                  href={group.hub}
-                  label={group.label}
-                  current={isCurrent(group.hub)}
-                  onNavigate={() => setMenuOpen(false)}
-                />
-                {/* Sin `pl-*`: la sangría la da la MARCA de cada renglón, que
-                    es lo que la hace consistente entre los dos grupos. Un
-                    padding en la lista indentaba el texto de Servicios (que ya
-                    tenía su letra) y no el de Trayectoria (que no tenía nada). */}
-                <ul className="pb-2">
-                  {group.items.map((item) => {
-                    return (
+                <details className="menu-fold">
+                  <summary className="menu-fold-summary">
+                    <Link
+                      href={group.hub}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        setMenuOpen(false)
+                      }}
+                      aria-current={isCurrent(group.hub) ? 'page' : undefined}
+                      className="menu-fold-link"
+                    >
+                      {group.label}
+                    </Link>
+                    <span className="caret" aria-hidden="true" />
+                  </summary>
+                  <ul>
+                    {group.items.map((item) => (
                       <li key={item.href}>
                         <Link
                           href={item.href}
                           onClick={() => setMenuOpen(false)}
-                          aria-current={
-                            isCurrent(item.href) ? 'page' : undefined
-                          }
+                          aria-current={isCurrent(item.href) ? 'page' : undefined}
                           className="drop-row press"
                         >
-                          {/* MISMA gramática que el desplegable de escritorio,
-                              y el motivo se vio en captura a 390: los cuatro
-                              hijos de «Trayectoria» no llevaban marca, así que
-                              su texto arrancaba a x=120 mientras el rótulo de
-                              su propio grupo estaba en x=130. Los hijos
-                              quedaban MENOS indentados que el padre y se leían
-                              como hermanos suyos, no como su contenido.
-
-                              Con la marca —la letra del canal donde hay canal,
-                              un tick de 1 px donde no— las ocho filas de los
-                              dos grupos caen al mismo x y la jerarquía se lee
-                              sola. Las páginas de trayectoria siguen SIN letra:
-                              no son canales ni una secuencia.
-
-                              Y el estado activo deja de ser `bg-brand-wash`, un
-                              lavado de fondo a sangre detrás del texto, o sea
-                              una píldora en un sistema que no tiene píldoras.
-                              `.drop-row` lo resuelve con tinta plena y el trazo
-                              de la pluma ya escrito. */}
                           {item.ch ? (
                             <span className="nav-ch" aria-hidden="true">
                               {item.ch}
@@ -748,9 +733,9 @@ export function Header() {
                           {item.label}
                         </Link>
                       </li>
-                    )
-                  })}
-                </ul>
+                    ))}
+                  </ul>
+                </details>
               </li>
             ))}
 
