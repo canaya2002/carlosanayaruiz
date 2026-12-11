@@ -63,6 +63,7 @@ export function Story({ en }: { en: boolean }) {
               <li><b>AR</b><span>{en ? 'Ana R. · file' : 'Ana R. · expediente'}</span></li>
               <li><b>ML</b><span>{en ? 'Marco L. · note' : 'Marco L. · nota'}</span></li>
               <li><b>JG</b><span>{en ? 'Julia G. · approval' : 'Julia G. · aprobación'}</span></li>
+              <li><b>CP</b><span>{en ? 'Carmen P. · invoice' : 'Carmen P. · factura'}</span></li>
             </ul>
           </article>
           <article className="story-card">
@@ -85,6 +86,12 @@ export function Story({ en }: { en: boolean }) {
             </header>
             <p><b>12</b><span>{en ? 'open' : 'abiertos'}</span></p>
             <p><b>24 h</b><span>{en ? 'reply' : 'respuesta'}</span></p>
+            <div className="story-bars" aria-hidden="true">
+              <i style={{ height: '48%' }} />
+              <i style={{ height: '72%' }} />
+              <i style={{ height: '60%' }} />
+              <i style={{ height: '88%' }} />
+            </div>
           </article>
           <article className="story-card">
             <header>

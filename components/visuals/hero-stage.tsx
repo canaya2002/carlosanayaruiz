@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { FlowArt, GlassPlate } from '@/components/visuals/renders'
 
 type Kind = 'seo' | 'portal' | 'flow' | 'board' | 'services' | 'projects' | 'about' | 'contact' | 'resources'
 
@@ -74,12 +75,9 @@ export function HeroStage({
 
   if (kind === 'about') {
     return (
-      <ul className="hero-stage about-chips">
-        <li>PMP</li>
-        <li>Scrum Master</li>
-        <li>{en ? 'Mexico City' : 'Ciudad de México'}</li>
-        <li>{en ? 'Replies within 24 h' : 'Responde en < 24 h'}</li>
-      </ul>
+      <div className="hero-stage plate-stage about-plate" aria-hidden="true">
+        <GlassPlate sizes="320px" />
+      </div>
     )
   }
 
@@ -100,13 +98,16 @@ export function HeroStage({
 
   if (kind === 'resources') {
     return (
-      <div className="hero-stage resource-ui" aria-hidden="true">
-        <p>{en ? 'On this page' : 'En esta página'}</p>
-        <ul>
-          <li>{en ? 'One book, still in draft' : 'Un libro, todavía en borrador'}</li>
-          <li>{en ? 'Topics you can read now' : 'Temas que ya se pueden leer'}</li>
-          <li>{en ? 'No invented publication date' : 'Sin fecha de salida inventada'}</li>
-        </ul>
+      <div className="hero-stage plate-stage" aria-hidden="true">
+        <GlassPlate mirror sizes="(min-width: 800px) 320px, 86vw" />
+      </div>
+    )
+  }
+
+  if (kind === 'flow') {
+    return (
+      <div className="hero-stage" aria-hidden="true">
+        <FlowArt sizes="(min-width: 800px) 320px, 86vw" />
       </div>
     )
   }
@@ -121,7 +122,7 @@ export function HeroStage({
     )
   }
 
-  const single = kind === 'seo' || kind === 'portal' || kind === 'flow' || kind === 'board' ? kind : 'board'
+  const single = kind === 'seo' || kind === 'portal' || kind === 'board' ? kind : 'board'
   return (
     <div className="hero-stage" aria-hidden="true">
       <Mini title={en ? TITLES[single].en : TITLES[single].es} bars={['42%', '66%', '54%', '84%', '72%']} />
