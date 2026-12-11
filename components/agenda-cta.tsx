@@ -2,9 +2,10 @@
 
 import { track } from '@vercel/analytics'
 import { usePathname } from 'next/navigation'
+import { Link } from '@/i18n/navigation'
 
 /**
- * El único CTA de conversión. Apunta a `/agenda`, que redirige a Cal.com,
+ * El único CTA de conversión. Apunta a `/agenda`, la página con el calendario.
  * y registra el clic en Vercel Analytics antes de salir.
  */
 export function AgendaCta({
@@ -22,9 +23,7 @@ export function AgendaCta({
   const pathname = usePathname()
 
   return (
-    // /agenda no es una página: el middleware responde 307 a Cal.com.
-    // eslint-disable-next-line @next/next/no-html-link-for-pages
-    <a
+    <Link
       className={className}
       href="/agenda"
       onClick={() => {
@@ -36,16 +35,19 @@ export function AgendaCta({
       }}
     >
       {children}
-    </a>
+    </Link>
   )
 }
 
-/** Barra fija de móvil. Un solo botón, el mismo CTA. */
+/** Barra fija de móvil. Un solo botón, el mismo CTA. En /agenda ya estás ahí. */
 export function StickyAgenda({
   label,
 }: {
   label: string
 }) {
+  const pathname = usePathname()
+  if (pathname?.includes('/agenda')) return null
+
   return (
     <div className="sticky-agenda md:hidden">
       <AgendaCta className="btn-primary w-full" location="sticky">

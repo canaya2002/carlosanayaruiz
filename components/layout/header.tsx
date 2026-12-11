@@ -64,14 +64,7 @@ interface GroupSource {
 /** Inicio va primero, luego los dos grupos, luego estos. */
 const NAV_ITEMS: readonly NavItem[] = [
   { href: '/sobre-mi', key: 'about' },
-  /* El blog SOLO existe en español, así que su enlace fuerza `locale="es"`
-     en las dos lenguas. Sin esto, `<Link href="/blog">` localizaba al
-     locale activo y las 15 páginas EN emitían `/en/blog` — una URL que
-     responde 308. Eran 45 enlaces internos a un redirect solo desde aquí
-     y el pie. `app/sitemap.ts` ya resuelve lo mismo con `url('blog','es')`
-     y el middleware con `alternateLinks: false`; el nav era el tercer
-     canal, y el de más volumen. */
-  { href: '/blog', soloEs: true, key: 'blog' },
+  { href: '/blog', key: 'blog' },
   { href: '/libros', key: 'books' },
   { href: '/contacto', key: 'contact' },
 ]
@@ -305,14 +298,14 @@ export function Header() {
     if (returnFocus) menuButtonRef.current?.focus()
   }, [])
 
-  // El panel móvil tapa la página. Sin esto el documento sigue desplazándose
-  // detrás y la barra fija de agenda compite con las últimas filas.
   useEffect(() => {
-    if (!menuOpen) return
     const root = document.documentElement
+    if (!menuOpen) return
+    root.classList.add('menu-open')
     const prev = root.style.overflow
     root.style.overflow = 'hidden'
     return () => {
+      root.classList.remove('menu-open')
       root.style.overflow = prev
     }
   }, [menuOpen])
@@ -662,7 +655,7 @@ export function Header() {
            es donde el contraste se pierde de verdad. Lo que cambia es el
            borde: `--glass-border` era un alias heredado del sistema
            anterior. */
-        className="vibe-sheet relative isolate max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-hairline bg-ground xl:hidden"
+        className="vibe-sheet relative isolate max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-hairline bg-ground pb-[max(1.25rem,env(safe-area-inset-bottom))] xl:hidden"
       >
         {/* La cuadrícula no lleva una línea de gradiente encima: la del borde
             inferior del header cae exactamente sobre este borde superior, así
@@ -864,11 +857,30 @@ function NavDropdown({
    * haya pedido.
    */
   const openedByHover = useRef(false)
+  const toggledAt = useRef(0)
 
-  useEffect(() => {
-    if (!open || openedByHover.current) return
-    panelRef.current?.querySelector<HTMLElement>('a[href]')?.focus()
-  }, [open])
+  /**
+   * Click and tap both have to open the menu. Hover already opened it on
+   * desktop, and a click that followed would toggle it straight back shut,
+   * which is what left `aria-expanded` false. A second press still closes.
+   * Pointer and click share one gesture, so the second event is ignored.
+   */
+  const toggleMenu = () => {
+    const now = Date.now()
+    if (now - toggledAt.current < 400) return
+    toggledAt.current = now
+    if (!open) {
+      openedByHover.current = false
+      onOpen()
+      return
+    }
+    if (openedByHover.current) {
+      openedByHover.current = false
+      return
+    }
+    onClose()
+    toggleRef.current?.focus()
+  }
 
   /**
    * ── POR QUÉ HAY HOVER ──
@@ -963,14 +975,14 @@ function NavDropdown({
       <button
         ref={toggleRef}
         type="button"
-        onClick={() => {
-          if (open) {
-            onClose()
-          } else {
-            // Apertura deliberada: el foco sí debe entrar al menú.
-            openedByHover.current = false
-            onOpen()
-          }
+        onPointerDown={(event) => {
+          event.stopPropagation()
+          toggleMenu()
+        }}
+        onClick={(event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          toggleMenu()
         }}
         aria-expanded={open}
         aria-controls={group.panelId}
@@ -997,7 +1009,7 @@ function NavDropdown({
              elemento posicionado se pinta encima de uno que no lo está. Sin
              esto la etiqueta tapaba los 4 px que se solapan y axe medía un
              objetivo de 20 px «parcialmente oculto». */
-          'press relative -ml-1 -mr-1.5 inline-flex h-11 w-6 items-center justify-center transition-colors hover:text-ink',
+          'press relative z-20 -ml-1 -mr-1.5 inline-flex h-11 w-11 items-center justify-center transition-colors hover:text-ink',
           'group-hover/nav:text-ink',
           open ? 'text-ink' : 'text-ink-subtle'
         )}

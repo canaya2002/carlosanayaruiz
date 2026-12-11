@@ -17,6 +17,7 @@ import { Locale } from '@/data/types'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/react'
 import { StickyAgenda } from '@/components/agenda-cta'
+import { ScrollToTop } from '@/components/layout/scroll-to-top'
 import { VibeStage } from '@/components/vibe/stage'
 
 /**
@@ -275,6 +276,7 @@ export default async function LocaleLayout({
               puede desfasar. */}
           <div className="vibe-root flex min-h-screen flex-col pb-28 md:pb-0">
             <Header />
+            <ScrollToTop />
             <main id="main-content" className="flex-1">
               {children}
             </main>

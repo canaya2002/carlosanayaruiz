@@ -95,7 +95,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-10-30'
+const LAST_UPDATED = '2026-12-10'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -570,7 +570,8 @@ export default async function PrivacyPage({ params }: Props) {
                 Meta Pixel, no third-party chat widget, no embedded maps and no
                 embedded video. The typefaces are self-hosted at build time, so
                 your browser makes no request to Google Fonts, and every image
-                is served from this same domain.
+                is served from this same domain. The agenda page is the
+                exception: it embeds the Cal.com calendar.
               </p>
               <h3>Transfers outside Mexico</h3>
               <p>
@@ -587,9 +588,9 @@ export default async function PrivacyPage({ params }: Props) {
                 writing to {emailLink}.
               </p>
               <p>
-                If you use the Cal.com scheduler from the contact page, you go
-                directly to that service and its own privacy notice applies;
-                what you book there I use for the same purposes as this notice.
+                The agenda page embeds Cal.com. Booking happens on that service
+                and its own privacy notice applies; what you book there I use
+                for the same purposes as this notice.
               </p>
             </>
           ),
@@ -1148,7 +1149,9 @@ export default async function PrivacyPage({ params }: Props) {
                 Meta Pixel, ni chat de terceros, ni mapas embebidos, ni video
                 incrustado. Las tipografías se auto-hospedan en el build, así
                 que tu navegador no hace ni una petición a Google Fonts, y
-                todas las imágenes se sirven desde este mismo dominio.
+                todas las imágenes se sirven desde este mismo dominio. La
+                excepción es la página de agenda: incrusta el calendario de
+                Cal.com.
               </p>
               <h3>Transferencias fuera de México</h3>
               <p>
@@ -1165,10 +1168,9 @@ export default async function PrivacyPage({ params }: Props) {
                 escribiendo a {emailLink}.
               </p>
               <p>
-                Si usas la agenda de Cal.com desde la página de contacto,
-                entras directamente a ese servicio y aplica su aviso de
-                privacidad; lo que agendes ahí lo uso para las mismas
-                finalidades de este aviso.
+                La página de agenda incrusta Cal.com. Lo que agendes ocurre en
+                ese servicio y aplica su aviso de privacidad; lo uso para las
+                mismas finalidades de este aviso.
               </p>
             </>
           ),

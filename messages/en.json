@@ -238,14 +238,14 @@
     "freeResourcesDesc": "In the meantime, this is already public and free:"
   },
   "canales": {
-    "eyebrow": "three channels · parallel",
+    "eyebrow": "two channels · parallel",
     "title": "How you reach me",
     "formTitle": "The form",
     "formNote": "Five fields, and the URL is the one that helps most. If the site comes with it, my first reply already has a reading in it.",
     "waTitle": "WhatsApp",
     "waNote": "For a thirty-second question. It opens with the subject already written, so nothing has to be explained twice.",
     "calTitle": "Book a call",
-    "calNote": "Thirty minutes, calendar open. Pick the slot that works and turn up with nothing prepared."
+    "calNote": "Fifteen minutes, calendar open. Pick the slot that works and turn up with nothing prepared."
   },
   "lead": {
     "nombre": "Your name",

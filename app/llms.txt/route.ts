@@ -62,6 +62,7 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   },
   sobreMi: { es: 'Sobre mí / perfil', en: 'About / profile' },
   contacto: { es: 'Contacto', en: 'Contact' },
+  agenda: { es: 'Agenda 15 minutos', en: 'Book 15 minutes' },
   libros: { es: 'Recursos técnicos', en: 'Technical resources' },
   proyectos: { es: 'Proyectos y empresas', en: 'Projects and companies' },
   premios: { es: 'Premios y reconocimientos', en: 'Awards and recognition' },

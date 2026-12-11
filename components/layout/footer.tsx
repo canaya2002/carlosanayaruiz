@@ -92,7 +92,7 @@ export async function Footer() {
        y el pie. `app/sitemap.ts` ya resuelve lo mismo con `url('blog','es')`
        y el middleware con `alternateLinks: false`; el nav era el tercer
        canal, y el de más volumen. */
-    { href: '/blog', soloEs: true, label: tn('blog') },
+    { href: '/blog', label: tn('blog') },
     { href: '/proyectos', label: tn('projects') },
     { href: '/premios', label: tn('awards') },
     { href: '/certificaciones', label: tn('certifications') },

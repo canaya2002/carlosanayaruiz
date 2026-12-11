@@ -16,15 +16,19 @@ const CITY_AT: Record<string, readonly [number, number]> = {
   León: [21.125, -101.685],
 }
 
-interface Pin {
-  id: string
+interface PinItem {
   city: string
   country: 'MEX' | 'USA'
   demo: boolean
   href: string
-  label: string
+  text: string
+}
+
+interface Pin {
+  id: string
   x: number
   y: number
+  items: PinItem[]
 }
 
 function arc(a: Pin, b: Pin): string {
@@ -45,57 +49,75 @@ export function PresenceMap({ locale }: { locale: Locale }) {
     real.set(row.city, (real.get(row.city) ?? 0) + 1)
   }
 
-  const pins: Pin[] = []
+  const byCity = new Map<string, Pin>()
   for (const [city, count] of real) {
     const [lat, lon] = CITY_AT[city]
     const { x, y } = projectCity(lat, lon)
-    pins.push({
-      id: `real-${city}`,
-      city,
-      country: 'MEX',
-      demo: false,
-      href: '#encargos',
+    byCity.set(city, {
+      id: city,
       x,
       y,
-      label: en
-        ? `${city} · ${count} client ${count === 1 ? 'engagement' : 'engagements'}`
-        : `${city} · ${count} ${count === 1 ? 'encargo' : 'encargos'}`,
+      items: [
+        {
+          city,
+          country: 'MEX',
+          demo: false,
+          href: '#encargos',
+          text: en
+            ? `${count} client ${count === 1 ? 'engagement' : 'engagements'}`
+            : `${count} ${count === 1 ? 'encargo' : 'encargos'}`,
+        },
+      ],
     })
   }
-
   for (const demo of getDemos(locale)) {
     if (!demo.coords || !demo.city) continue
     const { x, y } = projectCity(demo.coords[0], demo.coords[1])
-    const shared = pins.filter((pin) => pin.city === demo.city).length
-    pins.push({
-      id: demo.slug,
+    const existing = byCity.get(demo.city)
+    const item: PinItem = {
       city: demo.city,
       country: demo.country,
       demo: true,
       href: `/${locale}${locale === 'en' ? '/projects/' : '/proyectos/'}${demo.slug}`,
-      x: x + shared * 9,
-      y: y + shared * 7,
-      label: en
-        ? `${demo.city} · ${demo.name} · Demo`
-        : `${demo.city} · ${demo.name} · Demo`,
-    })
+      text: demo.name,
+    }
+    if (existing) {
+      existing.items.push(item)
+    } else {
+      byCity.set(demo.city, { id: demo.city, x, y, items: [item] })
+    }
   }
 
-  const home = pins.find((pin) => pin.city === 'Ciudad de México' && !pin.demo)
+  const pins: Pin[] = []
+  for (const pin of byCity.values()) {
+    const host = pins.find(
+      (other) => Math.hypot(other.x - pin.x, other.y - pin.y) < 48
+    )
+    if (host) {
+      // The host keeps its own coordinates. Averaging pulled Ciudad de México
+      // toward Puebla. Nearby cities share the host pin and the tooltip.
+      host.items.push(...pin.items)
+    } else {
+      pins.push(pin)
+    }
+  }
+
+  const home = pins.find((pin) => pin.items.some((item) => item.city === 'Ciudad de México'))
   const arcs = home
-    ? pins.filter((pin) => pin.id !== home.id && pin.demo).map((pin) => arc(home, pin))
+    ? pins.filter((pin) => pin.id !== home.id).map((pin) => arc(home, pin))
     : []
 
+  const legend = pins.flatMap((pin) => pin.items)
   const groups = [
     {
       id: 'MEX',
       title: en ? 'Mexico' : 'México',
-      items: pins.filter((pin) => pin.country === 'MEX'),
+      items: legend.filter((item) => item.country === 'MEX'),
     },
     {
       id: 'USA',
       title: en ? 'United States' : 'Estados Unidos',
-      items: pins.filter((pin) => pin.country === 'USA'),
+      items: legend.filter((item) => item.country === 'USA'),
     },
   ]
 
@@ -104,6 +126,7 @@ export function PresenceMap({ locale }: { locale: Locale }) {
       <div className="region-map-frame">
         <svg
           viewBox={`0 0 ${REGION_MAP.width} ${REGION_MAP.height}`}
+          preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-labelledby="mapa-titulo mapa-desc"
         >
@@ -131,38 +154,49 @@ export function PresenceMap({ locale }: { locale: Locale }) {
           {arcs.map((d) => (
             <path key={d} d={d} className="map-arc" />
           ))}
+        </svg>
+        <div className="map-hits">
           {pins.map((pin) => {
-            const tipW = Math.min(168, 8 + pin.city.length * 7.2)
-            const flip = pin.x > REGION_MAP.width * 0.72
-            const tx = flip ? pin.x - tipW - 10 : pin.x + 10
+            const demo = pin.items.some((item) => item.demo)
+            const client = pin.items.some((item) => !item.demo)
+            const href = pin.items.find((item) => !item.demo)?.href ?? pin.items[0].href
+            const label = pin.items.map((item) => `${item.city}: ${item.text}`).join(', ')
             return (
-              <a key={pin.id} href={pin.href} className={pin.demo ? 'map-mark demo' : 'map-mark'}>
-                <title>{pin.label}</title>
-                <circle className="halo" cx={pin.x} cy={pin.y} r={7} />
-                <circle className="dot" cx={pin.x} cy={pin.y} r={3.2} />
-                <g className="tip" transform={`translate(${tx.toFixed(1)} ${(pin.y - 18).toFixed(1)})`}>
-                  <rect width={tipW} height="18" rx="6" />
-                  <text x="8" y="12">
-                    {pin.city}
-                    {pin.demo ? ' · Demo' : ''}
-                  </text>
-                </g>
+              <a
+                key={pin.id}
+                href={href}
+                className={demo && !client ? 'map-hit demo' : 'map-hit'}
+                style={{
+                  left: `${(pin.x / REGION_MAP.width) * 100}%`,
+                  top: `${(pin.y / REGION_MAP.height) * 100}%`,
+                }}
+                aria-label={label}
+              >
+                <span className="map-hit-dot" />
+                <span className="map-hit-tip">
+                  {pin.items.map((item) => (
+                    <span key={`${item.city}-${item.text}`}>
+                      {item.city}
+                      {item.demo ? ' · Demo' : ''}
+                    </span>
+                  ))}
+                </span>
               </a>
             )
           })}
-        </svg>
+        </div>
       </div>
       <div className="map-legend">
         {groups.map((group) => (
           <section key={group.id}>
             <h3>{group.title}</h3>
             <ul>
-              {group.items.map((pin) => (
-                <li key={pin.id}>
-                  <a href={pin.href}>
-                    <i className={pin.demo ? 'demo' : 'real'} />
-                    <span>{pin.city}</span>
-                    <em>{pin.demo ? 'Demo' : en ? 'Client' : 'Cliente'}</em>
+              {group.items.map((item) => (
+                <li key={`${item.city}-${item.text}`}>
+                  <a href={item.href}>
+                    <i className={item.demo ? 'demo' : 'real'} />
+                    <span>{item.city}</span>
+                    <em>{item.demo ? 'Demo' : en ? 'Client' : 'Cliente'}</em>
                   </a>
                 </li>
               ))}

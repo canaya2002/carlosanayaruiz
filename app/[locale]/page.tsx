@@ -132,10 +132,11 @@ export default async function HomePage({ params }: Props) {
         <div className="saas-hero-copy">
           <p className="saas-who">
             <Image
-              src={SEO_IMAGES.portraitBw}
+              src="/carlos-anaya-ruiz.jpg"
               alt=""
-              width={40}
-              height={40}
+              width={800}
+              height={800}
+              sizes="40px"
               className="saas-avatar"
             />
             <span>Carlos Anaya Ruiz</span>

@@ -238,14 +238,14 @@
     "freeResourcesDesc": "Mientras tanto, esto ya es público y gratis:"
   },
   "canales": {
-    "eyebrow": "tres canales · paralelos",
+    "eyebrow": "dos canales · paralelos",
     "title": "Por dónde me escribes",
     "formTitle": "El formulario",
     "formNote": "Cinco campos, y el de la URL es el que más ayuda. Si me llega el sitio, la primera respuesta ya trae una lectura.",
     "waTitle": "WhatsApp",
     "waNote": "Para una duda de treinta segundos. Se abre con el tema ya escrito, así que no hay que explicarlo dos veces.",
     "calTitle": "Agendar una llamada",
-    "calNote": "Treinta minutos, con la agenda abierta. Elige el hueco que te sirva y llega sin preparar nada."
+    "calNote": "Quince minutos, con la agenda abierta. Elige el hueco que te sirva y llega sin preparar nada."
   },
   "lead": {
     "nombre": "Tu nombre",
