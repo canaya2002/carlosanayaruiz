@@ -20,6 +20,7 @@ import { StickyAgenda } from '@/components/agenda-cta'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
 import { MotionRoot } from '@/components/motion/root'
 import { RouteFinish } from '@/components/visuals/route-finish'
+import { PageBento } from '@/components/visuals/bento'
 import { VibeStage } from '@/components/vibe/stage'
 
 /**
@@ -281,6 +282,7 @@ export default async function LocaleLayout({
             <ScrollToTop />
             <main id="main-content" className="flex-1">
               {children}
+              <PageBento />
               <RouteFinish locale={locale as Locale} />
             </main>
             <MotionRoot />

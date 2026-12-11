@@ -7,6 +7,9 @@ import { routing } from '@/i18n/routing'
 import { AgendaCta } from '@/components/agenda-cta'
 import { Showcase } from '@/components/home/showcase'
 import { ProductUi } from '@/components/visuals/product-ui'
+import { HeroCanvas } from '@/components/three/hero-canvas'
+import { Story } from '@/components/home/story'
+import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
 import { generatePageMetadata } from '@/lib/seo'
@@ -146,6 +149,7 @@ export default async function HomePage({ params }: Props) {
             <i />
             {en ? 'Approval received' : 'Aprobación recibida'}
           </p>
+          <HeroCanvas />
         </div>
       </section>
 
@@ -163,6 +167,10 @@ export default async function HomePage({ params }: Props) {
           )}
         </ul>
       </div>
+
+      <Story en={en} />
+
+      <BentoGrid en={en} />
 
       <section className="saas-section experience-strip" id="resultados" aria-labelledby="resultados-title">
         <h2 id="resultados-title">{en ? 'Experience' : 'Experiencia'}</h2>
