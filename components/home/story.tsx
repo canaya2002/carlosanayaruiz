@@ -63,6 +63,7 @@ export function Story({ en }: { en: boolean }) {
               <li><b>AR</b><span>{en ? 'Ana R. · file' : 'Ana R. · expediente'}</span></li>
               <li><b>ML</b><span>{en ? 'Marco L. · note' : 'Marco L. · nota'}</span></li>
               <li><b>JG</b><span>{en ? 'Julia G. · approval' : 'Julia G. · aprobación'}</span></li>
+              <li><b>CP</b><span>{en ? 'Carmen P. · invoice' : 'Carmen P. · factura'}</span></li>
             </ul>
           </article>
           <article className="story-card">

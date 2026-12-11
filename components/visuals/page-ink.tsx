@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { ProductUi, type UiKind } from '@/components/visuals/product-ui'
+import { InkArt } from '@/components/visuals/renders'
+import type { UiKind } from '@/components/visuals/product-ui'
 
 export function PageInk({
   title,
@@ -15,14 +16,12 @@ export function PageInk({
   action: ReactNode
 }) {
   return (
-    <section className="page-ink">
+    <section className="page-ink" data-ui={kind} data-lang={en ? 'en' : 'es'}>
+      <InkArt />
       <div className="page-ink-copy">
         <h2>{title}</h2>
         <p>{body}</p>
         {action}
-      </div>
-      <div className="ink-window" aria-hidden="true">
-        <ProductUi kind={kind} en={en} />
       </div>
     </section>
   )

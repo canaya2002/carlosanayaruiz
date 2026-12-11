@@ -7,7 +7,9 @@ import { routing } from '@/i18n/routing'
 import { AgendaCta } from '@/components/agenda-cta'
 import { Showcase } from '@/components/home/showcase'
 import { ProductUi } from '@/components/visuals/product-ui'
+import { GlassHero } from '@/components/home/glass-hero'
 import { Story } from '@/components/home/story'
+import { FlowArt, GlassPlate, InkArt } from '@/components/visuals/renders'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -118,10 +120,19 @@ export default async function HomePage({ params }: Props) {
           </div>
         </div>
 
-        <div className="portal-parallax product-stage">
-          <aside className="portal-mock hero-window" aria-hidden="true">
-            <ProductUi kind="portal" en={en} />
-          </aside>
+        <GlassHero>
+          <div className="glass-shift">
+            <div className="glass-float">
+              <GlassPlate priority sizes="(max-width: 800px) 92vw, 640px" />
+            </div>
+          </div>
+          <div className="ui-shift">
+            <div className="ui-float">
+              <aside className="portal-mock hero-window" aria-hidden="true">
+                <ProductUi kind="portal" en={en} />
+              </aside>
+            </div>
+          </div>
           <figure className="hero-portrait">
             <Image
               src="/carlos-anaya-ruiz.jpg"
@@ -148,7 +159,7 @@ export default async function HomePage({ params }: Props) {
             <i />
             {en ? 'Approval received' : 'Aprobación recibida'}
           </p>
-        </div>
+        </GlassHero>
       </section>
 
       <div className="stack-marquee" aria-hidden="true">
@@ -196,7 +207,8 @@ export default async function HomePage({ params }: Props) {
       <Showcase en={en} />
 
       <section className="ink-band">
-        <div>
+        <InkArt />
+        <div className="page-ink-copy">
           <h2>
             {en
               ? 'A first version you can open.'
@@ -211,9 +223,6 @@ export default async function HomePage({ params }: Props) {
             {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
             <span className="btn-arrow" aria-hidden="true">→</span>
           </AgendaCta>
-        </div>
-        <div className="ink-window" aria-hidden="true">
-          <ProductUi kind="board" en={en} />
         </div>
       </section>
 
@@ -243,7 +252,10 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="saas-section reveal" aria-labelledby="como">
-        <h2 id="como">{en ? 'How it works' : 'Cómo funciona'}</h2>
+        <div className="how-head">
+          <h2 id="como">{en ? 'How it works' : 'Cómo funciona'}</h2>
+          <FlowArt />
+        </div>
         <ol className="saas-steps">
           <li>
             <span>01</span>
