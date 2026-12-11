@@ -5,7 +5,6 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { Rail } from '@/components/instrument/rail'
-import { WorkScene } from '@/components/visuals/work-scene'
 import { BlogStrip } from '@/components/sections/blog-strip'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { Dial } from '@/components/instrument/dial'
@@ -161,7 +160,6 @@ export default async function ServicesHubPage({ params }: Props) {
                 <h1 className="mt-6 max-w-[12ch] text-hero text-ink">
                   {th('title')}
                 </h1>
-                <WorkScene kind="services" locale={en ? 'en' : 'es'} />
 
                 <p className="mt-8 max-w-[44ch] text-lead text-ink-muted">
                   {th('subtitle')}
@@ -268,7 +266,7 @@ export default async function ServicesHubPage({ params }: Props) {
                        encender. Ver el bloque «EL DIAL» en globals.css. */
                       data-ch={channelId(i)}
                     >
-                      <span className="channel-id">ch {channelId(i)}</span>
+                      <span className="channel-id" aria-hidden="true">{channelId(i)}</span>
                       <span>
                         <span className="text-d3">{service.title}</span>
                         <span className="channel-note mt-1 block max-w-[52ch] text-sm">

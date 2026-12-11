@@ -99,7 +99,7 @@
     "title": "Proyectos y empresas",
     "subtitle": "Los puestos que he tenido y los proyectos que construí por mi cuenta, cada uno con su propia página.",
     "lead": "Cada entrada trae el rol, el periodo con fechas reales y el stack que se usó de verdad. El mapa muestra dónde: los pines son las ubicaciones con ciudad registrada y los países resaltados agrupan el resto.",
-    "mapNote": "El mapa encuadra México y Estados Unidos. Los pines sólidos son ciudades del registro de encargos. Los pines ámbar son proyectos demo, marcados como concepto y no como trabajo entregado. Bogotá, Buenos Aires y Santiago quedan fuera del encuadre.",
+    "mapNote": "El mapa encuadra México y Estados Unidos. Los pines sólidos son ciudades del registro de encargos. Los pines ámbar son proyectos demo, marcados como concepto y no como trabajo entregado.",
     "byCountry": "Por país",
     "kindEmpleo": "Empleo",
     "kindCliente": "Cliente",

@@ -6,7 +6,6 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { WorkScene } from '@/components/visuals/work-scene'
 import { Span } from '@/components/instrument/span'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { getPersonalInfo } from '@/data/personal'
@@ -288,7 +287,6 @@ export default async function AboutPage({ params }: Props) {
             <h1 className="mt-6 max-w-[11ch] text-hero text-ink">
               {personal.name}
             </h1>
-            <WorkScene kind="about" locale={en ? 'en' : 'es'} />
 
             {/* El retrato va DESPUÉS del texto en el DOM, pero en móvil sube
                 al primer lugar de la rejilla A TAMAÑO DE AVATAR (7.5rem): así

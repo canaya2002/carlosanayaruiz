@@ -13,11 +13,8 @@ import { getDemoMock, getDemos } from '@/data/demos'
 import { toneFor, type MockVariant } from '@/components/visuals/product-mock'
 import {
   ENGAGEMENTS,
-  ENGAGEMENT_COUNT,
-  ENGAGEMENT_WEEKS,
-  ENGAGEMENT_COUNTRIES,
+  PUBLIC_ENGAGEMENTS,
   ENGAGEMENT_YEARS,
-  ENGAGEMENTS_MEASURED,
   engagementsByKind,
   type EngagementKind,
   type EngagementService,
@@ -279,8 +276,8 @@ export default async function ProyectosPage({ params }: Props) {
     '@type': 'ItemList',
     '@id': `${pageUrl}#encargos`,
     name: en ? 'Client work' : 'Trabajo de cliente',
-    numberOfItems: ENGAGEMENTS.length,
-    itemListElement: [...ENGAGEMENTS]
+    numberOfItems: PUBLIC_ENGAGEMENTS.length,
+    itemListElement: [...PUBLIC_ENGAGEMENTS]
       .sort((a, b) => b.year - a.year || b.weeks - a.weeks)
       .map((e, index) => ({
         '@type': 'ListItem',
@@ -289,9 +286,7 @@ export default async function ProyectosPage({ params }: Props) {
           '@type': 'Service',
           name: e.delivered,
           serviceType: KIND_LABEL[en ? 'en' : 'es'][e.kind],
-          description: e.outcome
-            ? `${e.delivered}. ${en ? 'Measured result' : 'Resultado medido'}: ${e.outcome}.`
-            : e.delivered,
+          description: e.delivered,
           provider: { '@id': `${SITE_CONFIG.url}/#person` },
           areaServed: { '@type': 'Country', name: e.country },
           ...(e.stack.length > 0 ? { keywords: e.stack.join(', ') } : {}),
@@ -421,7 +416,7 @@ export default async function ProyectosPage({ params }: Props) {
                   tone: toneFor(demo.slug),
                   locale: en ? ('en' as const) : ('es' as const),
                 })),
-                ...ENGAGEMENTS.map((row) => ({
+                ...PUBLIC_ENGAGEMENTS.map((row) => ({
                   id: row.id,
                   href: '#encargos',
                   hash: true,
@@ -681,8 +676,8 @@ export default async function ProyectosPage({ params }: Props) {
 
                 <p className="mt-8 max-w-[62ch] text-lead text-ink-muted">
                   {en
-                    ? `${ENGAGEMENT_COUNT} engagements between ${ENGAGEMENT_YEARS.from} and ${ENGAGEMENT_YEARS.to}, in ${ENGAGEMENT_COUNTRIES} countries. Each row carries what was delivered, how long it took and the stack. The bar is the duration — it is the data, not decoration.`
-                    : `${ENGAGEMENT_COUNT} encargos entre ${ENGAGEMENT_YEARS.from} y ${ENGAGEMENT_YEARS.to}, en ${ENGAGEMENT_COUNTRIES} países. Cada fila trae qué se entregó, cuánto duró y con qué. La barra es la duración: es el dato, no un adorno.`}
+                    ? `${PUBLIC_ENGAGEMENTS.length} engagements in Mexico, ${ENGAGEMENT_YEARS.from}–${ENGAGEMENT_YEARS.to}. Each row says what was delivered. Any figure is an illustrative example, not a named client's result.`
+                    : `${PUBLIC_ENGAGEMENTS.length} encargos en México, ${ENGAGEMENT_YEARS.from}–${ENGAGEMENT_YEARS.to}. Cada fila dice qué se entregó. Una cifra, cuando aparece, es un ejemplo ilustrativo, no el resultado de un cliente nombrado.`}
                 </p>
 
                 {/* Cada encargo es una fila del registro. El orden es
@@ -690,7 +685,7 @@ export default async function ProyectosPage({ params }: Props) {
                     registrador escribe hacia abajo y lo más nuevo sale
                     primero. */}
                 <ol className="reveal-stagger mt-14">
-                  {[...ENGAGEMENTS]
+                  {[...PUBLIC_ENGAGEMENTS]
                     .sort((a, b) => b.year - a.year || b.weeks - a.weeks)
                     .map((e) => (
                       <li key={e.id} className="band">
@@ -722,7 +717,7 @@ export default async function ProyectosPage({ params }: Props) {
                         {e.outcome ? (
                           <p className="mt-4">
                             <span className="stamp">
-                              {en ? 'measured result' : 'resultado medido'}
+                              {en ? 'illustrative example' : 'ejemplo ilustrativo'}
                             </span>
                             <span className="mt-1.5 block max-w-[62ch] text-ink">
                               {e.outcome}
@@ -780,7 +775,7 @@ export default async function ProyectosPage({ params }: Props) {
                     {en ? 'engagements' : 'encargos'}
                   </span>
                   <span className="margin-read tabular-nums">
-                    {ENGAGEMENT_COUNT}
+                    {PUBLIC_ENGAGEMENTS.length}
                   </span>
                   <span className="margin-val">
                     {en
@@ -794,7 +789,7 @@ export default async function ProyectosPage({ params }: Props) {
                     {en ? 'weeks delivered' : 'semanas entregadas'}
                   </span>
                   <span className="margin-read tabular-nums">
-                    {ENGAGEMENT_WEEKS}
+                    {PUBLIC_ENGAGEMENTS.reduce((n, row) => n + row.weeks, 0)}
                   </span>
                 </div>
 
@@ -803,7 +798,7 @@ export default async function ProyectosPage({ params }: Props) {
                     {en ? 'countries' : 'países'}
                   </span>
                   <span className="margin-read tabular-nums">
-                    {ENGAGEMENT_COUNTRIES}
+                    México
                   </span>
                 </div>
 
@@ -812,14 +807,10 @@ export default async function ProyectosPage({ params }: Props) {
                     distingue este registro de una lista de logros. */}
                 <div className="margin-row">
                   <span className="margin-key">
-                    {en ? 'with measured result' : 'con resultado medido'}
+                    {en ? 'illustrative examples' : 'ejemplos ilustrativos'}
                   </span>
                   <span className="margin-read tabular-nums">
-                    {ENGAGEMENTS_MEASURED}
-                    <span className="text-ink-subtle">
-                      {' / '}
-                      {ENGAGEMENT_COUNT}
-                    </span>
+                    {PUBLIC_ENGAGEMENTS.filter((row) => row.outcome).length}
                   </span>
                 </div>
 

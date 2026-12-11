@@ -361,6 +361,11 @@ export const ENGAGEMENTS: readonly Engagement[] = [
    Ninguna cifra de la página va escrita a mano: con un encargo nuevo, todas
    se mueven solas. */
 
+/** Solo México y Estados Unidos se publican como lugar de un encargo. */
+export const PUBLIC_ENGAGEMENTS = ENGAGEMENTS.filter(
+  (row) => row.country === 'MX' || row.country === 'US'
+)
+
 export const ENGAGEMENT_COUNT = ENGAGEMENTS.length
 
 /** Semanas entregadas en total. */
