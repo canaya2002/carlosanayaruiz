@@ -7715,3 +7715,139 @@ main:has(.saas-page) .route-finish { display: none; }
   .cursor-sprite, .ink-band::before, .page-ink::before, .live-toast, .hero-word { animation: none; }
   .cursor-sprite { display: none; }
 }
+
+/* ══ v8.1. One palette, heroes with a real window, lighter dial. ══ */
+html:is(
+  [data-vibe="services"],
+  [data-vibe="path"],
+  [data-vibe="about"],
+  [data-vibe="blog"],
+  [data-vibe="resources"],
+  [data-vibe="contact"],
+  [data-vibe="legal"],
+  :has([data-vibe-id="services"]),
+  :has([data-vibe-id="path"]),
+  :has([data-vibe-id="about"]),
+  :has([data-vibe-id="blog"]),
+  :has([data-vibe-id="resources"]),
+  :has([data-vibe-id="contact"]),
+  :has([data-vibe-id="legal"])
+) .hero-in {
+  background: #f6f5f2;
+  background-image: none;
+  color: #0b0b14;
+}
+.hero-in::before,
+.hero-in::after { content: none; }
+.dial-rim { stroke: #6d28d9; }
+.dial-tick, .dial-tick-major { stroke: #4f46e5; }
+.dial-grid line, .dial-grid circle { stroke: #c4b5fd; }
+.dial-ch { --arc: #4f46e5; --blip: #6d28d9; --lbl: #3f3d48; }
+.dial-hub-ring { fill: #fff; stroke: #c4b5fd; }
+.dial-hub-text { fill: #0b0b14; }
+.dial-bezel { opacity: 0.35; }
+.ink-band::before, .page-ink::before {
+  inset: auto;
+  top: -20%;
+  right: -8%;
+  width: 46%;
+  height: 80%;
+  opacity: 0.7;
+}
+.hero-in:has(.hero-stage) .ledger {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.hero-in:has(.hero-stage) .stamp,
+.hero-in:has(.hero-stage) .margin-row,
+.hero-in:has(.hero-stage) .margin > dl,
+.hero-in:has(.hero-stage) .scene { display: none; }
+.hero-in:has(.hero-stage) .margin { border: 0; padding: 0; background: transparent; }
+.hero-stage > .mini-ui {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e7e5e0;
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px rgb(11 11 20 / 0.08);
+  overflow: hidden;
+}
+.stack-ui, .wall-ui { position: relative; min-height: 24rem; }
+.stack-ui .mini-ui, .wall-ui .mini-ui {
+  position: absolute;
+  width: 78%;
+  background: #fff;
+  border: 1px solid #e7e5e0;
+  border-radius: 1rem;
+  box-shadow: 0 16px 36px rgb(11 11 20 / 0.1);
+  overflow: hidden;
+}
+.stack-ui .mini-ui:nth-child(1) { top: 0; left: 0; }
+.stack-ui .mini-ui:nth-child(2) { top: 3.4rem; left: 14%; }
+.stack-ui .mini-ui:nth-child(3) { top: 6.8rem; left: 6%; }
+.stack-ui .mini-ui:nth-child(4) { top: 10.2rem; left: 18%; }
+.wall-ui .mini-ui:nth-child(1) { top: 0; left: 0; width: 62%; }
+.wall-ui .mini-ui:nth-child(2) { top: 2.2rem; right: 0; left: auto; width: 58%; }
+.wall-ui .mini-ui:nth-child(3) { top: 11rem; left: 8%; width: 70%; }
+.mini-ui header { display: flex; align-items: center; gap: 0.3rem; padding: 0.55rem 0.7rem; border-bottom: 1px solid #eeeae4; }
+.mini-ui header i { width: 0.42rem; height: 0.42rem; border-radius: 99px; background: #ddd8d0; }
+.mini-ui header strong { margin-left: 0.25rem; font-size: 0.85rem; }
+.mini-ui header em { margin-left: auto; font-style: normal; font-size: 0.65rem; letter-spacing: 0.04em; text-transform: uppercase; color: #3b2f86; background: #efeaff; border-radius: 999px; padding: 0.1rem 0.4rem; }
+.mini-bars { display: flex; align-items: end; gap: 0.3rem; height: 4.4rem; padding: 0.6rem 0.7rem 0; }
+.mini-bars span { flex: 1; border-radius: 0.25rem 0.25rem 0.08rem 0.08rem; background: linear-gradient(#7c3aed, #4f46e5); }
+.mini-ui ul { display: grid; gap: 0.3rem; margin: 0; padding: 0.55rem 0.7rem 0.7rem; list-style: none; }
+.mini-ui li { height: 0.42rem; border-radius: 99px; background: #f3f1fb; }
+.about-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.about-chips li { padding: 0.35rem 0.65rem; border-radius: 999px; background: #efeaff; color: #3b2f86; font-weight: 650; }
+.contact-ui, .resource-ui {
+  padding: 1.15rem 1.2rem 1.3rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 18px 40px rgb(11 11 20 / 0.06);
+}
+.contact-ui p, .resource-ui p { margin: 0 0 0.7rem; font-weight: 700; }
+.contact-ui div { display: flex; gap: 0.4rem; }
+.contact-ui span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.55rem; background: #efeaff; color: #3b2f86; font-weight: 700; }
+.contact-ui strong, .contact-ui em { display: block; }
+.contact-ui strong { margin-top: 0.9rem; }
+.contact-ui em { color: #5c5966; font-style: normal; }
+.resource-ui ul { margin: 0; padding-left: 1.1rem; }
+.resource-ui li + li { margin-top: 0.35rem; }
+.cover-stack img { display: block; width: 86%; height: 9rem; object-fit: cover; border-radius: 0.8rem; box-shadow: 0 14px 30px rgb(11 11 20 / 0.12); }
+.cover-stack img + img { margin-top: -4.5rem; margin-left: 12%; }
+@media (min-width: 960px) {
+  .hero-in:has(.hero-stage) .ledger { grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 34rem); }
+  .reveal-stagger:has(> .entry) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 72rem;
+  }
+  .entry { margin-top: 0; grid-template-columns: 1fr; align-items: start; }
+  .cover-thumb { display: block; height: 11rem; overflow: hidden; border-radius: 0.75rem; }
+  .cover-thumb img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 1099px) {
+  @supports (animation-timeline: view()) {
+    h2, .saas-steps li, .entry, .saas-timeline li, .mini-ui {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    .saas-timeline::before {
+      transform-origin: top;
+      animation: tl-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  h2, .saas-steps li, .entry, .saas-timeline li, .mini-ui, .saas-timeline::before { animation: none; }
+}

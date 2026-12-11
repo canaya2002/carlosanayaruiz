@@ -21,6 +21,7 @@ import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
+import { HeroStage } from '@/components/visuals/hero-stage'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -365,6 +366,7 @@ export default async function AboutPage({ params }: Props) {
                   loading="eager"
                 />
               </figure>
+              <HeroStage kind="about" en={en} />
 
               {/* EL TRAMO, debajo del retrato. Esta cabecera ya repartía
                   texto y foto en dos columnas, así que aquí no hacía falta

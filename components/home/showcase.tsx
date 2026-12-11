@@ -44,6 +44,16 @@ const ITEMS: {
 export function Showcase({ en }: { en: boolean }) {
   const [active, setActive] = useState(0)
   useEffect(() => {
+    const narrow = window.matchMedia('(max-width: 1099px)')
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!narrow.matches || reduce.matches) return
+    const timer = window.setInterval(() => {
+      if (document.querySelector('.showcase')?.getAttribute('data-lock') === '1') return
+      setActive((current) => (current + 1) % ITEMS.length)
+    }, 4200)
+    return () => window.clearInterval(timer)
+  }, [])
+  useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-show-i]'))
     if (nodes.length === 0) return
     const root = document.querySelector('.showcase')

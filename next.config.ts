@@ -376,6 +376,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/es/libros',
+        destination: '/es/recursos',
+        permanent: true,
+      },
+      {
+        source: '/en/books',
+        destination: '/en/resources',
+        permanent: true,
+      },
+      {
         source: '/:seg((?!idea/)[^/]+)/',
         destination: '/:seg',
         permanent: true,

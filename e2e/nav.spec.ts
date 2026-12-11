@@ -214,6 +214,23 @@ test('showcase window follows the pressed service', async ({ page }) => {
   await expect(page.locator('.showcase-window .app-ui')).toHaveAttribute('data-kind', 'board')
 })
 
+test('nav and footer links resolve', async ({ page, request }) => {
+  for (const start of ['/es', '/en']) {
+    await page.goto(start)
+    const hrefs = await page.locator('header a[href], footer a[href]').evaluateAll((nodes) =>
+      nodes
+        .map((node) => node.getAttribute('href') || '')
+        .filter((href) => href.startsWith('/') && !href.startsWith('//'))
+    )
+    for (const href of [...new Set(hrefs)]) {
+      const response = await request.get(href)
+      expect(response.status(), href).toBeLessThan(400)
+    }
+  }
+  expect((await request.get('/es/recursos')).status()).toBeLessThan(400)
+  expect((await request.get('/en/resources')).status()).toBeLessThan(400)
+})
+
 test('inner pages close with an ink band', async ({ page }) => {
   await page.goto('/es/servicios')
   await expect(page.locator('.route-finish')).toBeVisible()
