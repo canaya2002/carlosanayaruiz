@@ -31,6 +31,51 @@ interface Pin {
   items: PinItem[]
 }
 
+const CENTRAL = ['Ciudad de México', 'Puebla', 'Querétaro', 'León'] as const
+
+/** Zoom of the four central cities. The main pins stay on the real
+ *  coordinates; this only separates labels that would stack at 390px. */
+function CentralInset({ pins, en }: { pins: Pin[]; en: boolean }) {
+  const subset = CENTRAL.map((id) => pins.find((pin) => pin.id === id)).filter(
+    (pin): pin is Pin => Boolean(pin)
+  )
+  if (subset.length < 2) return null
+  const xs = subset.map((pin) => pin.x)
+  const ys = subset.map((pin) => pin.y)
+  const minX = Math.min(...xs)
+  const maxX = Math.max(...xs)
+  const minY = Math.min(...ys)
+  const maxY = Math.max(...ys)
+  const dx = Math.max(maxX - minX, 1)
+  const dy = Math.max(maxY - minY, 1)
+
+  return (
+    <div className="map-inset">
+      <p>{en ? 'Central Mexico, enlarged' : 'Centro de México, ampliado'}</p>
+      <div className="map-inset-frame">
+        {subset.map((pin) => {
+          const demo = pin.items.some((item) => item.demo)
+          const client = pin.items.some((item) => !item.demo)
+          const href = pin.items.find((item) => !item.demo)?.href ?? pin.items[0].href
+          const left = 14 + ((pin.x - minX) / dx) * 72
+          const top = 16 + ((pin.y - minY) / dy) * 62
+          return (
+            <a
+              key={pin.id}
+              href={href}
+              className={demo && !client ? 'map-inset-pin demo' : 'map-inset-pin'}
+              style={{ left: `${left}%`, top: `${top}%` }}
+            >
+              <span className="map-hit-dot" />
+              <span>{pin.id}</span>
+            </a>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 function arc(a: Pin, b: Pin): string {
   const mx = (a.x + b.x) / 2
   const my = (a.y + b.y) / 2 - Math.min(36, Math.hypot(b.x - a.x, b.y - a.y) * 0.18)
@@ -88,19 +133,11 @@ export function PresenceMap({ locale }: { locale: Locale }) {
     }
   }
 
-  const pins: Pin[] = []
-  for (const pin of byCity.values()) {
-    const host = pins.find(
-      (other) => Math.hypot(other.x - pin.x, other.y - pin.y) < 48
-    )
-    if (host) {
-      // The host keeps its own coordinates. Averaging pulled Ciudad de México
-      // toward Puebla. Nearby cities share the host pin and the tooltip.
-      host.items.push(...pin.items)
-    } else {
-      pins.push(pin)
-    }
-  }
+  // One pin per city, on that city's coordinates. Nearby cities stay
+  // separate: a 48-unit merge was putting Querétaro on Guadalajara and
+  // Puebla on Ciudad de México. Same-city client and demo already share
+  // the pin built above.
+  const pins = [...byCity.values()]
 
   const home = pins.find((pin) => pin.items.some((item) => item.city === 'Ciudad de México'))
   const arcs = home
@@ -186,6 +223,7 @@ export function PresenceMap({ locale }: { locale: Locale }) {
           })}
         </div>
       </div>
+      <CentralInset pins={pins} en={en} />
       <div className="map-legend">
         {groups.map((group) => (
           <section key={group.id}>

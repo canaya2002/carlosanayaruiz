@@ -426,32 +426,6 @@
     border-top: 1px solid var(--hairline-strong);
   }
   html.menu-open .sticky-agenda { display: none; }
-.agenda-page {
-  display: grid;
-  gap: 1.5rem;
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 3rem 0 4rem;
-}
-.agenda-page h1 {
-  margin: 0.4rem 0 0.6rem;
-  font-size: clamp(2.2rem, 1.4rem + 2vw, 3.6rem);
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-.agenda-copy { max-width: 38rem; }
-.agenda-copy ol { margin: 1rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
-.agenda-fallback { display: inline-block; margin-top: 1rem; color: #312e81; }
-.agenda-frame {
-  width: 100%;
-  min-height: 42rem;
-  border: 0;
-  border-radius: 1rem;
-  background: #fff;
-}
-@media (min-width: 960px) {
-  .agenda-page { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
-}
   html.nav-snap { scroll-behavior: auto; }
 
   body {
@@ -6619,4 +6593,114 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
 @media (prefers-reduced-motion: reduce) {
   .map-mark .halo, .gallery-grid a { animation: none; }
   .gallery-grid a:hover { transform: none; }
+}
+
+/* The sheet is a column: the link list scrolls, the agenda control stays
+   at the bottom of the viewport on a 360×640 phone. */
+.menu-sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 4.5rem);
+  overflow: hidden;
+}
+.menu-sheet-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 0.35rem;
+}
+.menu-sheet-cta {
+  flex: none;
+  padding: 0.45rem var(--gutter) max(0.45rem, env(safe-area-inset-bottom));
+  background: var(--ground);
+  border-top: 1px solid var(--hairline);
+}
+.menu-sheet .drop-row,
+.menu-sheet a.press {
+  min-height: 2.75rem;
+}
+
+.agenda-wrap {
+  width: min(72rem, calc(100% - 2 * var(--gutter)));
+  margin: 1.25rem auto 3.5rem;
+}
+.agenda-page {
+  display: grid;
+  gap: 1.25rem 2rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+  border-radius: 1.5rem;
+  background: radial-gradient(520px 240px at 82% 0%, #4338ca, transparent 62%), #0b1020;
+  color: #f8fafc;
+}
+.agenda-page :is(h1, p, li, a, .stamp) { color: #eef2ff; }
+.agenda-page h1 {
+  margin: 0.35rem 0 0.65rem;
+  font-size: clamp(2rem, 1.1rem + 2vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.agenda-copy { min-width: 0; padding-inline: 0.5rem 0.25rem; }
+.agenda-copy .stamp { letter-spacing: 0.14em; }
+.agenda-copy ol {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.agenda-fallback {
+  display: inline-block;
+  margin-top: 1.1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.agenda-frame {
+  width: 100%;
+  min-height: 40rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #111827;
+}
+@media (min-width: 1024px) {
+  .agenda-wrap { margin-top: 1.75rem; }
+  .agenda-page {
+    grid-template-columns: minmax(16rem, 0.82fr) minmax(0, 1.25fr);
+    align-items: stretch;
+    padding: 2.25rem 1.5rem 1.5rem 2.25rem;
+  }
+  .agenda-frame { height: 100%; min-height: 44rem; }
+}
+
+.map-inset { margin-top: 0.85rem; }
+.map-inset > p {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.map-inset-frame {
+  position: relative;
+  height: 11.5rem;
+  border-radius: 1rem;
+  background: #eef2ff;
+  border: 1px solid #e0e7ff;
+}
+.map-inset-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  transform: translate(0, -50%);
+  color: #1e1b4b;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+.map-inset-pin span:last-child {
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(15 23 42 / 0.08);
 }

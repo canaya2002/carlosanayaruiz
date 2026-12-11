@@ -655,7 +655,7 @@ export function Header() {
            es donde el contraste se pierde de verdad. Lo que cambia es el
            borde: `--glass-border` era un alias heredado del sistema
            anterior. */
-        className="vibe-sheet relative isolate max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-hairline bg-ground pb-[max(1.25rem,env(safe-area-inset-bottom))] xl:hidden"
+        className="menu-sheet vibe-sheet relative isolate border-t border-hairline bg-ground xl:hidden"
       >
         {/* La cuadrícula no lleva una línea de gradiente encima: la del borde
             inferior del header cae exactamente sobre este borde superior, así
@@ -679,7 +679,7 @@ export function Header() {
         <nav
           aria-label={ta('mobileMenu')}
           style={{ animationDuration: '380ms' }}
-          className="sheet enter-scale relative py-4"
+          className="menu-sheet-nav sheet enter-scale relative"
         >
           {/* Filas con divisores finos, el mismo vocabulario de las listas de
               las páginas: nada de una pila de píldoras. */}
@@ -766,21 +766,19 @@ export function Header() {
               </li>
             ))}
           </ul>
-
-          {/* Aquí SÍ va `.pull-tab`, que es el «botón» documentado de este
-              sistema: una regla arriba, el rótulo en mono y la flecha. En la
-              fila del nav una regla superior no tendría sentido —no hay nada
-              que separar—, pero al pie de un panel apilado a todo el ancho es
-              exactamente su sitio. Y trae sus 44 px de objetivo táctil, que es
-              lo único que este control necesita cumplir. */}
+        </nav>
+        {/* Pinned to the sheet, not the page. On a 360×640 phone the link
+            list is taller than the viewport; the list scrolls and this
+            stays on screen, above the safe area. */}
+        <div className="menu-sheet-cta">
           <AgendaCta
             location="menu"
             onNavigate={() => setMenuOpen(false)}
-            className="pull-tab press mt-8 w-full"
+            className="pull-tab press w-full"
           >
             {t('hireMe')}
           </AgendaCta>
-        </nav>
+        </div>
       </div>
     </header>
   )

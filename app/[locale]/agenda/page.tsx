@@ -30,7 +30,7 @@ export default async function AgendaPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const en = locale === 'en'
-  const src = `${SOCIAL_LINKS.calendar}?embed=true&theme=dark`
+  const src = `${SOCIAL_LINKS.calendar}?embed=true&theme=dark&locale=${en ? 'en' : 'es'}`
   const points = en
     ? [
         'What you want built, in one sentence.',
@@ -44,29 +44,31 @@ export default async function AgendaPage({ params }: Props) {
       ]
 
   return (
-    <section className="agenda-page hero-in">
-      <div className="agenda-copy">
-        <p className="stamp">{en ? '15 minutes' : '15 minutos'}</p>
-        <h1>{en ? 'Book a call' : 'Agenda una llamada'}</h1>
-        <p>
-          {en
-            ? 'No cost and no commitment. If the first version is useful, we continue in writing.'
-            : 'Sin costo y sin compromiso. Si la primera versión sirve, seguimos por escrito.'}
-        </p>
-        <ol>
-          {points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ol>
-        <a className="agenda-fallback" href={SOCIAL_LINKS.calendar}>
-          {en ? 'Open the calendar in a new page' : 'Abrir el calendario en otra página'}
-        </a>
+    <section className="agenda-wrap">
+      <div className="agenda-page">
+        <div className="agenda-copy">
+          <p className="stamp">{en ? '15 minutes' : '15 minutos'}</p>
+          <h1>{en ? 'Book a call' : 'Agenda una llamada'}</h1>
+          <p>
+            {en
+              ? 'No cost and no commitment. If the first version is useful, we continue in writing.'
+              : 'Sin costo y sin compromiso. Si la primera versión sirve, seguimos por escrito.'}
+          </p>
+          <ol>
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ol>
+          <a className="agenda-fallback" href={SOCIAL_LINKS.calendar}>
+            {en ? 'Open the calendar in a new page' : 'Abrir el calendario en otra página'}
+          </a>
+        </div>
+        <iframe
+          className="agenda-frame"
+          src={src}
+          title={en ? 'Calendar' : 'Calendario'}
+        />
       </div>
-      <iframe
-        className="agenda-frame"
-        src={src}
-        title={en ? 'Calendar' : 'Calendario'}
-      />
     </section>
   )
 }
