@@ -37,6 +37,20 @@ const PRICE_INCLUDES: Record<PriceId, { es: string[]; en: string[] }> = {
     es: ['Un proceso', 'Alcance por escrito', '5 días hábiles', 'Máximo 2 en paralelo'],
     en: ['One process', 'Scope in writing', '5 business days', 'At most 2 at once'],
   },
+  kickoff: {
+    es: [
+      'Un proceso que hoy haces a mano',
+      'Mapa del proceso y el primer pedazo funcionando',
+      'Guía de uso y propuesta del siguiente paso',
+      '7 días hábiles · Precio cerrado',
+    ],
+    en: [
+      'One process you do by hand today',
+      'A map of the process and the first piece working',
+      'A usage guide and a proposal for the next step',
+      '7 business days · Fixed price',
+    ],
+  },
   automation: {
     es: ['Un flujo que hoy se hace a mano', 'Conectado a lo que ya usas', 'Alcance escrito antes de empezar'],
     en: ['One flow done by hand today', 'Connected to what you already use', 'Scope written before anyone starts'],
@@ -88,8 +102,8 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
     route: 'precios',
     title: en ? 'Pricing, from $0' : 'Precios, desde $0',
     description: en
-      ? 'First version at $0 MXN. Automation from $15,000, a dashboard from $25,000, a portal from $45,000, support from $2,500 a month. Plus VAT. Scope in writing.'
-      : 'Primera versión a $0 MXN. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000, soporte desde $2,500 al mes. Más IVA. Alcance por escrito.',
+      ? 'First version at $0 MXN. Kickoff at $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000, support from $2,500 a month. Plus VAT.'
+      : 'Primera versión a $0 MXN. Arranque a $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000, soporte desde $2,500 al mes. Más IVA.',
   })
 }
 
@@ -147,7 +161,9 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
             ? {
                 priceSpecification: {
                   '@type': 'PriceSpecification',
-                  minPrice: String(price.amount),
+                  ...(price.fixed
+                    ? { price: String(price.amount) }
+                    : { minPrice: String(price.amount) }),
                   priceCurrency: 'MXN',
                   valueAddedTaxIncluded: false,
                 },
@@ -173,8 +189,8 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                 </h1>
                 <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">
                   {en
-                    ? 'Five starting prices, in MXN, before VAT. The scope is written before anyone starts.'
-                    : 'Cinco precios de entrada, en MXN, antes de IVA. El alcance se escribe antes de empezar.'}
+                    ? 'Six starting prices, in MXN, before VAT. The scope is written before anyone starts.'
+                    : 'Seis precios de entrada, en MXN, antes de IVA. El alcance se escribe antes de empezar.'}
                 </p>
                 <p className="mt-10">
                   <AgendaCta location="pricing" className="link-stylus">
