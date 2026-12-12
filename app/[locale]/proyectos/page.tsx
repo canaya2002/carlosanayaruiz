@@ -707,8 +707,8 @@ export default async function ProyectosPage({ params }: Props) {
 
                 <p className="mt-8 max-w-[62ch] text-lead text-ink-muted">
                   {en
-                    ? `${PUBLIC_ENGAGEMENTS.length} engagements in Mexico, ${ENGAGEMENT_YEARS.from}–${ENGAGEMENT_YEARS.to}. Each row says what was delivered. Any figure is an illustrative example, not a named client's result.`
-                    : `${PUBLIC_ENGAGEMENTS.length} encargos en México, ${ENGAGEMENT_YEARS.from}–${ENGAGEMENT_YEARS.to}. Cada fila dice qué se entregó. Una cifra, cuando aparece, es un ejemplo ilustrativo, no el resultado de un cliente nombrado.`}
+                    ? `Client work in Mexico, ${ENGAGEMENT_YEARS.from}–${ENGAGEMENT_YEARS.to}. Each row says what was delivered. Any figure is an illustrative example, not a named client's result.`
+                    : `Trabajo de cliente en México, ${ENGAGEMENT_YEARS.from}–${ENGAGEMENT_YEARS.to}. Cada fila dice qué se entregó. Una cifra, cuando aparece, es un ejemplo ilustrativo, no el resultado de un cliente nombrado.`}
                 </p>
 
                 {/* Cada encargo es una fila del registro. El orden es

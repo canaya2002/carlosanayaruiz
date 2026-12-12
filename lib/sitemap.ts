@@ -3,6 +3,7 @@ import { ROUTES, SITE_CONFIG, type RouteKey } from '@/lib/constants'
 import { getPublishedPosts } from '@/lib/blog'
 import { getCompanies } from '@/data/companies'
 import { getDemos } from '@/data/demos'
+import { CASE_GROUPS, sectorPath } from '@/data/case-register'
 import type { Locale } from '@/data/types'
 
 /**
@@ -44,7 +45,7 @@ import type { Locale } from '@/data/types'
  */
 
 /** W3C date. See the warning above before touching this. */
-const CONTENT_UPDATED = '2026-12-10'
+const CONTENT_UPDATED = '2026-12-12'
 
 /**
  * ── POR QUÉ ESTE SITEMAP SE REVALIDA ──
@@ -96,6 +97,7 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
      en 0.6. La tabla y el comentario decían cosas distintas; ahora dicen la
      misma. Sigue por encima de sus vecinas porque además es el hub de las 6
      fichas y de los 18 encargos. */
+  casos: { changeFrequency: 'monthly', priority: 0.8 },
   proyectos: { changeFrequency: 'monthly', priority: 0.8 },
   premios: { changeFrequency: 'yearly', priority: 0.6 },
   certificaciones: { changeFrequency: 'yearly', priority: 0.6 },
@@ -288,7 +290,23 @@ export function buildSitemapEntries(
     },
   }))
 
-  return [...paginas, ...fichas, ...indiceBlog, ...articulos]
+  const giros = CASE_GROUPS.flatMap((group) =>
+    SITE_CONFIG.locales.map((locale) => ({
+      url: `${SITE_CONFIG.url}/${locale}${sectorPath(locale, group)}`,
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: 'monthly' as ChangeFrequency,
+      priority: 0.7,
+      alternates: {
+        languages: {
+          'es-MX': `${SITE_CONFIG.url}/es${sectorPath('es', group)}`,
+          'en-US': `${SITE_CONFIG.url}/en${sectorPath('en', group)}`,
+          'x-default': `${SITE_CONFIG.url}/es${sectorPath('es', group)}`,
+        },
+      },
+    }))
+  )
+
+  return [...paginas, ...fichas, ...giros, ...indiceBlog, ...articulos]
 }
 
 /**

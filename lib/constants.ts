@@ -264,6 +264,7 @@ export const ROUTES = {
   contacto: { es: '/contacto', en: '/contact' },
   agenda: { es: '/agenda', en: '/agenda' },
   libros: { es: '/recursos', en: '/resources' },
+  casos: { es: '/casos', en: '/cases' },
   proyectos: { es: '/proyectos', en: '/projects' },
   premios: { es: '/premios', en: '/awards' },
   certificaciones: { es: '/certificaciones', en: '/certifications' },

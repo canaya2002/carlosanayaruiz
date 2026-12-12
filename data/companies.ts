@@ -137,10 +137,10 @@ const companiesData: Localized<Company[]> = {
         'Automatización, IA y SEO técnico para pymes. En curso desde 2024.',
       seoTitle: 'Freelance — automatización, IA y SEO',
       seoDescription:
-        'Desarrollador freelance en CDMX: automatización, IA y SEO técnico para pymes. Diez empresas activas al mes y la primera versión sin costo.',
+        'Desarrollador freelance en CDMX: automatización, IA y SEO técnico para pymes. La primera versión, sin costo.',
       detail: [
         'Desde 2024 trabajo por mi cuenta, en paralelo con el empleo, en automatización, IA y SEO técnico para pymes.',
-        'Gestiono el posicionamiento orgánico de 10 empresas activas al mes —legal, e-commerce, salud, tecnología y servicios— y llevo sus keywords de las páginas 3–5 al top 3, con alzas de tráfico de 40 % a 120 %.',
+        'Trabajo posicionamiento orgánico para pymes —legal, e-commerce, salud, tecnología y servicios— y automatizo auditorías sobre Search Console y GA4.',
         'Automatizo auditorías, reportes y dashboards sobre Search Console, GA4 y DataForSEO, y opero un pipeline que genera y programa 100 publicaciones con copy e imágenes de IA vía la API de Metricool.',
         'La oferta para una pyme nueva es concreta: la primera versión del software, el portal o la automatización la construyo sin costo y sin compromiso.',
       ],
@@ -165,7 +165,7 @@ const companiesData: Localized<Company[]> = {
         'Software Development Manager en un despacho de inmigración en EE. UU.: automatización legal con IA, portal interno, PACER y el sitio de la firma en Next.js.',
       detail: [
         'Dirigí la infraestructura digital de la firma de inmigración (oficinas en varios estados de EE. UU.): sitio, sistemas internos, nube, datos, SEO e IA. Los proyectos se gestionaron con Scrum. Entré como Software Developer en junio de 2025 y pasé a Software Development Manager en octubre, en menos de cuatro meses. El puesto cerró en diciembre de 2026.',
-        'Reduje los costos operativos en USD $10,000 mensuales con automatización de flujos, optimización de infraestructura y eliminación de procesos redundantes.',
+        'Automatización de flujos, optimización de infraestructura y eliminación de procesos redundantes en la operación de la firma.',
         'Lideré el programa de automatización legal con IA: los datos de intake generan borradores de briefs, apelaciones, motions y memos listos para revisión del equipo legal, una tarea que consume cerca del 40 % del tiempo de los abogados.',
         'Diseñé desde cero el generador de peticiones de habeas corpus (plantilla universal por circuito federal) y el kit de motions para corte de inmigración, con un motor que el equipo legal edita sin programar.',
         'Unifiqué las herramientas legales en un solo portal con Claude API, SSO de Microsoft Entra ID, base de datos propia e integración con el sistema interno de casos.',
@@ -410,10 +410,10 @@ const companiesData: Localized<Company[]> = {
       summary:
         'Automation, AI, and technical SEO for small and mid-size businesses. Ongoing since 2024.',
       seoDescription:
-        'Freelance developer in Mexico City: automation, AI, and technical SEO. Ten active companies a month, and the first version at no cost.',
+        'Freelance developer in Mexico City: automation, AI, and technical SEO. The first version is free.',
       detail: [
         'Since 2024 I have worked independently, alongside employment, on automation, AI, and technical SEO for small and mid-size businesses.',
-        'I run organic search for 10 active companies a month — legal, e-commerce, health, technology, and services — moving keywords from pages 3–5 into the top 3, with traffic lifts of 40% to 120%.',
+        'I work on organic search for small businesses — legal, e-commerce, health, technology, and services — and automate audits on Search Console and GA4.',
         'I automate audits, reports, and dashboards on Search Console, GA4, and DataForSEO, and I operate a pipeline that generates and schedules 100 posts, with AI copy and images, through the Metricool API.',
         'For a new business the offer is concrete: I build the first version of the software, the portal, or the automation at no cost and with no commitment.',
       ],
@@ -438,7 +438,7 @@ const companiesData: Localized<Company[]> = {
         "Software Development Manager at a US immigration law firm: legal AI automation, an internal portal, PACER, and the firm's site in Next.js.",
       detail: [
         'I led the digital infrastructure of the immigration firm (offices in several US states): the site, internal systems, cloud, data, SEO, and AI. Projects ran in Scrum. I joined as a Software Developer in June 2025 and became Software Development Manager in October, in under four months. The role ended in December 2026.',
-        'I cut operating costs by USD $10,000 a month through workflow automation, infrastructure changes, and removing redundant processes.',
+        'Workflow automation, infrastructure changes, and removing redundant processes in the firm’s operation.',
         'I led the legal AI program: intake data produces drafts of briefs, appeals, motions, and memos for the legal team to review, work that takes about 40% of the lawyers’ time.',
         'I designed the habeas corpus petition generator (a universal template per federal circuit) and the immigration-court motions kit, which the legal team edits without writing code.',
         'I unified the legal tools into one portal with the Claude API, Microsoft Entra ID SSO, our own database, and the internal case system.',

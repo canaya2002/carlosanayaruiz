@@ -207,8 +207,9 @@ test('english blog index is a real page', async ({ page }) => {
 })
 
 test('showcase window follows the pressed service', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/es')
-  const button = page.locator('.showcase button').nth(3)
+  const button = page.locator('.showcase').getByRole('button', { name: 'Tablero' })
   await button.scrollIntoViewIfNeeded()
   await button.click()
   await expect(page.locator('.showcase-window .app-ui')).toHaveAttribute('data-kind', 'board')
@@ -229,6 +230,22 @@ test('nav and footer links resolve', async ({ page, request }) => {
   }
   expect((await request.get('/es/recursos')).status()).toBeLessThan(400)
   expect((await request.get('/en/resources')).status()).toBeLessThan(400)
+})
+
+test('cases pages list the register without client names', async ({ page }) => {
+  const index = await page.goto('/es/casos')
+  expect(index?.status()).toBeLessThan(400)
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('body')).toContainText('estimado')
+  await expect(page.locator('body')).not.toContainText(/solis/i)
+  const sector = await page.goto('/es/casos/plataformas')
+  expect(sector?.status()).toBeLessThan(400)
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('#proyecto-01')).toContainText('Estimado:')
+  const english = await page.goto('/en/cases/platforms')
+  expect(english?.status()).toBeLessThan(400)
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('#proyecto-01')).toContainText('Estimated:')
 })
 
 test('home keeps a poster and a scroll story', async ({ page }) => {

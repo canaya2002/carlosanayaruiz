@@ -70,7 +70,7 @@ const experienceData: Localized<Experience[]> = {
       description:
         'Automatización, IA y SEO técnico para pymes. En curso desde 2024, en paralelo con el empleo.',
       highlights: [
-        'Gestiono el posicionamiento orgánico de 10 empresas activas al mes (legal, e-commerce, salud, tecnología y servicios) y llevo sus keywords de las páginas 3–5 al top 3, con alzas de tráfico de 40 % a 120 %',
+        'Trabajo posicionamiento orgánico para pymes (legal, e-commerce, salud, tecnología y servicios) y automatizo auditorías sobre Search Console y GA4',
         'Automatizo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO',
         'Opero un pipeline que genera y programa 100 publicaciones con copy e imágenes de IA vía la API de Metricool',
       ],
@@ -94,7 +94,7 @@ const experienceData: Localized<Experience[]> = {
       description:
         'Responsable de la infraestructura digital de la firma de inmigración (sitio, sistemas internos, nube, datos, SEO e IA) y de los proyectos de desarrollo, gestionados con Scrum. Ascendido desde Software Developer en menos de cuatro meses.',
       highlights: [
-        'Reduje los costos operativos en USD $10,000 mensuales mediante automatización de flujos, optimización de infraestructura y eliminación de procesos redundantes',
+        'Automatización de flujos, optimización de infraestructura y eliminación de procesos redundantes en la operación de la firma',
         'Lideré la automatización legal con IA: el intake genera borradores de briefs, apelaciones, motions y memos para revisión del equipo legal',
         'Diseñé el generador de peticiones de habeas corpus y el kit de motions para corte de inmigración, editables por el equipo legal sin programar',
         'Unifiqué las herramientas en un portal con Claude API, SSO de Microsoft Entra ID y el sistema interno de casos',
@@ -185,7 +185,7 @@ const experienceData: Localized<Experience[]> = {
       description:
         'Automation, AI, and technical SEO for small and mid-size businesses. Ongoing since 2024, alongside employment.',
       highlights: [
-        'I run organic search for 10 active companies a month (legal, e-commerce, health, technology, and services), moving keywords from pages 3–5 into the top 3, with traffic lifts of 40% to 120%',
+        'I work on organic search for small businesses (legal, e-commerce, health, technology, and services) and automate audits on Search Console and GA4',
         'I automate audits, reports, and live dashboards on Search Console, GA4, and DataForSEO',
         'I operate a pipeline that generates and schedules 100 posts, with AI copy and images, through the Metricool API',
       ],
@@ -209,7 +209,7 @@ const experienceData: Localized<Experience[]> = {
       description:
         "Responsible for the immigration firm's digital infrastructure (site, internal systems, cloud, data, SEO, and AI) and for the development projects, run with Scrum. Promoted from Software Developer in under four months.",
       highlights: [
-        'Cut operating costs by USD $10,000 a month through workflow automation, infrastructure changes, and removing redundant processes',
+        'Workflow automation, infrastructure changes, and removing redundant processes in the firm’s operation',
         'Led the legal AI automation program: intake data produces drafts of briefs, appeals, motions, and memos for the legal team to review',
         'Designed the habeas corpus petition generator and the immigration-court motions kit, which the legal team edits without writing code',
         'Unified the legal tools into one portal with the Claude API, Microsoft Entra ID SSO, and the internal case system',

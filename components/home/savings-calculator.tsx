@@ -1,0 +1,147 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { track } from '@vercel/analytics'
+import { pushDataLayer } from '@/lib/datalayer'
+
+/**
+ * Estimación con los datos que escribe el visitante.
+ * No es un ahorro medido. El evento calculator_use sale una vez por sesión,
+ * en el primer cambio, no al pintar.
+ */
+export function SavingsCalculator({ en }: { en: boolean }) {
+  const pathname = usePathname()
+  const [hours, setHours] = useState('20')
+  const [people, setPeople] = useState('2')
+  const [rate, setRate] = useState(en ? '10' : '150')
+  const sent = useRef(false)
+
+  const hoursYear = clamp(hours, 168) * clamp(people, 500) * 52
+  const moneyYear = hoursYear * clamp(rate, 100000)
+  const money = new Intl.NumberFormat(en ? 'en-US' : 'es-MX', {
+    style: 'currency',
+    currency: en ? 'USD' : 'MXN',
+    maximumFractionDigits: 0,
+  }).format(moneyYear)
+  const hoursLabel = new Intl.NumberFormat(en ? 'en-US' : 'es-MX', {
+    maximumFractionDigits: 0,
+  }).format(hoursYear)
+
+  const onEdit = () => {
+    if (sent.current) return
+    try {
+      if (sessionStorage.getItem('calculator_use') === '1') {
+        sent.current = true
+        return
+      }
+      sessionStorage.setItem('calculator_use', '1')
+    } catch {
+      /* modo privado: el ref basta para esta carga */
+    }
+    sent.current = true
+    pushDataLayer({ event: 'calculator_use', location: 'calculadora', page: pathname || '/' })
+  }
+
+  const agenda = `${en ? '/en' : '/es'}/agenda?utm_content=calculadora`
+
+  return (
+    <section className="saas-section calc" aria-labelledby="calc-title">
+      <div className="calc-copy">
+        <h2 id="calc-title">{en ? 'Estimate the freed time' : 'Calcula tu ahorro'}</h2>
+        <p>
+          {en
+            ? 'An estimate from your figures; the real saving is confirmed by measuring.'
+            : 'Estimación con tus datos; el ahorro real se confirma midiendo.'}
+        </p>
+      </div>
+      <form className="calc-form" onSubmit={(event) => event.preventDefault()}>
+        <Field
+          id="calc-hours"
+          label={en ? 'Manual hours per week' : 'Horas manuales por semana'}
+          value={hours}
+          onChange={(value) => {
+            setHours(value)
+            onEdit()
+          }}
+        />
+        <Field
+          id="calc-people"
+          label={en ? 'People involved' : 'Personas involucradas'}
+          value={people}
+          onChange={(value) => {
+            setPeople(value)
+            onEdit()
+          }}
+        />
+        <Field
+          id="calc-rate"
+          label={en ? 'Cost per hour (USD)' : 'Costo por hora (MXN)'}
+          value={rate}
+          onChange={(value) => {
+            setRate(value)
+            onEdit()
+          }}
+        />
+        <div className="calc-out" aria-live="polite">
+          <p>
+            <strong>{hoursLabel}</strong>
+            <span>{en ? 'hours a year freed' : 'horas al año liberadas'}</span>
+          </p>
+          <p>
+            <strong>{money}</strong>
+            <span>{en ? 'dollars a year' : 'pesos al año'}</span>
+          </p>
+        </div>
+        <a
+          className="btn-primary"
+          href={agenda}
+          onClick={() => {
+            const page = pathname || '/'
+            track('agenda_click', { page, location: 'calculadora' })
+            pushDataLayer({ event: 'schedule_click', page, location: 'calculadora' })
+          }}
+        >
+          {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+          <span className="btn-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </form>
+    </section>
+  )
+}
+
+function Field({
+  id,
+  label,
+  value,
+  onChange,
+}: {
+  id: string
+  label: string
+  value: string
+  onChange: (value: string) => void
+}) {
+  return (
+    <label className="calc-field" htmlFor={id}>
+      <span>{label}</span>
+      <input
+        id={id}
+        name={id}
+        type="number"
+        inputMode="decimal"
+        min={0}
+        step="any"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </label>
+  )
+}
+
+function clamp(value: string, max: number) {
+  const n = Number(value)
+  if (!Number.isFinite(n) || n < 0) return 0
+  return Math.min(n, max)
+}

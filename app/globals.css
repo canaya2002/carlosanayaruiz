@@ -8818,3 +8818,137 @@ main section h2.text-d1 {
   }
   .swipe-row .channel > :nth-child(2) { display: flex; flex-direction: column; gap: 0.3rem; }
 }
+
+/* ══ Casos, calculadora, franja de métricas ══ */
+.metric-strip {
+  grid-column: 1 / -1;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: #0b1220;
+  color: #fafafa;
+}
+.metric-strip strong {
+  display: block;
+  font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.2rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.metric-strip small {
+  display: block;
+  margin-top: 0.4rem;
+  color: #d6d3cd;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  max-width: 62ch;
+}
+.proof-strip {
+  margin: 0 0 0.85rem;
+  color: #5c5966;
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.calc { padding-top: 0.5rem; }
+.calc-copy h2 { margin: 0 0 0.4rem; }
+.calc-copy p { margin: 0 0 1rem; max-width: 46ch; color: #334155; }
+.calc-form {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.15rem;
+  background: #fff;
+}
+.calc-field { display: grid; gap: 0.35rem; font-size: 0.88rem; font-weight: 650; }
+.calc-field input {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #c7c4bc;
+  border-radius: 0.7rem;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.calc-field input:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
+.calc-out { display: grid; gap: 0.75rem; }
+.calc-out p { margin: 0; }
+.calc-out strong {
+  display: block;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.calc-out span { color: #334155; font-size: 0.88rem; }
+.calc-form .btn-primary { justify-content: center; min-height: 2.75rem; }
+.industry-strip {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+.industry-strip li {
+  flex: 0 0 auto;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e7e5e0;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.case-grid, .specialty-list, .work-phases, .case-register {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.case-card, .specialty-list li, .work-phases li, .case-register li, .savings-example {
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid #e7e5e0;
+  border-radius: 1.15rem;
+  background: #fff;
+}
+.case-card figure { margin: 0 0 0.75rem; }
+.case-card figcaption, .case-meta, .case-stack, .group-count {
+  color: #5c5966;
+  font-size: 0.78rem;
+}
+.case-meta { display: flex; justify-content: space-between; gap: 0.75rem; margin: 0 0 0.35rem; }
+.case-card h3, .specialty-list h3, .work-phases h3 { margin: 0 0 0.35rem; font-size: 1.05rem; letter-spacing: -0.02em; }
+.case-card p, .specialty-list p, .work-phases p, .case-register p { margin: 0; color: #334155; }
+.case-stack { margin-top: 0.55rem !important; }
+.case-art { display: block; width: 100%; height: auto; }
+.work-phases li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.75rem; }
+.work-phases span { font-variant-numeric: tabular-nums; color: #4f46e5; font-weight: 700; }
+.section-more { margin: 1rem 0 0; }
+.section-more a { color: #4f46e5; font-weight: 700; }
+.group-count { margin-left: 0.35rem; font-weight: 650; }
+.savings-example { margin-top: 1.5rem; max-width: 46rem; }
+.savings-example h3 { margin: 0.4rem 0 0.5rem; font-size: 1.25rem; }
+.project-sheet h2 { margin: 0.2rem 0 0.8rem; font-size: 1.45rem; letter-spacing: -0.03em; }
+.project-sheet dl { display: grid; gap: 0.85rem; margin: 0; }
+.project-sheet dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5c5966; }
+.project-sheet dd { margin: 0.2rem 0 0; color: #0b1220; }
+.project-sheet ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.case-register h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.case-page .saas-section h1 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+@media (min-width: 720px) {
+  .calc-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calc-out, .calc-form .btn-primary { grid-column: 1 / -1; }
+  .calc-out { grid-template-columns: 1fr 1fr; }
+  .case-grid { grid-template-columns: 1fr 1fr; }
+  .specialty-list { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) {
+  .case-grid-full { grid-template-columns: 1fr 1fr; }
+  .hero-screen .metric-strip { width: min(1360px, calc(100% - 3rem)); margin-inline: auto; }
+}

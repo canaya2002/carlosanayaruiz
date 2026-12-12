@@ -79,6 +79,8 @@ export const routing = defineRouting({
 
     // Trayectoria: proyectos (con su ruta dinamica por empresa), premios,
     // certificaciones y CV.
+    '/casos': { es: '/casos', en: '/cases' },
+    '/casos/[giro]': { es: '/casos/[giro]', en: '/cases/[giro]' },
     '/proyectos': { es: '/proyectos', en: '/projects' },
     '/proyectos/[slug]': { es: '/proyectos/[slug]', en: '/projects/[slug]' },
     '/premios': { es: '/premios', en: '/awards' },

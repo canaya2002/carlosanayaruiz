@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:e2e": "playwright test",
+    "test:unit": "node --experimental-strip-types --test tests/cases.test.ts",
     "typecheck": "tsc --noEmit --incremental false",
     "assets:generate": "node scripts/generate-assets.mjs",
     "verify": "npm run typecheck && npm run lint && npm run palette:check && npm run build",

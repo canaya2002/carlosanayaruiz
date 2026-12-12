@@ -3,7 +3,7 @@
  * No se carga GA4 ni el script de GTM desde aquí.
  */
 type DataEvent = {
-  event: 'generate_lead' | 'schedule_click'
+  event: 'generate_lead' | 'schedule_click' | 'calculator_use'
   page?: string
   location?: string
   form?: string

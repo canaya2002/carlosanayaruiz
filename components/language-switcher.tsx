@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { Link, usePathname } from '@/i18n/navigation'
 import { Locale } from '@/data/types'
+import { CASE_GROUPS } from '@/data/case-register'
 
 /**
  * Cambio de idioma del header.
@@ -26,8 +27,8 @@ import { Locale } from '@/data/types'
  * /es/servicios ⇄ /en/services.
  */
 
-/** El único pathname con parámetro del sitio. */
 const PROJECT_ROUTE = '/proyectos/[slug]'
+const CASE_ROUTE = '/casos/[giro]'
 
 /**
  * El artículo no tiene versión en inglés. El interruptor, desde un artículo
@@ -38,11 +39,25 @@ const POST_ROUTE = '/blog/[slug]'
 
 type LinkHref = ComponentProps<typeof Link>['href']
 
+function caseSlug(pathname: string, param: string | undefined) {
+  if (!pathname.startsWith('/casos/')) return param
+  const segment = pathname.slice('/casos/'.length)
+  return segment && segment !== '[giro]' ? segment : param
+}
+
+function caseHref(giro: string | undefined, target: Locale): LinkHref {
+  const group = CASE_GROUPS.find(
+    (item) => item.slug.es === giro || item.slug.en === giro
+  )
+  if (!group) return '/casos'
+  return { pathname: CASE_ROUTE, params: { giro: group.slug[target] } }
+}
+
 export function LanguageSwitcher() {
   const locale = useLocale() as Locale
   const t = useTranslations('language')
   const pathname = usePathname()
-  const params = useParams<{ slug?: string }>()
+  const params = useParams<{ slug?: string; giro?: string }>()
 
   const targetLocale = locale === 'es' ? 'en' : 'es'
 
@@ -60,7 +75,9 @@ export function LanguageSwitcher() {
         ? { pathname: PROJECT_ROUTE, params: { slug: params.slug } }
         : pathname === PROJECT_ROUTE
           ? '/proyectos'
-          : pathname
+          : pathname === CASE_ROUTE || pathname.startsWith('/casos/')
+            ? caseHref(caseSlug(pathname, params.giro), targetLocale)
+            : pathname
 
   return (
     // El padding y el gap se aprietan solo por debajo de sm, donde la etiqueta

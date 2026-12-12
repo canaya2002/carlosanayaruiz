@@ -18,6 +18,7 @@ import { PageInk } from '@/components/visuals/page-ink'
 import { HeroStage } from '@/components/visuals/hero-stage'
 import { PriceLine } from '@/components/sections/catalog-pages'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WORK_PHASES } from '@/data/practice'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -109,12 +110,11 @@ export default async function ServicesHubPage({ params }: Props) {
   // Las cuatro fases del despacho, iguales en los cuatro servicios. Los pasos
   // por servicio viven en `data/services.ts` y se renderizan en su página; el
   // margen de la cabecera cuenta ESOS, no estos.
-  const processSteps = [
-    { title: ts('step1Title'), desc: ts('step1Desc') },
-    { title: ts('step2Title'), desc: ts('step2Desc') },
-    { title: ts('step3Title'), desc: ts('step3Desc') },
-    { title: ts('step4Title'), desc: ts('step4Desc') },
-  ]
+  const processSteps = WORK_PHASES.map((phase) =>
+    en
+      ? { title: phase.en.title, desc: phase.en.detail }
+      : { title: phase.es.title, desc: phase.es.detail }
+  )
 
   /**
    * El alcance de los cuatro servicios, aplanado a dos cintas que corren en
@@ -556,9 +556,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 distintas. Tres versiones del proceso convivían en esta URL
                 y la siguiente. */}
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
-              {en
-                ? 'The same in all four services'
-                : 'Lo mismo en los cuatro servicios'}
+              {en ? 'How I work' : 'Cómo trabajo'}
             </h2>
             <p className="mt-6 max-w-[52ch] text-lead text-ink-muted">
               {ts('processSubtitle')}

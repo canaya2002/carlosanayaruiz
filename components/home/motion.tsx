@@ -11,10 +11,7 @@ export function LoadCounter({ to, label }: { to: number; label: string }) {
   const [n, setN] = useState(to)
 
   useLayoutEffect(() => {
-    if (reduceMotion()) {
-      setN(to)
-      return
-    }
+    if (reduceMotion()) return
     const start = performance.now()
     let frame = 0
     const tick = (now: number) => {
