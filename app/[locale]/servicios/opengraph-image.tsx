@@ -20,8 +20,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType: OG_CONTENT_TYPE,
       alt:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz’s services — technical SEO, web development, AI automation and dashboards'
-          : 'Servicios de Carlos Anaya Ruiz — SEO técnico, desarrollo web, automatización con IA y dashboards',
+          ? 'Carlos Anaya Ruiz’s services — portals, dashboards and automations'
+          : 'Servicios de Carlos Anaya Ruiz — portales, tableros y automatizaciones',
     },
   ]
 }
@@ -34,13 +34,13 @@ export default async function Image({ params }: Params) {
     locale: locale as Locale,
     eyebrow: en ? 'Services' : 'Servicios',
     title: en
-      ? 'Four ways to fix what is holding your traffic back'
-      : 'Cuatro formas de arreglar lo que frena tu tráfico',
+      ? 'Portals, dashboards and automations'
+      : 'Portales, tableros y automatizaciones',
     subtitle: en
-      ? 'Technical SEO, Next.js and Firebase, AI automation, and dashboards.'
-      : 'SEO técnico, Next.js y Firebase, automatización con IA y dashboards.',
+      ? 'For businesses in Mexico. The first version is free.'
+      : 'Para empresas en México. La primera versión, sin costo.',
     facts: en
-      ? ['Audits', 'Migrations', 'Dashboards']
-      : ['Auditorías', 'Migraciones', 'Dashboards'],
+      ? ['Portals', 'Dashboards', 'Automations']
+      : ['Portales', 'Tableros', 'Automatizaciones'],
   })
 }

@@ -355,6 +355,28 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // La ficha indexada con el nombre del despacho. El slug vigente no lo
+      // lleva. 308, y Next conserva la query (utm, gclid) en el Location.
+      {
+        source: '/en/projects/law-offices-manuel-solis',
+        destination: '/en/projects/despacho-inmigracion-eeuu',
+        permanent: true,
+      },
+      {
+        source: '/en/proyectos/law-offices-manuel-solis',
+        destination: '/en/projects/despacho-inmigracion-eeuu',
+        permanent: true,
+      },
+      {
+        source: '/es/proyectos/law-offices-manuel-solis',
+        destination: '/es/proyectos/despacho-inmigracion-eeuu',
+        permanent: true,
+      },
+      {
+        source: '/es/projects/law-offices-manuel-solis',
+        destination: '/es/proyectos/despacho-inmigracion-eeuu',
+        permanent: true,
+      },
       {
         source: '/:locale(es|en)/proyectos/master-loyalty-group',
         destination: '/:locale/proyectos',

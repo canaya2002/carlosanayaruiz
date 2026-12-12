@@ -79,22 +79,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-/**
- * Años completos desde `desde` (`YYYY-MM`) hasta hoy, en UTC.
- *
- * Va FUERA del componente a propósito: leer el reloj dentro del cuerpo de un
- * componente es impuro y `react-hooks/purity` lo marca como error. Es el mismo
- * patrón que `currentYearMonth()` en /proyectos.
- */
-function aniosDesde(desde: string | undefined): number {
-  if (!desde) return 0
-  const inicio = new Date(`${desde}-01T00:00:00Z`)
-  const hoy = new Date()
-  let años = hoy.getUTCFullYear() - inicio.getUTCFullYear()
-  if (hoy.getUTCMonth() < inicio.getUTCMonth()) años -= 1
-  return Math.max(0, años)
-}
-
 export default async function AboutPage({ params }: Props) {
   const { locale: rawLocale } = await params
   if (!hasLocale(routing.locales, rawLocale)) notFound()
@@ -173,23 +157,12 @@ export default async function AboutPage({ params }: Props) {
     },
   ]
 
-  // Tres cifras, las tres derivadas de datos verificables: los años que ya
-  // declara el resumen, el puntaje real del TOEFL y la cantidad de puestos que
-  // contiene este mismo archivo de datos. Nada inventado.
-  //
-  // Se imprimen, no se cuentan hacia arriba: un contador animado es JavaScript
-  // de cliente para mostrar un número que el servidor ya sabe.
-  /* Los años ya NO van escritos a mano. Decían «4+» desde que el registro
-     terminaba en abr 2025; con el puesto actual son cinco y medio, y con el
-     siguiente serían otros. `aniosDesde` los cuenta del primer `startDate` del
-     archivo a hoy, así que la cifra no puede quedarse vieja — que es la regla
-     del repo para toda cuenta derivable del dato. */
-  const anios = aniosDesde(experiences.map((e) => e.startDate).sort()[0])
-
+  // La cifra pública es la frase que el dueño fijó: «más de 5 años». No se
+  // deriva del primer empleo (2020), porque eso imprimía «6 años, desde 2020».
   const stats = [
     {
-      value: `${anios}+`,
-      label: en ? 'Years of experience' : 'Años de experiencia',
+      value: '5+',
+      label: en ? 'More than 5 years' : 'Más de 5 años',
       hint: tt('engineerLabel'),
     },
     {

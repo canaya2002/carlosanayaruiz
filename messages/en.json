@@ -140,8 +140,8 @@
   },
   "servicesHub": {
     "title": "Services",
-    "subtitle": "Technical SEO, Next.js development, AI automation, and business dashboards.",
-    "lead": "Four services held to the same standard: measured before anything is touched, measured again at close. We start where the real bottleneck is, not where the easy sale is.",
+    "subtitle": "Portals, dashboards, and automations for businesses in Mexico.",
+    "lead": "The first version is free. The scope and the price to continue are written down before anyone starts. We begin with the portal, the dashboard, or the automation.",
     "chooseHelp": "If you're not sure which one you need, describe the problem and I'll tell you. That conversation is free."
   },
   "servicePages": {
@@ -268,10 +268,10 @@
     "error": "Something broke on my side. Try again in a moment, or write to me by email.",
     "asuntos": [
       "Not sure yet",
-      "Technical SEO",
       "Web development",
-      "AI automation",
       "Dashboards",
+      "AI automation",
+      "Technical SEO",
       "Something else"
     ]
   },

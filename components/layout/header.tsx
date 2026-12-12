@@ -76,10 +76,10 @@ const NAV_ITEMS: readonly NavItem[] = [
  * correspondían a nada del resto del sitio.
  */
 const SERVICE_ITEMS: readonly GroupSource[] = [
-  { href: '/seo-tecnico', key: 'seoTecnico', ch: 'a' },
-  { href: '/desarrollo-web', key: 'desarrolloWeb', ch: 'b' },
+  { href: '/desarrollo-web', key: 'desarrolloWeb', ch: 'a' },
+  { href: '/dashboards', key: 'dashboardsLabel', ch: 'b' },
   { href: '/automatizacion-ia', key: 'automatizacionIA', ch: 'c' },
-  { href: '/dashboards', key: 'dashboardsLabel', ch: 'd' },
+  { href: '/seo-tecnico', key: 'seoTecnico', ch: 'd' },
 ]
 
 /**

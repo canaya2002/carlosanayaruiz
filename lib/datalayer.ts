@@ -1,0 +1,17 @@
+/**
+ * Eventos para GTM. El contenedor, si está, lee `dataLayer`.
+ * No se carga GA4 ni el script de GTM desde aquí.
+ */
+type DataEvent = {
+  event: 'generate_lead' | 'schedule_click'
+  page?: string
+  location?: string
+  form?: string
+}
+
+export function pushDataLayer(payload: DataEvent) {
+  if (typeof window === 'undefined') return
+  const host = window as Window & { dataLayer?: DataEvent[] }
+  host.dataLayer = host.dataLayer ?? []
+  host.dataLayer.push(payload)
+}

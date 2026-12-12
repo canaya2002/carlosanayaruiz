@@ -631,8 +631,8 @@ export function generateWebSiteSchema(locale: Locale): JsonLdNode {
     url: BASE_URL,
     description:
       locale === 'en'
-        ? 'Technical SEO consulting, Next.js and Firebase development, AI automation, and dashboards by Carlos Anaya Ruiz.'
-        : 'Consultoría SEO técnico, desarrollo Next.js y Firebase, automatización con IA y dashboards por Carlos Anaya Ruiz.',
+        ? 'Portals, dashboards, and automations for businesses in Mexico, by Carlos Anaya Ruiz. The first version is free.'
+        : 'Portales, tableros y automatizaciones para empresas en México, por Carlos Anaya Ruiz. La primera versión, sin costo.',
     inLanguage: langTag(locale),
     publisher: { '@id': ID.person },
     copyrightHolder: { '@id': ID.person },
@@ -914,12 +914,12 @@ export function generateServicesHubGraph(
       type: 'CollectionPage',
       name:
         locale === 'en'
-          ? 'Services — Technical SEO, Web Development, AI Automation & Dashboards'
-          : 'Servicios — SEO Técnico, Desarrollo Web, Automatización con IA y Dashboards',
+          ? 'Services — portals, dashboards and automations'
+          : 'Servicios — portales, tableros y automatizaciones',
       description:
         locale === 'en'
-          ? 'The four ways I work with clients: technical SEO consulting, Next.js and Firebase development, AI automation, and responsive dashboards.'
-          : 'Las cuatro formas en que trabajo con clientes: consultoría SEO técnico, desarrollo Next.js y Firebase, automatización con IA y dashboards responsivos.',
+          ? 'For businesses in Mexico: client portals, dashboards, and automations. The first version is free.'
+          : 'Para empresas en México: portales de clientes, tableros y automatizaciones. La primera versión, sin costo.',
       mainEntityId: `${pageUrl}#servicelist`,
       hasBreadcrumb: true,
       ...dates,
@@ -1061,12 +1061,12 @@ export function generateContactPageGraph(
       type: 'ContactPage',
       name:
         locale === 'en'
-          ? 'Contact Carlos Anaya Ruiz — SEO & Development Consulting'
-          : 'Contactar a Carlos Anaya Ruiz — Consultoría SEO y Desarrollo',
+          ? 'Contact Carlos Anaya Ruiz — portals and automation'
+          : 'Contactar a Carlos Anaya Ruiz — portales y automatización',
       description:
         locale === 'en'
-          ? 'Contact Carlos Anaya Ruiz about technical SEO consulting, Next.js web development, AI automation, or dashboard projects.'
-          : 'Contacta a Carlos Anaya Ruiz para consultoría SEO técnico, desarrollo web con Next.js, automatización con IA o proyectos de dashboards.',
+          ? 'Contact Carlos Anaya Ruiz about a portal, a dashboard, or an automation for a business in Mexico. Form, email, or a 15-minute booking.'
+          : 'Contacta a Carlos Anaya Ruiz por un portal, un tablero o una automatización para una empresa en México. Formulario, correo o agenda de 15 minutos.',
       mainEntityId: ID.business,
       hasBreadcrumb: true,
       ...dates,

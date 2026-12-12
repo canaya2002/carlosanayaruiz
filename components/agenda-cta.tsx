@@ -3,6 +3,7 @@
 import { track } from '@vercel/analytics'
 import { usePathname } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
+import { pushDataLayer } from '@/lib/datalayer'
 
 /**
  * El único CTA de conversión. Apunta a `/agenda`, la página con el calendario.
@@ -28,10 +29,9 @@ export function AgendaCta({
       href="/agenda"
       onClick={() => {
         onNavigate?.()
-        track('agenda_click', {
-          page: pathname || '/',
-          location,
-        })
+        const page = pathname || '/'
+        track('agenda_click', { page, location })
+        pushDataLayer({ event: 'schedule_click', page, location })
       }}
     >
       {children}

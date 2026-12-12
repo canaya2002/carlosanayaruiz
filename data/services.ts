@@ -607,8 +607,21 @@ const servicesData: Localized<Service[]> = {
   ],
 }
 
+/** Portales, tableros, automatizaciones y, al final, SEO. El menú, el pie
+ *  y /servicios leen este orden: la letra del canal es la posición. */
+const PUBLIC_ORDER: readonly ServiceId[] = [
+  'nextjs-firebase',
+  'dashboards',
+  'ai-automation',
+  'seo-tecnico',
+]
+
 export function getServices(locale: Locale): Service[] {
-  return forLocale(servicesData, locale)
+  const rows = forLocale(servicesData, locale)
+  return PUBLIC_ORDER.flatMap((id) => {
+    const row = rows.find((item) => item.id === id)
+    return row ? [row] : []
+  })
 }
 
 /** Stable, locale-independent lookup. Prefer this over matching on a title. */
