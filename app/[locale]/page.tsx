@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { AgendaCta } from '@/components/agenda-cta'
+import { HeroStats } from '@/components/home/hero-stats'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { ProductUi } from '@/components/visuals/product-ui'
@@ -12,7 +13,6 @@ import { GlassHero } from '@/components/home/glass-hero'
 import { Story } from '@/components/home/story'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
-import { CASE_PROJECTS, COMPANY_COUNT } from '@/data/cases'
 import { FlowArt, GlassPlate, InkArt } from '@/components/visuals/renders'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
@@ -84,24 +84,7 @@ export default async function HomePage({ params }: Props) {
           <span />
           <span />
         </div>
-        <p className="metric-strip">
-          <strong>
-            {CASE_PROJECTS.length} {en ? 'projects' : 'proyectos'}
-            {' · '}
-            {COMPANY_COUNT} {en ? 'companies' : 'empresas'}
-            {' · USD 150,000 '}
-            {en
-              ? 'estimated annual operating savings'
-              : 'en ahorro operativo anual estimado'}
-          </strong>
-          <small>
-            {en
-              ? 'Aggregate estimate across delivered projects: hours freed × the client’s hourly cost.'
-              : 'Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.'}
-          </small>
-        </p>
         <div className="saas-hero-copy">
-          <p className="proof-strip">Ex Amazon · PMP · Scrum Master</p>
           <p className="saas-who">
             <Image
               src="/carlos-anaya-ruiz.jpg"
@@ -113,6 +96,7 @@ export default async function HomePage({ params }: Props) {
             />
             <span>Carlos Anaya Ruiz</span>
           </p>
+          <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
           <h1 className="hero-offer">
             <Words
               markFrom={8}
@@ -138,6 +122,7 @@ export default async function HomePage({ params }: Props) {
               <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
           </div>
+          <HeroStats en={en} />
         </div>
 
         <GlassHero>

@@ -67,10 +67,10 @@ for (const path of PAGES) {
   for (const phrase of banned) {
     if (html.includes(phrase)) fail(`${path} contains ${phrase}`)
   }
-  if (path === '/es' && !html.includes('ahorro operativo anual estimado')) {
+  if (path === '/es' && !html.includes('ahorro anual estimado')) {
     fail('home es missing estimated savings label')
   }
-  if (path === '/en' && !html.includes('estimated annual operating savings')) {
+  if (path === '/en' && !html.includes('estimated annual savings')) {
     fail('home en missing estimated savings label')
   }
   const report = await page.evaluate(() => {
