@@ -12,18 +12,18 @@ const ITEMS: {
   href: '/seo-tecnico' | '/desarrollo-web' | '/automatizacion-ia' | '/dashboards'
 }[] = [
   {
-    es: 'SEO técnico',
-    en: 'Technical SEO',
-    note: { es: 'Qué indexa y qué tarda.', en: 'What gets indexed, and how fast.' },
-    ui: 'seo',
-    href: '/seo-tecnico',
-  },
-  {
     es: 'Portal de clientes',
     en: 'Client portal',
     note: { es: 'El expediente, en una pantalla.', en: 'The file, on one screen.' },
     ui: 'portal',
     href: '/desarrollo-web',
+  },
+  {
+    es: 'Tablero',
+    en: 'Dashboard',
+    note: { es: 'Las cifras que sí se usan.', en: 'The numbers people actually use.' },
+    ui: 'board',
+    href: '/dashboards',
   },
   {
     es: 'Automatización',
@@ -33,11 +33,11 @@ const ITEMS: {
     href: '/automatizacion-ia',
   },
   {
-    es: 'Tablero',
-    en: 'Dashboard',
-    note: { es: 'Las cifras que sí se usan.', en: 'The numbers people actually use.' },
-    ui: 'board',
-    href: '/dashboards',
+    es: 'SEO técnico',
+    en: 'Technical SEO',
+    note: { es: 'Qué indexa y qué tarda.', en: 'What gets indexed, and how fast.' },
+    ui: 'seo',
+    href: '/seo-tecnico',
   },
 ]
 

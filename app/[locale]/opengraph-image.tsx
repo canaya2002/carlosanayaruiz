@@ -20,8 +20,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType: OG_CONTENT_TYPE,
       alt:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — technical SEO consultant'
-          : 'Carlos Anaya Ruiz — consultor SEO técnico',
+          ? 'Carlos Anaya Ruiz — portals and automations for businesses in Mexico'
+          : 'Carlos Anaya Ruiz — portales y automatizaciones para empresas en México',
     },
   ]
 }
@@ -32,15 +32,15 @@ export default async function Image({ params }: Params) {
   const en = locale === 'en'
   return renderOgCard({
     locale: locale as Locale,
-    eyebrow: en ? 'Technical SEO' : 'SEO Técnico',
+    eyebrow: en ? 'Mexico' : 'México',
     title: en
-      ? 'Engineering that Google, ChatGPT and Copilot can actually read'
-      : 'Ingeniería que Google, ChatGPT y Copilot sí pueden leer',
+      ? 'Portals and automations for businesses in Mexico'
+      : 'Portales y automatizaciones para empresas en México',
     subtitle: en
-      ? 'Technical audits, structured data and Core Web Vitals for sites that have to rank.'
-      : 'Auditorías técnicas, datos estructurados y Core Web Vitals para sitios que tienen que posicionar.',
+      ? 'Software developer. PMP and Scrum Master. The first version is free.'
+      : 'Desarrollador de software. PMP y Scrum Master. La primera versión, sin costo.',
     facts: en
-      ? ['Mexico City', 'First version free', 'Ex-Amazon SDE II']
-      : ['CDMX', 'Primera versión sin costo', 'Ex Amazon SDE II'],
+      ? ['Mexico City', 'First version free', 'PMP · Scrum Master']
+      : ['CDMX', 'Primera versión sin costo', 'PMP · Scrum Master'],
   })
 }

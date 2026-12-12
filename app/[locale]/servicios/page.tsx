@@ -64,11 +64,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: locale as Locale,
     route: 'services',
     title: en
-      ? 'Technical SEO, Web & AI Services'
-      : 'Servicios de SEO técnico, web e IA',
+      ? 'Portals, dashboards and automations'
+      : 'Portales, tableros y automatizaciones',
     description: en
-      ? 'Four services: technical SEO consulting, Next.js and Firebase development, AI automation and dashboards. What each changes, and who it is for.'
-      : 'Cuatro servicios: consultoría SEO técnica, desarrollo con Next.js y Firebase, automatización con IA y dashboards. Qué cambia cada uno y para quién es.',
+      ? 'For businesses in Mexico: client portals, dashboards, and automations. The first version is free. A written scope and a published starting price before anyone starts.'
+      : 'Para empresas en México: portales de clientes, tableros y automatizaciones. La primera versión, sin costo. Alcance por escrito y precio de entrada publicado antes de empezar.',
   })
 }
 

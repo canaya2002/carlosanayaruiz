@@ -29,11 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: locale as Locale,
     route: 'contacto',
     title: en
-      ? 'Contact — Technical SEO Consulting'
-      : 'Contacto — SEO técnico y desarrollo',
+      ? 'Contact — portals and automation'
+      : 'Contacto — portales y automatización',
     description: en
-      ? 'Reach out about a technical SEO audit, a Next.js migration, AI automation or a dashboard. Reply from the engineer himself in under 24 hours.'
-      : 'Escríbeme para una auditoría SEO técnica, una migración a Next.js, automatización con IA o un dashboard. Te contesto en menos de 24 horas.',
+      ? 'Write by form or email, or book 15 minutes. Portals, dashboards, and automations for businesses in Mexico. The first version is free.'
+      : 'Escríbeme por el formulario o por correo, o agenda 15 minutos. Portales, tableros y automatizaciones para empresas en México. La primera versión, sin costo.',
   })
 }
 
@@ -91,9 +91,9 @@ export default async function ContactPage({ params }: Props) {
   const faqs = en
     ? [
         {
-          question: 'Should I use the form, email, or the phone?',
+          question: 'Should I use the form, email, or the online calendar?',
           answer:
-            'All three land in the same inbox. The form only structures the message: it asks for the things I always end up asking for, and it arrives with your address set as the reply-to, so I answer by hitting reply — which usually saves one round trip. For a first contact I prefer writing, because it lets me look at the site before I answer. The phone is the better channel once something is already scheduled.',
+            'Any of the three works. The form only structures the message: it asks for the things I always end up asking for, and it arrives with your address set as the reply-to, so I answer by hitting reply — which usually saves one round trip. For a first contact I prefer writing, because it lets me look at the site before I answer. If you would rather talk, the online calendar holds a 15-minute slot.',
         },
         {
           question: 'What happens to what I type into the form?',
@@ -119,9 +119,9 @@ export default async function ContactPage({ params }: Props) {
       ]
     : [
         {
-          question: '¿Te escribo por el formulario, por correo o por teléfono?',
+          question: '¿Te escribo por el formulario, por correo o por la agenda?',
           answer:
-            'Los tres llegan al mismo buzón. El formulario solo ordena el mensaje: pide justo los datos que siempre acabo pidiendo, y llega con tu dirección puesta como remitente de respuesta, así que contesto con «responder» y normalmente ahorra un ida y vuelta. Para un primer contacto prefiero texto, porque me permite revisar el sitio antes de contestarte. El teléfono funciona mejor cuando ya hay algo agendado.',
+            'Cualquiera de los tres sirve. El formulario solo ordena el mensaje: pide justo los datos que siempre acabo pidiendo, y llega con tu dirección puesta como remitente de respuesta, así que contesto con «responder» y normalmente ahorra un ida y vuelta. Para un primer contacto prefiero texto, porque me permite revisar el sitio antes de contestarte. Si prefieres hablar, la agenda en línea deja un hueco de 15 minutos.',
         },
         {
           question: '¿Qué pasa con lo que escribo en el formulario?',

@@ -140,8 +140,8 @@
   },
   "servicesHub": {
     "title": "Servicios",
-    "subtitle": "SEO técnico, desarrollo en Next.js, automatización con IA y dashboards de negocio.",
-    "lead": "Cuatro servicios con el mismo criterio: se mide antes de tocar y se vuelve a medir al cerrar. Empezamos por donde está el cuello de botella real, no por lo que sea más fácil de vender.",
+    "subtitle": "Portales, tableros y automatizaciones para empresas en México.",
+    "lead": "La primera versión es sin costo. El alcance y el precio de seguir se escriben antes de empezar. Se empieza por el portal, el tablero o la automatización.",
     "chooseHelp": "Si no sabes cuál necesitas, descríbeme el problema y te lo digo sin cobrarte la conversación."
   },
   "servicePages": {
@@ -268,10 +268,10 @@
     "error": "Algo falló de mi lado. Inténtalo en un momento, o escríbeme al correo.",
     "asuntos": [
       "Todavía no sé",
-      "SEO técnico",
       "Desarrollo web",
-      "Automatización con IA",
       "Dashboards",
+      "Automatización con IA",
+      "SEO técnico",
       "Otra cosa"
     ]
   },

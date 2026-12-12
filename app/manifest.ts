@@ -10,10 +10,10 @@ import { SITE_CONFIG, PALETTE_HEX } from '@/lib/constants'
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Carlos Anaya Ruiz — Consultor SEO Técnico & Desarrollo Web',
+    name: 'Carlos Anaya Ruiz — Portales y automatización',
     short_name: 'Carlos Anaya Ruiz',
     description:
-      'Consultor SEO técnico e ingeniero full-stack. Auditorías técnicas, datos estructurados, Core Web Vitals y desarrollo Next.js.',
+      'Desarrollador de software en México. Portales, tableros y automatizaciones para empresas. PMP y Scrum Master. La primera versión, sin costo.',
     id: '/es',
     start_url: `/${SITE_CONFIG.defaultLocale}`,
     scope: '/',

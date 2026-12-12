@@ -30,11 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Carlos Anaya Ruiz — Software for small businesses'
-      : 'Carlos Anaya Ruiz — Software para pymes',
+      ? 'Portals and automations for businesses in Mexico'
+      : 'Portales y automatizaciones para empresas en México',
     description: en
-      ? 'Freelance developer in Mexico City. Custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment.'
-      : 'Desarrollador freelance en CDMX. Software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo y sin compromiso.',
+      ? 'Software developer in Mexico. Portals, dashboards, and automations for businesses. PMP and Scrum Master. The first version is free. Published prices start at $0 MXN.'
+      : 'Desarrollador de software en México. Portales, tableros y automatizaciones para empresas. PMP y Scrum Master. La primera versión, sin costo. Precios públicos desde $0 MXN.',
   })
 }
 
@@ -61,8 +61,6 @@ export default async function HomePage({ params }: Props) {
   const lc = locale as Locale
   const experiences = getExperiences(lc)
   const faq = getSiteFaq(lc)
-  const startYear = Math.min(...experiences.map((item) => Number(item.startDate.slice(0, 4))))
-  const years = new Date().getUTCFullYear() - startYear
 
   return (
     <div className="saas-page">
@@ -187,8 +185,8 @@ export default async function HomePage({ params }: Props) {
         <h2 id="resultados-title">{en ? 'Experience' : 'Experiencia'}</h2>
         <ol className="stat-row">
           <li>
-            <strong>{years}</strong>
-            <span>{en ? `years, since ${startYear}` : `años, desde ${startYear}`}</span>
+            <strong>5+</strong>
+            <span>{en ? 'more than 5 years' : 'más de 5 años'}</span>
           </li>
           <li>
             <strong>3</strong>

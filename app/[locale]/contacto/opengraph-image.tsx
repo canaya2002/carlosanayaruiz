@@ -20,8 +20,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType: OG_CONTENT_TYPE,
       alt:
         locale === 'en'
-          ? 'Contact — Carlos Anaya Ruiz, technical SEO consultant'
-          : 'Contacto — Carlos Anaya Ruiz, consultor SEO técnico',
+          ? 'Contact — Carlos Anaya Ruiz, portals and automation'
+          : 'Contacto — Carlos Anaya Ruiz, portales y automatización',
     },
   ]
 }

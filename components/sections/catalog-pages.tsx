@@ -100,10 +100,12 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
   return generatePageMetadata({
     locale: locale as Locale,
     route: 'precios',
-    title: en ? 'Pricing, from $0' : 'Precios, desde $0',
+    title: en
+      ? 'Pricing for businesses in Mexico, from $0'
+      : 'Precios para empresas en México, desde $0',
     description: en
-      ? 'First version at $0 MXN. Kickoff at $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000, support from $2,500 a month. Plus VAT.'
-      : 'Primera versión a $0 MXN. Arranque a $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000, soporte desde $2,500 al mes. Más IVA.',
+      ? 'For businesses in Mexico. First version at $0 MXN. Kickoff at $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000, support from $2,500 a month. Plus VAT.'
+      : 'Para empresas en México. Primera versión a $0 MXN. Arranque a $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000, soporte desde $2,500 al mes. Más IVA.',
   })
 }
 
@@ -193,8 +195,9 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                     : 'Seis precios de entrada, en MXN, antes de IVA. El alcance se escribe antes de empezar.'}
                 </p>
                 <p className="mt-10">
-                  <AgendaCta location="pricing" className="link-stylus">
-                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'} →
+                  <AgendaCta location="pricing" className="btn-primary">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </AgendaCta>
                 </p>
               </div>
@@ -271,10 +274,11 @@ export async function industryMetadata(
   if (!hasLocale(routing.locales, locale)) notFound()
   const row = industryById(id)
   const copy = locale === 'en' ? row.en : row.es
+  const place = locale === 'en' ? 'in Mexico' : 'en México'
   return generatePageMetadata({
     locale: locale as Locale,
     route: row.route,
-    title: copy.name,
+    title: copy.title.includes(place) ? copy.title : `${copy.title} ${place}`,
     description: copy.description,
   })
 }
@@ -336,8 +340,9 @@ export async function IndustryView({
                   ))}
                 </ul>
                 <p className="mt-10">
-                  <AgendaCta location="industry" className="link-stylus">
-                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'} →
+                  <AgendaCta location="industry" className="btn-primary">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </AgendaCta>
                 </p>
               </div>
@@ -389,6 +394,35 @@ export async function IndustryView({
           ) : null}
 
           <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
+            <h2 className="max-w-[18ch] text-d1 text-ink">
+              {en ? 'What the free first version includes' : 'Qué incluye la primera versión sin costo'}
+            </h2>
+            <p className="mt-6 max-w-[52ch] text-ink-muted">
+              {en ? priceById('first').en.detail : priceById('first').es.detail}
+            </p>
+            <ul className="mt-6 max-w-3xl">
+              {PRICE_INCLUDES.first[en ? 'en' : 'es'].map((line) => (
+                <li key={line} className="band">
+                  <p className="text-ink">{line}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-8">
+              <Link className="link-stylus" href="/precios">
+                {en ? 'Published prices' : 'Precios publicados'} →
+              </Link>
+              {demos[0] ? (
+                <Link
+                  className="link-stylus"
+                  href={{ pathname: '/proyectos/[slug]', params: { slug: demos[0].slug } }}
+                >
+                  {en ? 'Demo project' : 'Proyecto demo'} →
+                </Link>
+              ) : null}
+            </p>
+          </section>
+
+          <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
             <h2 className="text-d1 text-ink">{en ? 'Price anchors' : 'Precios de entrada'}</h2>
             <ul className="mt-8 max-w-3xl">
               {copy.prices.map((priceId) => {
@@ -437,7 +471,7 @@ export async function industriesMetadata(params: Promise<{ locale: string }>): P
   return generatePageMetadata({
     locale: locale as Locale,
     route: 'industrias',
-    title: en ? 'Industries' : 'Industrias',
+    title: en ? 'Software for businesses in Mexico' : 'Software para empresas en México',
     description: en
       ? 'Software for Mexican distributors, builders, plants, logistics, professional firms, and clinics. First version at no cost.'
       : 'Software para distribuidores, constructoras, plantas, logística, despachos y clínicas en México. La primera versión, sin costo.',

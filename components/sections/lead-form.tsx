@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import { enviarMensaje, type EnvioEstado } from '@/app/[locale]/lead-action'
 import { track } from '@/lib/measure'
 import { Link } from '@/i18n/navigation'
+import { pushDataLayer } from '@/lib/datalayer'
 
 /**
  * Five rows. Validation is inline and localized: the native bubble is
@@ -114,6 +115,13 @@ export function LeadForm({
       const result = await enviarMensaje(null, data)
       if (result === 'ok') track('generate_lead', { form_name: 'contact' })
       setEstado(result)
+      if (result === 'ok') {
+        pushDataLayer({
+          event: 'generate_lead',
+          page: window.location.pathname,
+          form: origen,
+        })
+      }
     } catch {
       setNetwork(true)
       setEstado(null)

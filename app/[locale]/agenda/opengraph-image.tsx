@@ -1,0 +1,29 @@
+import { ogHandlers } from '@/lib/og-route'
+
+const handlers = ogHandlers({
+  "es": {
+    "eyebrow": "Agenda",
+    "title": "Agenda 15 minutos",
+    "subtitle": "La primera versión sigue sin costo y sin compromiso.",
+    "alt": "Agenda 15 minutos con Carlos Anaya Ruiz",
+    "facts": [
+      "15 minutos",
+      "Sin costo",
+      "México"
+    ]
+  },
+  "en": {
+    "eyebrow": "Booking",
+    "title": "Book 15 minutes",
+    "subtitle": "The first version stays free and without commitment.",
+    "alt": "Book 15 minutes with Carlos Anaya Ruiz",
+    "facts": [
+      "15 minutes",
+      "No cost",
+      "Mexico"
+    ]
+  }
+})
+
+export const generateImageMetadata = handlers.generateImageMetadata
+export default handlers.Image

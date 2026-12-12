@@ -27,7 +27,7 @@ const siteFaqData: Localized<FaqItem[]> = {
     {
       question: '¿Cuánto cuesta después?',
       answer:
-        'Si seguimos, el resto es un alcance cerrado y un precio fijo, por escrito, antes de empezar. No publico tarifas: dependen de lo que haya que construir.',
+        'Si seguimos, el resto es un alcance cerrado y un precio fijo, por escrito, antes de empezar. Las tarifas son públicas y parten de un «desde»: la primera versión es sin costo, y el detalle está en la página de precios.',
     },
   ],
   en: [
@@ -52,7 +52,7 @@ const siteFaqData: Localized<FaqItem[]> = {
     {
       question: 'What does it cost after that?',
       answer:
-        'If we continue, the rest is a closed scope and a fixed price, in writing, before we start. I do not publish rates: they depend on what has to be built.',
+        'If we continue, the rest is a closed scope and a fixed price, in writing, before we start. Rates are public and start from a floor: the first version is free, and the detail is on the pricing page.',
     },
   ],
 }

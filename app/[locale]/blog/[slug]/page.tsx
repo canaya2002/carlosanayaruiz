@@ -22,6 +22,7 @@ import {
 import { getServices } from '@/data/services'
 import { generateBlogPostGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
+import { AgendaCta } from '@/components/agenda-cta'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -267,6 +268,30 @@ export default async function BlogPostPage({ params }: Props) {
                   className="article mt-12"
                   dangerouslySetInnerHTML={{ __html: html }}
                 />
+
+                {/* Cierre comercial. El servicio sale de routeForPost; precios
+                    y la agenda van en todos, también cuando el clúster no
+                    tiene página de servicio. */}
+                <div className="mt-16 border-t border-hairline pt-6">
+                  <p className="stamp">para una empresa en México</p>
+                  <p className="mt-2 max-w-[44ch] text-d3 text-ink">
+                    Portales, tableros y automatizaciones. La primera versión, sin costo.
+                  </p>
+                  <p className="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+                    {servicio && caminoServicio ? (
+                      <Link className="link-stylus" href={caminoServicio}>
+                        {servicio.title} →
+                      </Link>
+                    ) : null}
+                    <Link className="link-stylus" href="/precios">
+                      Precios publicados →
+                    </Link>
+                    <AgendaCta className="btn-primary" location="blog-article">
+                      Agenda 15 minutos
+                      <span className="btn-arrow" aria-hidden="true">→</span>
+                    </AgendaCta>
+                  </p>
+                </div>
 
                 {/* ── LA REVISIÓN DE LA FICHA ──
                     En la plantilla y no en cada markdown, así que la llevan

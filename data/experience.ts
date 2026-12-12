@@ -51,7 +51,7 @@ export type Experience = ExperienceRecord & EmploymentPeriod
  * PMP and Scrum Master are credentials he confirmed; they are not rows here.
  * Those contradicted the SDE II line and are not in the CV.
  *
- * The freelance practice overlaps the Solis and Amazon dates. The CV says
+ * The freelance practice overlaps the immigration-firm and Amazon dates. The CV says
  * "2024 – Presente", so both are true at once and the timeline shows the
  * overlap instead of hiding it.
  */

@@ -132,8 +132,8 @@ export function priceLabel(price: Price, locale: Locale): string {
 }
 
 export const PRICE_ANCHOR = {
-  es: 'Un portal así suele cotizarse entre $50,000 y $150,000 MXN en el mercado. Aquí ves la primera versión funcionando antes de pagar nada.',
-  en: 'A portal like this is usually quoted between $50,000 and $150,000 MXN in the market. Here you see the first version working before you pay anything.',
+  es: 'La primera versión de un portal se ve funcionando antes de pagar nada. Si sigues, el precio parte de lo publicado en esta página, por escrito y antes de empezar.',
+  en: 'You see the first version of a portal working before you pay anything. If you continue, the price starts from what this page publishes, in writing and before anyone starts.',
 } as const
 
 export const PRICE_TRICK = {
