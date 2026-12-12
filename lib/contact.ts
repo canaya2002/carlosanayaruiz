@@ -228,7 +228,7 @@ async function leerEnvio(key: string, id: string): Promise<LecturaEnvio | null> 
 
 /**
  * Espera el acuse. En Gmail el «delivered» llega en un par de segundos; un
- * rebote en esa ventana es un fallo, no un éxito. Si a los seis segundos
+ * rebote en esa ventana es un fallo, no un éxito. Si tras unos tres segundos
  * sigue en «sent» sin rebote y el destino es el buzón correcto, se acepta:
  * Resend ya no lo va a rechazar en el POST y el buzón es el que se revisa.
  */
@@ -238,7 +238,7 @@ async function confirmarEntrega(
 ): Promise<{ ok: boolean; evento: string }> {
   let ultimo = 'sin-evento'
   let vioDestino = false
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 4; i++) {
     const lectura = await leerEnvio(key, id)
     if (lectura?.paraNotificacion) vioDestino = true
     if (lectura?.detalle && !lectura.evento) {
@@ -261,7 +261,7 @@ async function confirmarEntrega(
       console.error(`[contacto] entregado id=${id} evento=${lectura.evento}`)
       return { ok: true, evento: lectura.evento }
     }
-    if (i < 5) await new Promise((r) => setTimeout(r, 1000))
+    if (i < 3) await new Promise((r) => setTimeout(r, 800))
   }
   if (
     vioDestino &&

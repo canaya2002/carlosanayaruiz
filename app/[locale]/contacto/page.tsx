@@ -16,6 +16,9 @@ import { PageInk } from '@/components/visuals/page-ink'
 import { HeroStage } from '@/components/visuals/hero-stage'
 import { AgendaCta } from '@/components/agenda-cta'
 
+/** El envío espera el acuse de Resend. El default de 10 s lo corta. */
+export const maxDuration = 25
+
 interface Props {
   params: Promise<{ locale: string }>
 }

@@ -20,6 +20,9 @@ import { generatePageMetadata } from '@/lib/seo'
 import { generateRevisionFichaGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
 
+/** El envío espera el acuse de Resend. El default de 10 s lo corta. */
+export const maxDuration = 25
+
 /**
  * ════════════════════════════════════════════════════════════════
  * LA REVISIÓN GRATIS DE TU FICHA DE GOOGLE
