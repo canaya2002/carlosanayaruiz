@@ -104,7 +104,10 @@ CONTACT_TO=carlos@carlosanayaweb.com
 
 - `CONTACT_FROM` **tiene que ser del dominio verificado**. Puede ser un buzón que
   no exista (`sitio@`, `no-reply@`): es el remitente, no un destino.
-- `CONTACT_TO` es opcional; si no lo pones, va al correo de `lib/constants.ts`.
+- El aviso va **siempre** a `carlos@carlosanayaweb.com` (`NAP.email`), con
+  `Reply-To` del visitante. `CONTACT_TO` no cambia el destino: un valor distinto
+  hacía que Resend aceptara el envío y la bandeja que se revisa siguiera vacía.
+  El formulario solo dice que llegó cuando ese envío no rebotó.
 
 El correo llega con **`Reply-To` del visitante**, así que contestas con
 «Responder» sin copiar direcciones a mano. El asunto ya trae el nombre y **de qué
@@ -295,9 +298,8 @@ NEWSLETTER_FROM=blog@carlosanayaruiz.com
 CRON_SECRET=            ← el que está en tu .env.local
 ```
 
-⚠ **`CONTACT_TO` no puede quedar en blanco.** Si añades la variable y la dejas
-vacía, Resend recibe un destinatario vacío. Ese bug ya existía y está arreglado
-en el código, pero es más limpio no crear la variable que crearla vacía.
+El aviso no usa `CONTACT_TO`. Vacía o con otra dirección, el correo va a
+`carlos@carlosanayaweb.com`. Una variable en blanco ya no manda `to: ['']`.
 
 **Y después, un redeploy**: las variables se leen en el build. Deployments → el
 último → ⋯ → Redeploy.

@@ -1,6 +1,9 @@
 'use server'
 
 import { after } from 'next/server'
+
+/** El mismo acuse que el formulario de contacto: espera el estado en Resend. */
+export const maxDuration = 25
 import { sendLead, type LeadResult } from '@/lib/contact'
 import { isNewsletterConfigured, subscribe } from '@/lib/newsletter'
 import { isRevisionOpen } from '@/data/revision-ficha'

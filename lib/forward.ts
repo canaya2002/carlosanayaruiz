@@ -292,6 +292,10 @@ function buildHeaders(cfg: ForwardConfig, body: string): Record<string, string> 
   return headers
 }
 
+function sinCorreos(s: string): string {
+  return s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[correo]')
+}
+
 function encodeBody(payload: Record<string, unknown>, cfg: ForwardConfig): string {
   if (cfg.format === 'form') {
     const p = new URLSearchParams()
@@ -361,7 +365,7 @@ export async function forwardLead(lead: Lead): Promise<ForwardResult> {
 
         if (rechazadoDentro) {
           console.error(
-            `[forward] el receptor respondió ${res.status} pero NO lo procesó event=${eventId}: ${cuerpo} — el correo con este mensaje SÍ salió`
+            `[forward] el receptor respondió ${res.status} pero NO lo procesó event=${eventId}: ${sinCorreos(cuerpo)}`
           )
           return {
             estado: 'fallo',
@@ -390,12 +394,12 @@ export async function forwardLead(lead: Lead): Promise<ForwardResult> {
 
       if (!transitorio) {
         /* No se reintenta un 4xx: es un contrato que no cuadra, y repetirlo
-           tres veces solo multiplica el ruido del otro lado. Pero la causa
-           puede estar en ESTE lado —token equivocado, campo que el receptor
-           espera con otro nombre— así que el mensaje no culpa a nadie y
-           apunta a la herramienta que lo diagnostica. */
+           tres veces solo multiplica el ruido del otro lado. El cuerpo trae
+           el campo que falló —sin direcciones— porque si no, un 422 se queda
+           en «el contrato no cuadra» y no se sabe cuál. */
+        const cuerpo = sinCorreos(await res.text().catch(() => '')).slice(0, 300)
         console.error(
-          `[forward] rechazado event=${eventId} status=${res.status} — 4xx, no se reintenta. Diagnostica con /api/probar-reenvio: dirá si falta un campo o si el token no cuadra.`
+          `[forward] rechazado event=${eventId} status=${res.status} claves=${Object.keys(payload).join(',')} detalle=${cuerpo}`
         )
         break
       }
@@ -411,7 +415,7 @@ export async function forwardLead(lead: Lead): Promise<ForwardResult> {
   }
 
   console.error(
-    `[forward] FALLÓ event=${eventId} intentos=${cfg.intentos} ultimo=${ultimoError} ms=${Date.now() - t0} — el correo con este mensaje SÍ salió`
+    `[forward] FALLÓ event=${eventId} ultimo=${ultimoError} ms=${Date.now() - t0}`
   )
 
   return {

@@ -33,7 +33,10 @@ import { forwardLead, isForwardConfigured } from './forward'
  *                             VERIFICADO en Resend. Sin verificar, la API
  *                             responde 403 y no hay forma de saberlo desde
  *                             aquí más que por el fallo.
- *   CONTACT_TO                opcional. Por defecto, el correo de NAP.
+ *   El aviso va SIEMPRE a NAP.email (carlos@carlosanayaweb.com).
+ *   CONTACT_TO no puede desviarlo: Resend acepta el POST igual si el
+ *   destino es otro buzón, y el formulario decía «llegó» sin que el
+ *   correo que se revisa recibiera nada.
  *   SUPABASE_URL              opcional
  *   SUPABASE_SERVICE_ROLE_KEY opcional. Va en el SERVIDOR y nunca con
  *                             prefijo NEXT_PUBLIC_.
@@ -147,6 +150,169 @@ async function guardar(lead: Lead): Promise<void> {
   }
 }
 
+/** El aviso no se puede mandar a otro lado. Es el correo publicado del sitio. */
+const NOTIFY_TO = NAP.email
+
+const EVENTO_FALLO = new Set([
+  'bounced',
+  'complained',
+  'failed',
+  'canceled',
+  'cancelled',
+  'suppressed',
+])
+
+const EVENTO_OK = new Set(['delivered', 'opened', 'clicked'])
+
+function sinCorreos(s: string): string {
+  return s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[correo]')
+}
+
+function direccion(raw: string): string {
+  const m = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)
+  return (m ? m[0] : raw).trim().toLowerCase()
+}
+
+interface LecturaEnvio {
+  evento?: string
+  /** `to` venía en la respuesta y es el buzón de notificación. */
+  paraNotificacion: boolean
+  /** `to` venía y es otro buzón. */
+  otroDestino: boolean
+  detalle: string
+}
+
+/**
+ * Lee el envío en Resend. El POST solo dice que lo aceptaron; el rebote
+ * llega después y, si no se mira, el formulario ya mintió.
+ */
+async function leerEnvio(key: string, id: string): Promise<LecturaEnvio | null> {
+  try {
+    const res = await fetch(`https://api.resend.com/emails/${id}`, {
+      headers: { authorization: `Bearer ${key}`, accept: 'application/json' },
+      signal: AbortSignal.timeout(4000),
+    })
+    const raw = await res.text()
+    if (!res.ok) {
+      return {
+        paraNotificacion: false,
+        otroDestino: false,
+        detalle: sinCorreos(raw).slice(0, 240),
+      }
+    }
+    const json = JSON.parse(raw) as {
+      to?: string[] | string
+      last_event?: string
+      bounce?: { message?: string }
+    }
+    const to = (Array.isArray(json.to) ? json.to : json.to ? [json.to] : []).map((a) =>
+      direccion(String(a))
+    )
+    const paraNotificacion = to.some((a) => a === NOTIFY_TO)
+    return {
+      evento: json.last_event,
+      paraNotificacion,
+      otroDestino: to.length > 0 && !paraNotificacion,
+      detalle: json.bounce?.message
+        ? sinCorreos(json.bounce.message).slice(0, 180)
+        : '',
+    }
+  } catch (e) {
+    console.error(
+      '[contacto] no se pudo leer el envío:',
+      e instanceof Error ? `${e.name}: ${e.message}` : e
+    )
+    return null
+  }
+}
+
+/**
+ * Espera el acuse. En Gmail el «delivered» llega en un par de segundos; un
+ * rebote en esa ventana es un fallo, no un éxito. Si a los seis segundos
+ * sigue en «sent» sin rebote y el destino es el buzón correcto, se acepta:
+ * Resend ya no lo va a rechazar en el POST y el buzón es el que se revisa.
+ */
+async function confirmarEntrega(
+  key: string,
+  id: string
+): Promise<{ ok: boolean; evento: string }> {
+  let ultimo = 'sin-evento'
+  let vioDestino = false
+  for (let i = 0; i < 6; i++) {
+    const lectura = await leerEnvio(key, id)
+    if (lectura?.paraNotificacion) vioDestino = true
+    if (lectura?.detalle && !lectura.evento) {
+      console.error(`[contacto] Resend no devolvió el envío ${id}: ${lectura.detalle}`)
+    }
+    if (lectura?.otroDestino) {
+      console.error(
+        `[contacto] el envío ${id} no va al buzón de notificación (evento=${lectura.evento ?? 'sin-evento'})`
+      )
+      return { ok: false, evento: lectura.evento ?? 'destino-incorrecto' }
+    }
+    if (lectura?.evento) ultimo = lectura.evento
+    if (lectura?.evento && EVENTO_FALLO.has(lectura.evento)) {
+      console.error(
+        `[contacto] entrega fallida id=${id} evento=${lectura.evento}${lectura.detalle ? ` ${lectura.detalle}` : ''}`
+      )
+      return { ok: false, evento: lectura.evento }
+    }
+    if (lectura?.evento && EVENTO_OK.has(lectura.evento) && lectura.paraNotificacion) {
+      console.error(`[contacto] entregado id=${id} evento=${lectura.evento}`)
+      return { ok: true, evento: lectura.evento }
+    }
+    if (i < 5) await new Promise((r) => setTimeout(r, 1000))
+  }
+  if (
+    vioDestino &&
+    (ultimo === 'sent' || ultimo === 'queued' || ultimo === 'delivery_delayed')
+  ) {
+    console.error(
+      `[contacto] aceptado sin rebote id=${id} evento=${ultimo} destino=notificacion`
+    )
+    return { ok: true, evento: ultimo }
+  }
+  console.error(`[contacto] sin acuse de entrega id=${id} evento=${ultimo}`)
+  return { ok: false, evento: ultimo }
+}
+
+/** Ids y estados recientes, sin asunto ni direcciones. Para ver un envío que no llegó. */
+async function historialReciente(key: string): Promise<void> {
+  try {
+    const res = await fetch('https://api.resend.com/emails?limit=15', {
+      headers: { authorization: `Bearer ${key}`, accept: 'application/json' },
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!res.ok) {
+      console.error(`[contacto] no se pudo listar envíos: ${res.status}`)
+      return
+    }
+    const json = (await res.json()) as {
+      data?: Array<{
+        id?: string
+        to?: string[] | string
+        created_at?: string
+        last_event?: string
+      }>
+    }
+    for (const e of json.data ?? []) {
+      const to = (Array.isArray(e.to) ? e.to : e.to ? [e.to] : []).map((a) =>
+        direccion(String(a))
+      )
+      const destino =
+        to.length === 0 ? 'desconocido' : to.some((a) => a === NOTIFY_TO) ? 'notificacion' : 'otro'
+      console.error(
+        `[contacto] historial id=${e.id ?? '?'} creado=${e.created_at ?? '?'} evento=${e.last_event ?? 'sin-evento'} destino=${destino}`
+      )
+    }
+  } catch (e) {
+    console.error(
+      '[contacto] listar envíos falló:',
+      e instanceof Error ? `${e.name}: ${e.message}` : e
+    )
+  }
+}
+
 /**
  * Recibe un mensaje. No lanza nunca: devuelve un resultado que el formulario
  * sabe pintar.
@@ -179,39 +345,31 @@ export async function sendLead(
   const from = envOpt(process.env.CONTACT_FROM)
 
   /**
-   * ── DOS CANALES INDEPENDIENTES, Y BASTA CON UNO ──
-   *
-   * El correo es el canal principal, pero no el único: si el mensaje llega al
-   * sistema externo, LLEGÓ. Tratarlos como una cadena —correo primero, y si
-   * falla se abandona— significaba que un 422 de Resend tiraba el lead a la
-   * basura aunque el CRM estuviera perfectamente disponible.
-   *
-   * Eso no es teórico: pasó al probar el formulario de verdad. Una variable de
-   * entorno vacía hizo que Resend devolviera 422, y con la versión anterior de
-   * esta función el mensaje se perdió entero.
-   *
-   * Así que:
-   *   · sin Resend pero con puente → se entrega por el puente
-   *   · con Resend y falla         → se intenta el puente antes de rendirse
-   *   · con los dos y el correo va → el puente corre en after(), sin esperar
+   * El aviso es el correo a NAP.email. El puente y Supabase son copia: si
+   * guardan el mensaje pero el correo no salió, el formulario dice que falló.
+   * Al revés —el POST de Resend en 200 y el buzón vacío— es lo que pasó el
+   * 2026-12-12 a las 21:00Z: la interfaz dijo «llegó», GA4 registró el lead
+   * y el aviso no estaba en la bandeja. Un 200 de Resend solo significa que
+   * aceptó el POST.
    */
-  if (!key || !from) {
-    if (!isForwardConfigured()) return 'sin-configurar'
-    const r = await forwardLead(lead)
-    if (r.estado !== 'ok') return 'error'
-    try {
-      after(() => guardar(lead))
-    } catch {
-      await guardar(lead)
-    }
-    return 'ok'
+  const configurado = envOpt(process.env.CONTACT_TO)
+  if (configurado && configurado.toLowerCase() !== NOTIFY_TO) {
+    console.error(
+      '[contacto] CONTACT_TO no es el buzón de notificación; el aviso va al correo publicado'
+    )
   }
 
-  /* `envOr` y no `??`: con `CONTACT_TO=` vacío —lo que deja el panel de
-     Vercel al añadir una variable en blanco— `??` no cae al valor por
-     omisión y Resend recibía `to: ['']`, respondía 422 y el formulario decía
-     «algo falló de mi lado». Medido enviando el formulario de verdad. */
-  const to = envOr(process.env.CONTACT_TO, NAP.email)
+  if (!key || !from) {
+    if (isForwardConfigured()) {
+      const r = await forwardLead(lead)
+      if (r.estado === 'ok') {
+        console.error('[contacto] sin Resend; el puente guardó el mensaje y el aviso no salió')
+      }
+    }
+    return 'sin-configurar'
+  }
+
+  const to = NOTIFY_TO
 
   /* El asunto lleva el nombre y de qué va: en una bandeja con cien correos,
      un asunto que ya dice el tema se responde antes. */
@@ -251,7 +409,7 @@ export async function sendLead(
     lead.mensaje +
     '\n'
 
-  let correoOk = true
+  let correoOk = false
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -281,38 +439,48 @@ export async function sendLead(
          correo del visitante: solo lo que hace falta para diagnosticar. */
       const detalle = await res.text().catch(() => '')
       console.error(
-        `[contacto] Resend rechazó el envío: ${res.status} ${detalle.slice(0, 300)}`
+        `[contacto] Resend rechazó el envío: ${res.status} ${sinCorreos(detalle).slice(0, 300)}`
       )
-      correoOk = false
+    } else {
+      const json = (await res.json().catch(() => null)) as { id?: unknown } | null
+      const id = json && typeof json.id === 'string' ? json.id : ''
+      if (!id) {
+        console.error('[contacto] Resend aceptó el POST y no devolvió id')
+      } else {
+        const acuse = await confirmarEntrega(key, id)
+        correoOk = acuse.ok
+        console.error(`[contacto] acuse id=${id} evento=${acuse.evento} ok=${acuse.ok}`)
+      }
     }
   } catch (e) {
     console.error(
       '[contacto] el envío a Resend falló:',
       e instanceof Error ? `${e.name}: ${e.message}` : e
     )
-    correoOk = false
   }
 
+  await historialReciente(key)
+
   /**
-   * El correo no salió. El puente es el plan B, y aquí SÍ se espera: es el
-   * camino degradado, así que unos segundos de más valen si evitan perder un
-   * cliente. Si el puente entrega, el mensaje llegó de verdad y el visitante
-   * merece verlo — decirle «algo falló» cuando su mensaje está en el CRM sería
-   * mentirle para el otro lado.
+   * El aviso no salió. El puente se intenta igual, para no perder la copia,
+   * pero no cambia lo que ve el visitante: sin el correo en el buzón de
+   * notificación el formulario no dice que llegó.
    */
   if (!correoOk) {
-    if (!isForwardConfigured()) return 'error'
-    const r = await forwardLead(lead)
-    if (r.estado !== 'ok') return 'error'
-    console.warn(
-      '[contacto] el correo falló pero el puente entregó el mensaje: no se perdió'
-    )
+    if (isForwardConfigured()) {
+      const r = await forwardLead(lead)
+      if (r.estado === 'ok') {
+        console.error(
+          '[contacto] el aviso no salió; el puente guardó el mensaje y el formulario dirá que falló'
+        )
+      }
+    }
     try {
       after(() => guardar(lead))
     } catch {
       await guardar(lead)
     }
-    return 'ok'
+    return 'error'
   }
 
   /**

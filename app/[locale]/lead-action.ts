@@ -2,6 +2,9 @@
 
 import { sendLead, type LeadResult } from '@/lib/contact'
 
+/** El acuse de Resend espera unos segundos. El default de 10 s lo corta. */
+export const maxDuration = 25
+
 /**
  * ════════════════════════════════════════════════════════════════
  * EL ENVÍO DEL FORMULARIO — Server Action
