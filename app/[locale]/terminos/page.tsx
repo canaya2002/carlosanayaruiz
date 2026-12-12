@@ -67,7 +67,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-10-30'
+const LAST_UPDATED = '2026-12-12'
 
 /** Dominio pelado, para el texto. Derivado para que un cambio de dominio
  *  actualice también el copy. */
@@ -437,8 +437,9 @@ export default async function TermsPage({ params }: Props) {
                 described in the {privacyLink}, which forms part of these terms.
               </p>
               <p>
-                The site uses no advertising cookies and no third-party
-                trackers, which is why it needs no cookie consent banner.
+                The site uses Google Analytics and Google Tag Manager to measure
+                visits. It uses no advertising cookies and no remarketing, which
+                is why it needs no cookie consent banner.
               </p>
             </>
           ),
@@ -693,9 +694,9 @@ export default async function TermsPage({ params }: Props) {
                 descrito en el {privacyLink}, que forma parte de estos términos.
               </p>
               <p>
-                El sitio no usa cookies publicitarias ni rastreadores de
-                terceros, y por eso no necesita banner de consentimiento de
-                cookies.
+                El sitio usa Google Analytics y Google Tag Manager para medir
+                visitas. No usa cookies publicitarias ni remarketing, y por eso
+                no necesita banner de consentimiento de cookies.
               </p>
             </>
           ),

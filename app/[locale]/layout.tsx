@@ -22,6 +22,10 @@ import { MotionRoot } from '@/components/motion/root'
 import { RouteFinish } from '@/components/visuals/route-finish'
 import { PageBento } from '@/components/visuals/bento'
 import { VibeStage } from '@/components/vibe/stage'
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import { GA_ID, GTM_ID } from '@/lib/measure-ids'
+import { RouteViews } from '@/components/analytics/route-views'
+import { ConversionClicks } from '@/components/analytics/conversion-clicks'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -266,6 +270,19 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
+        <GoogleTagManager gtmId={GTM_ID} />
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+        <GoogleAnalytics gaId={GA_ID} />
+        <RouteViews />
+        <ConversionClicks />
         <VibeStage />
         <NextIntlClientProvider messages={clientMessages}>
           <a href="#main-content" className="skip-to-content">
