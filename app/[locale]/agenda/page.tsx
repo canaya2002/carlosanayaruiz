@@ -7,6 +7,7 @@ import { SOCIAL_LINKS } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import type { Locale } from '@/data/types'
 import { HeroStage } from '@/components/visuals/hero-stage'
+import { CalBooking } from '@/components/analytics/cal-booking'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -70,6 +71,7 @@ export default async function AgendaPage({ params }: Props) {
           </a>
         </div>
         <HeroStage kind="contact" en={en} />
+        <CalBooking />
         <iframe
           className="agenda-frame"
           src={src}

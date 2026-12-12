@@ -46,9 +46,9 @@
  *     participa» y se comprueba RLS ANTES de escribir la viñeta.
  *   - Hay un boletín voluntario. Resend manda los Broadcasts, así que el
  *     documento ya NO puede decir «no hay plataforma de email marketing».
- *   - Vercel Analytics + Speed Insights: medición agregada y sin cookies.
- *   - No hay cuentas de usuario, ni cookies publicitarias, ni Google
- *     Analytics, ni píxel de Meta, ni rastreadores de terceros.
+ *   - Vercel Analytics + Speed Insights: medición agregada.
+ *   - Google Analytics (G-XM6B8SVDTW) y Google Tag Manager (GTM-ND2ZW2N3)
+ *     miden visitas y páginas vistas. No hay píxel publicitario ni remarketing.
  *   - El sitio no escribe en localStorage ni en sessionStorage.
  *   - El formulario de /contacto no lleva casilla de consentimiento: se da al
  *     enviarlo, y la cláusula lo dice así. El de la revisión gratis de ficha
@@ -95,7 +95,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-12-10'
+const LAST_UPDATED = '2026-12-12'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -112,8 +112,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
        dejaron de ser ciertas cuando el formulario pasó a Resend y al puente.
        Y medía 169 caracteres, que Google recorta. */
     description: en
-      ? 'No tracking cookies. What reaches my inbox, what is stored, the opt-in list, how long data is kept and how to exercise your ARCO rights.'
-      : 'Sin cookies de rastreo. Qué llega a mi buzón, qué se guarda, la lista voluntaria, cuánto se conserva y cómo ejercer tus derechos ARCO.',
+      ? 'Google Analytics measures visits. What reaches my inbox, what is stored, the opt-in list, how long data is kept and your ARCO rights.'
+      : 'Google Analytics mide las visitas. Qué llega a mi buzón, qué se guarda, la lista voluntaria, cuánto se conserva y tus derechos ARCO.',
   })
 }
 
@@ -203,8 +203,8 @@ export default async function PrivacyPage({ params }: Props) {
           text: 'Your message stays in my inbox and in a case-management system of my own, so I can follow it up. For that, and nothing else.',
         },
         {
-          title: 'No tracking cookies',
-          text: 'Which is why there is no consent banner: there would be nothing to consent to.',
+          title: 'Google Analytics measures visits',
+          text: 'The site uses Google Analytics and Google Tag Manager for measurement. There is no advertising pixel and no remarketing.',
         },
       ]
     : [
@@ -217,8 +217,8 @@ export default async function PrivacyPage({ params }: Props) {
           text: 'Tu mensaje queda en mi buzón y en un sistema de gestión propio, para poder darle seguimiento. Para eso y nada más.',
         },
         {
-          title: 'Sin cookies de rastreo',
-          text: 'Por eso no hay banner de consentimiento: no habría nada que consentir.',
+          title: 'Google Analytics mide las visitas',
+          text: 'El sitio usa Google Analytics y Google Tag Manager para medir. No hay píxel publicitario ni remarketing.',
         },
       ]
 
@@ -566,7 +566,8 @@ export default async function PrivacyPage({ params }: Props) {
                 the provider.
               </p>
               <p>
-                What there is not: no advertising pixel, no Google Analytics, no
+                This site uses Google Analytics and Google Tag Manager to measure
+                visits and page views. What there is not: no advertising pixel, no
                 Meta Pixel, no third-party chat widget, no embedded maps and no
                 embedded video. The typefaces are self-hosted at build time, so
                 your browser makes no request to Google Fonts, and every image
@@ -601,16 +602,14 @@ export default async function PrivacyPage({ params }: Props) {
           body: (
             <>
               <p>
-                This site sets no advertising cookies and no third-party
-                tracking cookies. There is no Google Analytics, no Meta Pixel,
-                no remarketing and no identifier shared with anyone.
+                This site sets no advertising cookies. There is no Meta Pixel,
+                no remarketing and no identifier shared for ads.
               </p>
               <p>
-                The only measurement is Vercel Analytics and Vercel Speed
-                Insights. They count visits, page views, referrers and
-                performance metrics (Core Web Vitals) in aggregate, without
-                cookies and without a persistent identifier that follows you
-                between sessions or across sites.
+                This site uses Google Analytics and Google Tag Manager to
+                measure visits and page views. Vercel Analytics and Vercel
+                Speed Insights still count visits and performance (Core Web
+                Vitals) in aggregate.
               </p>
               <p>
                 <strong>
@@ -1145,7 +1144,8 @@ export default async function PrivacyPage({ params }: Props) {
                 cuanto lo esté, este aviso nombrará al proveedor.
               </p>
               <p>
-                Lo que no hay: ni píxel publicitario, ni Google Analytics, ni
+                Este sitio usa Google Analytics y Google Tag Manager para medir
+                visitas y páginas vistas. Lo que no hay: ni píxel publicitario, ni
                 Meta Pixel, ni chat de terceros, ni mapas embebidos, ni video
                 incrustado. Las tipografías se auto-hospedan en el build, así
                 que tu navegador no hace ni una petición a Google Fonts, y
@@ -1181,17 +1181,15 @@ export default async function PrivacyPage({ params }: Props) {
           body: (
             <>
               <p>
-                Este sitio no coloca cookies publicitarias ni cookies de
-                seguimiento de terceros. No hay Google Analytics, no hay Meta
-                Pixel, no hay remarketing y no hay ningún identificador que se
-                comparta con nadie.
+                Este sitio no coloca cookies publicitarias. No hay Meta Pixel,
+                no hay remarketing y no hay un identificador compartido para
+                anuncios.
               </p>
               <p>
-                La única medición es Vercel Analytics y Vercel Speed Insights:
-                cuentan visitas, páginas vistas, referentes y métricas de
-                rendimiento (Core Web Vitals) de forma agregada, sin cookies y
-                sin un identificador persistente que te siga entre sesiones o
-                entre sitios.
+                Este sitio usa Google Analytics y Google Tag Manager para medir
+                visitas y páginas vistas. Vercel Analytics y Vercel Speed
+                Insights siguen contando visitas y rendimiento (Core Web
+                Vitals) de forma agregada.
               </p>
               <p>
                 <strong>

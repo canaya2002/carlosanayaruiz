@@ -29,6 +29,10 @@ const isPreview = process.env.VERCEL_ENV === 'preview'
 const VERCEL_SCRIPTS = 'https://va.vercel-scripts.com'
 /** Legacy Web Vitals collection endpoint still used by some SDK versions. */
 const VERCEL_VITALS = 'https://vitals.vercel-insights.com'
+/** GTM loader, gtag.js, and the GA4 collect endpoint. */
+const GOOGLE_TAG = 'https://www.googletagmanager.com'
+const GOOGLE_ANALYTICS = 'https://www.google-analytics.com'
+const GOOGLE_ANALYTICS_REGION = 'https://region1.google-analytics.com'
 
 /**
  * Ya no hay endpoints de Firebase.
@@ -78,6 +82,8 @@ const scriptSrc = [
    */
   "'unsafe-inline'",
   VERCEL_SCRIPTS,
+  GOOGLE_TAG,
+  'https://app.cal.com',
   // webpack/Turbopack dev use eval-based source maps and HMR. Never shipped.
   ...(isDev ? ["'unsafe-eval'"] : []),
   ...(isPreview ? ['https://vercel.live'] : []),
@@ -103,6 +109,10 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
     "'self'",
     VERCEL_SCRIPTS,
     VERCEL_VITALS,
+    GOOGLE_TAG,
+    GOOGLE_ANALYTICS,
+    GOOGLE_ANALYTICS_REGION,
+    'https://analytics.google.com',
     // HMR websocket. `'self'` should already cover ws:// on a matching
     // host/port, but browser behaviour there has been inconsistent enough
     // that it is not worth debugging a broken dev server over. Dev only.
@@ -115,8 +125,8 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
   'worker-src': ["'self'", 'blob:'],
   // Nothing on this site embeds a third party. The preview toolbar does.
   'frame-src': isPreview
-    ? ["'self'", 'https://vercel.live', 'https://cal.com', 'https://app.cal.com']
-    : ["'self'", 'https://cal.com', 'https://app.cal.com'],
+    ? ["'self'", 'https://vercel.live', 'https://cal.com', 'https://app.cal.com', GOOGLE_TAG]
+    : ["'self'", 'https://cal.com', 'https://app.cal.com', GOOGLE_TAG],
   // No Flash/Java/applets, ever.
   'object-src': ["'none'"],
   // Stops an injected <base> from re-pointing every relative URL.
