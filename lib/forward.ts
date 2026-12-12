@@ -296,6 +296,13 @@ function sinCorreos(s: string): string {
   return s.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[correo]')
 }
 
+/** Zod del receptor rechaza `null` en un string opcional (`sitio` vacío). */
+function sinNulos(payload: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(payload).filter(([, v]) => v !== null && v !== undefined)
+  )
+}
+
 function encodeBody(payload: Record<string, unknown>, cfg: ForwardConfig): string {
   if (cfg.format === 'form') {
     const p = new URLSearchParams()
@@ -325,7 +332,7 @@ export async function forwardLead(lead: Lead): Promise<ForwardResult> {
 
   // Un id por MENSAJE, no por intento: es lo que hace posible deduplicar.
   const eventId = randomUUID()
-  const payload = buildPayload(lead, cfg, eventId)
+  const payload = sinNulos(buildPayload(lead, cfg, eventId))
   const body = encodeBody(payload, cfg)
   const headers = buildHeaders(cfg, body)
 
@@ -451,7 +458,7 @@ export async function forwardLeadVerbose(lead: Lead): Promise<{
   if (!cfg) return { configurado: false, ms: 0 }
 
   const eventId = randomUUID()
-  const payload = buildPayload(lead, cfg, eventId)
+  const payload = sinNulos(buildPayload(lead, cfg, eventId))
   const body = encodeBody(payload, cfg)
   const headers = buildHeaders(cfg, body)
 

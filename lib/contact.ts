@@ -276,40 +276,38 @@ async function confirmarEntrega(
   return { ok: false, evento: ultimo }
 }
 
-/** Ids y estados recientes, sin asunto ni direcciones. Para ver un envío que no llegó. */
-async function historialReciente(key: string): Promise<void> {
+/**
+ * Resend deja de entregar a una dirección después de un rebote duro o una
+ * queja, y el POST siguiente sigue respondiendo 200 con `last_event:
+ * suppressed`. El aviso del 2026-12-12 21:00Z está así: aceptado y nunca
+ * entregado. Solo se levanta la del buzón de notificación, que es el propio.
+ */
+async function levantarSupresion(key: string): Promise<boolean> {
+  const url = `https://api.resend.com/suppressions/${encodeURIComponent(NOTIFY_TO)}`
+  const headers = { authorization: `Bearer ${key}`, accept: 'application/json' }
   try {
-    const res = await fetch('https://api.resend.com/emails?limit=15', {
-      headers: { authorization: `Bearer ${key}`, accept: 'application/json' },
-      signal: AbortSignal.timeout(5000),
+    const get = await fetch(url, { headers, signal: AbortSignal.timeout(4000) })
+    if (get.status === 404) return false
+    if (!get.ok) {
+      console.error(`[contacto] no se pudo leer la supresión: ${get.status}`)
+      return false
+    }
+    const info = (await get.json().catch(() => null)) as { origin?: string } | null
+    const del = await fetch(url, {
+      method: 'DELETE',
+      headers,
+      signal: AbortSignal.timeout(4000),
     })
-    if (!res.ok) {
-      console.error(`[contacto] no se pudo listar envíos: ${res.status}`)
-      return
-    }
-    const json = (await res.json()) as {
-      data?: Array<{
-        id?: string
-        to?: string[] | string
-        created_at?: string
-        last_event?: string
-      }>
-    }
-    for (const e of json.data ?? []) {
-      const to = (Array.isArray(e.to) ? e.to : e.to ? [e.to] : []).map((a) =>
-        direccion(String(a))
-      )
-      const destino =
-        to.length === 0 ? 'desconocido' : to.some((a) => a === NOTIFY_TO) ? 'notificacion' : 'otro'
-      console.error(
-        `[contacto] historial id=${e.id ?? '?'} creado=${e.created_at ?? '?'} evento=${e.last_event ?? 'sin-evento'} destino=${destino}`
-      )
-    }
+    console.error(
+      `[contacto] supresión del buzón de notificación origen=${info?.origin ?? '?'} retirada=${del.ok} status=${del.status}`
+    )
+    return del.ok
   } catch (e) {
     console.error(
-      '[contacto] listar envíos falló:',
+      '[contacto] quitar la supresión falló:',
       e instanceof Error ? `${e.name}: ${e.message}` : e
     )
+    return false
   }
 }
 
@@ -411,23 +409,25 @@ export async function sendLead(
 
   let correoOk = false
 
-  try {
+  const cuerpo = JSON.stringify({
+    from,
+    to: [to],
+    subject,
+    html,
+    text,
+    /* Así se contesta con «Responder» sin copiar la dirección a mano. Es
+       la diferencia entre responder en un minuto y en un día. */
+    reply_to: lead.email,
+  })
+
+  const publicar = async (): Promise<boolean> => {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
         authorization: `Bearer ${key}`,
       },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        subject,
-        html,
-        text,
-        /* Así se contesta con «Responder» sin copiar la dirección a mano. Es
-           la diferencia entre responder en un minuto y en un día. */
-        reply_to: lead.email,
-      }),
+      body: cuerpo,
       signal: AbortSignal.timeout(9000),
     })
 
@@ -441,16 +441,28 @@ export async function sendLead(
       console.error(
         `[contacto] Resend rechazó el envío: ${res.status} ${sinCorreos(detalle).slice(0, 300)}`
       )
-    } else {
-      const json = (await res.json().catch(() => null)) as { id?: unknown } | null
-      const id = json && typeof json.id === 'string' ? json.id : ''
-      if (!id) {
-        console.error('[contacto] Resend aceptó el POST y no devolvió id')
-      } else {
-        const acuse = await confirmarEntrega(key, id)
-        correoOk = acuse.ok
-        console.error(`[contacto] acuse id=${id} evento=${acuse.evento} ok=${acuse.ok}`)
-      }
+      return false
+    }
+
+    const json = (await res.json().catch(() => null)) as { id?: unknown } | null
+    const id = json && typeof json.id === 'string' ? json.id : ''
+    if (!id) {
+      console.error('[contacto] Resend aceptó el POST y no devolvió id')
+      return false
+    }
+    const acuse = await confirmarEntrega(key, id)
+    console.error(`[contacto] acuse id=${id} evento=${acuse.evento} ok=${acuse.ok}`)
+    return acuse.ok
+  }
+
+  try {
+    /* Si el buzón está suprimido, el POST «tiene éxito» y no se entrega.
+       Se levanta antes de avisar, y una vez más si este envío sale suprimido. */
+    await levantarSupresion(key)
+    correoOk = await publicar()
+    if (!correoOk) {
+      const levantada = await levantarSupresion(key)
+      if (levantada) correoOk = await publicar()
     }
   } catch (e) {
     console.error(
@@ -458,8 +470,6 @@ export async function sendLead(
       e instanceof Error ? `${e.name}: ${e.message}` : e
     )
   }
-
-  await historialReciente(key)
 
   /**
    * El aviso no salió. El puente se intenta igual, para no perder la copia,
