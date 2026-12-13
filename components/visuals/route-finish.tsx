@@ -9,7 +9,7 @@ export function RouteFinish({ locale }: { locale: Locale }) {
     <section className="route-finish page-ink">
       <InkArt />
       <div className="page-ink-copy">
-        <h2>{en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'}</h2>
+        <p className="ink-line">{en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'}</p>
         <p>
           {en
             ? 'A portal, an internal tool, or an automation. You can open it before anyone pays.'

@@ -433,7 +433,7 @@ const companiesData: Localized<Company[]> = {
       endDate: '2026-12',
       summary:
         'Digital infrastructure and legal AI automation for the firm. Software Developer from June to October 2025; manager through December 2026.',
-      seoTitle: 'US immigration firm — Software Development Manager',
+      seoTitle: 'US immigration firm — manager',
       seoDescription:
         "Software Development Manager at a US immigration law firm: legal AI automation, an internal portal, PACER, and the firm's site in Next.js.",
       detail: [

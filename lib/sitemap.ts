@@ -44,8 +44,20 @@ import type { Locale } from '@/data/types'
  * ════════════════════════════════════════════════════════════════
  */
 
-/** W3C date. See the warning above before touching this. */
-const CONTENT_UPDATED = '2026-12-12'
+/**
+ * Fecha de contenido de las páginas que no traen una fecha propia.
+ * No es la fecha del build. Se mueve cuando la copia cambia de verdad.
+ */
+const CONTENT_UPDATED = '2026-12-13'
+
+/** YYYY-MM-DD a partir de una fecha de ficha (año, año-mes o completa). */
+function contentDate(value: string | null | undefined): string | undefined {
+  if (!value) return undefined
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value
+  if (/^\d{4}-\d{2}$/.test(value)) return `${value}-01`
+  if (/^\d{4}$/.test(value)) return `${value}-01-01`
+  return undefined
+}
 
 /**
  * ── POR QUÉ ESTE SITEMAP SE REVALIDA ──
@@ -122,8 +134,16 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
 
   // Legal. Indexable (they are part of a trustworthy business footprint)
   // but they should never outrank anything.
-  privacidad: { changeFrequency: 'yearly', priority: 0.3 },
-  terminos: { changeFrequency: 'yearly', priority: 0.3 },
+  privacidad: {
+    changeFrequency: 'yearly',
+    priority: 0.3,
+    lastModified: '2026-12-12',
+  },
+  terminos: {
+    changeFrequency: 'yearly',
+    priority: 0.3,
+    lastModified: '2026-12-12',
+  },
 
   /* La oferta trae su propia fecha: no existía el día de CONTENT_UPDATED, y
      declarar un lastmod anterior a la página es un dato falso. */
@@ -243,7 +263,10 @@ export function buildSitemapEntries(
   const fichas = [...getCompanies('es'), ...getDemos('es')].flatMap((company) =>
     SITE_CONFIG.locales.map((locale) => ({
       url: `${SITE_CONFIG.url}/${locale}${ROUTES.proyectos[locale]}/${company.slug}`,
-      lastModified: CONTENT_UPDATED,
+      lastModified:
+        contentDate(company.endDate) ??
+        contentDate(company.startDate) ??
+        CONTENT_UPDATED,
       changeFrequency: 'monthly' as ChangeFrequency,
       /* Por debajo del hub (0.9) y del catálogo, por encima de un satélite del
          blog: una ficha es una página de confianza, no una de conversión. */
@@ -293,7 +316,7 @@ export function buildSitemapEntries(
   const giros = CASE_GROUPS.flatMap((group) =>
     SITE_CONFIG.locales.map((locale) => ({
       url: `${SITE_CONFIG.url}/${locale}${sectorPath(locale, group)}`,
-      lastModified: CONTENT_UPDATED,
+      lastModified: `${Math.max(...group.projects.map((project) => project.year))}-01-01`,
       changeFrequency: 'monthly' as ChangeFrequency,
       priority: 0.7,
       alternates: {

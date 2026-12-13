@@ -80,6 +80,8 @@ export interface OgCardProps {
   /** Chips de credenciales al pie. Máximo 3 caben legibles. */
   facts?: string[]
   locale: Locale
+  /** Retrato de estudio, data URL. Solo la portada lo manda. */
+  portraitSrc?: string
 }
 
 /** Monograma CA. Mismo dibujo que public/icon.svg. Satori no pinta SVG. */
@@ -108,12 +110,21 @@ export async function renderOgCard({
   subtitle,
   facts = [],
   locale,
+  portraitSrc,
 }: OgCardProps) {
   const fonts = await loadFonts()
   const photo = await readFile(path.join(process.cwd(), 'public/icon-192.png'))
   const photoSrc = `data:image/png;base64,${photo.toString('base64')}`
 
-  const titleSize = title.length > 78 ? 58 : title.length > 52 ? 68 : 80
+  const titleSize = portraitSrc
+    ? title.length > 60
+      ? 46
+      : 54
+    : title.length > 78
+      ? 58
+      : title.length > 52
+        ? 68
+        : 80
 
   return new ImageResponse(
     (
@@ -122,7 +133,7 @@ export async function renderOgCard({
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: 'row',
           background: C.ground,
           fontFamily: 'Jakarta',
           position: 'relative',
@@ -171,7 +182,7 @@ export async function renderOgCard({
             display: 'flex',
             flexDirection: 'column',
             flex: 1,
-            padding: '56px 72px 52px',
+            padding: portraitSrc ? '48px 40px 44px 64px' : '56px 72px 52px',
             justifyContent: 'space-between',
           }}
         >
@@ -253,7 +264,7 @@ export async function renderOgCard({
                 lineHeight: 1.05,
                 letterSpacing: '-0.035em',
                 color: C.ink,
-                maxWidth: 980,
+                maxWidth: portraitSrc ? 640 : 980,
               }}
             >
               {title}
@@ -310,6 +321,21 @@ export async function renderOgCard({
             </div>
           </div>
         </div>
+        {portraitSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={portraitSrc}
+            alt=""
+            width={460}
+            height={630}
+            style={{
+              width: 460,
+              height: 630,
+              objectFit: 'cover',
+              objectPosition: 'center 18%',
+            }}
+          />
+        ) : null}
       </div>
     ),
     {

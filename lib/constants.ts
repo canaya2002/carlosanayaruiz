@@ -237,6 +237,22 @@ export const SEO_IMAGES = {
     es: 'Retrato de estudio en blanco y negro de Carlos Anaya Ruiz, de frente y sobre fondo oscuro',
     en: 'Black and white studio portrait of Carlos Anaya Ruiz, facing the camera against a dark background',
   } as Record<Locale, string>,
+  /**
+   * Retrato de estudio a color: abrigo gris, cuello de tortuga, fondo
+   * azul a violeta. La fuente JPG vive en assets/portraits; esto es el
+   * WebP que sirve next/image (y que vuelve a codificar a AVIF).
+   */
+  studio: '/carlos-anaya-ruiz-estudio.webp',
+  studioWidth: 851,
+  studioHeight: 1417,
+  /** Recorte de rostro y hombros para el móvil y los encuadres chicos. */
+  studioFace: '/carlos-anaya-ruiz-estudio-rostro.webp',
+  studioFaceWidth: 720,
+  studioFaceHeight: 607,
+  studioAlt: {
+    es: 'Carlos Anaya Ruiz, desarrollador de software',
+    en: 'Carlos Anaya Ruiz, software developer',
+  } as Record<Locale, string>,
   appleTouchIcon: '/apple-touch-icon.png',
   icon192: '/icon-192.png',
   icon512: '/icon-512.png',

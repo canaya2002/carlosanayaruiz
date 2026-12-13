@@ -9,6 +9,8 @@ export type DemoMock = 'portal' | 'board' | 'calendar' | 'tracker'
 
 interface Copy {
   name: string
+  /** Solo si `name` más el sufijo de la plantilla pasa de 60. */
+  seoTitle?: string
   role: string
   summary: string
   detail: string[]
@@ -315,6 +317,7 @@ const SPECS: Spec[] = [
     mock: 'portal',
     es: {
       name: 'Portal de documentos de un despacho contable',
+      seoTitle: 'Portal de documentos contables',
       role: 'Concepto de producto',
       summary:
         'Proyecto demo / Concepto. Un portal donde el cliente deja y recoge documentos, pensado para un despacho contable en Tijuana.',
@@ -384,7 +387,11 @@ export function getDemos(locale: Locale): Company[] {
       endDate: '2026-01',
       yearOnly: true,
       summary: copy.summary,
-      seoTitle: locale === 'en' ? `Demo · ${spec.city}` : `Demo · ${spec.city}`,
+      seoTitle: copy.seoTitle ?? copy.name,
+      seoDescription:
+        copy.summary.length <= 155
+          ? copy.summary
+          : copy.summary.slice(0, copy.summary.lastIndexOf('.', 154) + 1),
       detail: copy.detail,
       stack: spec.stack,
       shots: [],

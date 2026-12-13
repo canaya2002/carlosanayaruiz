@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { track } from '@vercel/analytics'
 import { pushDataLayer } from '@/lib/datalayer'
+import { track as trackEvent } from '@/lib/measure'
 
 /**
  * Estimación con los datos que escribe el visitante.
@@ -40,7 +41,8 @@ export function SavingsCalculator({ en }: { en: boolean }) {
       /* modo privado: el ref basta para esta carga */
     }
     sent.current = true
-    pushDataLayer({ event: 'calculator_use', location: 'calculadora', page: pathname || '/' })
+    const page = pathname || '/'
+    trackEvent('calculator_use', { location: 'calculadora', page })
   }
 
   const agenda = `${en ? '/en' : '/es'}/agenda?utm_content=calculadora`
