@@ -192,11 +192,20 @@ test('agenda is a page on this site', async ({ page }) => {
   )
 })
 
-test('contact does not offer WhatsApp', async ({ page }) => {
-  await page.goto('/es/contacto')
-  await expect(page.locator('body')).not.toContainText(/whatsapp/i)
-  await page.goto('/en/contact')
-  await expect(page.locator('body')).not.toContainText(/whatsapp/i)
+// Carlos aprobó el WhatsApp del negocio (…1203) el 13-dic-2026 (PR #48).
+// La regla vigente: solo ese número, nunca el personal.
+test('contact offers only the business WhatsApp', async ({ page }) => {
+  for (const path of ['/es/contacto', '/en/contact']) {
+    await page.goto(path)
+    const links = page.locator('a[href*="wa.me"]')
+    expect(await links.count()).toBeGreaterThan(0)
+    const hrefs = await links.evaluateAll((as) =>
+      as.map((a) => a.getAttribute('href') || '')
+    )
+    for (const href of hrefs) {
+      expect(href).toMatch(/^https:\/\/wa\.me\/525569201203(\?|$)/)
+    }
+  }
 })
 
 test('english blog index is a real page', async ({ page }) => {
