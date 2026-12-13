@@ -23,6 +23,7 @@ export function CaseCard({
     <article className="case-card">
       <figure>
         <CaseArt
+          en={en}
           kind={item.art}
           label={
             en
