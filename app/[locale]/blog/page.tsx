@@ -316,7 +316,7 @@ export default async function BlogIndexPage({ params }: Props) {
                                 alt={post.coverAlt ?? post.title}
                                 width={1600}
                                 height={900}
-                                sizes="(min-width: 40rem) 15rem, 100vw"
+                                sizes="(min-width: 60rem) 20rem, (min-width: 40rem) 15rem, calc(100vw - 3.25rem)"
                               />
                             </span>
                           ) : (

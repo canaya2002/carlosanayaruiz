@@ -599,6 +599,15 @@
 .pv-mock-back i:nth-child(4) { width: 48%; }
 .pv-mock-back-a { top: 0; right: -0.25rem; transform: rotate(3deg); }
 .pv-mock-back-b { top: 0; left: -0.25rem; transform: rotate(-3deg); }
+/* Por debajo de 1100 px la pila va a todo el ancho de la columna y el
+   margen hasta el canto de la página es de 20 px: girar 3° una hoja de
+   ~520 px de alto mueve su esquina 14 px hacia fuera y, con el −0.25rem,
+   la hoja de atrás del tablero se salía 18 px de su contenedor y quedaba
+   recortada por la página (medido a 360). Dentro y a 2°, cabe. */
+@media (max-width: 1099px) {
+  .pv-mock-back-a { right: 0.75rem; transform: rotate(2deg); }
+  .pv-mock-back-b { left: 0.75rem; transform: rotate(-2deg); }
+}
 .pv-mock-bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.95rem; border-bottom: 1px solid var(--pv-line); background: #fbfaf8; }
 .pv-mock-bar strong { min-width: 0; overflow: hidden; color: var(--pv-ink); font-size: 0.8125rem; font-weight: 640; white-space: nowrap; text-overflow: ellipsis; }
 .pv-mock-bar .pv-pill { margin-left: auto; }
@@ -1186,9 +1195,16 @@ header.site-header button[aria-controls="header-mobile-menu"]:hover { background
     text-transform: uppercase;
   }
   .menu-sheet .drop-tick::before { content: ""; width: 0.35rem; height: 0.35rem; border-radius: 99px; background: var(--pv-brand); }
+  /* La lista ya no estira hasta el pie: se encoge (y se desplaza) solo si
+     no cabe. Así el botón de agenda sigue a la promesa en vez de quedarse
+     anclado al canto con media pantalla vacía en medio (a 390×844 eran
+     ~140 px de nada entre el WhatsApp y la agenda). En un 360×640, donde la
+     lista no cabe, se comporta igual que antes: la lista corre y el botón
+     se queda en pantalla. */
+  .menu-sheet-nav { flex: 0 1 auto; }
   .menu-sheet-cta {
-    padding: 0.85rem 1.25rem max(0.85rem, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--pv-line);
+    padding: 0.25rem 1.25rem max(0.85rem, env(safe-area-inset-bottom));
+    border-top: 0;
     background: #fff;
   }
   .menu-sheet-cta .pull-tab {
@@ -1356,3 +1372,27 @@ header.site-header .drop-all { letter-spacing: 0; text-transform: none; font-fam
    enseña a las vecinas mientras el dedo tira. */
 .pv-slide:not([data-current]) { visibility: hidden; transition: visibility 0s linear 0.6s; }
 .pv-slide[data-current], .pv-carousel-track[data-dragging] .pv-slide { visibility: visible; transition-delay: 0s; }
+
+/* ── La cola del bloque oscuro en un teléfono ─────────────────────────
+   A 390 la ilustración del bloque oscuro (`.ink-art`: la esfera y los
+   arcos de luz) llega hasta el canto inferior de la sección. Al bajar, lo
+   último que queda visible bajo la barra fija es una franja de 25 px de
+   hollín con un arco morado cortado en seco: se leía como un artefacto de
+   render, no como el final de una sección (reportado en /sobre-mi). La
+   ilustración se apaga en el último cuarto, así el bloque termina en tinta
+   lisa y el corte es una línea limpia. Solo máscara: nada se anima. */
+@media (max-width: 63.99rem) {
+  .page-ink > .ink-art,
+  .ink-band > .ink-art {
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
+  }
+  /* El fondo de la sección trae su propio brillo abajo a la izquierda
+     (`radial-gradient … at 8% 100%`): es la otra mitad del mismo defecto. */
+  .page-ink,
+  .ink-band {
+    background:
+      radial-gradient(640px 320px at 82% 12%, rgb(124 58 237 / 0.5), transparent 62%),
+      #0b0b14;
+  }
+}

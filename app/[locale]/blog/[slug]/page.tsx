@@ -252,8 +252,13 @@ export default async function BlogPostPage({ params }: Props) {
                          arriba) y vuelve a la columna después. Con `100vw`
                          a secas pedía la variante del ancho de la pantalla
                          entera. `sizes` no lee variables de CSS: si cambia
-                         el token, esta cifra cambia con él. */
-                      sizes="(min-width: 80rem) 54rem, (min-width: 64rem) calc(100vw - 8.5rem), (min-width: 40rem) calc(100vw - 6rem), calc(100vw - 3rem)"
+                         el token, esta cifra cambia con él. Medido con
+                         getBoundingClientRect de 320 a 1920: 100vw − 40 px
+                         por debajo de 40rem y 100vw − 104 hasta 80rem. Si
+                         `sizes` se queda por DEBAJO del ancho real, el
+                         navegador elige una variante menor y la portada se
+                         ve suave en retina. */
+                      sizes="(min-width: 80rem) 54rem, (min-width: 40rem) calc(100vw - 6.5rem), calc(100vw - 2.5rem)"
                       priority
                       fetchPriority="high"
                     />

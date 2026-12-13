@@ -5137,6 +5137,55 @@
     padding-right: 0;
   }
 
+  /* ── Código y tablas en un teléfono ──────────────────────────
+     Los dos ya desbordaban DENTRO de sí mismos, pero a 390 px el corte se
+     leía como un defecto: «Inversión tota» terminando en el canto, sin
+     ninguna pista de que hubiera más. Por debajo de 40rem:
+     - el código se ajusta (`pre-wrap`). El texto no cambia —copiarlo da
+       exactamente lo mismo— y las fórmulas de una línea, que son la
+       mayoría de los bloques de estos artículos, se leen enteras;
+     - la tabla deja de imponer su ancho: la cabecera puede partir, el
+       espaciado de la etiqueta mono baja a la mitad y las celdas parten
+       con guion (`hyphens`, el documento declara `lang`). Si una tabla
+       aun así no cabe, sigue desbordando DENTRO de `.table-wrap`, con el
+       canto desvanecido como pista. */
+  @media (max-width: 39.99rem) {
+    .article .code pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .article th {
+      white-space: normal;
+      letter-spacing: 0.06em;
+      padding-right: 0.75rem;
+    }
+    .article td {
+      padding-right: 0.75rem;
+      overflow-wrap: normal;
+      hyphens: auto;
+    }
+    .article table { font-size: 0.8125rem; }
+    /* Una tabla de cinco columnas no cabe en 320 px aunque parta. Cuando
+       desborda, el canto derecho se desvanece para decir «hay más». La
+       línea de tiempo `scroll(self inline)` solo existe si la tabla se
+       desplaza de verdad: si cabe, no hay animación y no hay máscara. Al
+       llegar al final, la máscara se quita. */
+    @supports (animation-timeline: scroll()) {
+      .article .table-wrap {
+        animation: table-more linear both;
+        animation-timeline: scroll(self inline);
+      }
+    }
+  }
+
+  @keyframes table-more {
+    from, 92% {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    }
+    to { -webkit-mask-image: none; mask-image: none; }
+  }
+
   /* ── Cita ────────────────────────────────────────────────────
      Solo hay dos en los cien artículos. Una pluma al margen, no una caja. */
   .article blockquote {

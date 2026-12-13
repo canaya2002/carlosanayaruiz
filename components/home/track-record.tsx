@@ -10,10 +10,13 @@ import type { Experience } from '@/data/experience'
 export function TrackRecord({ items, en }: { items: Experience[]; en: boolean }) {
   const label = (ym: string, yearOnly?: boolean) => (yearOnly ? ym.slice(0, 4) : formatYm(ym, en))
   return (
-    <section className="pv-section pv-track" aria-labelledby="trayectoria">
-      <header className="pv-head">
+    <section className="pv-section pv-track" aria-labelledby="trayectoria-title">
+      {/* El ancla va en el ENCABEZADO y no en el h2: con el id en el
+          titular, un enlace a #trayectoria dejaba la etiqueta de arriba
+          debajo de la barra fija. `:target` le da el margen de la barra. */}
+      <header className="pv-head" id="trayectoria">
         <p className="pv-eyebrow">{en ? 'Track record' : 'Trayectoria'}</p>
-        <h2 id="trayectoria" className="pv-h2">
+        <h2 id="trayectoria-title" className="pv-h2">
           {en ? 'Six years shipping software people use.' : 'Seis años entregando software que se usa.'}
         </h2>
         <p className="pv-lead">

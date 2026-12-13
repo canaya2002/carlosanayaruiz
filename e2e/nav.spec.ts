@@ -261,6 +261,22 @@ test('track record is visible without scrolling into it', async ({ page }) => {
   for (const o of opacities.slice(0, 2)) expect(o).toBeGreaterThan(0.9)
 })
 
+test('deep link to #trayectoria keeps the section label below the fixed bar', async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/es#trayectoria')
+    await page.waitForTimeout(1500)
+    const { label, bar } = await page.evaluate(() => ({
+      label: document.querySelector('.pv-track .pv-eyebrow')!.getBoundingClientRect().top,
+      bar: document.querySelector('header')!.getBoundingClientRect().bottom,
+    }))
+    expect(label, `${width}px`).toBeGreaterThanOrEqual(bar)
+  }
+})
+
 test('nav and footer links resolve', async ({ page, request }) => {
   for (const start of ['/es', '/en']) {
     await page.goto(start)
