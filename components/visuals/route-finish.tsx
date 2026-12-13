@@ -1,4 +1,5 @@
 import { AgendaCta } from '@/components/agenda-cta'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { InkArt } from '@/components/visuals/renders'
 import type { Locale } from '@/data/types'
 
@@ -15,10 +16,13 @@ export function RouteFinish({ locale }: { locale: Locale }) {
             ? 'A portal, an internal tool, or an automation. You can open it before anyone pays.'
             : 'Un portal, una herramienta interna o una automatización. La puedes abrir antes de que nadie pague.'}
         </p>
-        <AgendaCta className="btn-primary" location="route-finish">
-          {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-          <span className="btn-arrow" aria-hidden="true">→</span>
-        </AgendaCta>
+        <div className="wa-row">
+          <AgendaCta className="btn-primary" location="route-finish">
+            {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+            <span className="btn-arrow" aria-hidden="true">→</span>
+          </AgendaCta>
+          <WhatsAppCta placement="route-finish" variant="ink" />
+        </div>
       </div>
     </section>
   )
