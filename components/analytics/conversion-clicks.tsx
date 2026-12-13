@@ -1,5 +1,6 @@
 'use client'
 
+
 import { useEffect } from 'react'
 import { track } from '@/lib/measure'
 
@@ -23,7 +24,11 @@ export function ConversionClicks() {
         return
       }
       if (/wa\.me|api\.whatsapp\.com|whatsapp\.com/i.test(href)) {
-        track('click_whatsapp', { link_url: href })
+        track('click_whatsapp', {
+          link_url: href.split('?')[0],
+          page: window.location.pathname,
+          placement: anchor.getAttribute('data-wa-placement') || 'link',
+        })
       }
     }
     document.addEventListener('click', onClick)

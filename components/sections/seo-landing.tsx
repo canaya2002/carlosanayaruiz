@@ -6,6 +6,7 @@ import { permanentRedirect } from 'next/navigation'
 import { Rail } from '@/components/instrument/rail'
 import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
 import { BlogStrip } from '@/components/sections/blog-strip'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { ContactChannels } from '@/components/sections/contact-channels'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { renderArticle } from '@/lib/blog-render'
@@ -226,6 +227,7 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                     Quiero mi primera versión sin costo
                     <span className="btn-arrow" aria-hidden="true">→</span>
                   </NextLink>
+                  <WhatsAppCta placement="landing-hero" />
                   <NextLink className="link-stylus" href="/es/precios">Precios publicados →</NextLink>
                 </p>
               </div>

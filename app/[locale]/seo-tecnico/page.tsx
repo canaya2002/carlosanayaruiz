@@ -19,6 +19,7 @@ import { generatePageMetadata } from '@/lib/seo'
 import { generateServicePageGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -201,6 +202,7 @@ export default async function SeoTecnicoPage({ params }: Props) {
                     {t('ctaMain')}
                     <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
+                  <WhatsAppCta placement="service-hero" />
                   <Link className="link-stylus" href="/servicios">
                     {ts('allServices')} →
                   </Link>

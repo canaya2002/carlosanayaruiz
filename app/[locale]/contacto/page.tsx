@@ -15,6 +15,7 @@ import { Locale } from '@/data/types'
 import { PageInk } from '@/components/visuals/page-ink'
 import { HeroVisual } from '@/components/visuals/scenes'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 
 /** El envío espera el acuse de Resend. El default de 10 s lo corta. */
 export const maxDuration = 25
@@ -355,10 +356,13 @@ export default async function ContactPage({ params }: Props) {
                 : 'Cuéntame el portal, la herramienta o el proceso. Qué entra en la primera versión queda por escrito antes de empezar.'
             }
             action={
-              <AgendaCta className="btn-primary" location="contact-ink">
-                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-                <span className="btn-arrow" aria-hidden="true">→</span>
-              </AgendaCta>
+              <div className="wa-row">
+                <AgendaCta className="btn-primary" location="contact-ink">
+                  {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                  <span className="btn-arrow" aria-hidden="true">→</span>
+                </AgendaCta>
+                <WhatsAppCta placement="contact-ink" variant="ink" />
+              </div>
             }
           />
 

@@ -20,6 +20,7 @@ import { Locale } from '@/data/types'
 import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PriceLine } from '@/components/sections/catalog-pages'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -235,6 +236,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
                     {t('ctaMain')}
                     <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
+                  <WhatsAppCta placement="service-hero" />
                   <Link className="link-stylus" href="/servicios">
                     {ts('allServices')} →
                   </Link>

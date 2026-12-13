@@ -9414,3 +9414,44 @@ main section h2.text-d1 {
 
 /* El trazo decorativo de la cabecera del blog sobraba en el artículo: se leía como un icono suelto arriba a la derecha. */
 html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) article.hero-in::before { content: none; }
+
+/* ── WHATSAPP (vista previa) ──────────────────────────────────
+   Secundario junto a «Agenda 15 minutos»: el mismo cuerpo que
+   .btn-secondary, con el glifo en trazo. En las bandas oscuras el
+   trazo y el texto pasan a claro. */
+.wa-glyph { flex: none; }
+.wa-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.wa-row .btn-primary { margin-top: 0 !important; }
+.wa-cta-ink { border-color: rgb(255 255 255 / 0.45); color: #f4f2ec; }
+.wa-cta-ink:hover { border-color: #f4f2ec; }
+.hero-example { align-self: center; font-size: 0.95rem; }
+.sticky-agenda .btn-primary { flex: 1 1 auto; min-width: 0; }
+.wa-sticky {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.5rem;
+  color: var(--paper);
+  background: transparent;
+}
+.wa-sticky .wa-glyph { width: 22px; height: 22px; }
+.wa-sticky:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 47.99rem) {
+  .sticky-agenda { display: flex; gap: 0.625rem; align-items: stretch; }
+}
+
+/* ── WhatsApp en la portada, móvil (vista previa) ──
+   A 390 px el botón de WhatsApp caía en una segunda fila que la barra
+   fija tapaba unos 7 px. Se aprietan solo espacios: el relleno lateral
+   de los dos botones y los márgenes del bloque de acciones, para que
+   «Agenda 15 minutos» y «WhatsApp» quepan en la misma fila. */
+@media (max-width: 430px) {
+  .home-hero .saas-actions { gap: 0.6rem 0.5rem; margin-top: 0.9rem; }
+  .home-hero .saas-actions :is(.btn-primary, .btn-secondary) { padding-inline: 1rem; }
+  .home-hero .cred-pill { margin-bottom: 0.6rem; }
+  .home-hero h1.hero-offer { margin-bottom: 0.75rem; }
+}

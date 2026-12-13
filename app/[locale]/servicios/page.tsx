@@ -20,6 +20,7 @@ import { HeroVisual } from '@/components/visuals/scenes'
 import { PriceLine } from '@/components/sections/catalog-pages'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WORK_PHASES } from '@/data/practice'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -182,6 +183,7 @@ export default async function ServicesHubPage({ params }: Props) {
                     {t('ctaPrimary')}
                     <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
+                  <WhatsAppCta placement="service-hero" />
                   <Link className="link-stylus" href="/sobre-mi">
                     {t('ctaTertiary')} →
                   </Link>

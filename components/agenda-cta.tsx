@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { pushDataLayer } from '@/lib/datalayer'
 import { track } from '@/lib/measure'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 
 /**
  * El único CTA de conversión. Apunta a `/agenda`, la página con el calendario.
@@ -60,6 +61,9 @@ export function StickyAgenda({
           →
         </span>
       </AgendaCta>
+      {/* WhatsApp: botón cuadrado junto al CTA, dentro de la misma barra,
+          así no tapa contenido ni añade otra barra fija. */}
+      <WhatsAppCta placement="sticky" variant="sticky" />
     </aside>
   )
 }

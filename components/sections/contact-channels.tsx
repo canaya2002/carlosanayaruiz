@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { NAP } from '@/lib/constants'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WhatsAppChannel } from '@/components/whatsapp-channel'
 import type { Locale } from '@/data/types'
 
 /**
@@ -90,6 +91,11 @@ export async function ContactChannels({
             </span>
             <span aria-hidden="true">→</span>
           </AgendaCta>
+        </li>
+
+        {/* ── 3. WhatsApp del negocio (…1203). Vista previa: PR aparte. ── */}
+        <li>
+          <WhatsAppChannel en={en} />
         </li>
       </ul>
 

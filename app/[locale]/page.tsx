@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HeroStats } from '@/components/home/hero-stats'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
@@ -88,9 +89,9 @@ export default async function HomePage({ params }: Props) {
               {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
               <span className="btn-arrow" aria-hidden="true">→</span>
             </AgendaCta>
-            <a className="btn-secondary" href="#trabajo">
-              {en ? 'See an example' : 'Ver un ejemplo'}
-              <span className="btn-arrow" aria-hidden="true">→</span>
+            <WhatsAppCta placement="hero" />
+            <a className="link-stylus hero-example" href="#trabajo">
+              {en ? 'See an example →' : 'Ver un ejemplo →'}
             </a>
           </div>
           <HeroStats en={en} />
@@ -294,10 +295,13 @@ export default async function HomePage({ params }: Props) {
               ? 'The first version, at no cost.'
               : 'La primera versión, sin costo.'}
           </p>
-          <AgendaCta className="btn-primary" location="close">
-            {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-            <span className="btn-arrow" aria-hidden="true">→</span>
-          </AgendaCta>
+          <div className="wa-row">
+            <AgendaCta className="btn-primary" location="close">
+              {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </AgendaCta>
+            <WhatsAppCta placement="close" variant="ink" />
+          </div>
         </div>
       </section>
     </div>
