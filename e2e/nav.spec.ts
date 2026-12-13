@@ -249,6 +249,7 @@ test('cases pages list the register without client names', async ({ page }) => {
 })
 
 test('home hero does not overflow or cover its own text', async ({ page }) => {
+  test.setTimeout(180_000)
   const widths = [320, 360, 375, 390, 414, 768, 834, 1024, 1280, 1440, 1920]
   const heights = [640, 800, 1080]
   for (const width of widths) {
@@ -256,11 +257,25 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
       if (width >= 1024 && height === 640) continue
       if (width < 768 && height === 1080) continue
       await page.setViewportSize({ width, height })
-      await page.goto('/es')
+      await page.goto('/es', { waitUntil: 'commit' })
+      const pair = () => {
+        const h1 = document.querySelector('.hero-screen h1.hero-offer')?.getBoundingClientRect()
+        const lead = document.querySelector('.hero-screen .saas-lead')?.getBoundingClientRect()
+        const gap = h1 && lead && h1.height > 8 ? lead.top - h1.bottom : -1
+        return { gap, text: document.querySelector('.hero-stats li:last-child strong')?.textContent || '' }
+      }
+      const early = await page.evaluate(pair)
+      expect(early.gap, `${width}x${height} headline overlaps lead at t=0`).toBeGreaterThanOrEqual(8)
+      expect(early.text, `${width}x${height} stat not final at t=0`).toBe('USD 150K*')
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(1000)
       const fit = await page.evaluate(() => {
         const overflow = document.documentElement.scrollWidth - window.innerWidth
         const copy = document.querySelector('.saas-hero-copy')?.getBoundingClientRect()
         const visual = document.querySelector('.hero-screen .glass-hero')?.getBoundingClientRect()
+        const h1 = document.querySelector('.hero-screen h1.hero-offer')?.getBoundingClientRect()
+        const lead = document.querySelector('.hero-screen .saas-lead')?.getBoundingClientRect()
+        const gap = h1 && lead && h1.height > 8 ? lead.top - h1.bottom : -1
         const money = document.querySelector('.hero-stats li:last-child strong')
         const moneyBox = money?.getBoundingClientRect()
         const overlaps =
@@ -282,13 +297,14 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
         const calcCut = calc
           ? calc.getBoundingClientRect().height < 8 || calc.scrollHeight - calc.clientHeight > 2
           : true
-        return { overflow, overlaps, clipped, text: money?.textContent || '', calcCut }
+        return { overflow, overlaps, clipped, text: money?.textContent || '', calcCut, gap }
       })
+      expect(fit.gap, `${width}x${height} headline overlaps lead after settle`).toBeGreaterThanOrEqual(8)
       expect(fit.overflow, `${width}x${height} overflow`).toBeLessThanOrEqual(1)
       expect(fit.overlaps, `${width}x${height} text covered by visual`).toBe(false)
       expect(fit.clipped, `${width}x${height} USD 150K* clipped`).toBe(false)
       expect(fit.calcCut, `${width}x${height} calculator result clipped`).toBe(false)
-      expect(fit.text).toContain('150')
+      expect(fit.text).toBe('USD 150K*')
     }
   }
 })

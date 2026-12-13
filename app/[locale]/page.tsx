@@ -42,21 +42,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-function Words({ text, markFrom }: { text: string; markFrom: number }) {
-  const words = text.split(' ')
-  return words.map((word, i) => (
-    <span key={`${word}-${i}`}>
-      <span
-        className={i >= markFrom ? 'hero-word swash' : 'hero-word'}
-        style={{ animationDelay: `${i * 42}ms` }}
-      >
-        {word}
-      </span>
-      {i < words.length - 1 ? ' ' : null}
-    </span>
-  ))
-}
-
 export default async function HomePage({ params }: Props) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
@@ -87,14 +72,17 @@ export default async function HomePage({ params }: Props) {
         <div className="saas-hero-copy">
           <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
           <h1 className="hero-offer">
-            <Words
-              markFrom={8}
-              text={
-                en
-                  ? 'Portals, dashboards, and automations for businesses in Mexico. The first version, at no cost.'
-                  : 'Portales, tableros y automatizaciones para empresas en México. La primera versión, sin costo.'
-              }
-            />
+            {en ? (
+              <>
+                Portals, dashboards, and automations for businesses in Mexico.{' '}
+                <span className="hero-swash">The first version, at no cost.</span>
+              </>
+            ) : (
+              <>
+                Portales, tableros y automatizaciones para empresas en México.{' '}
+                <span className="hero-swash">La primera versión, sin costo.</span>
+              </>
+            )}
           </h1>
           <p className="saas-lead">
             {en

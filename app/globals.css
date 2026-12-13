@@ -9025,16 +9025,28 @@ main section h2.text-d1 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  width: min(72rem, calc(100% - 2rem));
-  max-width: none;
+  width: min(80rem, calc(100% - 2rem));
+  max-width: 80rem;
   margin-inline: auto;
   gap: 2rem;
-  padding: 1.25rem 0 0;
+  padding: 0.75rem 0 0;
 }
 .hero-screen h1.hero-offer {
-  max-width: 18em;
-  font-size: clamp(1.7rem, 0.85rem + 2.4vw, 3.15rem);
-  line-height: 1.08;
+  max-width: 22em;
+  margin: 0 0 1rem;
+  font-size: clamp(1.7rem, 0.85rem + 2.4vw, 3.6rem);
+  line-height: 1.15;
+}
+.hero-screen h1.hero-offer .hero-swash {
+  display: inline;
+  color: #4f46e5;
+  animation: none;
+  transform: none;
+}
+.hero-screen .hero-word {
+  display: inline;
+  animation: none;
+  transform: none;
 }
 .hero-screen .saas-actions { margin-top: 1.15rem; }
 .hero-stats-block { margin-top: 1.75rem; }
@@ -9095,9 +9107,34 @@ main section h2.text-d1 {
   margin: 0;
 }
 .hero-screen .glass-hero .plate-art { width: min(100%, 18rem); margin-inline: auto; }
-.hero-screen .glass-hero .hero-portrait { width: min(100%, 12rem); }
+.hero-screen .hero-portrait { display: none; }
 .hero-screen .kanban-card,
 .hero-screen .toast-card { display: none; }
+.hero-screen .glass-float,
+.hero-screen .ui-float,
+.hero-screen .portal-mock { animation: none; }
+.hero-screen .hero-window,
+.hero-screen .hero-window .app-ui {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.hero-screen .hero-window .app-pane {
+  position: relative;
+  inset: auto;
+  height: auto;
+  opacity: 1;
+  transform: none;
+}
+.hero-screen .hero-window .app-pane[aria-hidden="true"] { display: none; }
+.hero-screen .glass-hero .portal-mock {
+  min-height: 0;
+  overflow: visible;
+  transform: none;
+}
+.hero-screen .hero-window .app-body { padding-right: 0; flex: none; }
+.hero-screen .bar-chart,
+.hero-screen .live-toast { display: none; }
 .calc {
   margin-top: 4.5rem;
   padding-top: 0;
@@ -9122,31 +9159,24 @@ main section h2.text-d1 {
 }
 @media (min-width: 1024px) {
   .hero-screen .saas-hero {
-    grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
-    gap: 2rem 2.75rem;
-    width: min(85rem, calc(100% - 4rem));
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 3rem;
+    width: min(80rem, calc(100% - 4rem));
+    max-width: 80rem;
+    align-items: start;
+    padding-top: 1rem;
   }
   .hero-screen .glass-hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "plate"
-      "demo"
-      "photo";
+      "demo";
   }
-  .hero-screen .ui-shift,
-  .hero-screen .glass-hero .portal-mock { width: 100%; }
-  .hero-screen .hero-window,
-  .hero-screen .hero-window .app-ui {
-    height: auto;
-    overflow: visible;
-  }
-  .hero-screen .hero-window .app-pane { position: relative; height: auto; }
-  .hero-screen .hero-window .app-pane[aria-hidden="true"] { display: none; }
-  .hero-screen .hero-window .app-body { padding-right: 0; }
   .hero-screen h1.hero-offer {
-    max-width: 16em;
-    font-size: clamp(2.15rem, 0.4rem + 2vw, 3.25rem);
+    max-width: 14em;
+    font-size: clamp(2.5rem, 1.1rem + 1.8vw, 3.75rem);
+    line-height: 1.12;
+    margin-bottom: 1.1rem;
   }
-  .hero-stats li:last-child strong { font-size: clamp(1.05rem, 16cqi, 2.5rem); }
+  .hero-stats li:last-child strong { font-size: clamp(1.15rem, 18cqi, 2.75rem); }
 }
