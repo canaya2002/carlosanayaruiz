@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HeroStats } from '@/components/home/hero-stats'
+import { HeroDeck } from '@/components/home/hero-deck'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { Story } from '@/components/home/story'
@@ -104,8 +105,10 @@ export default async function HomePage({ params }: Props) {
           <HeroStats en={en} />
         </div>
 
-        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} />
+        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} en={en} />
       </section>
+      <span className="hero-mesh" aria-hidden="true" />
+      <span className="hero-spot" aria-hidden="true" />
       </div>
 
 
@@ -299,9 +302,10 @@ export default async function HomePage({ params }: Props) {
  * o sea el archivo entero, y los dos pesan 40 y 30 KB. Ya van como
  * inmutables en `next.config.ts`.
  */
-function HeroStudio({ alt }: { alt: string }) {
+function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
   return (
     <figure className="hero-studio">
+      <HeroDeck en={en} />
       <link
         rel="preload"
         as="image"

@@ -19,6 +19,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { StickyAgenda } from '@/components/agenda-cta'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
 import { MotionRoot } from '@/components/motion/root'
+import { FxRoot } from '@/components/motion/fx-root'
 import { RouteFinish } from '@/components/visuals/route-finish'
 import { PageBento } from '@/components/visuals/bento'
 import { VibeStage } from '@/components/vibe/stage'
@@ -304,6 +305,7 @@ export default async function LocaleLayout({
               <RouteFinish locale={locale as Locale} />
             </main>
             <MotionRoot />
+            <FxRoot />
             <Footer />
           </div>
           <StickyAgenda

@@ -323,6 +323,59 @@ export function Header() {
     }
   }, [])
 
+  /* Píldora deslizante: UNA sola forma que viaja al enlace bajo el puntero o
+     con foco, y vuelve a la página actual al salir. Solo `transform` y
+     `width` de un absoluto (no mueve a nadie). Sin JS, la píldora estática
+     de `aria-current` sigue en su sitio. */
+  useEffect(() => {
+    const nav = headerRef.current?.querySelector<HTMLElement>('.site-nav')
+    const glider = nav?.querySelector<HTMLElement>('.nav-glider')
+    if (!nav || !glider) return
+    const items = () =>
+      Array.from(nav.querySelectorAll<HTMLElement>(':scope > .nav-pill, :scope > .nav-group'))
+    const moveTo = (el: HTMLElement | null | undefined) => {
+      if (!el) {
+        glider.style.opacity = '0'
+        return
+      }
+      const navBox = nav.getBoundingClientRect()
+      const box = el.getBoundingClientRect()
+      glider.style.width = `${box.width}px`
+      glider.style.transform = `translate3d(${box.left - navBox.left}px, 0, 0)`
+      glider.style.opacity = '1'
+    }
+    const current = () =>
+      items().find((el) => el.getAttribute('aria-current') === 'page' || el.hasAttribute('data-active'))
+    const rest = () => moveTo(current())
+    const onOver = (event: Event) => {
+      const el = (event.target as HTMLElement | null)?.closest<HTMLElement>('.site-nav > .nav-pill, .site-nav > .nav-group')
+      if (el) moveTo(el)
+    }
+    const onOut = (event: FocusEvent | PointerEvent) => {
+      if (!nav.contains((event as FocusEvent).relatedTarget as Node | null)) rest()
+    }
+    nav.dataset.glide = '1'
+    const first = requestAnimationFrame(() => {
+      glider.style.transition = 'none'
+      rest()
+      requestAnimationFrame(() => glider.style.removeProperty('transition'))
+    })
+    nav.addEventListener('pointerover', onOver)
+    nav.addEventListener('focusin', onOver)
+    nav.addEventListener('pointerleave', rest)
+    nav.addEventListener('focusout', onOut)
+    window.addEventListener('resize', rest)
+    document.fonts?.ready.then(rest).catch(() => {})
+    return () => {
+      cancelAnimationFrame(first)
+      nav.removeEventListener('pointerover', onOver)
+      nav.removeEventListener('focusin', onOver)
+      nav.removeEventListener('pointerleave', rest)
+      nav.removeEventListener('focusout', onOut)
+      window.removeEventListener('resize', rest)
+    }
+  }, [pathname])
+
   const closeMenu = useCallback((returnFocus: boolean) => {
     setMenuOpen(false)
     if (returnFocus) menuButtonRef.current?.focus()
@@ -471,6 +524,9 @@ export function Header() {
       ref={headerRef}
       className="site-header sticky top-0 z-50"
     >
+      {/* Progreso de lectura: una regla de 2 px ligada a `scroll(root)` en CSS.
+          Sin soporte de animaciones por scroll, no se pinta. */}
+      <span className="read-progress" aria-hidden="true" />
       {/* `.sheet` y no `mx-auto max-w-6xl`: el contenido de las páginas va a
           sangre desde el canto del riel, así que un nav centrado dejaba la
           marca cien píxeles a la derecha del titular y las dos rejillas no
@@ -546,6 +602,7 @@ export function Header() {
               'site-nav hidden items-center gap-7 xl:flex'
             )}
           >
+            <span className="nav-glider" aria-hidden="true" />
             <Link
               href="/"
               aria-current={isCurrent('/') ? 'page' : undefined}
@@ -838,6 +895,7 @@ function NavDropdown({
   /** Sufijo del nombre accesible del chevron, ya traducido. */
   submenuLabel: string
 }) {
+  const megaEn = useLocale() === 'en'
   const wrapRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -1085,7 +1143,7 @@ function NavDropdown({
            aparte. */
         className={clsx(
           'drop-unroll drop-panel absolute left-0 top-full z-10 origin-top py-1',
-          group.width
+          group.id === 'services' ? 'mega-panel' : group.width
         )}
       >
         <ul className="relative">
@@ -1105,18 +1163,30 @@ function NavDropdown({
                     reportó. Las páginas de trayectoria siguen SIN letra: no
                     son canales ni una secuencia, y este proyecto prohíbe
                     numerar lo que no lo es. */}
-                {item.ch ? (
+                {MEGA[item.href] ? (
+                  <>
+                    <span className="mega-icon" aria-hidden="true">
+                      <MegaIcon href={item.href} />
+                    </span>
+                    <span className="mega-text">
+                      <span className="mega-label">{item.label}</span>
+                      <span className="mega-desc">{MEGA[item.href]![megaEn ? 'en' : 'es']}</span>
+                    </span>
+                  </>
+                ) : item.ch ? (
                   <span className="nav-ch" aria-hidden="true">
                     {item.ch}
                   </span>
                 ) : (
                   <span className="drop-tick" aria-hidden="true" />
                 )}
-                {item.label}
+                {MEGA[item.href] ? null : item.label}
               </Link>
             </li>
           ))}
         </ul>
+
+        {group.id === 'services' ? <MegaPreview en={megaEn} /> : null}
 
         {group.all && (
           <Link
@@ -1196,5 +1266,56 @@ function MobileLink({
         <span aria-hidden="true" className="h-px w-6 shrink-0 bg-ash" />
       )}
     </Link>
+  )
+}
+
+
+/* ═══ MEGA-MENÚ DE SERVICIOS ═══════════════════════════════════════
+   Icono de trazo + una línea de qué resuelve, y una vista previa que cambia
+   con la fila bajo el puntero o con foco (`:has()` en CSS, sin estado). */
+const MEGA: Partial<Record<string, { es: string; en: string }>> = {
+  '/desarrollo-web': { es: 'Portales y sistemas a la medida', en: 'Portals and custom systems' },
+  '/dashboards': { es: 'Las cifras del negocio en una pantalla', en: 'Your numbers on one screen' },
+  '/automatizacion-ia': { es: 'Flujos e IA con aprobación humana', en: 'Workflows and AI, human-approved' },
+  '/seo-tecnico': { es: 'Que Google encuentre lo que vendes', en: 'So Google finds what you sell' },
+  '/precios': { es: 'Alcance cerrado y precio fijo, por escrito', en: 'Closed scope, fixed price, in writing' },
+}
+
+function MegaIcon({ href }: { href: string }) {
+  const d: Record<string, string> = {
+    '/desarrollo-web': 'M4 5h16v11H4zM8 20h8M12 16v4M8 9h5M8 12h8',
+    '/dashboards': 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+    '/automatizacion-ia': 'M5 6a2 2 0 1 0 0 .01M19 18a2 2 0 1 0 0 .01M7 6h6a4 4 0 0 1 4 4v6M12 3l1.2 2.4L16 6l-2.8.6L12 9l-1.2-2.4L8 6l2.8-.6z',
+    '/precios': 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',
+    '/seo-tecnico': 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M7.5 12l2-2.5 2 1.5 2-3',
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+      <path d={d[href] ?? ''} />
+    </svg>
+  )
+}
+
+function MegaPreview({ en }: { en: boolean }) {
+  return (
+    <div className="mega-preview" aria-hidden="true">
+      <div className="mega-shot mega-shot-0">
+        <b>{en ? 'Client portal' : 'Portal de clientes'}</b>
+        <i /><i /><i />
+      </div>
+      <div className="mega-shot mega-shot-1">
+        <b>{en ? 'Dashboard' : 'Tablero'}</b>
+        <span className="mega-bars"><i /><i /><i /><i /><i /></span>
+      </div>
+      <div className="mega-shot mega-shot-2">
+        <b>{en ? 'Automation' : 'Automatización'}</b>
+        <span className="mega-flow"><i /><s /><i /><s /><i /></span>
+      </div>
+      <div className="mega-shot mega-shot-3">
+        <b>SEO</b>
+        <span className="mega-rings"><i>98</i><i>100</i><i>100</i></span>
+      </div>
+      <p className="mega-cap">{en ? 'Free first version · 5 business days' : 'Primera versión sin costo · 5 días hábiles'}</p>
+    </div>
   )
 }
