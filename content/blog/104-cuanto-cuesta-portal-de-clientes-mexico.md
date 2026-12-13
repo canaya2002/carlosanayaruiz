@@ -8,7 +8,7 @@ category: "Desarrollo"
 keyword: "cuánto cuesta un portal de clientes en México"
 tipo: "satelite"
 tags: ["portales","next.js","arquitectura","costos","pymes"]
-publishedAt: "2026-12-07T14:00:00Z"
+publishedAt: "2026-11-23T14:00:00Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 

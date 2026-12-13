@@ -955,3 +955,29 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 800px;
 }
+
+/* ═══ Pulido móvil (13-dic) ═══════════════════════════════════
+   1. Cintas de tecnologías: el canto se desvanece del todo antes del borde,
+      así ninguna palabra queda cortada a la vista. En 360 px la máscara de
+      7 rem se comía 14 de 22 rem de ancho; aquí bajan a 2.5 rem.
+   2. Héroe con visual en celular: se aprieta el ritmo vertical para que el
+      marco del visual asome sobre la barra fija de agenda. */
+.stack-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  html .ribbon {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+@media (max-width: 640px) {
+  .hero-in:has(.hero-visual) { padding-top: 2.25rem; padding-bottom: 2.5rem; }
+  .hero-in:has(.hero-visual) .ledger { gap: 1.25rem; }
+  .hero-in:has(.hero-visual) .ledger > div > p.mt-10 { margin-top: 1.5rem; }
+  .hero-in:has(.hero-visual) .ledger > div > p.mt-8 { margin-top: 1.1rem; }
+  .hero-in:has(.hero-visual) .margin { padding-top: 0; }
+  .hero-in:has(.hero-visual) .btn-primary { max-width: 100%; white-space: normal; text-align: left; }
+}
+
