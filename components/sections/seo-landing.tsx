@@ -1,0 +1,314 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import type { Metadata } from 'next'
+import NextLink from 'next/link'
+import { permanentRedirect } from 'next/navigation'
+import { Rail } from '@/components/instrument/rail'
+import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
+import { BlogStrip } from '@/components/sections/blog-strip'
+import { ContactChannels } from '@/components/sections/contact-channels'
+import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { renderArticle } from '@/lib/blog-render'
+import { SITE_CONFIG, type RouteKey } from '@/lib/constants'
+import type { Locale } from '@/data/types'
+
+/**
+ * ════════════════════════════════════════════════════════════════
+ * LANDINGS SEO — solo en español
+ *
+ * Tres páginas de intención comercial (Python freelance, portal de clientes,
+ * integraciones). El texto vive en content/landings/*.md, igual que el blog:
+ * una sola fuente para la página y para su FAQPage. El cuerpo se parte en
+ * secciones por cada «## » y cada una se imprime con el ritmo de las páginas
+ * de servicio (sello, regla, d1), no como un artículo corrido.
+ *
+ * Existen solo en /es: el texto está escrito para México. /en/{slug} redirige
+ * con 308 y el hreflang declara es-MX y x-default, igual que los artículos.
+ * ════════════════════════════════════════════════════════════════
+ */
+
+export type LandingSlug =
+  | 'desarrollador-python-freelance'
+  | 'portal-de-clientes'
+  | 'integraciones-api-erp'
+
+export interface LandingConfig {
+  slug: LandingSlug
+  stamp: string
+  serviceType: string
+  visual: VisualKind
+  blogRoute: RouteKey
+  blogTitle: string
+  waMessage: string
+  crumb: string
+}
+
+export const LANDINGS: Record<LandingSlug, LandingConfig> = {
+  'desarrollador-python-freelance': {
+    slug: 'desarrollador-python-freelance',
+    stamp: 'Python · freelance · CDMX',
+    serviceType: 'Desarrollo de software en Python',
+    visual: 'python-run',
+    blogRoute: 'automatizacionIa',
+    blogTitle: 'Escrito sobre automatización',
+    waMessage: 'Hola Carlos, vengo de tu página de desarrollador Python. Mi proceso es ',
+    crumb: 'Desarrollador Python freelance',
+  },
+  'portal-de-clientes': {
+    slug: 'portal-de-clientes',
+    stamp: 'Portal de clientes · a la medida',
+    serviceType: 'Desarrollo de portales de clientes',
+    visual: 'client-portal',
+    blogRoute: 'desarrolloWeb',
+    blogTitle: 'Escrito sobre desarrollo web',
+    waMessage: 'Hola Carlos, vengo de tu página de portal de clientes. Mis clientes hoy preguntan por ',
+    crumb: 'Portal de clientes',
+  },
+  'integraciones-api-erp': {
+    slug: 'integraciones-api-erp',
+    stamp: 'Integraciones · APIs · ERP',
+    serviceType: 'Integración de sistemas, APIs y ERP',
+    visual: 'erp-map',
+    blogRoute: 'automatizacionIa',
+    blogTitle: 'Escrito sobre automatización e integraciones',
+    waMessage: 'Hola Carlos, vengo de tu página de integraciones. Los sistemas que no se hablan son ',
+    crumb: 'Integraciones de sistemas',
+  },
+}
+
+export const LANDING_SLUGS = Object.keys(LANDINGS) as LandingSlug[]
+
+interface LandingDoc {
+  title: string
+  seoTitle: string
+  description: string
+  intro: string
+  sections: { heading: string; body: string }[]
+}
+
+function loadLanding(slug: LandingSlug): LandingDoc {
+  const raw = readFileSync(path.join(process.cwd(), 'content', 'landings', slug + '.md'), 'utf8')
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n/)
+  if (!m) throw new Error(slug + ': sin frontmatter')
+  const fm: Record<string, string> = {}
+  for (const line of m[1]!.split('\n')) {
+    const i = line.indexOf(':')
+    if (i > 0) fm[line.slice(0, i).trim()] = JSON.parse(line.slice(i + 1).trim())
+  }
+  const body = raw.slice(m[0].length)
+  const parts = body.split(/^## /m)
+  const intro = parts.shift() ?? ''
+  const sections = parts.map((p) => {
+    const nl = p.indexOf('\n')
+    return { heading: p.slice(0, nl).trim(), body: p.slice(nl + 1).trim() }
+  })
+  return { title: fm.title!, seoTitle: fm.seoTitle!, description: fm.description!, intro, sections }
+}
+
+const urlOf = (slug: LandingSlug) => SITE_CONFIG.url + '/es/' + slug
+
+export function landingMetadata(slug: LandingSlug): Metadata {
+  const doc = loadLanding(slug)
+  const url = urlOf(slug)
+  return {
+    title: { absolute: doc.seoTitle },
+    description: doc.description,
+    alternates: { canonical: url, languages: { 'es-MX': url, 'x-default': url } },
+    openGraph: {
+      type: 'website',
+      locale: 'es_MX',
+      url,
+      title: doc.seoTitle,
+      description: doc.description,
+      siteName: 'Carlos Anaya Ruiz',
+      images: [{ url: SITE_CONFIG.url + '/es/opengraph-image', width: 1200, height: 630, alt: doc.seoTitle }],
+    },
+    twitter: { card: 'summary_large_image', title: doc.seoTitle, description: doc.description },
+    robots: { index: true, follow: true },
+  }
+}
+
+/** Sección comercial: la del FAQ y la de fuentes se tratan aparte. */
+const FAQ_RE = /^preguntas frecuentes$/i
+const SOURCES_RE = /^fuentes$/i
+
+export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Locale }) {
+  if (locale !== 'es') permanentRedirect('/es/' + slug)
+  const cfg = LANDINGS[slug]
+  const doc = loadLanding(slug)
+  const url = urlOf(slug)
+  const intro = renderArticle(doc.intro)
+
+  const rendered = doc.sections.map((s) => ({
+    ...s,
+    out: renderArticle(FAQ_RE.test(s.heading) ? '## ' + s.heading + '\n\n' + s.body : s.body),
+  }))
+  const faq = rendered.flatMap((s) => s.out.faq)
+  const main = rendered.filter((s) => !SOURCES_RE.test(s.heading))
+  const sources = rendered.find((s) => SOURCES_RE.test(s.heading))
+
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': url + '#webpage',
+        url,
+        name: doc.seoTitle,
+        description: doc.description,
+        inLanguage: 'es-MX',
+        isPartOf: { '@id': SITE_CONFIG.url + '/#website' },
+        breadcrumb: { '@id': url + '#breadcrumb' },
+        mainEntity: { '@id': url + '#service' },
+      },
+      {
+        '@type': 'Service',
+        '@id': url + '#service',
+        name: doc.title,
+        serviceType: cfg.serviceType,
+        description: doc.description,
+        url,
+        areaServed: { '@type': 'Country', name: 'México' },
+        provider: { '@type': 'Person', '@id': SITE_CONFIG.url + '/#person', name: 'Carlos Anaya Ruiz', url: SITE_CONFIG.url + '/es/sobre-mi' },
+        offers: {
+          '@type': 'Offer',
+          name: 'Primera versión con tu propio proceso',
+          description: 'Versión inicial sin costo sobre tu propio proceso en 5 días hábiles; si te gusta, precio cerrado por escrito.',
+          price: '0',
+          priceCurrency: 'MXN',
+          url: SITE_CONFIG.url + '/es/precios',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': url + '#breadcrumb',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_CONFIG.url + '/es' },
+          { '@type': 'ListItem', position: 2, name: 'Servicios', item: SITE_CONFIG.url + '/es/servicios' },
+          { '@type': 'ListItem', position: 3, name: cfg.crumb, item: url },
+        ],
+      },
+      ...(faq.length
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': url + '#faq',
+              mainEntity: faq.map((q) => ({
+                '@type': 'Question',
+                name: q.question,
+                acceptedAnswer: { '@type': 'Answer', text: q.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  }
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      <div className="grid" style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}>
+        <Rail />
+        <div className="min-w-0">
+          <section className="hero-in relative px-(--gutter) pb-16 pt-16 sm:px-10">
+            <div className="ledger">
+              <div className="min-w-0">
+                <nav aria-label="Migas" className="text-sm text-ink-subtle">
+                  <NextLink className="link-stylus" href="/es">Inicio</NextLink> / <NextLink className="link-stylus" href="/es/servicios">Servicios</NextLink> / <span aria-current="page">{cfg.crumb}</span>
+                </nav>
+                <p className="stamp mt-6">{cfg.stamp}</p>
+                <h1 className="mt-6 max-w-[16ch] text-hero text-ink">{doc.title}</h1>
+                <div className="article landing-intro mt-10 max-w-[60ch]" dangerouslySetInnerHTML={{ __html: intro.html }} />
+                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <NextLink className="btn-primary" href="/es/agenda">
+                    Quiero mi primera versión sin costo
+                    <span className="btn-arrow" aria-hidden="true">→</span>
+                  </NextLink>
+                  <NextLink className="link-stylus" href="/es/precios">Precios publicados →</NextLink>
+                </p>
+              </div>
+              <aside className="margin margin-sticky">
+                <HeroVisual kind={cfg.visual} en={false} />
+              </aside>
+            </div>
+          </section>
+
+          {main.map((s) => {
+            const faqSection = FAQ_RE.test(s.heading)
+            return (
+              <section key={s.heading} className="border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10">
+                <p className="stamp">{faqSection ? 'FAQ' : cfg.crumb.toLowerCase()}</p>
+                <h2 className="mt-5 max-w-[22ch] text-d1 text-ink">{s.heading}</h2>
+                <div
+                  className={'article landing-body mt-10 max-w-[68ch]' + (faqSection ? ' landing-faq' : '')}
+                  dangerouslySetInnerHTML={{ __html: s.out.html }}
+                />
+              </section>
+            )
+          })}
+
+          <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
+            <p className="stamp">sigue leyendo</p>
+            <h2 className="mt-5 max-w-[22ch] text-d2 text-ink">Servicios y guías relacionadas</h2>
+            <LandingLinks exclude={slug} className="mt-8" />
+          </section>
+
+          <BlogStrip route={cfg.blogRoute} locale={locale} title={cfg.blogTitle} />
+
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
+            <ContactChannels locale={locale} waMessage={cfg.waMessage} />
+          </section>
+
+          {sources ? (
+            <section className="border-t border-hairline px-(--gutter) pb-16 pt-10 sm:px-10">
+              <p className="stamp">fuentes</p>
+              <div className="article landing-sources mt-6 max-w-[68ch] text-sm text-ink-subtle" dangerouslySetInnerHTML={{ __html: sources.out.html }} />
+            </section>
+          ) : null}
+        </div>
+      </div>
+      <PreFooterCta />
+    </>
+  )
+}
+
+const LINKS: { href: string; label: string; note: string; slug?: LandingSlug }[] = [
+  { href: '/es/desarrollador-python-freelance', slug: 'desarrollador-python-freelance', label: 'Desarrollador Python freelance', note: 'APIs, automatizaciones, datos e IA aplicada en Python.' },
+  { href: '/es/portal-de-clientes', slug: 'portal-de-clientes', label: 'Portal de clientes a la medida', note: 'Pedidos, documentos y estados que tu cliente consulta solo.' },
+  { href: '/es/integraciones-api-erp', slug: 'integraciones-api-erp', label: 'Integraciones de sistemas, APIs y ERP', note: 'ERP, CRM, facturación y pagos hablando entre sí.' },
+  { href: '/es/blog/automatizar-facturacion-cfdi-4-0', label: 'Automatizar la facturación CFDI 4.0', note: 'Validación, timbrado con PAC y cancelación.' },
+  { href: '/es/blog/cuanto-cuesta-portal-de-clientes-mexico', label: 'Cuánto cuesta un portal de clientes en México', note: 'Qué mueve el precio y cómo verlo antes de pagar.' },
+]
+
+/** Enlaces internos a las landings nuevas, para las páginas de servicio. */
+export function LandingLinks({ exclude, className = '' }: { exclude?: LandingSlug; className?: string }) {
+  return (
+    <ul className={className}>
+      {LINKS.filter((l) => l.slug !== exclude).map((l) => (
+        <li key={l.href}>
+          <NextLink href={l.href} className="channel group border-hairline text-ink">
+            <span className="channel-id" aria-hidden="true">—</span>
+            <span>
+              <span className="text-d3">{l.label}</span>
+              <span className="channel-note mt-1 block max-w-[52ch] text-sm text-ink-muted">{l.note}</span>
+              <span className="channel-pen mt-3" aria-hidden="true" />
+            </span>
+            <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-1">→</span>
+          </NextLink>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Bloque para las páginas de servicio (solo en /es). */
+export function LandingLinksSection({ locale }: { locale: Locale }) {
+  if (locale !== 'es') return null
+  return (
+    <section className="border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10">
+      <p className="stamp">más servicios</p>
+      <h2 className="mt-5 max-w-[22ch] text-d2 text-ink">También construyo</h2>
+      <LandingLinks className="mt-8" />
+    </section>
+  )
+}

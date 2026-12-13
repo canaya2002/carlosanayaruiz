@@ -240,7 +240,7 @@ export default async function BlogPostPage({ params }: Props) {
                     sin precargar es exactamente el defecto que este sitio
                     audita en otros. */}
                 {post.cover ? (
-                  <figure className="cover mt-12 -mx-(--gutter) sm:-mx-10 lg:mx-0">
+                  <figure className="cover mt-12">
                     <Image
                       src={post.cover}
                       alt={post.coverAlt ?? post.title}
@@ -253,7 +253,7 @@ export default async function BlogPostPage({ params }: Props) {
                          a secas pedía la variante del ancho de la pantalla
                          entera. `sizes` no lee variables de CSS: si cambia
                          el token, esta cifra cambia con él. */
-                      sizes="(min-width: 80rem) 54rem, (min-width: 64rem) calc(100vw - 8.5rem), (min-width: 40rem) calc(100vw - 3.5rem), calc(100vw - 1.25rem)"
+                      sizes="(min-width: 80rem) 54rem, (min-width: 64rem) calc(100vw - 8.5rem), (min-width: 40rem) calc(100vw - 6rem), calc(100vw - 3rem)"
                       priority
                       fetchPriority="high"
                     />

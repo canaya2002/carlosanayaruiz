@@ -38,6 +38,9 @@ export type VisualKind =
   | 'calendar'
   | 'inbox'
   | 'listing'
+  | 'python-run'
+  | 'client-portal'
+  | 'erp-map'
 
 type Tone = 'ok' | 'warn' | 'bad' | 'brand' | 'muted'
 
@@ -1301,6 +1304,117 @@ function Listing({ en }: { en: boolean }) {
   )
 }
 
+
+/* ── Python · corrida de un proceso ─────────────────────────── */
+
+function PythonRun() {
+  const steps: [string, string, Tone][] = [
+    ['leer movimientos_banco.csv', '1,284 filas', 'muted'],
+    ['validar RFC, fechas y montos', 'ok', 'ok'],
+    ['cruzar contra XML de CFDI', '1,281', 'ok'],
+    ['sin comprobante', '3 → revisión', 'warn'],
+    ['enviar resumen a finanzas', 'enviado', 'ok'],
+  ]
+  return (
+    <Frame title="conciliar_gastos.py · corrida 08:00" en={false} kind="python-run" meta={<Chip tone="ok">exit 0</Chip>}>
+      <div className="v-head v-in" style={d(0)}>
+        <div>
+          <span className="v-k">Proceso</span>
+          <strong className="v-id">Conciliación diaria</strong>
+        </div>
+        <Chip tone="brand">Python 3.12</Chip>
+      </div>
+      <ul className="v-log">
+        {steps.map(([line, code, tone], i) => (
+          <li key={line} className="v-in" style={d(1 + i)}>
+            <code>{line}</code>
+            <Chip tone={tone}>{code}</Chip>
+          </li>
+        ))}
+      </ul>
+      <p className="v-bubble v-in" style={d(7)}>
+        <b>Aviso</b>
+        <span>3 movimientos esperan a una persona. Nada se marcó solo.</span>
+        <time>08:02</time>
+      </p>
+    </Frame>
+  )
+}
+
+/* ── Portal · lo que ve tu cliente ──────────────────────────── */
+
+function ClientPortal() {
+  const tiles: [string, string, string, Tone][] = [
+    ['Pedidos abiertos', '4', 'hoy', 'muted'],
+    ['Facturas', '12', 'listas', 'ok'],
+    ['Saldo', '$18,420', 'al día', 'ok'],
+  ]
+  const docs: [string, string, Tone][] = [
+    ['Factura F-1182 · XML y PDF', 'Descargar', 'ok'],
+    ['Pedido PED-2291 · en ruta', 'Rastrear', 'brand'],
+    ['Cotización COT-0417', 'Por aprobar', 'warn'],
+  ]
+  return (
+    <Frame title="Portal · vista de tu cliente" en={false} kind="client-portal" meta={<Chip tone="ok">Sesión segura</Chip>}>
+      <dl className="v-tiles">
+        {tiles.map(([k, v, delta, tone], i) => (
+          <div key={k} className="v-in" style={d(i)}>
+            <dt className="v-k">{k}</dt>
+            <dd className="v-num">{v}</dd>
+            <dd><Chip tone={tone}>{delta}</Chip></dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="v-list">
+        {docs.map(([name, state, tone], i) => (
+          <li key={name} className="v-in" style={d(3 + i)}>
+            <Glyph name="doc" />
+            <span className="v-grow">{name}</span>
+            <Chip tone={tone}>{state}</Chip>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  )
+}
+
+/* ── Integración · mapeo de campos ERP ↔ facturación ────────── */
+
+function ErpMap() {
+  const rows: [string, string, Tone][] = [
+    ['cliente.rfc → Receptor.Rfc', 'ok', 'ok'],
+    ['cliente.cp → DomicilioFiscalReceptor', 'ok', 'ok'],
+    ['pedido.total → Comprobante.Total', 'ok', 'ok'],
+    ['pedido.uso (vacío) → UsoCFDI', 'regla', 'warn'],
+  ]
+  const log: [string, string][] = [
+    ['webhook pedido.cerrado', '200'],
+    ['POST /pac/timbrar', '201'],
+    ['PATCH /crm/oportunidad', '200'],
+  ]
+  return (
+    <Frame title="ERP ↔ CRM ↔ facturación" en={false} kind="erp-map" meta={<Chip tone="ok">Sincronizado</Chip>}>
+      <ul className="v-list">
+        {rows.map(([name, state, tone], i) => (
+          <li key={name} className="v-in" style={d(i)}>
+            <Glyph name="erp" />
+            <span className="v-grow"><code>{name}</code></span>
+            <Chip tone={tone}>{state}</Chip>
+          </li>
+        ))}
+      </ul>
+      <ul className="v-log">
+        {log.map(([line, code], i) => (
+          <li key={line} className="v-in" style={d(4 + i)}>
+            <code>{line}</code>
+            <Chip tone="ok">{code}</Chip>
+          </li>
+        ))}
+      </ul>
+    </Frame>
+  )
+}
+
 /* ── Punto de entrada ──────────────────────────────────────── */
 
 export function Visual({ kind, en, compact }: { kind: VisualKind; en: boolean; compact?: boolean }) {
@@ -1351,6 +1465,12 @@ export function Visual({ kind, en, compact }: { kind: VisualKind; en: boolean; c
       return <Calendar en={en} />
     case 'inbox':
       return <Inbox en={en} />
+    case 'python-run':
+      return <PythonRun />
+    case 'client-portal':
+      return <ClientPortal />
+    case 'erp-map':
+      return <ErpMap />
     case 'listing':
       return <Listing en={en} />
   }

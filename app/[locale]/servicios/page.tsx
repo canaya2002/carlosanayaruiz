@@ -13,6 +13,7 @@ import { NAP } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateServicesHubGraph } from '@/lib/schema'
 import type { Locale, Localized } from '@/data/types'
+import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
 import { HeroVisual } from '@/components/visuals/scenes'
@@ -612,6 +613,7 @@ export default async function ServicesHubPage({ params }: Props) {
           </section>
         </div>
       </div>
+      <LandingLinksSection locale={locale as Locale} />
       <PreFooterCta />
     </>
   )

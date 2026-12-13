@@ -17,6 +17,7 @@ import { NAP } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateServicePageGraph, type BreadcrumbItem } from '@/lib/schema'
 import { Locale } from '@/data/types'
+import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PriceLine } from '@/components/sections/catalog-pages'
 
@@ -625,6 +626,7 @@ export default async function DashboardsPage({ params }: Props) {
           </section>
         </div>
       </div>
+      <LandingLinksSection locale={locale as Locale} />
       <PreFooterCta />
     </>
   )

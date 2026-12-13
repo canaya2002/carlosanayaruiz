@@ -5,6 +5,7 @@ import { getCompanies } from '@/data/companies'
 import { getDemos } from '@/data/demos'
 import { CASE_GROUPS, sectorPath } from '@/data/case-register'
 import type { Locale } from '@/data/types'
+import { LANDING_SLUGS } from '@/components/sections/seo-landing'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -329,7 +330,19 @@ export function buildSitemapEntries(
     }))
   )
 
-  return [...paginas, ...fichas, ...giros, ...indiceBlog, ...articulos]
+  /* Las landings SEO existen solo en /es (ver components/sections/seo-landing.tsx). */
+  const landings = LANDING_SLUGS.map((slug) => {
+    const loc = SITE_CONFIG.url + '/es/' + slug
+    return {
+      url: loc,
+      lastModified: '2026-12-13',
+      changeFrequency: 'monthly' as ChangeFrequency,
+      priority: 0.9,
+      alternates: { languages: { 'es-MX': loc, 'x-default': loc } },
+    }
+  })
+
+  return [...paginas, ...landings, ...fichas, ...giros, ...indiceBlog, ...articulos]
 }
 
 /**
