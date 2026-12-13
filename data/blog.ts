@@ -1798,6 +1798,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     file: "102-automatizar-facturacion-cfdi-4-0.md",
     words: 1654,
     readingMinutes: 8,
+    cover: "/blog/automatizar-facturacion-cfdi-4-0-carlos-anaya-ruiz.webp",
+    coverAlt: "Hojas de factura translúcidas con la leyenda CFDI 4.0 atravesando una puerta facetada de luz ámbar con una palomita de validación, sobre un fondo negro reflejante",
   },
   {
     n: 103,
@@ -1814,6 +1816,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     file: "103-power-bi-vs-dashboard-a-la-medida.md",
     words: 1436,
     readingMinutes: 7,
+    cover: "/blog/power-bi-vs-dashboard-a-la-medida-carlos-anaya-ruiz.webp",
+    coverAlt: "Dos paneles de gráficas de vidrio azul lado a lado: uno estándar y apagado, otro a la medida con barras y línea en azul eléctrico brillante, sobre un piso reflejante oscuro",
   },
   {
     n: 104,
@@ -1826,10 +1830,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     keyword: "cuánto cuesta un portal de clientes en México",
     tipo: "satelite",
     tags: ["portales","next.js","arquitectura","costos","pymes"],
-    publishedAt: "2026-12-07T14:00:00Z",
+    publishedAt: "2026-11-23T14:00:00Z",
     file: "104-cuanto-cuesta-portal-de-clientes-mexico.md",
     words: 1364,
     readingMinutes: 7,
+    cover: "/blog/cuanto-cuesta-portal-de-clientes-mexico-carlos-anaya-ruiz.webp",
+    coverAlt: "Una ventana de navegador de cristal con filas de documentos, un indicador de avance y un candado, con bordes verde terminal y tarjetas de documentos flotando, sobre fondo negro",
   },
   {
     n: 105,
@@ -1842,10 +1848,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     keyword: "chatbot de WhatsApp para empresas",
     tipo: "satelite",
     tags: ["chatbot","whatsapp","automatización","ia","atención a clientes"],
-    publishedAt: "2026-12-10T14:00:00Z",
+    publishedAt: "2026-11-19T14:00:00Z",
     file: "105-chatbot-whatsapp-empresas.md",
     words: 1611,
     readingMinutes: 8,
+    cover: "/blog/chatbot-whatsapp-empresas-carlos-anaya-ruiz.webp",
+    coverAlt: "Burbujas de chat translúcidas que fluyen por cintas de luz hacia un núcleo facetado ámbar y luego se reparten hacia un icono de persona y un icono de mano, sobre fondo negro reflejante",
   },
 ] as const
 

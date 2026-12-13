@@ -25,6 +25,7 @@ import { readFileSync } from 'node:fs'
 import { resolveSchedule, slot, SERIES_SIZE } from './blog-schedule.mjs'
 import { publishedIn, neighboursIn, nextIn } from '../lib/blog-order.ts'
 import { renderArticle } from '../lib/blog-render.ts'
+import { BLOG_POSTS } from '../data/blog.ts'
 
 let fallos = 0
 let pruebas = 0
@@ -180,7 +181,7 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
   const i = porN.findIndex((p) => p.n === 101)
   ok(porN[i - 1].n === 30 && porN[i + 1] === undefined, '   (ordenando por n, como antes, A1 quedaba detrás del 30 y sin siguiente)')
 
-  /* Sitemap — app/sitemap.ts: artículo `lastModified: post.publishedAt.slice(0, 10)`
+  /* Sitemap — lib/sitemap.ts: artículo `lastModified: post.publishedAt.slice(0, 10)`
      sobre getPublishedPosts(); índice `lastModified` = el máximo de esos. */
   const lastmodA1 = pub.find((p) => p.n === 101).publishedAt.slice(0, 10)
   const lastmodIndice = pub.map((p) => p.publishedAt.slice(0, 10)).sort().at(-1)
@@ -194,15 +195,31 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
   ok(new Date(A1.publishedAt).toUTCString() === 'Thu, 03 Dec 2026 14:00:00 GMT', 'feed: pubDate de A1 = Thu, 03 Dec 2026 14:00:00 GMT')
 }
 
-/* Las expresiones de arriba se COPIAN de app/sitemap.ts y app/feed.xml; si
+/* Las expresiones de arriba se COPIAN de lib/sitemap.ts y app/feed.xml; si
    alguien las cambia allí, esta prueba tiene que enterarse. */
 {
-  const sitemap = readFileSync('app/sitemap.ts', 'utf8')
+  const sitemap = readFileSync('lib/sitemap.ts', 'utf8')
   const feed = readFileSync('app/feed.xml/route.ts', 'utf8')
-  ok(/const publicados = getPublishedPosts\(\)/.test(sitemap) && /post\.publishedAt\.slice\(0, 10\)/.test(sitemap), 'app/sitemap.ts sigue usando getPublishedPosts() y publishedAt.slice(0, 10)')
+  ok(/const publicados = getPublishedPosts\(now\)/.test(sitemap) && /post\.publishedAt\.slice\(0, 10\)/.test(sitemap), 'lib/sitemap.ts sigue usando getPublishedPosts(now) y publishedAt.slice(0, 10)')
   ok(/getPublishedPosts\(\)\.slice\(0, 50\)/.test(feed) && /new Date\(post\.publishedAt\)\.toUTCString\(\)/.test(feed), 'app/feed.xml sigue usando getPublishedPosts().slice(0, 50) y publishedAt')
   const blog = readFileSync('lib/blog.ts', 'utf8')
   ok(/publishedIn\(BLOG_POSTS, now\)/.test(blog) && /neighboursIn\(BLOG_POSTS, post, now\)/.test(blog) && /nextIn\(BLOG_POSTS, now\)/.test(blog), 'lib/blog.ts delega en lib/blog-order.ts (lo que se probó arriba)')
+}
+
+/* ═══ 2b. EL CRON NO RE-ANUNCIA ARTÍCULOS CON FECHA PROPIA ═══════
+   app/api/cron/publicar/route.ts manda por correo todo lo publicado dentro
+   de una ventana de 8 días. Un artículo n > 100 con fecha propia dentro de
+   esa ventana en la próxima ejecución saldría por correo a los suscriptores
+   aunque nadie lo haya aprobado. Se comprueba el cron de 2026-12-15 (el
+   primero tras publicar n 102–105 con fechas anteriores a la ventana). */
+{
+  const cron = Date.parse('2026-12-15T14:00:00Z')
+  const VENTANA = 8 * 24 * 60 * 60 * 1000
+  const enVentana = BLOG_POSTS.filter((p) => {
+    const f = Date.parse(p.publishedAt)
+    return f <= cron && cron - f <= VENTANA
+  })
+  ok(!enVentana.some((p) => p.n > SERIES_SIZE), 'cron 15/12: ningún artículo con fecha propia (n > 100) cae en la ventana de 8 días')
 }
 
 /* ═══ 3. RENDERIZADOR ═════════════════════════════════════════════ */
