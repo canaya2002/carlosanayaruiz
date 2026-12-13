@@ -311,6 +311,8 @@ function areaServed(locale: Locale): JsonLdNode[] {
       '@type': 'Country',
       name: locale === 'en' ? 'United States' : 'Estados Unidos',
     },
+    // Trabajo remoto: clientes de cualquier país, no solo los dos de arriba.
+    { '@type': 'Place', name: locale === 'en' ? 'Worldwide' : 'Todo el mundo' },
   ]
 }
 
@@ -448,8 +450,8 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
     jobTitle,
     description:
       locale === 'en'
-        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City: custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Formerly Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines.'
-        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México: software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo ni compromiso. Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines.',
+        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City, working with clients in any country: custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Formerly Software Development Engineer II and National IT Manager at Wan Hai Lines.'
+        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México, con clientes de cualquier país: software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo ni compromiso. Ex Software Development Engineer II y ex Gerente Nacional de TI en Wan Hai Lines.',
     email: `mailto:${NAP.email}`,
     nationality: { '@type': 'Country', name: 'Mexico' },
     knowsLanguage: KNOWS_LANGUAGE,
@@ -580,8 +582,8 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
     image: { '@id': ID.personImage },
     description:
       locale === 'en'
-        ? 'Freelance software practice in Mexico City, serving Mexico: custom software, client and employee portals, internal tools, and AI automation for small and mid-size businesses. The first version is free, with no commitment.'
-        : 'Desarrollo de software freelance en Ciudad de México, para todo México: software a la medida, portales de clientes y de empleados, herramientas internas y automatización con IA para pymes. La primera versión, sin costo ni compromiso.',
+        ? 'Freelance software practice in Mexico City, serving clients in any country: custom software, client and employee portals, internal tools, and AI automation for small and mid-size businesses. The first version is free, with no commitment.'
+        : 'Desarrollo de software freelance en Ciudad de México, para clientes de cualquier país: software a la medida, portales de clientes y de empleados, herramientas internas y automatización con IA para pymes. La primera versión, sin costo ni compromiso.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: locale === 'en' ? 'Mexico City' : 'Ciudad de México',
@@ -630,8 +632,8 @@ export function generateWebSiteSchema(locale: Locale): JsonLdNode {
     url: BASE_URL,
     description:
       locale === 'en'
-        ? 'Portals, dashboards, and automations for businesses in Mexico, by Carlos Anaya Ruiz. The first version is free.'
-        : 'Portales, tableros y automatizaciones para empresas en México, por Carlos Anaya Ruiz. La primera versión, sin costo.',
+        ? 'Portals, dashboards, and automations for businesses in any country, by Carlos Anaya Ruiz. The first version is free.'
+        : 'Portales, tableros y automatizaciones para empresas de cualquier país, por Carlos Anaya Ruiz. La primera versión, sin costo.',
     inLanguage: langTag(locale),
     publisher: { '@id': ID.person },
     copyrightHolder: { '@id': ID.person },
@@ -862,12 +864,12 @@ export function generateHomeGraph(
       pageUrl,
       name:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — Custom software for businesses in Mexico'
+          ? 'Carlos Anaya Ruiz — Custom software for small businesses'
           : 'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
       description:
         locale === 'en'
-          ? 'Freelance software developer in Mexico City. Custom software, client portals, and automation. The first version is free, with no commitment.'
-          : 'Desarrollador de software freelance en Ciudad de México. Software a la medida, portales y automatización para pymes. La primera versión, sin costo ni compromiso.',
+          ? 'Freelance software developer in Mexico City, clients anywhere. Custom software, client portals, and automation. The first version is free, with no commitment.'
+          : 'Desarrollador freelance en CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. Primera versión sin costo.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       ...dates,
@@ -917,8 +919,8 @@ export function generateServicesHubGraph(
           : 'Servicios — portales, tableros y automatizaciones',
       description:
         locale === 'en'
-          ? 'For businesses in Mexico: client portals, dashboards, and automations. The first version is free.'
-          : 'Para empresas en México: portales de clientes, tableros y automatizaciones. La primera versión, sin costo.',
+          ? 'For businesses in any country: client portals, dashboards, and automations. The first version is free.'
+          : 'Para empresas de cualquier país: portales de clientes, tableros y automatizaciones. La primera versión, sin costo.',
       mainEntityId: `${pageUrl}#servicelist`,
       hasBreadcrumb: true,
       ...dates,
@@ -987,7 +989,7 @@ export function generateProfilePageGraph(
       pageUrl,
       type: 'ProfilePage',
       /* «Líder Técnico» / «Tech Lead» NO estaba en ningún archivo de datos: los
-         cargos registrados son Software Development Engineer II (Amazon),
+         cargos registrados son Software Development Engineer II,
          Project Manager, Full Stack Developer y Director de Tecnologías. Era una
          afirmación de seniority servida en datos estructurados sin un archivo
          detrás — el inflado que la propia página promete no hacer.
@@ -1009,8 +1011,8 @@ export function generateProfilePageGraph(
           : 'Sobre Carlos Anaya Ruiz — Desarrollador de software freelance',
       description:
         locale === 'en'
-          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City. Formerly Software Development Engineer II at Amazon, Software Development Manager at a US immigration law firm, and National IT Manager at Wan Hai Lines.'
-          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México. Ex Software Development Engineer II en Amazon, Software Development Manager en un despacho de inmigración en EE. UU. y Gerente Nacional de TI en Wan Hai Lines.',
+          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City. Formerly Software Development Engineer II at a multinational technology company, Software Development Manager at a US immigration law firm, and National IT Manager at Wan Hai Lines.'
+          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México. Ex Software Development Engineer II en una empresa tecnológica multinacional, Software Development Manager en un despacho de inmigración en EE. UU. y Gerente Nacional de TI en Wan Hai Lines.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       hasBreadcrumb: true,
@@ -1064,8 +1066,8 @@ export function generateContactPageGraph(
           : 'Contactar a Carlos Anaya Ruiz — portales y automatización',
       description:
         locale === 'en'
-          ? 'Contact Carlos Anaya Ruiz about a portal, a dashboard, or an automation for a business in Mexico. Form, email, or a 15-minute booking.'
-          : 'Contacta a Carlos Anaya Ruiz por un portal, un tablero o una automatización para una empresa en México. Formulario, correo o agenda de 15 minutos.',
+          ? 'Contact Carlos Anaya Ruiz about a portal, a dashboard, or an automation for a business, in Mexico or abroad. Form, email, or a 15-minute booking.'
+          : 'Contacta a Carlos Anaya Ruiz por un portal, un tablero o una automatización para una empresa, en México o el extranjero. Formulario, correo o agenda de 15 minutos.',
       mainEntityId: ID.business,
       hasBreadcrumb: true,
       ...dates,

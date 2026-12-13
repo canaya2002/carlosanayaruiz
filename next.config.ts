@@ -199,8 +199,9 @@ const IMMUTABLE_ASSETS = [
    */
   '/carlos-anaya-ruiz-bn.webp',
   '/carlos-anaya-ruiz-retrato.webp',
-  '/carlos-anaya-ruiz-estudio.webp',
-  '/carlos-anaya-ruiz-estudio-hombros.webp',
+  '/carlos-anaya-ruiz-estudio-hd.webp',
+  '/carlos-anaya-ruiz-estudio-perfil.webp',
+  '/carlos-anaya-ruiz-estudio-hombros-hd.webp',
   '/blog/:slug*',
   '/credenciales/:slug*',
 ]
@@ -405,6 +406,17 @@ const nextConfig: NextConfig = {
       {
         source: '/es/projects/law-offices-manuel-solis',
         destination: '/es/proyectos/despacho-inmigracion-eeuu',
+        permanent: true,
+      },
+      // El empleo multinacional ya no se nombra: la ficha vieja consolida en la nueva.
+      {
+        source: '/:locale(es|en)/proyectos/amazon',
+        destination: '/:locale/proyectos/empresa-tecnologica-multinacional',
+        permanent: true,
+      },
+      {
+        source: '/:locale(es|en)/projects/amazon',
+        destination: '/:locale/projects/empresa-tecnologica-multinacional',
         permanent: true,
       },
       {

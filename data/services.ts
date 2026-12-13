@@ -53,7 +53,7 @@ const servicesData: Localized<Service[]> = {
       route: 'seoTecnico',
       title: 'SEO técnico para pymes',
       headline: 'Indexación, datos estructurados y Core Web Vitals, sobre el código',
-      description: 'SEO técnico para pymes en México. En un despacho de inmigración en EE. UU. llevé «abogado de inmigración» de la página 4 a la página 1 y el tráfico orgánico subió 51 %. No prometo posiciones: el recrawl lo decide Google. El trabajo es indexación, datos estructurados, Core Web Vitals, hreflang y arquitectura.',
+      description: 'SEO técnico para pymes, en México y el extranjero. En un despacho de inmigración en EE. UU. llevé «abogado de inmigración» de la página 4 a la página 1 y el tráfico orgánico subió 51 %. No prometo posiciones: el recrawl lo decide Google. El trabajo es indexación, datos estructurados, Core Web Vitals, hreflang y arquitectura.',
       benefits: [
         'Rastreo del sitio completo, cruzado con Search Console: qué se indexa, qué no y qué compite consigo mismo',
         'Los datos estructurados que ya existen: qué tipos hay, cuáles validan y cuáles no producen ningún resultado',
@@ -122,7 +122,7 @@ const servicesData: Localized<Service[]> = {
       route: 'desarrolloWeb',
       title: 'Software a la medida y portales',
       headline: 'Portales de clientes, herramientas internas y la primera versión',
-      description: 'Desarrollo de software a la medida para pymes en México: portales de clientes y de empleados, herramientas internas y la primera versión de un sistema. Esa primera versión no tiene costo ni compromiso. El stack con el que más entrego es Python, Next.js y TypeScript.',
+      description: 'Desarrollo de software a la medida para pymes, en México y el extranjero: portales de clientes y de empleados, herramientas internas y la primera versión de un sistema. Esa primera versión no tiene costo ni compromiso. El stack con el que más entrego es Python, Next.js y TypeScript.',
       benefits: [
         'Rendimiento Lighthouse 90+ en performance, SEO y accesibilidad',
         'SSR/ISR: el contenido va en el HTML servido y se revalida sin redesplegar',
@@ -332,7 +332,7 @@ const servicesData: Localized<Service[]> = {
       route: 'seoTecnico',
       title: 'Technical SEO for small businesses',
       headline: 'Indexation, structured data, and Core Web Vitals, in the code',
-      description: 'Technical SEO for small and mid-size businesses in Mexico. At a US immigration law firm I moved “immigration lawyer” from page 4 to page 1 and organic traffic rose 51%. I do not promise rankings: Google decides when it recrawls. The work is indexation, structured data, Core Web Vitals, hreflang, and architecture.',
+      description: 'Technical SEO for small and mid-size businesses, in Mexico and abroad. At a US immigration law firm I moved “immigration lawyer” from page 4 to page 1 and organic traffic rose 51%. I do not promise rankings: Google decides when it recrawls. The work is indexation, structured data, Core Web Vitals, hreflang, and architecture.',
       benefits: [
         'A full crawl cross-referenced with Search Console: what gets indexed, what does not, and what competes with itself',
         'The structured data already in place: which types exist, which validate, and which produce nothing',
@@ -401,7 +401,7 @@ const servicesData: Localized<Service[]> = {
       route: 'desarrolloWeb',
       title: 'Custom software and portals',
       headline: 'Client portals, internal tools, and the first version',
-      description: 'Custom software for small and mid-size businesses in Mexico: client and employee portals, internal tools, and the first version of a system. That first version has no cost and no commitment. The stack I ship most often is Python, Next.js, and TypeScript.',
+      description: 'Custom software for small and mid-size businesses, in Mexico and abroad: client and employee portals, internal tools, and the first version of a system. That first version has no cost and no commitment. The stack I ship most often is Python, Next.js, and TypeScript.',
       benefits: [
         'Lighthouse 90+ scores in performance, SEO, and accessibility',
         'SSR/ISR: content ships in the served HTML and revalidates without a redeploy',

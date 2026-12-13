@@ -206,8 +206,8 @@ export default async function DashboardsPage({ params }: Props) {
 
                 <p className="stamp mt-8">
                   {en
-                    ? 'Remote consulting.'
-                    : 'Consultoría remota, en línea para todo México.'}
+                    ? 'Remote consulting, with clients in any country.'
+                    : 'Consultoría remota, con clientes de cualquier país.'}
                 </p>
               </div>
 

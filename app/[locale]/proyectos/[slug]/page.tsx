@@ -59,7 +59,7 @@ export function generateStaticParams() {
    direcciones no se honra.
    ══════════════════════════════════════════════════════════════════════ */
 
-/** `/proyectos/amazon` en español, `/projects/amazon` en inglés. */
+/** `/proyectos/<empresa>` en español, `/projects/<empresa>` en inglés. */
 function projectPath(locale: Locale, slug: string): string {
   return `${ROUTES.proyectos[locale]}/${slug}`
 }
@@ -576,10 +576,10 @@ export default async function ProjectPage({ params }: Props) {
               ⚠ Antes las tres posiciones se dibujaban siempre, y el comentario
               que había aquí lo defendía: «un hueco que dice la ruta exacta donde
               va el archivo es contenido útil». En la práctica no era eso. Los
-              cinco `shots` están vacíos, así que en /proyectos/amazon —y en las
+              cinco `shots` están vacíos, así que en /proyectos/<empresa> —y en las
               otras cuatro— se leía el aviso honesto de que no hay capturas y
-              justo debajo tres renglones numerados: «Captura 1 de Amazon»,
-              «Captura 2 de Amazon», «Captura 3 de Amazon», sin imagen. Verificado
+              justo debajo tres renglones numerados: «Captura 1 de <empresa>»,
+              «Captura 2 de <empresa>», «Captura 3 de <empresa>», sin imagen. Verificado
               en producción. Eso no se lee como una instrucción: se lee como una
               galería rota, en la página de la empresa más reconocible del
               currículum.

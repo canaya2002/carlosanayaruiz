@@ -21,9 +21,9 @@ export default async function Image({
   const en = lc === 'en'
   return renderOgCard({
     locale: lc,
-    eyebrow: en ? 'Cases · Mexico' : 'Casos · México',
+    eyebrow: en ? 'Cases · Remote' : 'Casos · Remoto',
     title: en ? group.h1.en : group.h1.es,
     subtitle: en ? 'No client names. Estimated outcome.' : 'Sin nombres de cliente. Resultado estimado.',
-    facts: [String(group.projects.length), en ? 'projects' : 'proyectos', 'México'],
+    facts: [String(group.projects.length), en ? 'projects' : 'proyectos', en ? 'Any country' : 'Cualquier país'],
   })
 }

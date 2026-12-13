@@ -119,7 +119,7 @@ const companiesData: Localized<Company[]> = {
        publicar.
 
        El puesto es HÍBRIDO en Estados Unidos, así que va sin `city` ni `coords`
-       —igual que Amazon— y cuenta a nivel país en el mapa. Poner un pin en una
+       —igual que otros empleos híbridos— y cuenta a nivel país en el mapa. Poner un pin en una
        ciudad concreta sin saber cuál sería el dato falso que este componente
        declara no inventar. */
     {
@@ -137,7 +137,7 @@ const companiesData: Localized<Company[]> = {
         'Automatización, IA y SEO técnico para pymes. En curso desde 2024.',
       seoTitle: 'Freelance — automatización, IA y SEO',
       seoDescription:
-        'Desarrollador freelance en CDMX: automatización, IA y SEO técnico para pymes. La primera versión, sin costo.',
+        'Desarrollador freelance en CDMX, con clientes en cualquier país: automatización, IA y SEO técnico para pymes. La primera versión, sin costo.',
       detail: [
         'Desde 2024 trabajo por mi cuenta, en paralelo con el empleo, en automatización, IA y SEO técnico para pymes.',
         'Trabajo posicionamiento orgánico para pymes —legal, e-commerce, salud, tecnología y servicios— y automatizo auditorías sobre Search Console y GA4.',
@@ -180,12 +180,12 @@ const companiesData: Localized<Company[]> = {
       docs: [],
     },
     {
-      slug: 'amazon',
-      name: 'Amazon',
+      slug: 'empresa-tecnologica-multinacional',
+      name: 'Empresa tecnológica multinacional',
       kind: 'empleo',
       country: 'MEX',
       role: 'Software Development Engineer II',
-      seoTitle: 'Amazon — Software Development Engineer II en CDMX',
+      seoTitle: 'Software Development Engineer II — empresa tecnológica multinacional',
       startDate: '2023-11',
       endDate: '2025-04',
       city: 'Ciudad de México',
@@ -193,7 +193,7 @@ const companiesData: Localized<Company[]> = {
       summary:
         'Sistemas distribuidos a gran escala: diseño, desarrollo y mantenimiento, con foco en disponibilidad y rendimiento.',
       detail: [
-        'Software Development Engineer II en Amazon, en Ciudad de México, de noviembre de 2023 a abril de 2025.',
+        'Software Development Engineer II en una empresa tecnológica multinacional, de noviembre de 2023 a abril de 2025.',
         'Diseñé, desarrollé y mantuve sistemas distribuidos a gran escala. El trabajo incluía diseño de sistemas, code reviews y optimización de rendimiento con equipos multidisciplinarios.',
       ],
       stack: ['Java', 'Python', 'AWS', 'TypeScript'],
@@ -411,7 +411,7 @@ const companiesData: Localized<Company[]> = {
       summary:
         'Automation, AI, and technical SEO for small and mid-size businesses. Ongoing since 2024.',
       seoDescription:
-        'Freelance developer in Mexico City: automation, AI, and technical SEO. The first version is free.',
+        'Freelance developer in Mexico City, with clients in any country: automation, AI, and technical SEO. The first version is free.',
       detail: [
         'Since 2024 I have worked independently, alongside employment, on automation, AI, and technical SEO for small and mid-size businesses.',
         'I work on organic search for small businesses — legal, e-commerce, health, technology, and services — and automate audits on Search Console and GA4.',
@@ -454,8 +454,8 @@ const companiesData: Localized<Company[]> = {
       docs: [],
     },
     {
-      slug: 'amazon',
-      name: 'Amazon',
+      slug: 'empresa-tecnologica-multinacional',
+      name: 'Empresa tecnológica multinacional',
       kind: 'empleo',
       country: 'MEX',
       city: 'Mexico City',
@@ -466,7 +466,7 @@ const companiesData: Localized<Company[]> = {
       summary:
         'Large-scale distributed systems: design, development, and maintenance, focused on availability and performance.',
       detail: [
-        'Software Development Engineer II at Amazon, in Mexico City, from November 2023 to April 2025.',
+        'Software Development Engineer II at a multinational technology company, from November 2023 to April 2025.',
         'I designed, built, and maintained large-scale distributed systems. The work included system design, code review, and performance work with multidisciplinary teams.',
       ],
       stack: ['Java', 'Python', 'AWS', 'TypeScript'],

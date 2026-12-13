@@ -275,8 +275,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : 'CV — Desarrollador freelance, CDMX',
     /* 202 caracteres antes: Google recorta en ~160. */
     description: en
-      ? 'CV of Carlos Anaya Ruiz: engineering graduate of Tecnológico de Monterrey, ex Amazon SDE II, Wan Hai Lines, and a US immigration law firm.'
-      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey, ex Amazon SDE II, Wan Hai Lines y un despacho de inmigración en EE. UU.',
+      ? 'CV of Carlos Anaya Ruiz: engineering graduate of Tecnológico de Monterrey, SDE II, Wan Hai Lines, and a US immigration law firm.'
+      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey, SDE II, Wan Hai Lines y un despacho de inmigración en EE. UU.',
   })
 }
 
@@ -370,7 +370,7 @@ export default async function CvPage({ params }: Props) {
    * Un puesto se enlaza a su página de proyecto solo si esa empresa existe de
    * verdad en data/companies.ts. El cruce es por nombre porque es el único
    * campo que los dos archivos comparten: `experience.ts` usa ids propios
-   * ('amazon-sde') y `companies.ts` slugs de URL ('amazon'). Si algún día un
+   * ('multinacional-sde') y `companies.ts` slugs de URL. Si algún día un
    * nombre deja de coincidir, el puesto se queda sin enlace en lugar de
    * apuntar a un 404.
    */

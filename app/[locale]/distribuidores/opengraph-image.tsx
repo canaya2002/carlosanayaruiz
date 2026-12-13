@@ -2,23 +2,23 @@ import { ogHandlers } from '@/lib/og-route'
 
 const handlers = ogHandlers({
   "es": {
-    "eyebrow": "Distribuidores · México",
+    "eyebrow": "Distribuidores · Remoto",
     "title": "Software para distribuidores",
     "subtitle": "La primera versión, sin costo. Precios publicados.",
-    "alt": "Software para distribuidores en México — Carlos Anaya Ruiz",
+    "alt": "Software para distribuidores — Carlos Anaya Ruiz",
     "facts": [
-      "México",
+      "Cualquier país",
       "Primera versión sin costo",
       "Proyecto demo"
     ]
   },
   "en": {
-    "eyebrow": "Distributors · Mexico",
+    "eyebrow": "Distributors · Remote",
     "title": "Software for distributors",
     "subtitle": "The first version is free. Prices are published.",
-    "alt": "Software for distributors in Mexico — Carlos Anaya Ruiz",
+    "alt": "Software for distributors — Carlos Anaya Ruiz",
     "facts": [
-      "Mexico",
+      "Any country",
       "First version free",
       "Demo project"
     ]

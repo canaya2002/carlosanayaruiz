@@ -192,7 +192,7 @@ export const INDUSTRIES: readonly Industry[] = [
       name: 'Distribuidores',
       title: 'Software para distribuidores',
       description:
-        'Para una distribuidora en México que cotiza por cliente, reparte desde más de un almacén y cierra el mes contra el ERP o contra Excel.',
+        'Para una distribuidora que cotiza por cliente, reparte desde más de un almacén y cierra el mes contra el ERP o contra Excel.',
       pains: [
         'El precio de lista no es el precio del cliente, y la cotización sale de una hoja que solo una persona sabe usar.',
         'El almacén y el pedido viven en dos lugares, y el faltante se descubre cuando el camión ya salió.',
@@ -239,7 +239,7 @@ export const INDUSTRIES: readonly Industry[] = [
       name: 'Distributors',
       title: 'Software for distributors',
       description:
-        'For a Mexican distributor that prices by customer, ships from more than one warehouse, and closes the month against an ERP or against Excel.',
+        'For a distributor that prices by customer, ships from more than one warehouse, and closes the month against an ERP or against Excel.',
       pains: [
         'The list price is not the customer’s price, and the quote lives in a spreadsheet only one person can use.',
         'The warehouse and the order live in two places, and a shortage shows up after the truck has left.',
@@ -373,7 +373,7 @@ export const INDUSTRIES: readonly Industry[] = [
       name: 'Manufactura',
       title: 'Software para manufactura',
       description:
-        'Para una planta chica en México que sigue la orden en una libreta y se entera del faltante cuando la línea ya paró.',
+        'Para una planta chica que sigue la orden en una libreta y se entera del faltante cuando la línea ya paró.',
       pains: [
         'La orden de producción y la existencia no se ven al mismo tiempo.',
         'Lo que salió hoy se cuenta al final del turno, en una hoja.',
@@ -411,7 +411,7 @@ export const INDUSTRIES: readonly Industry[] = [
       name: 'Manufacturing',
       title: 'Software for manufacturing',
       description:
-        'For a small plant in Mexico that follows the order in a notebook and finds a shortage after the line has already stopped.',
+        'For a small plant that follows the order in a notebook and finds a shortage after the line has already stopped.',
       pains: [
         'The production order and the stock are not visible at the same time.',
         'What went out today is counted at the end of the shift, in a spreadsheet.',
@@ -618,7 +618,7 @@ export const INDUSTRIES: readonly Industry[] = [
       name: 'Salud',
       title: 'Software para clínicas',
       description:
-        'Para una clínica o un consultorio en México que reparte citas, resultados y avisos entre la recepción y el teléfono.',
+        'Para una clínica o un consultorio que reparte citas, resultados y avisos entre la recepción y el teléfono.',
       pains: [
         'La cita, el resultado y el aviso no están en el mismo lugar para el paciente.',
         'La recepción confirma a mano, y quien no contesta se queda sin saber si llega.',
@@ -657,7 +657,7 @@ export const INDUSTRIES: readonly Industry[] = [
       name: 'Healthcare',
       title: 'Software for clinics',
       description:
-        'For a clinic or a practice in Mexico that splits appointments, results, and notices between the front desk and the phone.',
+        'For a clinic or a practice that splits appointments, results, and notices between the front desk and the phone.',
       pains: [
         'The appointment, the result, and the notice are not in one place for the patient.',
         'The front desk confirms by hand, and someone who does not answer never learns if they are expected.',

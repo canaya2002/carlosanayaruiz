@@ -326,7 +326,7 @@ export async function renderOgCard({
                   color: C.inkMuted,
                 }}
               >
-                {locale === 'en' ? 'Remote · Mexico' : 'En línea · México'}
+                {locale === 'en' ? 'Remote · Any country' : 'En línea · Cualquier país'}
               </div>
             )}
           </div>

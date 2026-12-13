@@ -82,15 +82,15 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Desarrollo web y plataformas', en: 'Web development and platforms' },
     service: '/desarrollo-web',
     slug: { es: 'plataformas', en: 'platforms' },
-    seoTitle: { es: 'Portales web a medida en México', en: 'Custom web portals in Mexico' },
+    seoTitle: { es: 'Portales web a medida', en: 'Custom web portals' },
     seoDescription: {
-      es: 'Portales web y desarrollo de software a medida en México: SaaS, ERP, recursos humanos, salud y comercio. Sin nombres de cliente. La primera versión, sin costo.',
-      en: 'Custom web portals and software in Mexico: SaaS, ERP, human resources, health, and commerce. No client names. The first version is free.',
+      es: 'Portales web y desarrollo de software a medida: SaaS, ERP, recursos humanos, salud y comercio. Sin nombres de cliente. La primera versión, sin costo.',
+      en: 'Custom web portals and software: SaaS, ERP, human resources, health, and commerce. No client names. The first version is free.',
     },
     h1: { es: 'Portales web a medida', en: 'Custom web portals' },
     intro: {
-      es: 'Desarrollo de software a medida para equipos en México: portales web con roles, tableros y el flujo que el equipo ya opera. No publico el nombre de la empresa. El resultado de cada ficha es estimado.',
-      en: 'Custom software for teams in Mexico: web portals with roles, dashboards, and the flow the team already runs. I do not publish the company name. Each outcome is estimated.',
+      es: 'Desarrollo de software a medida para equipos en México y el extranjero: portales web con roles, tableros y el flujo que el equipo ya opera. No publico el nombre de la empresa. El resultado de cada ficha es estimado.',
+      en: 'Custom software for teams in Mexico and abroad: web portals with roles, dashboards, and the flow the team already runs. I do not publish the company name. Each outcome is estimated.',
     },
     projects: [
       job(1, 2024, ['Consultoría TI', 'IT consulting'],
@@ -154,15 +154,15 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Automatización empresarial', en: 'Business automation' },
     service: '/automatizacion-ia',
     slug: { es: 'automatizacion', en: 'automation' },
-    seoTitle: { es: 'Automatización de procesos en México', en: 'Process automation in Mexico' },
+    seoTitle: { es: 'Automatización de procesos', en: 'Process automation for businesses' },
     seoDescription: {
-      es: 'Automatización de procesos para empresas en México: CFDI, nómina, logística y comercio exterior. Sin nombres de cliente. Cada resultado está marcado como estimado.',
-      en: 'Process automation for businesses in Mexico: CFDI, payroll, logistics, and foreign trade. No client names. Each outcome is marked as estimated.',
+      es: 'Automatización de procesos para empresas: CFDI, nómina, logística y comercio exterior. Sin nombres de cliente. Cada resultado está marcado como estimado.',
+      en: 'Process automation for businesses: CFDI, payroll, logistics, and foreign trade. No client names. Each outcome is marked as estimated.',
     },
     h1: { es: 'Automatización de procesos', en: 'Process automation' },
     intro: {
-      es: 'Automatización de procesos que hoy se hacen a mano: el flujo queda escrito, conectado y con manejo de error. Trabajo como desarrollador externo para equipos en México. No hay nombre de empresa en estas fichas.',
-      en: 'Automation of processes that are done by hand today: the flow is written down, connected, and able to handle errors. I work as an outside developer for teams in Mexico. These records do not name a company.',
+      es: 'Automatización de procesos que hoy se hacen a mano: el flujo queda escrito, conectado y con manejo de error. Trabajo como desarrollador externo para equipos en México y el extranjero. No hay nombre de empresa en estas fichas.',
+      en: 'Automation of processes that are done by hand today: the flow is written down, connected, and able to handle errors. I work as an outside developer for teams in Mexico and abroad. These records do not name a company.',
     },
     projects: [
       job(10, 2024, ['Facturación electrónica', 'Electronic invoicing'],
@@ -226,10 +226,10 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'IA aplicada', en: 'Applied AI' },
     service: '/automatizacion-ia',
     slug: { es: 'ia-aplicada', en: 'applied-ai' },
-    seoTitle: { es: 'IA para empresas en México', en: 'AI for businesses in Mexico' },
+    seoTitle: { es: 'IA para empresas', en: 'AI for businesses' },
     seoDescription: {
-      es: 'IA para empresas en México: clasificación de documentos, extracción, asistentes con contenido validado y revisión humana. Sin nombres de cliente. Resultado estimado.',
-      en: 'AI for businesses in Mexico: document classification, extraction, assistants with validated content, and human review. No client names. Estimated outcome.',
+      es: 'IA para empresas: clasificación de documentos, extracción, asistentes con contenido validado y revisión humana. Sin nombres de cliente. Resultado estimado.',
+      en: 'AI for businesses: document classification, extraction, assistants with validated content, and human review. No client names. Estimated outcome.',
     },
     h1: { es: 'IA para empresas', en: 'AI for businesses' },
     intro: {
@@ -294,8 +294,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     slug: { es: 'cloud', en: 'cloud' },
     seoTitle: { es: 'Cloud y DevOps para empresas', en: 'Cloud and DevOps for businesses' },
     seoDescription: {
-      es: 'Infraestructura cloud y DevOps para empresas en México: Docker, CI/CD, AWS, secretos y monitoreo. Sin nombres de cliente. Resultado estimado.',
-      en: 'Cloud infrastructure and DevOps for businesses in Mexico: Docker, CI/CD, AWS, secrets, and monitoring. No client names. Estimated outcome.',
+      es: 'Infraestructura cloud y DevOps para empresas: Docker, CI/CD, AWS, secretos y monitoreo. Sin nombres de cliente. Resultado estimado.',
+      en: 'Cloud infrastructure and DevOps for businesses: Docker, CI/CD, AWS, secrets, and monitoring. No client names. Estimated outcome.',
     },
     h1: { es: 'Cloud y DevOps', en: 'Cloud and DevOps' },
     intro: {
@@ -346,10 +346,10 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Integraciones comerciales y financieras', en: 'Commercial and financial integrations' },
     service: '/automatizacion-ia',
     slug: { es: 'integraciones', en: 'integrations' },
-    seoTitle: { es: 'Integraciones de sistemas en México', en: 'System integrations in Mexico' },
+    seoTitle: { es: 'Integraciones de sistemas', en: 'System integrations' },
     seoDescription: {
-      es: 'Integraciones para empresas en México: pagos, open finance, gastos, contratos y expedientes. Webhooks y conciliación. Sin nombres de cliente.',
-      en: 'Integrations for businesses in Mexico: payments, open finance, expenses, contracts, and case files. Webhooks and reconciliation. No client names.',
+      es: 'Integraciones para empresas: pagos, open finance, gastos, contratos y expedientes. Webhooks y conciliación. Sin nombres de cliente.',
+      en: 'Integrations for businesses: payments, open finance, expenses, contracts, and case files. Webhooks and reconciliation. No client names.',
     },
     h1: { es: 'Integraciones de sistemas', en: 'System integrations' },
     intro: {
@@ -394,10 +394,10 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Dashboards y analítica', en: 'Dashboards and analytics' },
     service: '/dashboards',
     slug: { es: 'analitica', en: 'analytics' },
-    seoTitle: { es: 'Tableros y dashboards en México', en: 'Dashboards for businesses in Mexico' },
+    seoTitle: { es: 'Tableros y dashboards', en: 'Dashboards for businesses' },
     seoDescription: {
-      es: 'Tableros y dashboards para empresas en México: indicadores de recursos humanos, analítica de e-commerce y panel financiero. Sin nombres de cliente.',
-      en: 'Dashboards for businesses in Mexico: human-resources indicators, e-commerce analytics, and a finance panel. No client names.',
+      es: 'Tableros y dashboards para empresas: indicadores de recursos humanos, analítica de e-commerce y panel financiero. Sin nombres de cliente.',
+      en: 'Dashboards for businesses: human-resources indicators, e-commerce analytics, and a finance panel. No client names.',
     },
     h1: { es: 'Tableros y dashboards', en: 'Dashboards and boards' },
     intro: {

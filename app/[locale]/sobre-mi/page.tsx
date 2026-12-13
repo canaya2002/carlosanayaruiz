@@ -73,8 +73,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'About — Freelance developer, Mexico City'
       : 'Sobre mí — Desarrollador freelance, CDMX',
     description: en
-      ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity). Freelance developer in Mexico City. Ex Amazon SDE II and Wan Hai Lines.'
-      : 'Egresado de Ingeniería del Tecnológico de Monterrey (Ciberseguridad). Desarrollador freelance en CDMX. Ex Amazon SDE II y Wan Hai Lines.',
+      ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity). Freelance developer working remotely with clients anywhere. Former SDE II and Wan Hai Lines.'
+      : 'Egresado de Ingeniería del Tecnológico de Monterrey (Ciberseguridad). Desarrollador freelance, trabajo remoto con clientes de cualquier país. Ex SDE II y Wan Hai Lines.',
   })
 }
 
@@ -306,8 +306,8 @@ export default async function AboutPage({ params }: Props) {
             title={en ? 'Replies within 24 hours.' : 'Responde en menos de 24 h.'}
             body={
               en
-                ? 'Mexico City. PMP and Scrum Master. Spanish and English. Amazon, IBM and Wan Hai Lines are on the record.'
-                : 'Ciudad de México. PMP y Scrum Master. Español e inglés. Amazon, IBM y Wan Hai Lines están en el registro.'
+                ? 'Based in Mexico City, working with clients anywhere. PMP and Scrum Master. Spanish and English. IBM and Wan Hai Lines are on the record.'
+                : 'Desde Ciudad de México, con clientes de cualquier país. PMP y Scrum Master. Español e inglés. IBM y Wan Hai Lines están en el registro.'
             }
             action={
               <AgendaCta className="btn-primary" location="about-ink">

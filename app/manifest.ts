@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Carlos Anaya Ruiz — Portales y automatización',
     short_name: 'Carlos Anaya Ruiz',
     description:
-      'Desarrollador de software en México. Portales, tableros y automatizaciones para empresas. PMP y Scrum Master. La primera versión, sin costo.',
+      'Desarrollador freelance en CDMX, con clientes en cualquier país. Portales, tableros y automatizaciones. PMP y Scrum Master. La primera versión, sin costo.',
     id: '/es',
     start_url: `/${SITE_CONFIG.defaultLocale}`,
     scope: '/',

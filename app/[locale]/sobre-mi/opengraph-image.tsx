@@ -39,10 +39,10 @@ export default async function Image({ params }: Params) {
       ? 'The first version, at no cost and with no commitment'
       : 'La primera versión, sin costo y sin compromiso',
     subtitle: en
-      ? 'Engineering graduate of Tecnológico de Monterrey. Ex Amazon SDE II, Wan Hai Lines, and a US immigration law firm.'
-      : 'Egresado de Ingeniería del Tecnológico de Monterrey. Ex Amazon SDE II, Wan Hai Lines y un despacho de inmigración en EE. UU.',
+      ? 'Engineering graduate of Tecnológico de Monterrey. Former SDE II, Wan Hai Lines, and a US immigration law firm.'
+      : 'Egresado de Ingeniería del Tecnológico de Monterrey. Ex SDE II, Wan Hai Lines y un despacho de inmigración en EE. UU.',
     facts: en
-      ? ['Tecnológico de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92']
-      : ['Tec de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92'],
+      ? ['Tecnológico de Monterrey', 'PMP · Scrum Master', 'TOEFL iBT 92']
+      : ['Tec de Monterrey', 'PMP · Scrum Master', 'TOEFL iBT 92'],
   })
 }

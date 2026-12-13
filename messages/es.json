@@ -36,15 +36,15 @@
   },
   "hero": {
     "eyebrow": "Desarrollador freelance · Ciudad de México",
-    "lead": "Soy Carlos Anaya Ruiz. Desarrollo de software a la medida, portales de clientes y automatización para pymes en México. La primera versión la construyo sin costo y sin compromiso.",
+    "lead": "Soy Carlos Anaya Ruiz. Desarrollo de software a la medida, portales de clientes y automatización para pymes, en México y el extranjero. La primera versión la construyo sin costo y sin compromiso.",
     "ctaPrimary": "Agendar una llamada",
     "ctaTertiary": "Conoce mi trayectoria",
-    "locationNote": "GMT-6. Trabajo remoto, en línea para todo México.",
-    "operatorLead": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines.",
+    "locationNote": "GMT-6. Trabajo remoto, con clientes de cualquier país.",
+    "operatorLead": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Ex Software Development Engineer II y ex Gerente Nacional de TI en Wan Hai Lines.",
     "operatorNote": "En un despacho de inmigración en EE. UU. dirigí la infraestructura digital: automatización legal con IA, el portal interno y el sitio de la firma."
   },
   "trust": {
-    "companies": "Amazon · Wan Hai Lines · despacho de inmigración en EE. UU.",
+    "companies": "Wan Hai Lines · despacho de inmigración en EE. UU.",
     "companiesLabel": "Experiencia previa",
     "engineerLabel": "Egresado de Ingeniería, Tec de Monterrey",
     "metrics": {
@@ -141,7 +141,7 @@
   },
   "servicesHub": {
     "title": "Servicios",
-    "subtitle": "Portales, tableros y automatizaciones para empresas en México.",
+    "subtitle": "Portales, tableros y automatizaciones para empresas de cualquier país.",
     "lead": "La primera versión es sin costo. El alcance y el precio de seguir se escriben antes de empezar. Se empieza por el portal, el tablero o la automatización.",
     "chooseHelp": "Si no sabes cuál necesitas, descríbeme el problema y te lo digo sin cobrarte la conversación."
   },
@@ -186,7 +186,7 @@
       "ctaNote": "Si el proceso no conviene automatizarlo, te lo digo en la primera llamada."
     },
     "dashboards": {
-      "title": "Dashboards a medida para empresas en México",
+      "title": "Dashboards a medida para empresas",
       "subtitle": "Tableros y pantallas conectados a los datos que ya usas, para que el número no dependa de un export.",
       "whyTitle": "Por qué esto importa",
       "whatTitle": "Qué construyo",
@@ -202,7 +202,7 @@
   "about": {
     "title": "Sobre mí",
     "subtitle": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad).",
-    "lead": "Desarrollo software, portales y automatizaciones a la medida para pymes en México, y la primera versión la construyo sin costo ni compromiso.",
+    "lead": "Desarrollo software, portales y automatizaciones a la medida para pymes, en México y el extranjero, y la primera versión la construyo sin costo ni compromiso.",
     "summary": "Resumen profesional",
     "experience": "Experiencia",
     "education": "Formación",
@@ -299,7 +299,7 @@
     "lastUpdated": "Última actualización"
   },
   "footer": {
-    "description": "Desarrollo de software a la medida, portales y automatización para pymes en México. La primera versión, sin costo ni compromiso. Remoto desde Ciudad de México.",
+    "description": "Software a la medida, portales y automatización para pymes. La primera versión, sin costo ni compromiso. Remoto desde CDMX, con clientes de cualquier país.",
     "clientArea": "¿Eres cliente? Zona de clientes",
     "navigation": "Navegación",
     "blog": "Blog",

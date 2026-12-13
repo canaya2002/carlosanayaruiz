@@ -5,7 +5,7 @@ export type ExperienceId =
   | 'independiente'
   | 'inmigracion-manager'
   | 'inmigracion-dev'
-  | 'amazon-sde'
+  | 'multinacional-sde'
   | 'wanhai-it'
   | 'ibm-intern'
 
@@ -47,11 +47,11 @@ export type Experience = ExperienceRecord & EmploymentPeriod
  * Source of truth: the CV Carlos sent (December 2026).
  *
  * Not on that CV, and therefore not here: Master Loyalty Group, and the
- * Power BI / Product Owner bullets that used to sit under Amazon.
+ * Power BI / Product Owner bullets that used to sit under the SDE II role.
  * PMP and Scrum Master are credentials he confirmed; they are not rows here.
  * Those contradicted the SDE II line and are not in the CV.
  *
- * The freelance practice overlaps the immigration-firm and Amazon dates. The CV says
+ * The freelance practice overlaps the immigration-firm and SDE II dates. The CV says
  * "2024 – Presente", so both are true at once and the timeline shows the
  * overlap instead of hiding it.
  */
@@ -127,8 +127,8 @@ const experienceData: Localized<Experience[]> = {
       highlights: [],
     },
     {
-      id: 'amazon-sde',
-      company: 'Amazon',
+      id: 'multinacional-sde',
+      company: 'Empresa tecnológica multinacional',
       position: 'Software Development Engineer II',
       location: 'Ciudad de México',
       country: 'MX',
@@ -242,8 +242,8 @@ const experienceData: Localized<Experience[]> = {
       highlights: [],
     },
     {
-      id: 'amazon-sde',
-      company: 'Amazon',
+      id: 'multinacional-sde',
+      company: 'Empresa tecnológica multinacional',
       position: 'Software Development Engineer II',
       location: 'Mexico City',
       country: 'MX',

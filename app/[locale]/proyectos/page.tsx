@@ -115,8 +115,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Los cinco nombres son los que de verdad están en data/companies.ts. Si se
     // agrega un cliente, esta línea se queda corta, pero nunca se vuelve falsa.
     description: en
-      ? 'A map and a card per project: Amazon, Wan Hai Lines, a US immigration law firm, Blacknel, DialStrat, and the rest, each with role and dates.'
-      : 'Mapa y ficha de cada proyecto: Amazon, Wan Hai Lines, un despacho de inmigración en EE. UU., Blacknel, DialStrat y el resto, con rol y periodo.',
+      ? 'A map and a card per project: Wan Hai Lines, a US immigration law firm, Blacknel, DialStrat, and the rest, each with role and dates.'
+      : 'Mapa y ficha de cada proyecto: Wan Hai Lines, un despacho de inmigración en EE. UU., Blacknel, DialStrat y el resto, con rol y periodo.',
   })
 }
 
@@ -398,8 +398,8 @@ export default async function ProyectosPage({ params }: Props) {
             title={en ? 'A file you can open.' : 'Un expediente que se puede abrir.'}
             body={
               en
-                ? 'Named employers are Amazon, IBM and Wan Hai Lines, plus an anonymized U.S. immigration firm. Figures on the rows below are illustrative examples.'
-                : 'Los empleos con nombre son Amazon, IBM y Wan Hai Lines, más un despacho de inmigración en EE. UU. Las cifras de las filas de abajo son ejemplos ilustrativos.'
+                ? 'Named employers are IBM and Wan Hai Lines, plus an anonymized multinational technology company and an anonymized U.S. immigration firm. Figures on the rows below are illustrative examples.'
+                : 'Los empleos con nombre son IBM y Wan Hai Lines, más una empresa tecnológica multinacional y un despacho de inmigración en EE. UU. Las cifras de las filas de abajo son ejemplos ilustrativos.'
             }
             action={
               <AgendaCta className="btn-primary" location="projects-ink">

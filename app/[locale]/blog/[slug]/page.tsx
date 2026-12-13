@@ -273,7 +273,7 @@ export default async function BlogPostPage({ params }: Props) {
                     y la agenda van en todos, también cuando el clúster no
                     tiene página de servicio. */}
                 <div className="mt-16 border-t border-hairline pt-6">
-                  <p className="stamp">para una empresa en México</p>
+                  <p className="stamp">para tu empresa</p>
                   <p className="mt-2 max-w-[44ch] text-d3 text-ink">
                     Portales, tableros y automatizaciones. La primera versión, sin costo.
                   </p>
@@ -343,7 +343,7 @@ export default async function BlogPostPage({ params }: Props) {
                     Egresado de Ingeniería del Tecnológico de Monterrey
                     (especialidad en Ciberseguridad). Desarrollador de software
                     freelance en Ciudad de México. Ex Software Development
-                    Engineer II en Amazon y ex Gerente Nacional de TI en Wan
+                    Engineer II y ex Gerente Nacional de TI en Wan
                     Hai Lines. Software a la medida, portales y automatización
                     para pymes; la primera versión, sin costo ni compromiso.
                   </p>

@@ -242,13 +242,17 @@ export const SEO_IMAGES = {
    * azul a violeta. La fuente JPG vive en assets/portraits; esto es el
    * WebP que sirve next/image (y que vuelve a codificar a AVIF).
    */
-  studio: '/carlos-anaya-ruiz-estudio.webp',
+  studio: '/carlos-anaya-ruiz-estudio-hd.webp',
   studioWidth: 851,
   studioHeight: 1417,
   /** Recorte de rostro y hombros para el móvil y los encuadres chicos. */
-  studioFace: '/carlos-anaya-ruiz-estudio-hombros.webp',
+  studioFace: '/carlos-anaya-ruiz-estudio-hombros-hd.webp',
   studioFaceWidth: 851,
   studioFaceHeight: 710,
+  /** Recorte 4:5 para la ficha «Sobre mí». Fuente máx. 851 px de ancho: pintar a ≤ 26rem para 2×. */
+  studioProfile: '/carlos-anaya-ruiz-estudio-perfil.webp',
+  studioProfileWidth: 851,
+  studioProfileHeight: 1064,
   studioAlt: {
     es: 'Carlos Anaya Ruiz, desarrollador de software, en un retrato de estudio con abrigo gris y cuello de tortuga negro',
     en: 'Carlos Anaya Ruiz, software developer, in a studio portrait wearing a grey overcoat and a black turtleneck',
@@ -339,14 +343,14 @@ export function getSiteConfig(locale: Locale) {
       title:
         'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
       description:
-        'Desarrollador freelance en CDMX. Software a la medida, portales de clientes y automatización para pymes en México. La primera versión, sin costo ni compromiso. Ex Amazon (SDE II).',
+        'Desarrollador freelance en CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. Primera versión sin costo.',
       ogLocale: 'es_MX',
     },
     en: {
       title:
-        'Carlos Anaya Ruiz — Custom software for businesses in Mexico',
+        'Carlos Anaya Ruiz — Custom software for small businesses',
       description:
-        'Freelance developer in Mexico City. Custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Ex Amazon (SDE II).',
+        'Freelance developer in Mexico City, clients anywhere. Custom software, client portals, and automation for small businesses. First version free, no commitment.',
       ogLocale: 'en_US',
     },
   }

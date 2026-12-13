@@ -357,7 +357,7 @@ export default async function TermsPage({ params }: Props) {
               </p>
               <p>
                 Third-party names and marks mentioned here — Google, Next.js,
-                Vercel, Power BI, Amazon and others — belong to their respective
+                Vercel, Power BI and others — belong to their respective
                 owners and are used descriptively, to say what the work
                 involves. Their appearance implies no endorsement, sponsorship
                 or partnership.
@@ -611,7 +611,7 @@ export default async function TermsPage({ params }: Props) {
               </p>
               <p>
                 Los nombres y marcas de terceros mencionados aquí —Google,
-                Next.js, Vercel, Power BI, Amazon y otros— pertenecen a sus
+                Next.js, Vercel, Power BI y otros— pertenecen a sus
                 respectivos titulares y se usan de forma descriptiva, para
                 explicar en qué consiste el trabajo. Su aparición no implica
                 aval, patrocinio ni asociación.

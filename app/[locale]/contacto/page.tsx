@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Contact — portals and automation'
       : 'Contacto — portales y automatización',
     description: en
-      ? 'Write by form or email, or book 15 minutes. Portals, dashboards, and automations for businesses in Mexico. The first version is free.'
-      : 'Escríbeme por el formulario o por correo, o agenda 15 minutos. Portales, tableros y automatizaciones para empresas en México. La primera versión, sin costo.',
+      ? 'Write by form or email, or book 15 minutes. Portals, dashboards, and automations for businesses anywhere. The first version is free.'
+      : 'Escríbeme por formulario o correo, o agenda 15 minutos. Portales, tableros y automatizaciones para empresas de cualquier país. La primera versión, sin costo.',
   })
 }
 
@@ -465,7 +465,7 @@ export default async function ContactPage({ params }: Props) {
                   <div className="band">
                     <dt className="stamp">{en ? 'Mode' : 'Modalidad'}</dt>
                     <dd className="mt-2 text-ink">
-                      {en ? 'Remote' : 'Remoto, en línea para todo México'}
+                      {en ? 'Remote, with clients in any country' : 'Remoto, con clientes de cualquier país'}
                       <span className="mt-2 block text-sm text-ink-muted">
                         {en
                           ? 'Remote with clients across Latin America and the United States.'

@@ -36,15 +36,15 @@
   },
   "hero": {
     "eyebrow": "Freelance developer · Mexico City",
-    "lead": "I'm Carlos Anaya Ruiz. Custom software, client portals, and automation for small and mid-size businesses in Mexico. I build the first version at no cost and with no commitment.",
+    "lead": "I'm Carlos Anaya Ruiz. Custom software, client portals, and automation for small and mid-size businesses, in Mexico and abroad. I build the first version at no cost and with no commitment.",
     "ctaPrimary": "Book a call",
     "ctaTertiary": "See my background",
     "locationNote": "GMT-6. Remote work.",
-    "operatorLead": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Formerly a Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines.",
+    "operatorLead": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Formerly a Software Development Engineer II and National IT Manager at Wan Hai Lines.",
     "operatorNote": "At a US immigration law firm I led the digital infrastructure: legal AI automation, the internal portal, and the firm's site."
   },
   "trust": {
-    "companies": "Amazon · Wan Hai Lines · US immigration law firm",
+    "companies": "Wan Hai Lines · US immigration law firm",
     "companiesLabel": "Previously at",
     "engineerLabel": "Engineering graduate, Tecnológico de Monterrey",
     "metrics": {
@@ -141,7 +141,7 @@
   },
   "servicesHub": {
     "title": "Services",
-    "subtitle": "Portals, dashboards, and automations for businesses in Mexico.",
+    "subtitle": "Portals, dashboards, and automations for businesses in any country.",
     "lead": "The first version is free. The scope and the price to continue are written down before anyone starts. We begin with the portal, the dashboard, or the automation.",
     "chooseHelp": "If you're not sure which one you need, describe the problem and I'll tell you. That conversation is free."
   },
@@ -186,7 +186,7 @@
       "ctaNote": "If the process shouldn't be automated, I'll say so on the first call."
     },
     "dashboards": {
-      "title": "Custom dashboards for businesses in Mexico",
+      "title": "Custom dashboards for businesses",
       "subtitle": "Screens wired to the data you already use, so the number does not depend on an export.",
       "whyTitle": "Why this matters",
       "whatTitle": "What I build",
@@ -202,7 +202,7 @@
   "about": {
     "title": "About",
     "subtitle": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty).",
-    "lead": "I build custom software, portals, and automations for small and mid-size businesses in Mexico, and I build the first version at no cost and with no commitment.",
+    "lead": "I build custom software, portals, and automations for small and mid-size businesses, in Mexico and abroad, and I build the first version at no cost and with no commitment.",
     "summary": "Professional summary",
     "experience": "Experience",
     "education": "Education",
@@ -299,7 +299,7 @@
     "lastUpdated": "Last updated"
   },
   "footer": {
-    "description": "Custom software, portals, and automation for small and mid-size businesses in Mexico. The first version is free, with no commitment. Remote from Mexico City.",
+    "description": "Custom software, portals, and automation for small businesses. The first version is free, no commitment. Remote from Mexico City, clients anywhere.",
     "clientArea": "Already a client? Client area",
     "navigation": "Navigation",
     "blog": "Blog",

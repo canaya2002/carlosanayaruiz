@@ -132,8 +132,8 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
     locale: locale as Locale,
     route: 'precios',
     title: en
-      ? 'Pricing for businesses in Mexico, from $0'
-      : 'Precios para empresas en México, desde $0',
+      ? 'Pricing for businesses, from $0'
+      : 'Precios para empresas, desde $0',
     description: en
       ? 'First version at $0. Kickoff $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000. Support from $2,500 a month. Plus VAT.'
       : 'Primera versión a $0. Arranque $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000. Soporte desde $2,500 al mes. Más IVA.',
@@ -310,11 +310,10 @@ export async function industryMetadata(
   if (!hasLocale(routing.locales, locale)) notFound()
   const row = industryById(id)
   const copy = locale === 'en' ? row.en : row.es
-  const place = locale === 'en' ? 'in Mexico' : 'en México'
   return generatePageMetadata({
     locale: locale as Locale,
     route: row.route,
-    title: copy.title.includes(place) ? copy.title : `${copy.title} ${place}`,
+    title: copy.title,
     description: copy.description,
   })
 }
@@ -370,7 +369,7 @@ export async function IndustryView({
                 pantalla. Ver `.ledger-industry` en visuals.css. */}
             <div className="ledger ledger-industry">
               <div className="ind-intro min-w-0">
-                <p className="stamp">{en ? 'industry · Mexico' : 'industria · México'}</p>
+                <p className="stamp">{en ? 'industry · remote' : 'industria · remoto'}</p>
                 <h1 className="mt-6 max-w-[16ch] text-hero text-ink">{copy.title}</h1>
                 <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">{copy.description}</p>
               </div>
@@ -512,10 +511,10 @@ export async function industriesMetadata(params: Promise<{ locale: string }>): P
   return generatePageMetadata({
     locale: locale as Locale,
     route: 'industrias',
-    title: en ? 'Software for businesses in Mexico' : 'Software para empresas en México',
+    title: en ? 'Software for businesses, by industry' : 'Software para empresas, por giro',
     description: en
-      ? 'Software for Mexican distributors, builders, plants, logistics, professional firms, and clinics. First version at no cost.'
-      : 'Software para distribuidores, constructoras, plantas, logística, despachos y clínicas en México. La primera versión, sin costo.',
+      ? 'Software for distributors, builders, plants, logistics, professional firms, and clinics. First version at no cost.'
+      : 'Software para distribuidores, constructoras, plantas, logística, despachos y clínicas. La primera versión, sin costo.',
   })
 }
 
@@ -539,8 +538,8 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
                 </h1>
                 <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">
                   {en
-                    ? 'What hurts in a Mexican small business in that trade, and the systems I build for it. No client names and no results I cannot show.'
-                    : 'Lo que duele en una pyme mexicana de ese giro, y los sistemas que construyo para eso. Sin nombres de cliente y sin resultados que no pueda mostrar.'}
+                    ? 'What hurts in a small business in that trade, and the systems I build for it. No client names and no results I cannot show.'
+                    : 'Lo que duele en una pyme de ese giro, y los sistemas que construyo para eso. Sin nombres de cliente y sin resultados que no pueda mostrar.'}
                 </p>
               </div>
               <aside className="margin margin-sticky">

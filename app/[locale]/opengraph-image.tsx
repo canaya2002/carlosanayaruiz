@@ -22,8 +22,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType: OG_CONTENT_TYPE,
       alt:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — portals and automations for businesses in Mexico'
-          : 'Carlos Anaya Ruiz — portales y automatizaciones para empresas en México',
+          ? 'Carlos Anaya Ruiz — portals and automations for businesses'
+          : 'Carlos Anaya Ruiz — portales y automatizaciones para empresas',
     },
   ]
 }
@@ -38,10 +38,10 @@ export default async function Image({ params }: Params) {
   return renderOgCard({
     locale: locale as Locale,
     portraitSrc: `data:image/jpeg;base64,${portrait.toString('base64')}`,
-    eyebrow: en ? 'Mexico' : 'México',
+    eyebrow: en ? 'Remote · Any country' : 'Remoto · Cualquier país',
     title: en
-      ? 'Portals, dashboards and automations for businesses in Mexico'
-      : 'Portales, tableros y automatizaciones para empresas en México',
+      ? 'Portals, dashboards and automations for businesses'
+      : 'Portales, tableros y automatizaciones para empresas',
     subtitle: en
       ? 'Software developer. PMP and Scrum Master. The first version is free.'
       : 'Desarrollador de software. PMP y Scrum Master. La primera versión, sin costo.',

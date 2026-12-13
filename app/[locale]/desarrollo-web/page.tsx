@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Custom software and client portals'
       : 'Software a la medida y portales',
     description: en
-      ? 'Custom software for small businesses in Mexico: client portals, internal tools, and a first version at no cost and with no commitment.'
-      : 'Software a la medida para pymes en México: portales de clientes, herramientas internas y una primera versión sin costo ni compromiso.',
+      ? 'Custom software for small businesses: client portals, internal tools, and a first version at no cost and with no commitment.'
+      : 'Software a la medida para pymes: portales de clientes, herramientas internas y una primera versión sin costo ni compromiso.',
   })
 }
 

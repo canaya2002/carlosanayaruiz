@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // lugar del servicio).
     title: en
       ? 'Technical SEO Audits & Consulting'
-      : 'Auditoría de SEO técnico en México',
+      : 'Auditoría y consultoría de SEO técnico',
     description: en
       ? 'Technical SEO audits: indexation, Schema.org JSON-LD, Core Web Vitals, hreflang and Next.js migrations. Findings ranked by impact.'
       : 'Auditorías de SEO técnico: indexación, JSON-LD de Schema.org, Core Web Vitals, hreflang y migraciones Next.js. Hallazgos ordenados por impacto.',

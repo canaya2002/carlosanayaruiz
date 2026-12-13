@@ -31,10 +31,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
-  const title = en ? 'Custom software cases in Mexico' : 'Casos de software a medida'
+  const title = en ? 'Custom software cases' : 'Casos de software a medida'
   const description = en
-    ? 'Custom software in Mexico: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
-    : 'Software a medida en México: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.'
+    ? 'Custom software: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
+    : 'Software a medida: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.'
   const canonical = routeUrl('casos', locale as Locale)
   const meta = generatePageMetadata({
     locale: locale as Locale,
@@ -93,8 +93,8 @@ export default async function CasesPage({ params }: Props) {
         route: 'casos',
         name: en ? 'Cases by industry' : 'Casos por giro',
         description: en
-          ? 'Projects done as an outside developer for company teams in Mexico. Client names are not published.'
-          : 'Proyectos hechos como desarrollador externo para equipos de empresas en México. No se publican nombres de cliente.',
+          ? 'Projects done as an outside developer for company teams in Mexico and abroad. Client names are not published.'
+          : 'Proyectos hechos como desarrollador externo para equipos de empresas en México y el extranjero. No se publican nombres de cliente.',
         type: 'CollectionPage',
         hasBreadcrumb: true,
         mainEntityId: listId,
@@ -130,8 +130,8 @@ export default async function CasesPage({ params }: Props) {
         <h1>{en ? 'Cases by industry' : 'Casos por giro'}</h1>
         <p className="saas-lead">
           {en
-            ? 'Projects I did as an outside developer for company teams in Mexico: custom software, web portals, process automation, dashboards, integrations, and AI for businesses. I do not publish their names. Each outcome is estimated.'
-            : 'Proyectos que hice como desarrollador externo para equipos de empresas en México: desarrollo de software a medida, portales web, automatización de procesos, tableros, integraciones e IA para empresas. Por confidencialidad no publico sus nombres. El resultado de cada ficha es estimado.'}
+            ? 'Projects I did as an outside developer for company teams in Mexico and abroad: custom software, web portals, process automation, dashboards, integrations, and AI for businesses. I do not publish their names. Each outcome is estimated.'
+            : 'Proyectos que hice como desarrollador externo para equipos de empresas en México y el extranjero: desarrollo de software a medida, portales web, automatización de procesos, tableros, integraciones e IA para empresas. Por confidencialidad no publico sus nombres. El resultado de cada ficha es estimado.'}
         </p>
       </section>
 

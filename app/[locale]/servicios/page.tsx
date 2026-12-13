@@ -70,8 +70,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Portals, dashboards and automations'
       : 'Portales, tableros y automatizaciones',
     description: en
-      ? 'Portals, dashboards, and automations for businesses in Mexico. The first version is free. Scope and starting price, in writing.'
-      : 'Portales, tableros y automatizaciones para empresas en México. La primera versión, sin costo. Alcance y precio, por escrito.',
+      ? 'Portals, dashboards, and automations for businesses in any country. The first version is free. Scope and starting price, in writing.'
+      : 'Portales, tableros y automatizaciones para empresas de cualquier país. La primera versión, sin costo. Alcance y precio, por escrito.',
   })
 }
 
