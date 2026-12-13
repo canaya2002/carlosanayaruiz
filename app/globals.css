@@ -9411,3 +9411,6 @@ main section h2.text-d1 {
   .calc .calc-out { grid-template-columns: 1fr 1.15fr; }
 }
 
+
+/* El trazo decorativo de la cabecera del blog sobraba en el artículo: se leía como un icono suelto arriba a la derecha. */
+html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) article.hero-in::before { content: none; }

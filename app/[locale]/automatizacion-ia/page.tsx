@@ -26,6 +26,7 @@ import {
 } from '@/lib/schema'
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { Locale } from '@/data/types'
+import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PriceLine } from '@/components/sections/catalog-pages'
 
@@ -605,6 +606,7 @@ export default async function AiAutomationPage({ params }: Props) {
           </section>
         </div>
       </div>
+      <LandingLinksSection locale={locale as Locale} />
       <PreFooterCta />
     </>
   )

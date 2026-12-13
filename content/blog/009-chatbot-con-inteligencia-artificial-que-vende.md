@@ -1,8 +1,9 @@
 ---
 n: 9
 title: "Chatbots con IA: cómo construir uno que realmente venda"
+seoTitle: "Chatbot con IA que vende: arquitectura, prompts y costo"
 slug: "chatbot-con-inteligencia-artificial-que-vende"
-description: "Cómo diseñar un chatbot con IA que califica leads y cierra ventas en lugar de frustrar clientes. Arquitectura, prompts y métricas."
+description: "Cómo construir un chatbot con IA que califica leads y cierra ventas: arquitectura, prompts, métricas y costo. Te armo una versión inicial sin costo."
 category: "Inteligencia Artificial"
 keyword: "chatbot con inteligencia artificial"
 tipo: "satelite"
@@ -18,13 +19,19 @@ He construido bots que generan ventas y he apagado bots que las destruían. La d
 
 ### Los tres trabajos de un bot de ventas
 
-**Trabajo 1 — Responder lo que bloquea la decisión.** Precio, tiempos, cobertura, requisitos, garantía. El 70% de las conversaciones se resuelven aquí.
+**Trabajo 1 — Responder lo que bloquea la decisión.** Precio, tiempos, cobertura, requisitos, garantía. Es donde se resuelve la mayor parte de las conversaciones de un bot bien diseñado.
 
 **Trabajo 2 — Calificar.** Averiguar si esta persona es cliente potencial real y qué necesita, sin someterla a un interrogatorio.
 
 **Trabajo 3 — Entregar.** Pasar al humano, agendar, o cerrar la transacción según el caso.
 
 Un bot que hace bien los tres vale mucho. Un bot que solo hace el primero es un FAQ caro. Un bot que intenta hacer los tres sin saber cuándo entregar es una fuga de ventas.
+
+---
+
+### ¿Dónde conviene que viva el bot? Empieza por WhatsApp
+
+Un bot que vende debe estar donde tus clientes ya te escriben. En México, para muchas empresas ese canal es WhatsApp. Antes de construir nada, revisa cuántas de tus consultas llegan ahí y qué preguntas se repiten. Si el bot va a vivir en WhatsApp, hay reglas que cambian el diseño: la ventana de 24 horas para responder con mensajes libres, las plantillas aprobadas para escribir primero, el permiso del cliente y el costo por mensaje. Lo explico con las fuentes de Meta en [chatbot de WhatsApp para empresas: qué automatizar y cuánto cuesta](/es/blog/chatbot-whatsapp-empresas).
 
 ---
 
@@ -59,6 +66,12 @@ Escala a humano de inmediato cuando detectes:
 - **Tres turnos sin avanzar.** Si después de tres intercambios el cliente no obtuvo lo que buscaba, se acabó el intento.
 
 Regla dura: **el botón de "hablar con una persona" siempre visible y siempre funcional.** Esconderlo sube la contención y hunde la conversión.
+
+---
+
+### Cuánto cuesta un chatbot de ventas, parte por parte
+
+El costo de un bot tiene tres partes que conviene separar: el canal (en WhatsApp, lo que cobra Meta por mensaje entregado), el modelo de IA (consumo por conversación, que se controla con caché y eligiendo el modelo según la dificultad de la tarea) y el desarrollo con su mantenimiento. Para la tercera, mis precios de referencia parten de una automatización de un proceso desde $15,000 MXN más IVA y un soporte mensual desde $2,500 MXN más IVA, y se confirman por escrito. Antes de hablar de presupuesto, te armo una versión inicial sin costo con tu propio proceso. Detalle en [precios](/es/precios) y en [cuánto cuesta implementar IA en una empresa](/es/blog/cuanto-cuesta-implementar-ia-empresa).
 
 ---
 
@@ -108,6 +121,12 @@ Ese último bloque es el que separa un bot confiable de un generador de problema
 
 ---
 
+### Cómo saber si el bot se paga
+
+La cuenta es simple: horas que el equipo deja de dedicar a preguntas repetidas, por el costo de cada hora. Como ejemplo ilustrativo de mi página de precios: si una automatización libera 250 horas al mes y cada hora cuesta USD 15, son USD 45,000 al año de capacidad liberada. Ese número es una estimación; el ahorro real se confirma midiendo que el gasto baje y descontando el mantenimiento. Para una cuenta completa, mira [cómo medir el ROI de un proyecto de IA](/es/blog/roi-proyecto-inteligencia-artificial).
+
+---
+
 ### Los cinco errores que matan la conversión
 
 **1. Saludo genérico y menú de opciones.** Nadie quiere navegar un menú. Que la primera respuesta ya resuelva algo.
@@ -118,17 +137,38 @@ Ese último bloque es el que separa un bot confiable de un generador de problema
 
 **4. No conocer al cliente que ya es cliente.** Si la persona ya está en tu CRM y el bot le pide su nombre otra vez, ya perdiste.
 
-**5. Desplegarlo sin fase de revisión.** Las primeras dos semanas, un humano lee todas las conversaciones al final del día. Ahí sale el 80% de los ajustes.
+**5. Desplegarlo sin fase de revisión.** Las primeras dos semanas, un humano lee todas las conversaciones al final del día. Ahí salen casi todos los ajustes que importan.
+
+---
+
+### Cuándo no conviene un chatbot
+
+No lo construyas si tienes muy pocas consultas al día (una persona las atiende mejor), si tu proceso de venta es consultivo y cada caso es distinto, si no hay información documentada para que el bot responda, o si nadie va a revisar las conversaciones las primeras semanas. Y no lo uses para dar un dictamen legal, médico o financiero: esa respuesta la firma una persona.
 
 ---
 
 ### Preguntas frecuentes
 
 **¿En qué canal conviene arrancar?**
-En el que ya te escriben. Si el 80% de tus consultas llegan por WhatsApp, no empieces por un widget web.
+En el que ya te escriben. Si la mayoría de tus consultas llegan por WhatsApp, no empieces por un widget web.
 
 **¿Cuánto tarda tener uno decente?**
-De 3 a 6 semanas para un bot con RAG sobre tu catálogo e integración con CRM. Menos si es solo FAQ; más si debe ejecutar transacciones.
+La versión completa toma de 3 a 6 semanas para un bot con RAG sobre tu catálogo e integración con CRM. Menos si es solo FAQ; más si debe ejecutar transacciones. La versión inicial sin costo, con tu propio proceso, se arma en 5 días hábiles.
 
 **¿Debe poder cobrar?**
 Solo para tickets bajos y productos estandarizados. Para venta consultiva, el bot califica y agenda; el cierre es humano.
+
+**¿Cuánto cuesta un chatbot de WhatsApp para una empresa?**
+Tiene tres partes: lo que cobra Meta por mensaje, el consumo del modelo de IA y el desarrollo con su mantenimiento. Mi precio de referencia para automatizar un proceso parte desde $15,000 MXN más IVA, y antes puedes ver una versión inicial sin costo con tu propio proceso.
+
+**¿Un chatbot con IA puede cerrar ventas por sí solo?**
+Para tickets bajos y productos estandarizados, sí puede. Para venta consultiva, el bot califica y agenda, y el cierre es humano.
+
+**¿Cuánto tarda en estar listo?**
+La versión inicial de un flujo se arma en cinco días hábiles; el plazo de la versión completa se escribe en el alcance antes de empezar.
+
+---
+
+### Arranca viendo tu bot, no pagándolo
+
+Te armo una versión inicial sin costo con tu propio proceso: tus cinco preguntas más frecuentes y el paso a una persona, funcionando con tus datos de ejemplo. Si te gusta y te funciona, seguimos con un precio cerrado; si no, te quedas con lo que viste. La llamada de 15 minutos no es de ventas: sirve para reunir lo que necesito para armarla. [Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)

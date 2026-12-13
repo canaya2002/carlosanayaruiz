@@ -409,7 +409,7 @@ export function renderArticle(markdown: string): RenderedArticle {
         const tbody = `<tbody>${body
           .map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`)
           .join('')}</tbody>`
-        out.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`)
+        out.push(`<div class="table-wrap" tabindex="0"><table>${thead}${tbody}</table></div>`)
       }
       continue
     }
