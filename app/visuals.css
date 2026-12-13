@@ -302,11 +302,21 @@
 .v-wire { position: relative; justify-self: center; width: 2px; height: 1rem; background: #cfd3e0; overflow: hidden; }
 .v-wire::after,
 .v-fork path { stroke: var(--v-line); }
-.v-fork { display: block; width: 100%; height: 1rem; }
-.v-fork path { fill: none; stroke: #cfd3e0; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .v-branch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.v-branch .v-node { flex-direction: column; align-items: flex-start; gap: 0.4rem; position: relative; }
+.v-branch .v-node { flex-direction: column; align-items: flex-start; gap: 0.4rem; position: relative; padding-right: 1.9rem; }
+.v-branch .v-node .v-grow { min-width: 0; overflow-wrap: anywhere; }
 .v-branch .v-node-st { position: absolute; top: 0.5rem; right: 0.5rem; }
+.v-tee { position: relative; display: block; height: 1.25rem; }
+.v-tee::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 50%; background: #cfd3e0; }
+.v-tee i { position: absolute; left: calc(25% - 0.125rem); right: calc(25% - 0.125rem); top: calc(50% - 1px); bottom: 0; border: 2px solid #cfd3e0; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.v-tee.is-join::before { top: 50%; }
+.v-tee.is-join i { top: 0; bottom: calc(50% - 1px); border: 2px solid #cfd3e0; border-top: 0; border-radius: 0 0 6px 6px; }
+@container (max-width: 20rem) {
+  .v-branch { grid-template-columns: 1fr; }
+  .v-tee i { display: none; }
+  .v-tee::before { height: 100%; top: 0; }
+  .v-tee.is-join::before { top: 0; }
+}
 .v-spin { width: 0.875rem; height: 0.875rem; border-radius: 99px; border: 2px solid var(--v-brand-wash); border-top-color: var(--v-brand); }
 
 /* ── asistente ── */
@@ -428,7 +438,7 @@
 .v-inds .v-node-ic { width: 1.625rem; height: 1.625rem; margin-bottom: 0.15rem; }
 
 /* ── obra ── */
-.v-gantt { position: relative; display: grid; gap: 0.45rem; }
+.v-gantt { position: relative; display: grid; gap: 0.45rem; padding-bottom: 1.2rem; }
 .v-gantt-head,
 .v-gantt-row { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: 0.5rem; }
 .v-gantt-weeks { display: flex; justify-content: space-between; }
@@ -437,8 +447,8 @@
 .v-gantt-track { position: relative; height: 1.125rem; border-radius: 5px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--v-line) calc(25% - 1px) 25%); }
 .v-gantt-track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--v-brand-wash); box-shadow: inset 0 0 0 1px #d4d1fb; overflow: hidden; }
 .v-gantt-track b { display: block; height: 100%; background: var(--v-brand); transform-origin: left; }
-.v-today { position: absolute; top: 1.1rem; bottom: -0.2rem; left: calc(6.5rem + (100% - 6.5rem) * 0.56); width: 0; border-left: 1.5px dashed var(--v-bad); }
-.v-today small { position: absolute; top: -1.15rem; left: 0; transform: translateX(-50%); padding: 0 0.25rem; border-radius: 4px; font-size: 0.625rem; font-weight: 600; color: #fff; background: var(--v-bad); }
+.v-today { position: absolute; top: 1.1rem; bottom: 1rem; left: calc(6.5rem + (100% - 6.5rem) * 0.56); width: 0; border-left: 1.5px dashed var(--v-bad); }
+.v-today small { position: absolute; top: 100%; margin-top: 0.15rem; left: 0; transform: translateX(-50%); padding: 0 0.25rem; border-radius: 4px; font-size: 0.625rem; font-weight: 600; color: #fff; background: var(--v-bad); }
 
 /* ── inventario ── */
 .v-stack { display: grid; gap: 0.45rem; }
@@ -705,9 +715,6 @@
   .case-hero.has-visual > .case-hero-visual { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
 }
 
-/* Inicio: la tarjeta clara que flota sobre el retrato. */
-.hero-card { width: min(100%, 21rem); }
-.hero-card .vis-cap { margin-top: 0.4rem; }
 
 /* Inicio: la historia con scroll y el showcase. */
 .story-scenes { display: grid; width: 100%; max-width: 32rem; margin-inline: auto; }
@@ -745,11 +752,4 @@
 .agenda-page .vis .v-week li[data-on],
 .vis .v-confirm .v-btn { color: #fff; }
 
-/* Sobre el retrato, el pie necesita su propio fondo para leerse. */
-.hero-card .vis-cap {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  border-radius: 99px;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 0 0 1px #e5e8f0;
-}
+

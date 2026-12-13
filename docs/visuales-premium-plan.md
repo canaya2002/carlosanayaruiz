@@ -153,3 +153,76 @@ del dueño (la primera versión sobre tu proceso). Lo que cambié tras releerlo:
 quité una tercera fila de KPIs genéricos que iba en cada visual (repetía el
 patrón «número grande + label» de la regla cero) y dejé KPIs solo donde el
 tema ES un tablero (/dashboards, /casos/analitica).
+
+## Pasada 2 — corrección estricta + QA (2026-12-12)
+
+Lo que pidió el dueño y lo que señaló la auditoría, y cómo quedó:
+
+- **Héroe de la portada = el retrato de estudio.** Se quitó la tarjeta
+  «Portal de clientes» del héroe (el portal sigue en la historia con scroll y
+  en el showcase) y con ella `components/home/glass-hero.tsx`. Desde 760 px el
+  retrato es la columna derecha a 4:5 recortado desde arriba (cara y torso
+  nunca cortados); en el teléfono es un encuadre 4:3 de rostro y hombros.
+  El recorte de móvil se regeneró desde el JPG original a 851×710
+  (`carlos-anaya-ruiz-estudio-hombros.webp`, nombre nuevo porque el anterior
+  estaba en `IMMUTABLE_ASSETS`). `sizes` nunca pide más que la fuente a 2×;
+  los dos encuadres se precargan con su `media` y `fetchPriority="high"`.
+- **Un solo H1** en todo el sitio (`app/coherence.css`): `clamp(2.05rem,
+  1.35rem + 2.6vw, 3.6rem)`, 740, −0.035em. Antes: 650 en la portada, 400 en
+  /casos, 100 px en /blog.
+- **Un solo pie «Ejemplo ilustrativo»** (`.vis-cap`): las tarjetas de casos
+  decían «Imagen ilustrativa» con otro estilo; el pie del héroe llevaba una
+  píldora blanca. Ahora mismo texto, tamaño, color y posición.
+- **Un solo botón primario.** Los héroes de servicio usaban un enlace
+  subrayado como CTA principal; ahora usan `.btn-primary` como el resto.
+- **El flujo de /automatizacion-ia** ya no estira un SVG sobre los nodos: la
+  bifurcación se dibuja con bordes alineados a las dos columnas y por debajo
+  de 20rem de contenedor el ramal se apila.
+- **Fuera «el registro / 4 plumas»** (`<Pens>`) y la `<WorkScene>` («Entrada
+  Regla Salida» en negritas sueltas) de los héroes de servicio y /libros:
+  se leían como filas vacías.
+- **/casos/\*:** el hueco entre el nav y el primer renglón en móvil bajó de ~100 a ~50 px, y el H1 pasó de peso 400 a 740 como el resto.
+- **Contraste (axe, 0 serious/critical):** `--ink-plate` era `#e2e8f0` sobre
+  la placa blanca (1.23:1) en /seo-tecnico; `#64748b` → `#5b6578` (fallaba
+  sobre el papel `#f6f5f2`); pasos inactivos de los demos con `opacity` en vez
+  de color; día elegido del calendario de /agenda; nota de las cifras del
+  héroe.
+- **Un solo anillo de foco** índigo con `:focus-visible` en enlaces, campos,
+  `summary` y botones.
+- **Consola limpia:** los scripts de Vercel Analytics/Speed Insights solo se
+  montan en Vercel (`process.env.VERCEL`); fuera daban 404. Se quitó
+  `embed.js` de Cal.com en /agenda: el iframe ya publica `bookingSuccessful`
+  y el script lanzaba «Unhandled Action» once veces por visita.
+- **Bloques de código del blog** con `tabindex="0"` (región desplazable
+  alcanzable con teclado); `scripts/blog-check.mjs` acepta el atributo.
+
+### Mensaje y precios — reconciliación
+
+Fuente de verdad: `data/offers.ts` (la página de precios lee de ahí). Se
+revisó `data/`, `messages/`, `content/` y las páginas buscando precios y
+promesas. **No había cifras en conflicto**; lo que no cuadraba era la forma:
+
+| Antes | Ahora |
+|---|---|
+| /automatizacion-ia y /desarrollo-web: dos renglones «DESDE desde $15,000…» y «DESDE $0 MXN — Primera versión» (el «desde» doble y la promesa partida en dos) | una sola frase en todas: «Primera versión: **$0 MXN**, sobre tu propio proceso. Si sigues, {servicio} desde $X MXN + IVA, precio cerrado por escrito.» |
+| /servicios: cinco renglones de precio seguidos | la misma frase, sin servicio concreto |
+| /seo-tecnico: sin precio ni promesa | la misma frase |
+| /proyectos/amazon: mismo `<title>` en es y en | título propio en es |
+
+`PriceLine` (`components/sections/catalog-pages.tsx`) es el único lugar que
+escribe esa frase, y las cifras salen de `priceLabel()`.
+
+### Lo que queda abierto
+
+- **Lighthouse móvil 91–97 según la corrida** en /es, /es/dashboards y el
+  artículo. Lo que pinta el LCP pesa ≤11 KB; en la simulación comparte ancho de
+  banda con GTM + gtag (~313 KB, prioridad alta, desde el ms 64). Cargar la
+  analítica más tarde lo resolvería, pero la regla es «GA4 intacto» y lib/measure.ts
+  dice que el contenedor de GTM está vacío: **quitar GTM o cargarlo con
+  `lazyOnload` es decisión del dueño.** Línea base antes de esta pasada: /es
+  74–90, /es/dashboards 92.
+- `npm run palette:check` sigue modelando «Papel Ahumado» (placa oscura): 7
+  avisos previos de deriva de tokens y uno nuevo, `--ink-plate`, que mide mal
+  contra la placa que ya no existe; axe sobre la página servida da 7.5:1.
+- La revisión gratis de ficha de Google cerró el 30/11/2026 por fecha: la
+  página muestra el estado cerrado y no el formulario, a propósito.

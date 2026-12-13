@@ -375,11 +375,13 @@ function Node({
   )
 }
 
+/** A split (or a join) drawn with borders, so it lines up with the 2-column
+ * branch at every width instead of stretching an SVG over the nodes. */
 function Fork({ join = false }: { join?: boolean }) {
   return (
-    <svg className={join ? 'v-fork is-join' : 'v-fork'} viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
-      <path d={join ? 'M25 0 C25 12 50 8 50 20 M75 0 C75 12 50 8 50 20' : 'M50 0 C50 12 25 8 25 20 M50 0 C50 12 75 8 75 20'} />
-    </svg>
+    <span className={join ? 'v-tee is-join' : 'v-tee'} aria-hidden="true">
+      <i />
+    </span>
   )
 }
 

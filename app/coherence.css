@@ -1,0 +1,146 @@
+/* ═══════════════════════════════════════════════════════════════
+   COHERENCIA — la última hoja que se carga (después de globals.css y
+   visuals.css). Lo que aquí se fija vale para TODAS las páginas:
+
+   · un solo estilo de H1,
+   · un solo pie «Ejemplo ilustrativo» (`.vis-cap`),
+   · el héroe de la portada, con el retrato de estudio como imagen,
+   · la línea de precio común (`.price-line`).
+
+   `!important` solo en el H1: globals.css acumula nueve generaciones de
+   reglas de titular con especificidad creciente (`.hero-in h1.text-hero`
+   dentro de media queries, `.hero-screen h1.hero-offer`…) y la única
+   forma honesta de decir «un solo H1 en todo el sitio» sin reescribir
+   9 000 líneas es declararlo aquí, una vez.
+   Plan: docs/visuales-premium-plan.md («Pasada 2»).
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --h1-size: clamp(2.05rem, 1.35rem + 2.6vw, 3.6rem);
+  --card-radius: 14px;
+  --caption-ink: #5b6578;
+}
+
+/* ── Un solo H1 ─────────────────────────────────────────────── */
+main h1 {
+  font-size: var(--h1-size) !important;
+  font-weight: 740 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.04 !important;
+  text-wrap: balance;
+}
+
+/* ── Un solo pie de visual ──────────────────────────────────── */
+.vis-cap,
+.case-card figcaption.vis-cap {
+  display: block;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  color: var(--caption-ink);
+  font-size: 0.75rem;
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-align: left;
+}
+
+/* ── La línea de precio ─────────────────────────────────────── */
+.price-line {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.price-line strong { font-weight: 650; }
+
+/* ── Casos: el mismo arranque que el resto de las páginas ───── */
+.case-page .case-hero { padding-top: 2.5rem; }
+.case-page .case-hero > .section-more:first-child { margin: 0 0 0.75rem; }
+@media (min-width: 1024px) {
+  .case-page .case-hero { padding-top: 4rem; }
+}
+
+/* ── Portada: el retrato de estudio es la imagen del héroe ──── */
+.hero-screen .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "studio" "copy";
+  gap: 1.25rem;
+  width: min(1200px, calc(100% - 2rem));
+  min-height: 0;
+  margin-inline: auto;
+  padding: 1rem 0 2rem;
+}
+.home-hero .saas-hero-copy { grid-area: copy; min-width: 0; }
+.home-hero .hero-studio {
+  grid-area: studio;
+  position: relative;
+  margin: 0;
+  width: 100%;
+}
+.home-hero .hero-studio-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: var(--card-radius);
+  background: #3b3bb8;
+  box-shadow: 0 1px 1px rgb(11 18 32 / 0.04), 0 28px 56px -24px rgb(49 46 129 / 0.3);
+}
+.home-hero h1.hero-offer { max-width: 20ch; margin: 0 0 1rem; }
+@media (min-width: 760px) {
+  .hero-screen .home-hero {
+    grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.8fr);
+    grid-template-areas: "copy studio";
+    align-items: center;
+    width: min(1200px, calc(100% - 4rem));
+    column-gap: clamp(2rem, 4vw, 4rem);
+    padding: clamp(1.5rem, 3vw, 3rem) 0 clamp(2rem, 4vw, 3.5rem);
+  }
+  .home-hero .hero-studio-img {
+    aspect-ratio: 4 / 5;
+    object-position: 50% 4%;
+  }
+}
+@media (min-width: 1100px) {
+  .hero-screen .home-hero {
+    width: min(1200px, calc(100% - 5rem));
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 27rem);
+  }
+  .hero-screen { min-height: 0; display: block; }
+  .hero-screen .home-hero { flex: none; }
+}
+
+/* El pie de las cifras del héroe: AA sobre el fondo de papel. */
+.hero-stats-note { color: #5b6578; }
+.hero-stats li > span { color: #4b5563; }
+
+/* El retrato de la página «sobre mí» usa el mismo encuadre de hombros. */
+.fact-portrait img.studio-main,
+.portrait-shot.studio-main {
+  aspect-ratio: 3 / 4;
+  object-position: center 12%;
+}
+
+/* /agenda: el día elegido del calendario lleva su rótulo en blanco. */
+.vis .v-week li[data-on] small,
+.vis .v-slots li[data-on] small { color: #fff; }
+
+/* ── Un solo anillo de foco ─────────────────────────────────────
+   Varias generaciones de globals.css quitaban el `outline` de campos,
+   `summary` y filas enlazadas sin poner nada en su lugar. Un solo
+   anillo índigo, el mismo en todo el sitio, y solo con teclado. */
+:is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid #4f46e5 !important;
+  outline-offset: 3px !important;
+}
+:is(input, select, textarea):focus-visible { outline-offset: 1px !important; }
+
+/* Las cifras del héroe caben en su tercio de columna en todo ancho. */
+.home-hero .hero-stats strong { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.6rem); }
+.home-hero .hero-stats li:last-child strong { font-size: clamp(1.2rem, 0.8rem + 1.2vw, 2rem); }
+.home-hero .hero-stats { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.4fr); }

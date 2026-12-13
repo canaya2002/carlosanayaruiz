@@ -89,7 +89,7 @@ for (const file of files) {
   stats.encabezados += headings.length
   stats.faq += faq.length
   stats.tablas += (html.match(/<table>/g) || []).length
-  stats.bloquesCodigo += (html.match(/<pre>/g) || []).length
+  stats.bloquesCodigo += (html.match(/<pre[ >]/g) || []).length
 
   // 1. Sintaxis sin cubrir.
   for (const u of uncovered) problems.push(`${file}: sintaxis sin cubrir · ${u}`)
@@ -104,7 +104,7 @@ for (const file of files) {
 
   // 3. Markdown que sobrevivió. Se mira FUERA de los bloques de código: ahí
   //    dentro los asteriscos y las barras son contenido legítimo.
-  const sinCodigo = html.replace(/<pre><code>[\s\S]*?<\/code><\/pre>/g, '')
+  const sinCodigo = html.replace(/<pre[^>]*><code>[\s\S]*?<\/code><\/pre>/g, '')
   if (/\*\*/.test(sinCodigo)) problems.push(`${file}: quedan ** sin convertir`)
   if (/^#{2,4}\s/m.test(sinCodigo)) problems.push(`${file}: queda un # sin convertir`)
   if (/^\s*\|/m.test(sinCodigo)) problems.push(`${file}: queda una fila de tabla cruda`)

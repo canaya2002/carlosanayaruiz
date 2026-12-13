@@ -174,15 +174,12 @@ export default async function ServicesHubPage({ params }: Props) {
                 <p className="mt-6 max-w-[54ch] font-human text-ink-muted">
                   {th('lead')}
                 </p>
-                <PriceLine id="first" en={en} />
-                <PriceLine id="automation" en={en} />
-                <PriceLine id="dashboard" en={en} />
-                <PriceLine id="portal" en={en} />
-                <PriceLine id="support" en={en} />
+                <PriceLine en={en} />
 
-                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                  <Link className="link-stylus" href="/contacto">
-                    {t('ctaPrimary')} →
+                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Link className="btn-primary" href="/contacto">
+                    {t('ctaPrimary')}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                   <Link className="link-stylus" href="/sobre-mi">
                     {t('ctaTertiary')} →

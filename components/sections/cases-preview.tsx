@@ -18,7 +18,7 @@ export function CaseCard({
 }) {
   const Title = heading
   const sector = en ? item.sector.en : item.sector.es
-  const caption = en ? 'Illustrative image' : 'Imagen ilustrativa'
+  const caption = en ? 'Illustrative example' : 'Ejemplo ilustrativo'
   return (
     <article className="case-card">
       <figure>
@@ -30,7 +30,7 @@ export function CaseCard({
               : `Imagen ilustrativa de una pantalla de ${sector}, sin logo de empresa`
           }
         />
-        <figcaption>{caption}</figcaption>
+        <figcaption className="vis-cap">{caption}</figcaption>
       </figure>
       <p className="case-meta">
         <span>{en ? item.sector.en : item.sector.es}</span>

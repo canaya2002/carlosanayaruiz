@@ -88,14 +88,35 @@ function moneyTiles(locale: Locale) {
   ]
 }
 
-export function PriceLine({ id, en }: { id: PriceId; en: boolean }) {
-  const price = priceById(id)
-  const copy = en ? price.en : price.es
+/**
+ * The one price sentence every service page carries, so the promise reads the
+ * same everywhere: the first version is free and built on the client's own
+ * process; continuing is a closed price in writing. Amounts come from
+ * `data/offers.ts`, the source of truth for prices.
+ */
+/** «KPI dashboard» stays as is; «Tablero de…» becomes «tablero de…». */
+function lowerFirst(text: string): string {
+  return /^[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ]/.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1)
+}
+
+export function PriceLine({ id, en }: { id?: PriceId; en: boolean }) {
+  const price = id ? priceById(id) : null
   return (
-    <p className="mt-6 max-w-[54ch] text-sm text-ink">
-      <span className="stamp mr-3">{en ? 'from' : 'desde'}</span>
-      <span className="font-mono tabular-nums">{priceLabel(price, en ? 'en' : 'es')}</span>
-      <span className="text-ink-muted"> — {copy.name}. </span>
+    <p className="price-line mt-6 max-w-[54ch] text-ink">
+      <span>
+        {en ? 'First version: ' : 'Primera versión: '}
+        <strong className="font-mono tabular-nums">$0 MXN</strong>
+        {en ? ', built on your own process. ' : ', sobre tu propio proceso. '}
+      </span>
+      <span className="text-ink-muted">
+        {price
+          ? en
+            ? `If you continue, ${lowerFirst(price.en.name)} ${priceLabel(price, 'en')}, closed price in writing. `
+            : `Si sigues, ${lowerFirst(price.es.name)} ${priceLabel(price, 'es')}, precio cerrado por escrito. `
+          : en
+            ? 'If you continue, a closed price in writing. '
+            : 'Si sigues, precio cerrado por escrito. '}
+      </span>
       <Link className="link-stylus" href="/precios">
         {en ? 'All prices' : 'Todos los precios'}
       </Link>

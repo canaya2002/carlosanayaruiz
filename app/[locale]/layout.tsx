@@ -309,8 +309,14 @@ export default async function LocaleLayout({
             label={locale === 'en' ? 'Book 15 minutes' : 'Agenda 15 minutos'}
           />
         </NextIntlClientProvider>
-        <SpeedInsights />
-        <Analytics />
+        {/* Solo en Vercel: fuera de ahí `/_vercel/*` no existe y los dos
+            scripts responden 404 en la consola. */}
+        {process.env.VERCEL ? (
+          <>
+            <SpeedInsights />
+            <Analytics />
+          </>
+        ) : null}
       </body>
     </html>
   )

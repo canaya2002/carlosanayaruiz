@@ -8,8 +8,6 @@ import { AgendaCta } from '@/components/agenda-cta'
 import { HeroStats } from '@/components/home/hero-stats'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
-import { Visual } from '@/components/visuals/scenes'
-import { GlassHero } from '@/components/home/glass-hero'
 import { Story } from '@/components/home/story'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
@@ -64,13 +62,7 @@ export default async function HomePage({ params }: Props) {
       <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
       <div className="hero-screen">
-      <section className="saas-hero">
-        <div className="hero-aurora" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} />
+      <section className="saas-hero home-hero">
         <div className="saas-hero-copy">
           <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
           <h1 className="hero-offer">
@@ -104,11 +96,7 @@ export default async function HomePage({ params }: Props) {
           <HeroStats en={en} />
         </div>
 
-        <GlassHero>
-          <div className="hero-card">
-            <Visual kind="portal" en={en} compact />
-          </div>
-        </GlassHero>
+        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} />
       </section>
       </div>
 
@@ -317,10 +305,12 @@ export default async function HomePage({ params }: Props) {
 }
 
 /**
- * Dos encuadres del mismo retrato. En el móvil el navegador pide el recorte
- * de rostro; desde 1024 pide el de cuerpo. `priority` va en el que se pinta
- * en escritorio, que es el candidato a LCP ahí. El recorte de móvil pesa
- * 20 KB y no se precarga aparte.
+ * El retrato de estudio ES la imagen del héroe. Dos encuadres del mismo
+ * archivo fuente: en el teléfono, rostro y hombros (851×710); desde 760 px,
+ * el cuerpo (851×1417) recortado a 4:5 desde arriba, así que la cara nunca
+ * se corta. Los `sizes` piden como máximo el ancho real de la fuente a 2×:
+ * nada se amplía. Los dos encuadres se precargan con su `media`, porque en
+ * cada ancho la foto es el candidato a LCP.
  */
 function HeroStudio({ alt }: { alt: string }) {
   const face = getImageProps({
@@ -328,28 +318,48 @@ function HeroStudio({ alt }: { alt: string }) {
     src: SEO_IMAGES.studioFace,
     width: SEO_IMAGES.studioFaceWidth,
     height: SEO_IMAGES.studioFaceHeight,
-    sizes: '160px',
+    sizes: 'calc(100vw - 2rem)',
   })
   const stand = getImageProps({
     alt,
     src: SEO_IMAGES.studio,
     width: SEO_IMAGES.studioWidth,
     height: SEO_IMAGES.studioHeight,
-    sizes: '(min-width: 1024px) 560px, 160px',
+    sizes: '(min-width: 1280px) 432px, 36vw',
   })
   return (
     <figure className="hero-studio">
       <link
         rel="preload"
         as="image"
+        imageSrcSet={face.props.srcSet}
+        imageSizes={face.props.sizes}
+        media="(max-width: 759px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
         imageSrcSet={stand.props.srcSet}
         imageSizes={stand.props.sizes}
-        media="(min-width: 1024px)"
+        media="(min-width: 760px)"
         fetchPriority="high"
       />
       <picture>
-        <source media="(max-width: 1023px)" srcSet={face.props.srcSet} />
-        <img {...stand.props} alt={alt} className="hero-studio-img" />
+        <source
+          media="(max-width: 759px)"
+          srcSet={face.props.srcSet}
+          sizes={face.props.sizes}
+          width={SEO_IMAGES.studioFaceWidth}
+          height={SEO_IMAGES.studioFaceHeight}
+        />
+        <img
+          {...stand.props}
+          alt={alt}
+          className="hero-studio-img"
+          loading="eager"
+          fetchPriority="high"
+        />
       </picture>
     </figure>
   )

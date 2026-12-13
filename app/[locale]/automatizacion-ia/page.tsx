@@ -6,10 +6,8 @@ import { Link } from '@/i18n/navigation'
 import { MediaSlot } from '@/components/instrument/media-slot'
 import { anySlotFilled } from '@/data/media-slots'
 import { Rail } from '@/components/instrument/rail'
-import { WorkScene } from '@/components/visuals/work-scene'
 import { HeroVisual } from '@/components/visuals/scenes'
 import { BlogStrip } from '@/components/sections/blog-strip'
-import { Pens } from '@/components/instrument/pens'
 import { ContactChannels } from '@/components/sections/contact-channels'
 import { Ribbon } from '@/components/instrument/ribbon'
 import {
@@ -186,12 +184,11 @@ export default async function AiAutomationPage({ params }: Props) {
                   {t('subtitle')}
                 </p>
                 <PriceLine id="automation" en={en} />
-                <PriceLine id="first" en={en} />
-                <WorkScene kind="flow" locale={en ? 'en' : 'es'} />
 
-                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                  <Link className="link-stylus" href="/contacto">
-                    {t('ctaMain')} →
+                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Link className="btn-primary" href="/contacto">
+                    {t('ctaMain')}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                   <Link className="link-stylus" href="/servicios">
                     {ts('allServices')} →
@@ -215,16 +212,6 @@ export default async function AiAutomationPage({ params }: Props) {
                   página. */}
               <aside className="margin margin-sticky">
                 <HeroVisual kind="pipeline" en={en} />
-                <Pens
-                  steps={service.process}
-                  label={en ? 'the register' : 'el registro'}
-                  unit={en ? 'pens' : 'plumas'}
-                  legend={
-                    en
-                      ? 'one pen per step. Trace length is the step position in the delivery, not a percentage of anything.'
-                      : 'una pluma por paso. El largo del trazo es la posición del paso en la entrega, no un porcentaje de nada.'
-                  }
-                />
 
                 <div className="margin-row">
                   <span className="margin-key">

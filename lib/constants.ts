@@ -246,12 +246,12 @@ export const SEO_IMAGES = {
   studioWidth: 851,
   studioHeight: 1417,
   /** Recorte de rostro y hombros para el móvil y los encuadres chicos. */
-  studioFace: '/carlos-anaya-ruiz-estudio-rostro.webp',
-  studioFaceWidth: 720,
-  studioFaceHeight: 607,
+  studioFace: '/carlos-anaya-ruiz-estudio-hombros.webp',
+  studioFaceWidth: 851,
+  studioFaceHeight: 710,
   studioAlt: {
-    es: 'Carlos Anaya Ruiz, desarrollador de software',
-    en: 'Carlos Anaya Ruiz, software developer',
+    es: 'Carlos Anaya Ruiz, desarrollador de software, en un retrato de estudio con abrigo gris y cuello de tortuga negro',
+    en: 'Carlos Anaya Ruiz, software developer, in a studio portrait wearing a grey overcoat and a black turtleneck',
   } as Record<Locale, string>,
   appleTouchIcon: '/apple-touch-icon.png',
   icon192: '/icon-192.png',

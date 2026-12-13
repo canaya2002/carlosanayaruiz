@@ -185,6 +185,7 @@ const companiesData: Localized<Company[]> = {
       kind: 'empleo',
       country: 'MEX',
       role: 'Software Development Engineer II',
+      seoTitle: 'Amazon — Software Development Engineer II en CDMX',
       startDate: '2023-11',
       endDate: '2025-04',
       city: 'Ciudad de México',

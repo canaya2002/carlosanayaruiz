@@ -5,10 +5,9 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { WorkScene } from '@/components/visuals/work-scene'
 import { HeroVisual } from '@/components/visuals/scenes'
+import { PriceLine } from '@/components/sections/catalog-pages'
 import { BlogStrip } from '@/components/sections/blog-strip'
-import { Pens } from '@/components/instrument/pens'
 import { ContactChannels } from '@/components/sections/contact-channels'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { MediaSlot } from '@/components/instrument/media-slot'
@@ -191,14 +190,15 @@ export default async function SeoTecnicoPage({ params }: Props) {
                   {t('title')}
                 </h1>
 
-                <p className="mt-10 max-w-[46ch] font-human text-lead text-ink-muted">
+                <p className="mt-10 max-w-[46ch] text-lead text-ink-muted">
                   {t('subtitle')}
                 </p>
-                <WorkScene kind="search" locale={en ? 'en' : 'es'} />
+                <PriceLine en={en} />
 
-                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                  <Link className="link-stylus" href="/contacto">
-                    {t('ctaMain')} →
+                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Link className="btn-primary" href="/contacto">
+                    {t('ctaMain')}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                   <Link className="link-stylus" href="/servicios">
                     {ts('allServices')} →
@@ -222,16 +222,6 @@ export default async function SeoTecnicoPage({ params }: Props) {
                   página. */}
               <aside className="margin margin-sticky">
                 <HeroVisual kind="lighthouse" en={en} />
-                <Pens
-                  steps={service.process}
-                  label={en ? 'the register' : 'el registro'}
-                  unit={en ? 'pens' : 'plumas'}
-                  legend={
-                    en
-                      ? 'one pen per step. Trace length is the step position in the delivery, not a percentage of anything.'
-                      : 'una pluma por paso. El largo del trazo es la posición del paso en la entrega, no un porcentaje de nada.'
-                  }
-                />
 
                 <div className="margin-row">
                   <span className="margin-key">
