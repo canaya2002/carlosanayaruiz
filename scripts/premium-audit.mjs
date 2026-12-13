@@ -36,8 +36,20 @@ await mkdir(SHOTS, { recursive: true })
 async function routes() {
   if (flag('only')) return flag('only').split(',')
   const xml = await (await fetch(`${BASE}/sitemap.xml`)).text()
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
+  const all = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
+  if (flag('all')) return all
+  // Plantillas repetidas (artículos, fichas de proyecto, casos): con dos muestras
+  // por plantilla basta; el resto de las rutas va completo.
+  const seen = {}
+  return all.filter((r) => {
+    const m = r.match(/^\/(es|en)\/(blog|proyectos|projects|casos|cases)\/[^/]+/)
+    if (!m) return true
+    const k = m[1] + m[2]
+    seen[k] = (seen[k] || 0) + 1
+    return seen[k] <= 2
+  })
 }
+const TEMPLATE = /^\/(es|en)\/(blog|proyectos|projects|casos|cases)\/[^/]+/
 
 const slug = (route) => (route === '/' ? 'root' : route.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '_'))
 
@@ -51,11 +63,15 @@ async function auditOne(browser, route, vp) {
     // Nunca mandar hits de auditoría a la propiedad real de GA4/GTM.
     if (THIRD_PARTY.test(r.request().url())) return r.abort()
     if (r.request().resourceType() !== 'document') return r.continue()
-    const res = await r.fetch()
+    let res
+    for (let i = 0; i < 3 && !res; i++) {
+      try { res = await r.fetch() } catch { await new Promise((ok) => setTimeout(ok, 800)) }
+    }
+    if (!res) return r.continue().catch(() => {})
     const headers = { ...res.headers() }
     if (headers['content-security-policy'])
       headers['content-security-policy'] = headers['content-security-policy'].replace(/;?\s*upgrade-insecure-requests/g, '')
-    return r.fulfill({ response: res, headers })
+    return r.fulfill({ response: res, headers }).catch(() => {})
   })
   const page = await context.newPage()
   const issues = { console: [], pageErrors: [], failed: [] }
@@ -207,10 +223,16 @@ async function checkCarousel(page) {
     await page.waitForTimeout(720)
     titles.push(((await root.locator('.pv-slide[data-current] h3').textContent()) || '').trim())
   }
-  const visible = await root.locator('.pv-slide[data-current]').evaluate((el) => {
-    const r = el.getBoundingClientRect()
-    const v = el.closest('.pv-carousel-viewport').getBoundingClientRect()
-    return Math.abs(r.left - v.left) < 2 && r.width > 0
+  // «Atascado» = no se asienta en 2 s. Bajo carga la transición de 560 ms puede
+  // seguir en vuelo a los 720 ms; eso no es un defecto, quedarse a medias sí.
+  const visible = await root.locator('.pv-slide[data-current]').evaluate(async (el) => {
+    for (let t = 0; t < 20; t++) {
+      const r = el.getBoundingClientRect()
+      const v = el.closest('.pv-carousel-viewport').getBoundingClientRect()
+      if (Math.abs(r.left - v.left) < 2 && r.width > 0) return true
+      await new Promise((ok) => setTimeout(ok, 100))
+    }
+    return false
   })
   const unique = [...new Set(titles)]
   const wraps = titles.length === 9 && unique.length === 4 && titles[0] === titles[4] && titles[4] === titles[8]
@@ -234,14 +256,19 @@ async function realWidth(browser, src) {
 }
 
 const list = await routes()
-const jobs = list.flatMap((route) => VIEWPORTS.map((vp) => ({ route, vp })))
+const jobs = list.flatMap((route) => VIEWPORTS.filter((vp) => !TEMPLATE.test(route) || vp.w === 1440 || vp.w === 390).map((vp) => ({ route, vp })))
 const browser = await chromium.launch()
 const results = []
 let cursor = 0
 async function worker() {
   while (cursor < jobs.length) {
     const job = jobs[cursor++]
-    const r = await auditOne(browser, job.route, job.vp)
+    let r
+    try {
+      r = await auditOne(browser, job.route, job.vp)
+    } catch (e) {
+      r = { route: job.route, width: job.vp.w, error: 'crash: ' + String(e.message).slice(0, 200), console: [], pageErrors: [], failed: [] }
+    }
     results.push(r)
     if (results.length % 25 === 0) console.log(`${results.length}/${jobs.length}`)
   }
@@ -267,7 +294,7 @@ const has = (r) =>
   r.console.length || r.pageErrors.length || r.failed.length || r.axe?.length || r.sticky?.covered?.length ||
   (r.carousel?.present && !(r.carousel.wraps && r.carousel.visible))
 const bad = results.filter(has)
-let md = `# Auditoría premium v2\n\nBase: ${BASE} · ${list.length} rutas × ${VIEWPORTS.length} anchos = ${results.length} páginas · ${new Date().toISOString()}\n\n`
+let md = `# Auditoría premium v2\n\nBase: ${BASE} · ${list.length} rutas (plantillas repetidas muestreadas: 2 por tipo, a 1440 y 390) = ${results.length} páginas · ${new Date().toISOString()}\n\n`
 md += `| Chequeo | Páginas con hallazgo |\n|---|---|\n`
 const count = (fn) => results.filter(fn).length
 md += `| Errores de carga / HTTP ≥ 400 | ${count((r) => r.error || r.status >= 400)} |\n`
