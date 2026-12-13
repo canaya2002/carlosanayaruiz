@@ -1253,3 +1253,98 @@ header.site-header .drop-all { letter-spacing: 0; text-transform: none; font-fam
   .pv-calc-cta.btn-primary { font-size: 0.95rem; }
 }
 @media (max-height: 720px) { .menu-promo { display: none; } }
+
+/* ═══ PULIDO GENERAL — un solo sistema de títulos, tarjetas y ritmo ═════ */
+.saas-section { padding-block: clamp(3rem, 1.75rem + 3.5vw, 5.5rem); }
+.saas-section > h2,
+.saas-section .section-head h2,
+.saas-section .how-head h2 {
+  color: var(--pv-ink);
+  font-size: var(--pv-h2);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.saas-section .section-head p { color: var(--pv-muted); max-width: 46rem; }
+
+/* Tarjetas: mismo borde, radio, sombra y respuesta al puntero. */
+.case-card,
+.saas-steps li,
+.bento-tile,
+.specialty-list > li,
+.work-phases > li,
+.saas-card {
+  border: 1px solid var(--pv-line) !important;
+  border-radius: var(--pv-r-lg) !important;
+  background-color: var(--pv-card);
+  box-shadow: var(--pv-shadow) !important;
+  transition: transform 0.3s var(--pv-ease), box-shadow 0.3s var(--pv-ease), border-color 0.3s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-card:hover,
+  .specialty-list > li:hover,
+  .bento-tile:hover,
+  .saas-card:hover {
+    border-color: #d4d0f5 !important;
+    box-shadow: var(--pv-shadow-lg) !important;
+    transform: translateY(-3px);
+  }
+}
+.specialty-list > li strong,
+.specialty-list > li h3 { color: var(--pv-ink); font-weight: 640; }
+
+/* Preguntas: +/− dibujado, sin el triángulo del navegador. */
+.saas-faq details {
+  border: 1px solid var(--pv-line);
+  border-radius: var(--pv-r);
+  background: var(--pv-card);
+  box-shadow: var(--pv-shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.saas-faq details[open] { border-color: #d4d0f5; box-shadow: var(--pv-shadow); }
+.saas-faq summary {
+  position: relative;
+  display: block;
+  padding: 1rem 3rem 1rem 1.15rem;
+  color: var(--pv-ink);
+  font-weight: 620;
+  list-style: none;
+  cursor: pointer;
+}
+.saas-faq summary::-webkit-details-marker { display: none; }
+.saas-faq summary::marker { content: ""; }
+.saas-faq summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.75rem;
+  border-radius: 99px;
+  background:
+    linear-gradient(var(--pv-brand), var(--pv-brand)) center / 0.65rem 2px no-repeat,
+    linear-gradient(var(--pv-brand), var(--pv-brand)) center / 2px 0.65rem no-repeat,
+    var(--pv-brand-wash);
+  transition: transform 0.25s var(--pv-ease);
+}
+.saas-faq details[open] summary::after {
+  background:
+    linear-gradient(var(--pv-brand), var(--pv-brand)) center / 0.65rem 2px no-repeat,
+    var(--pv-brand-wash);
+  transform: rotate(180deg);
+}
+.saas-faq details p { margin: 0; padding: 0 1.15rem 1.1rem; color: var(--pv-muted); line-height: 1.6; }
+.saas-faq summary:focus-visible { outline: 2px solid var(--pv-brand); outline-offset: 2px; border-radius: var(--pv-r); }
+
+/* Cierre oscuro: más aire y la promesa completa. */
+.saas-cta { border-radius: var(--pv-r-xl) !important; padding: clamp(1.25rem, 1rem + 2vw, 2.25rem) !important; }
+.saas-cta-line { font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem) !important; letter-spacing: -0.03em; }
+
+/* Botón primario: un solo trato en todo el sitio. */
+.btn-primary {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.22) inset, 0 8px 20px -8px rgb(79 70 229 / 0.6);
+}
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible { outline: 2px solid var(--pv-brand); outline-offset: 3px; }

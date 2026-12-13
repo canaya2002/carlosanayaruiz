@@ -13,7 +13,7 @@ import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { Story } from '@/components/home/story'
 import { TrackRecord } from '@/components/home/track-record'
 import { CasesPreview } from '@/components/sections/cases-preview'
-import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
+import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { FlowArt, InkArt } from '@/components/visuals/renders'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
@@ -108,7 +108,6 @@ export default async function HomePage({ params }: Props) {
       </section>
       </div>
 
-      <SavingsCalculator en={en} />
 
       <div className="stack-marquee" aria-hidden="true">
         <ul>
@@ -127,40 +126,19 @@ export default async function HomePage({ params }: Props) {
 
       <Story en={en} />
 
+      <Showcase en={en} />
+
+      <SavingsCalculator en={en} />
+
       <IndustryStrip en={en} />
 
       <CasesPreview en={en} />
 
       <Specialties en={en} />
 
-      <HowIWork en={en} />
-
       <BentoGrid en={en} />
 
-      <section className="saas-section experience-strip" id="resultados" aria-labelledby="resultados-title">
-        <h2 id="resultados-title">{en ? 'Experience' : 'Experiencia'}</h2>
-        <ol className="stat-row">
-          <li>
-            <strong>5+</strong>
-            <span>{en ? 'more than 5 years' : 'más de 5 años'}</span>
-          </li>
-          <li>
-            <strong>3</strong>
-            <span>IBM · Wan Hai Lines · {en ? 'US firm' : 'despacho en EE. UU.'}</span>
-          </li>
-          <li>
-            <strong>2</strong>
-            <span>PMP · Scrum Master</span>
-          </li>
-        </ol>
-        <ul className="wordmarks" aria-hidden="true">
-          {['IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master'].map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      </section>
 
-      <Showcase en={en} />
 
       <section className="ink-band">
         <InkArt />
@@ -172,8 +150,8 @@ export default async function HomePage({ params }: Props) {
           </h2>
           <p>
             {en
-              ? 'No cost and no commitment. If it is useful, the next step is a closed scope in writing.'
-              : 'Sin costo y sin compromiso. Si sirve, lo que sigue es un alcance cerrado, por escrito.'}
+              ? 'At no cost, in 5 business days, built on your real process. A closed price only if you like it.'
+              : 'Sin costo, en 5 días hábiles y construida sobre tu proceso real. Precio cerrado solo si te gusta.'}
           </p>
           <AgendaCta className="btn-primary" location="band">
             {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}

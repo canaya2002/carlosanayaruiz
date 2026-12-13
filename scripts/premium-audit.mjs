@@ -28,7 +28,7 @@ const VIEWPORTS = [
   { w: 390, h: 844, dpr: 2 },
   { w: 360, h: 740, dpr: 1 },
 ].filter((v) => !flag('widths') || flag('widths').split(',').map(Number).includes(v.w))
-const CONCURRENCY = Number(flag('jobs') || 4)
+const CONCURRENCY = Number(flag('jobs') || 6)
 const THIRD_PARTY = /analytics\.google\.com|google-analytics|googletagmanager|doubleclick|vercel-insights|_vercel\/(insights|speed)|cal\.com|vitals\.vercel|va\.vercel/i
 
 await mkdir(SHOTS, { recursive: true })
@@ -75,14 +75,14 @@ async function auditOne(browser, route, vp) {
 
   const result = { route, width: vp.w }
   try {
-    const res = await page.goto(BASE + route, { waitUntil: 'networkidle', timeout: 45000 })
+    const res = await page.goto(BASE + route, { waitUntil: 'load', timeout: 45000 })
     result.status = res?.status()
     await page.evaluate(() => document.fonts.ready)
     await page.evaluate(async () => {
-      const step = Math.round(innerHeight * 0.6)
+      const step = Math.round(innerHeight * 0.8)
       for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
         scrollTo(0, y)
-        await new Promise((r) => setTimeout(r, 90))
+        await new Promise((r) => setTimeout(r, 60))
       }
       scrollTo(0, document.documentElement.scrollHeight)
     })
@@ -101,7 +101,7 @@ async function auditOne(browser, route, vp) {
     }
     await page.evaluate(() => scrollTo(0, 0))
     await page.waitForTimeout(250)
-    await page.screenshot({ path: path.join(SHOTS, `${slug(route)}_${vp.w}.png`), fullPage: true })
+    await page.screenshot({ path: path.join(SHOTS, `${slug(route)}_${vp.w}.png`), fullPage: true, scale: 'css', type: 'png' })
   } catch (error) {
     result.error = String(error.message).slice(0, 300)
   }
