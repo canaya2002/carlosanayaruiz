@@ -20,7 +20,6 @@ import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
-import { HeroStage } from '@/components/visuals/hero-stage'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -284,18 +283,19 @@ export default async function AboutPage({ params }: Props) {
               </div>
 
               <aside className="margin">
+                <div className="hero-visual hero-photo">
                 <figure className="portrait-frame m-0">
                   <Image
-                    src="/carlos-anaya-ruiz.jpg"
-                    alt={SEO_IMAGES.portraitBwAlt[locale]}
-                    width={800}
-                    height={800}
-                    sizes="108px"
+                    src={SEO_IMAGES.studioFace}
+                    alt={SEO_IMAGES.studioAlt[locale]}
+                    width={SEO_IMAGES.studioFaceWidth}
+                    height={SEO_IMAGES.studioFaceHeight}
+                    sizes="216px"
                     className="portrait-shot"
-                    loading="eager"
+                    priority
                   />
                 </figure>
-                <HeroStage kind="about" en={en} />
+                </div>
               </aside>
             </div>
           </section>
@@ -328,12 +328,12 @@ export default async function AboutPage({ params }: Props) {
             <div className="fact-stage">
               <figure className="fact-portrait">
                 <Image
-                  src="/carlos-anaya-ruiz.jpg"
-                  alt={SEO_IMAGES.portraitBwAlt[locale]}
-                  width={800}
-                  height={800}
-                  sizes="(min-width: 900px) 280px, 88vw"
-                  className="portrait-shot"
+                  src={SEO_IMAGES.studio}
+                  alt={SEO_IMAGES.studioAlt[locale]}
+                  width={SEO_IMAGES.studioWidth}
+                  height={SEO_IMAGES.studioHeight}
+                  sizes="(min-width: 900px) 420px, 90vw"
+                  className="portrait-shot studio-main"
                 />
                 <figcaption>
                   <b>{personal.name}</b>

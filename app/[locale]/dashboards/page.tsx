@@ -5,10 +5,9 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { WorkScene } from '@/components/visuals/work-scene'
-import { HeroStage } from '@/components/visuals/hero-stage'
+import { HeroVisual } from '@/components/visuals/scenes'
+import { ScopeSheet } from '@/components/sections/scope-sheet'
 import { BlogStrip } from '@/components/sections/blog-strip'
-import { Pens } from '@/components/instrument/pens'
 import { ContactChannels } from '@/components/sections/contact-channels'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { MediaSlot } from '@/components/instrument/media-slot'
@@ -189,11 +188,11 @@ export default async function DashboardsPage({ params }: Props) {
                   {t('subtitle')}
                 </p>
                 <PriceLine id="dashboard" en={en} />
-                <WorkScene kind="board" locale={en ? 'en' : 'es'} />
 
-                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                  <Link className="link-stylus" href="/contacto">
-                    {t('ctaMain')} →
+                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Link className="btn-primary" href="/contacto">
+                    {t('ctaMain')}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                   {/* Anchor normal y no `Link`: un fragmento de la misma página no
                   es un pathname enrutado. */}
@@ -218,42 +217,8 @@ export default async function DashboardsPage({ params }: Props) {
                   del servicio, así que no puede desmentir al cuerpo de la
                   página. */}
               <aside className="margin margin-sticky">
-                <HeroStage kind="board" en={en} />
-                <Pens
-                  steps={service.process}
-                  label={en ? 'the register' : 'el registro'}
-                  unit={en ? 'pens' : 'plumas'}
-                  legend={
-                    en
-                      ? 'one pen per step. Trace length is the step position in the delivery, not a percentage of anything.'
-                      : 'una pluma por paso. El largo del trazo es la posición del paso en la entrega, no un porcentaje de nada.'
-                  }
-                />
-
-                <div className="margin-row">
-                  <span className="margin-key">
-                    {en ? 'line items' : 'renglones'}
-                  </span>
-                  <span className="margin-read">{service.includes.length}</span>
-                  <span className="margin-val">
-                    {en
-                      ? 'items in the scope, written out below.'
-                      : 'renglones en el alcance, escritos abajo.'}
-                  </span>
-                </div>
-
-                {/* El descalificador, en el margen. Es donde un técnico
-                    anota lo que el aparato NO mide, y es lo que separa una
-                    página de servicio de un folleto. Sale del campo notFor,
-                    que el repo obliga a mantener sincero. */}
-                {service.notFor[0] ? (
-                  <div className="margin-row">
-                    <span className="margin-key">
-                      {en ? 'not a fit' : 'no aplica'}
-                    </span>
-                    <span className="margin-prose">{service.notFor[0]}</span>
-                  </div>
-                ) : null}
+                <HeroVisual kind="kpi" en={en} />
+                <ScopeSheet service={service} priceId="dashboard" en={en} />
               </aside>
             </div>
           </section>
@@ -392,7 +357,7 @@ export default async function DashboardsPage({ params }: Props) {
                 </ul>
               </div>
 
-              <div>
+              <div id="no-aplica">
                 <h3 className="text-d3 text-ink">
                   {en ? 'Not a good fit' : 'No encaja'}
                 </h3>

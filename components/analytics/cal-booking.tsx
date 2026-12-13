@@ -1,6 +1,5 @@
 'use client'
 
-import Script from 'next/script'
 import { useEffect } from 'react'
 import { track } from '@/lib/measure'
 
@@ -12,8 +11,8 @@ function isBooking(value: unknown): boolean {
 }
 
 /**
- * The agenda page is already a Cal.com iframe. `Cal('on')` is the embed
- * API; the iframe also posts the same action. One booking records once.
+ * The agenda page is a Cal.com iframe that posts its booking events to this
+ * window. One booking records once.
  */
 export function CalBooking() {
   useEffect(() => {
@@ -38,44 +37,9 @@ export function CalBooking() {
     }
   }, [])
 
-  return (
-    <Script
-      id="cal-embed"
-      strategy="afterInteractive"
-      dangerouslySetInnerHTML={{
-        __html: `(function (C, A, L) {
-          var p = function (a, ar) { a.q.push(ar); };
-          var d = C.document;
-          C.Cal = C.Cal || function () {
-            var cal = C.Cal;
-            var ar = arguments;
-            if (!cal.loaded) {
-              cal.ns = {};
-              cal.q = cal.q || [];
-              var s = d.createElement('script');
-              s.src = A;
-              d.head.appendChild(s);
-              cal.loaded = true;
-            }
-            if (ar[0] === L) {
-              var api = function () { p(api, arguments); };
-              var namespace = ar[1];
-              api.q = api.q || [];
-              if (typeof namespace === 'string') {
-                cal.ns[namespace] = cal.ns[namespace] || api;
-                p(cal.ns[namespace], ar);
-                p(cal, ['initNamespace', namespace]);
-              } else p(cal, ar);
-              return;
-            }
-            p(cal, ar);
-          };
-        })(window, 'https://app.cal.com/embed/embed.js', 'init');
-        Cal('init', { origin: 'https://cal.com' });
-        var book = function () { window.dispatchEvent(new Event('cal-booking-successful')); };
-        Cal('on', { action: 'bookingSuccessful', callback: book });
-        Cal('on', { action: 'bookingSuccessfulV2', callback: book });`,
-      }}
-    />
-  )
+  // No embed.js: the agenda is a plain `?embed=true` iframe that already
+  // posts `bookingSuccessful` to this window. Loading embed.js on top of it
+  // made the script try to route those messages to an embed it never
+  // created («Unhandled Action [object Object]», eleven times per visit).
+  return null
 }

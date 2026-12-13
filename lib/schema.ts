@@ -420,11 +420,11 @@ function generatePersonImageSchema(locale: Locale): JsonLdNode {
   return {
     '@type': 'ImageObject',
     '@id': ID.personImage,
-    url: `${BASE_URL}${SEO_IMAGES.avatar}`,
-    contentUrl: `${BASE_URL}${SEO_IMAGES.avatar}`,
-    width: SEO_IMAGES.avatarWidth,
-    height: SEO_IMAGES.avatarHeight,
-    caption: SEO_IMAGES.avatarAlt[locale],
+    url: `${BASE_URL}${SEO_IMAGES.studio}`,
+    contentUrl: `${BASE_URL}${SEO_IMAGES.studio}`,
+    width: SEO_IMAGES.studioWidth,
+    height: SEO_IMAGES.studioHeight,
+    caption: SEO_IMAGES.studioAlt[locale],
     inLanguage: langTag(locale),
   }
 }
@@ -446,7 +446,6 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
     url: BASE_URL,
     image: { '@id': ID.personImage },
     jobTitle,
-    birthDate: '2002',
     description:
       locale === 'en'
         ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City: custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Formerly Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines.'

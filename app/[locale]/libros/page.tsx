@@ -4,8 +4,6 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { WorkScene } from '@/components/visuals/work-scene'
-import { HeroStage } from '@/components/visuals/hero-stage'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { getBooks, isAvailable } from '@/data/books'
 import { NAP } from '@/lib/constants'
@@ -187,7 +185,6 @@ export default async function BooksPage({ params }: Props) {
                 <h1 className="mt-6 max-w-[12ch] text-hero text-ink">
                   {t('title')}
                 </h1>
-                <WorkScene kind="book" locale={en ? 'en' : 'es'} />
 
                 <p className="mt-10 max-w-[46ch] font-human text-lead text-ink-muted">
                   {t('subtitle')}
@@ -202,7 +199,6 @@ export default async function BooksPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
-                <HeroStage kind="resources" en={en} />
                 {/* Dos cifras que salen de contar el arreglo, no de
                     escribirlas: mientras nada esté publicado, la de abajo
                     dice cero. */}

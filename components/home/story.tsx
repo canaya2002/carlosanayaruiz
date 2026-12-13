@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ProductUi } from '@/components/visuals/product-ui'
-import { GlassPlate } from '@/components/visuals/renders'
+import { Visual, type VisualKind } from '@/components/visuals/scenes'
+
+const SCENES: VisualKind[] = ['portal', 'pipeline', 'kpi', 'lighthouse']
 
 const LINES = [
   { es: 'Portales.', en: 'Portals.' },
@@ -56,12 +57,13 @@ export function Story({ en }: { en: boolean }) {
           </div>
         </div>
         <div className="story-stage">
-          <div className="story-art" aria-hidden="true">
-            <GlassPlate sizes="(max-width: 800px) 300px, 420px" />
+          <div className="story-scenes">
+            {SCENES.map((kind, index) => (
+              <div key={kind} className="story-scene" data-i={index}>
+                <Visual kind={kind} en={en} />
+              </div>
+            ))}
           </div>
-          <aside className="portal-mock story-window" aria-hidden="true">
-            <ProductUi kind="portal" en={en} />
-          </aside>
         </div>
       </div>
     </section>

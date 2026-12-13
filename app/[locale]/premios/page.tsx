@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { HeroStage } from '@/components/visuals/hero-stage'
 import { Span } from '@/components/instrument/span'
 import { getAwards, type AwardId, type AwardKind } from '@/data/awards'
 import { getCompanyBySlug } from '@/data/companies'
@@ -42,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // de la sonda —Google recorta alrededor de 160—. La segunda frase se
       // acortó sin perder nada de lo que afirma: 154.
       ? 'NASA Space Apps "Galactic Problem Solver" recognition, first place at a 2022 hackathon, and TOEFL iBT 92. Each one with its issuing organisation and date.'
-      : 'Reconocimiento "Galactic Problem Solver" de NASA Space Apps, primer lugar en hackathon 2022 y TOEFL iBT 92. Cada uno con la organización que lo otorgó y la fecha.',
+      : 'Reconocimiento NASA Space Apps, primer lugar en un hackathon de 2022 y TOEFL iBT 92. Cada uno con quien lo otorgó y la fecha.',
   })
 }
 
@@ -236,7 +235,6 @@ export default async function AwardsPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
-                <HeroStage kind="board" en={en} />
                 {/* EL TRAMO. Tres entradas contra un eje de años: una fecha
                     no se lee dentro de una tarjeta, se lee por posición.
                     La marca larga es la más reciente — graduación mayor, no

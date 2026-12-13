@@ -502,7 +502,10 @@ export default async function ProjectPage({ params }: Props) {
 
           {/* ═══ DATOS DEL TRABAJO ═══════════════════════════════
               Una tabla de registro. Rol, tipo, país, ciudad y periodo, cada
-              uno en su fila con su regla. */}
+              uno en su fila con su regla. Rótulo ENCIMA del valor: la lista
+              se reparte en dos columnas de tarjetas a partir de 900 px, y
+              con el rótulo en su propia columna de 12rem el valor quedaba
+              en 110 px y partía «Ciudad de México» en dos líneas. */}
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
             <p className="stamp">{en ? 'record' : 'registro'}</p>
 
@@ -512,7 +515,7 @@ export default async function ProjectPage({ params }: Props) {
               {facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="band grid gap-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] sm:gap-8"
+                  className="band grid content-start gap-2"
                 >
                   <dt className="stamp">{fact.label}</dt>
                   <dd

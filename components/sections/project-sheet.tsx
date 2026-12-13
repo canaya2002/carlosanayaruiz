@@ -2,6 +2,30 @@ import type { ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 import type { CaseProject } from '@/data/case-register'
 import { projectAnchor } from '@/data/case-register'
+import type { StaticPathname } from '@/i18n/routing'
+
+/** Sectores del registro que tienen página de industria. */
+const INDUSTRY_FOR_SECTOR: Record<string, StaticPathname> = {
+  Salud: '/salud',
+  Health: '/salud',
+  Logística: '/logistica',
+  Logistics: '/logistica',
+  'Logística de envíos': '/logistica',
+  'Shipping logistics': '/logistica',
+  'Logística multitransportista': '/logistica',
+  'Multi-carrier logistics': '/logistica',
+  Legal: '/servicios-profesionales',
+  'Consultoría TI': '/servicios-profesionales',
+  'IT consulting': '/servicios-profesionales',
+  'Software contable': '/servicios-profesionales',
+  'Accounting software': '/servicios-profesionales',
+  'Retail B2B': '/distribuidores',
+  'B2B retail': '/distribuidores',
+  'Comercio exterior': '/distribuidores',
+  'Foreign trade': '/distribuidores',
+  'Seguimiento de una obra': '/construccion',
+  'Construction project tracker': '/construccion',
+}
 
 export function ProjectSheet({
   project,
@@ -44,10 +68,17 @@ export function ProjectSheet({
         durationLabel: 'Duración',
       }
 
+  const industry = INDUSTRY_FOR_SECTOR[text.sector]
   return (
     <article className="project-sheet" id={projectAnchor(project.n)}>
       <p className="case-meta">
-        <span>{text.sector}</span>
+        <span>
+          {industry ? (
+            <Link href={industry}>{text.sector}</Link>
+          ) : (
+            text.sector
+          )}
+        </span>
         <span>{project.year}</span>
       </p>
       <h2>

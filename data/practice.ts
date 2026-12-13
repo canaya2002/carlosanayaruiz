@@ -127,11 +127,14 @@ export const SPECIALTIES = [
 ] as const
 
 export const INDUSTRY_STRIP = [
+  { es: 'Distribuidores', en: 'Distributors', href: '/distribuidores' },
+  { es: 'Construcción', en: 'Construction', href: '/construccion' },
+  { es: 'Manufactura', en: 'Manufacturing', href: '/manufactura' },
+  { es: 'Logística', en: 'Logistics', href: '/logistica' },
+  { es: 'Servicios profesionales', en: 'Professional services', href: '/servicios-profesionales' },
+  { es: 'Salud', en: 'Health', href: '/salud' },
   { es: 'Fintech', en: 'Fintech' },
-  { es: 'Logística', en: 'Logistics' },
   { es: 'Recursos humanos', en: 'Human resources' },
-  { es: 'Salud', en: 'Health' },
-  { es: 'Legal', en: 'Legal' },
   { es: 'ERP y facturación', en: 'ERP and invoicing' },
   { es: 'E-commerce', en: 'E-commerce' },
   { es: 'Educación', en: 'Education' },

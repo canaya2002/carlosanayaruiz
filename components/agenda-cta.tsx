@@ -49,13 +49,15 @@ export function StickyAgenda({
   if (pathname?.includes('/agenda')) return null
 
   return (
-    <div className="sticky-agenda md:hidden">
+    // Un landmark propio: fuera de uno, axe marca `region` en las 114
+    // rutas a 390 px (la barra solo existe por debajo de md).
+    <aside className="sticky-agenda md:hidden" aria-label={label}>
       <AgendaCta className="btn-primary w-full" location="sticky">
         {label}
         <span className="btn-arrow" aria-hidden="true">
           →
         </span>
       </AgendaCta>
-    </div>
+    </aside>
   )
 }

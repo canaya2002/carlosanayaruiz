@@ -272,15 +272,15 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
       const fit = await page.evaluate(() => {
         const overflow = document.documentElement.scrollWidth - window.innerWidth
         const copy = document.querySelector('.saas-hero-copy')?.getBoundingClientRect()
-        const visual = document.querySelector('.hero-screen .glass-hero')?.getBoundingClientRect()
+        const visual = document.querySelector('.hero-screen .hero-studio')?.getBoundingClientRect()
         const h1 = document.querySelector('.hero-screen h1.hero-offer')?.getBoundingClientRect()
         const lead = document.querySelector('.hero-screen .saas-lead')?.getBoundingClientRect()
         const gap = h1 && lead && h1.height > 8 ? lead.top - h1.bottom : -1
         const money = document.querySelector('.hero-stats li:last-child strong')
         const moneyBox = money?.getBoundingClientRect()
         const overlaps =
-          copy &&
-          visual &&
+          !!copy &&
+          !!visual &&
           copy.width > 0 &&
           visual.width > 0 &&
           !(
@@ -316,9 +316,18 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
   }
 })
 
-test('home keeps a poster and a scroll story', async ({ page }) => {
+test('home keeps the studio portrait as the hero image and a scroll story', async ({ page }) => {
   await page.goto('/es')
-  await expect(page.locator('.product-stage')).toBeVisible()
+  const portrait = page.locator('.hero-studio img')
+  await expect(portrait).toBeVisible()
+  // Sharp: the browser never paints it wider than the file it downloaded.
+  const fit = await portrait.evaluate((img: HTMLImageElement) => ({
+    natural: img.naturalWidth,
+    drawn: img.getBoundingClientRect().width * window.devicePixelRatio,
+  }))
+  expect(fit.natural).toBeGreaterThanOrEqual(Math.min(fit.drawn, 851) - 1)
+  // Nothing floats over the face.
+  await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
   await expect(page.locator('.story')).toBeVisible()
   await expect(page.locator('.bento')).toBeVisible()
 })

@@ -8,15 +8,14 @@ import { AgendaCta } from '@/components/agenda-cta'
 import { HeroStats } from '@/components/home/hero-stats'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
-import { ProductUi } from '@/components/visuals/product-ui'
-import { GlassHero } from '@/components/home/glass-hero'
 import { Story } from '@/components/home/story'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
-import { FlowArt, GlassPlate, InkArt } from '@/components/visuals/renders'
+import { FlowArt, InkArt } from '@/components/visuals/renders'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
+import { SEO_IMAGES } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateHomeGraph } from '@/lib/schema'
 import type { Locale } from '@/data/types'
@@ -34,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Portals and automations for businesses in Mexico'
-      : 'Portales y automatizaciones para empresas en México',
+      ? 'Custom software developer in Mexico City | Carlos Anaya Ruiz'
+      : 'Desarrollador de software a la medida en CDMX | Carlos Anaya Ruiz',
     description: en
       ? 'Custom software in Mexico: web portals, dashboards, process automation, integrations, and AI for businesses. The first version is free.'
       : 'Desarrollo de software a medida en México: portales web, tableros, automatización de procesos, integraciones e IA para empresas. La primera versión, sin costo.',
@@ -63,12 +62,7 @@ export default async function HomePage({ params }: Props) {
       <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
       <div className="hero-screen">
-      <section className="saas-hero">
-        <div className="hero-aurora" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
+      <section className="saas-hero home-hero">
         <div className="saas-hero-copy">
           <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
           <h1 className="hero-offer">
@@ -102,46 +96,7 @@ export default async function HomePage({ params }: Props) {
           <HeroStats en={en} />
         </div>
 
-        <GlassHero>
-          <div className="glass-shift">
-            <div className="glass-float">
-              <GlassPlate priority sizes="(max-width: 800px) 92vw, 640px" />
-            </div>
-          </div>
-          <div className="ui-shift">
-            <div className="ui-float">
-              <aside className="portal-mock hero-window" aria-hidden="true">
-                <ProductUi kind="portal" en={en} rich />
-              </aside>
-            </div>
-          </div>
-          <figure className="hero-portrait">
-            <Image
-              src="/carlos-anaya-ruiz.jpg"
-              alt=""
-              width={800}
-              height={800}
-              sizes="(min-width: 1100px) 184px, 42vw"
-              className="hero-portrait-img"
-            />
-            <figcaption>
-              <b>Carlos Anaya Ruiz</b>
-              <span>{en ? 'Mexico City' : 'Ciudad de México'}</span>
-            </figcaption>
-          </figure>
-          <aside className="kanban-card" aria-hidden="true">
-            <p>{en ? 'This week' : 'Esta semana'}</p>
-            <ul>
-              <li>{en ? 'Scope' : 'Alcance'}</li>
-              <li className="on">{en ? 'First version' : 'Primera versión'}</li>
-              <li>{en ? 'Review' : 'Revisión'}</li>
-            </ul>
-          </aside>
-          <p className="toast-card" aria-hidden="true">
-            <i />
-            {en ? 'Approval received' : 'Aprobación recibida'}
-          </p>
-        </GlassHero>
+        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} />
       </section>
       </div>
 
@@ -221,11 +176,11 @@ export default async function HomePage({ params }: Props) {
 
       <section className="saas-section profile-block">
         <Image
-          src="/carlos-anaya-ruiz.jpg"
-          alt=""
-          width={800}
-          height={800}
-          sizes="(min-width: 800px) 280px, 70vw"
+          src={SEO_IMAGES.studio}
+          alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
+          width={SEO_IMAGES.studioWidth}
+          height={SEO_IMAGES.studioHeight}
+          sizes="(min-width: 800px) 480px, 80vw"
           className="profile-photo"
         />
         <div>
@@ -300,7 +255,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="saas-section reveal" aria-labelledby="trayectoria">
-        <h2 id="trayectoria">{en ? 'Experience' : 'Trayectoria'}</h2>
+        <h2 id="trayectoria">{en ? 'Track record' : 'Trayectoria'}</h2>
         <ol className="saas-timeline">
           {experiences.map((item) => (
             <li key={item.id}>
@@ -334,11 +289,11 @@ export default async function HomePage({ params }: Props) {
           ))}
         </div>
         <div className="saas-cta">
-          <h2>
+          <p className="saas-cta-line">
             {en
               ? 'The first version, at no cost.'
               : 'La primera versión, sin costo.'}
-          </h2>
+          </p>
           <AgendaCta className="btn-primary" location="close">
             {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
             <span className="btn-arrow" aria-hidden="true">→</span>
@@ -346,5 +301,64 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
     </div>
+  )
+}
+
+/**
+ * El retrato de estudio ES la imagen del héroe. Dos encuadres del mismo
+ * archivo fuente: en el teléfono, rostro y hombros (851×710); desde 760 px,
+ * el cuerpo (851×1417) recortado a 4:5 desde arriba, así que la cara nunca
+ * se corta. Los dos se precargan con su `media`, porque en cada ancho la foto
+ * es el candidato a LCP.
+ *
+ * Van como el ARCHIVO ORIGINAL a densidad 1, no por `/_next/image` con
+ * `srcset`. Next genera candidatos de `deviceSizes` sin tope (1080w, 1200w…)
+ * para una fuente de 851 px que no amplía, así que rotula 851 px como 1080w:
+ * WebKit a 2× los elige y divide por la densidad que el descriptor declara
+ * (`naturalWidth` 340, foto blanda). Con descriptores honestos tampoco
+ * cuadra: a 2× cualquier candidato `w` reporta el ancho de la ranura, no el
+ * del archivo. El encuadre más ancho que se pinta son 432 px CSS = 864 a 2×,
+ * o sea el archivo entero, y los dos pesan 40 y 30 KB. Ya van como
+ * inmutables en `next.config.ts`.
+ */
+function HeroStudio({ alt }: { alt: string }) {
+  return (
+    <figure className="hero-studio">
+      <link
+        rel="preload"
+        as="image"
+        href={SEO_IMAGES.studioFace}
+        type="image/webp"
+        media="(max-width: 759px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href={SEO_IMAGES.studio}
+        type="image/webp"
+        media="(min-width: 760px)"
+        fetchPriority="high"
+      />
+      <picture>
+        <source
+          media="(max-width: 759px)"
+          srcSet={SEO_IMAGES.studioFace}
+          type="image/webp"
+          width={SEO_IMAGES.studioFaceWidth}
+          height={SEO_IMAGES.studioFaceHeight}
+        />
+        <img
+          src={SEO_IMAGES.studio}
+          width={SEO_IMAGES.studioWidth}
+          height={SEO_IMAGES.studioHeight}
+          alt={alt}
+          className="hero-studio-img"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+        />
+      </picture>
+    </figure>
   )
 }

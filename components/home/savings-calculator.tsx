@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { track } from '@vercel/analytics'
 import { pushDataLayer } from '@/lib/datalayer'
+import { track as trackEvent } from '@/lib/measure'
 
 /**
  * Estimación con los datos que escribe el visitante.
@@ -19,14 +20,12 @@ export function SavingsCalculator({ en }: { en: boolean }) {
 
   const hoursYear = clamp(hours, 168) * clamp(people, 500) * 52
   const moneyYear = hoursYear * clamp(rate, 100000)
-  const money = new Intl.NumberFormat(en ? 'en-US' : 'es-MX', {
-    style: 'currency',
-    currency: en ? 'USD' : 'MXN',
-    maximumFractionDigits: 0,
-  }).format(moneyYear)
-  const hoursLabel = new Intl.NumberFormat(en ? 'en-US' : 'es-MX', {
-    maximumFractionDigits: 0,
-  }).format(hoursYear)
+  // Sin Intl: el agrupado de es-MX depende de la versión de ICU/CLDR del
+  // motor (ICU 66 pinta «2080», Node «2,080»), así que el HTML del servidor
+  // no casaba con el primer render del cliente — error #418 de hidratación y
+  // el árbol remontado. MXN y USD se escriben igual: «$» y comas.
+  const money = `$${group(moneyYear)}`
+  const hoursLabel = group(hoursYear)
 
   const onEdit = () => {
     if (sent.current) return
@@ -40,7 +39,8 @@ export function SavingsCalculator({ en }: { en: boolean }) {
       /* modo privado: el ref basta para esta carga */
     }
     sent.current = true
-    pushDataLayer({ event: 'calculator_use', location: 'calculadora', page: pathname || '/' })
+    const page = pathname || '/'
+    trackEvent('calculator_use', { location: 'calculadora', page })
   }
 
   const agenda = `${en ? '/en' : '/es'}/agenda?utm_content=calculadora`
@@ -173,4 +173,11 @@ function clamp(value: string, max: number) {
   const n = Number(value)
   if (!Number.isFinite(n) || n < 0) return 0
   return Math.min(n, max)
+}
+
+/** Entero con separador de miles fijo: idéntico en servidor y cliente. */
+function group(value: number) {
+  return Math.round(value)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }

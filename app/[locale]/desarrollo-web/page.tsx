@@ -6,10 +6,9 @@ import { Link } from '@/i18n/navigation'
 import { MediaSlot } from '@/components/instrument/media-slot'
 import { anySlotFilled } from '@/data/media-slots'
 import { Rail } from '@/components/instrument/rail'
-import { WorkScene } from '@/components/visuals/work-scene'
-import { HeroStage } from '@/components/visuals/hero-stage'
+import { HeroVisual } from '@/components/visuals/scenes'
+import { ScopeSheet } from '@/components/sections/scope-sheet'
 import { BlogStrip } from '@/components/sections/blog-strip'
-import { Pens } from '@/components/instrument/pens'
 import { ContactChannels } from '@/components/sections/contact-channels'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { getServiceById, getServices, servicePath } from '@/data/services'
@@ -229,12 +228,11 @@ export default async function DesarrolloWebPage({ params }: Props) {
                   {t('subtitle')}
                 </p>
                 <PriceLine id="portal" en={en} />
-                <PriceLine id="first" en={en} />
-                <WorkScene kind="build" locale={en ? 'en' : 'es'} />
 
-                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                  <Link className="link-stylus" href="/contacto">
-                    {t('ctaMain')} →
+                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Link className="btn-primary" href="/contacto">
+                    {t('ctaMain')}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                   <Link className="link-stylus" href="/servicios">
                     {ts('allServices')} →
@@ -260,42 +258,8 @@ export default async function DesarrolloWebPage({ params }: Props) {
                   del servicio, así que no puede desmentir al cuerpo de la
                   página. */}
               <aside className="margin margin-sticky">
-                <HeroStage kind="portal" en={en} />
-                <Pens
-                  steps={service.process}
-                  label={en ? 'the register' : 'el registro'}
-                  unit={en ? 'pens' : 'plumas'}
-                  legend={
-                    en
-                      ? 'one pen per step. Trace length is the step position in the delivery, not a percentage of anything.'
-                      : 'una pluma por paso. El largo del trazo es la posición del paso en la entrega, no un porcentaje de nada.'
-                  }
-                />
-
-                <div className="margin-row">
-                  <span className="margin-key">
-                    {en ? 'line items' : 'renglones'}
-                  </span>
-                  <span className="margin-read">{service.includes.length}</span>
-                  <span className="margin-val">
-                    {en
-                      ? 'items in the scope, written out below.'
-                      : 'renglones en el alcance, escritos abajo.'}
-                  </span>
-                </div>
-
-                {/* El descalificador, en el margen. Es donde un técnico
-                    anota lo que el aparato NO mide, y es lo que separa una
-                    página de servicio de un folleto. Sale del campo notFor,
-                    que el repo obliga a mantener sincero. */}
-                {service.notFor[0] ? (
-                  <div className="margin-row">
-                    <span className="margin-key">
-                      {en ? 'not a fit' : 'no aplica'}
-                    </span>
-                    <span className="margin-prose">{service.notFor[0]}</span>
-                  </div>
-                ) : null}
+                <HeroVisual kind="vitals" en={en} />
+                <ScopeSheet service={service} priceId="portal" en={en} />
               </aside>
             </div>
           </section>
@@ -438,7 +402,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
                 </ul>
               </div>
 
-              <div className="min-w-0">
+              <div id="no-aplica" className="min-w-0">
                 <p className="stamp">{en ? 'not a fit' : 'no encaja'}</p>
                 <h3 className="mt-4 text-d2 text-ink">
                   {en ? 'Who this is not for' : 'Para quién no es'}

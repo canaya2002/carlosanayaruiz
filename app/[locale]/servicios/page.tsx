@@ -15,7 +15,7 @@ import { generateServicesHubGraph } from '@/lib/schema'
 import type { Locale, Localized } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
-import { HeroStage } from '@/components/visuals/hero-stage'
+import { HeroVisual } from '@/components/visuals/scenes'
 import { PriceLine } from '@/components/sections/catalog-pages'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WORK_PHASES } from '@/data/practice'
@@ -68,8 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Portals, dashboards and automations'
       : 'Portales, tableros y automatizaciones',
     description: en
-      ? 'For businesses in Mexico: client portals, dashboards, and automations. The first version is free. A written scope and a published starting price before anyone starts.'
-      : 'Para empresas en México: portales de clientes, tableros y automatizaciones. La primera versión, sin costo. Alcance por escrito y precio de entrada publicado antes de empezar.',
+      ? 'Portals, dashboards, and automations for businesses in Mexico. The first version is free. Scope and starting price, in writing.'
+      : 'Portales, tableros y automatizaciones para empresas en México. La primera versión, sin costo. Alcance y precio, por escrito.',
   })
 }
 
@@ -174,15 +174,12 @@ export default async function ServicesHubPage({ params }: Props) {
                 <p className="mt-6 max-w-[54ch] font-human text-ink-muted">
                   {th('lead')}
                 </p>
-                <PriceLine id="first" en={en} />
-                <PriceLine id="automation" en={en} />
-                <PriceLine id="dashboard" en={en} />
-                <PriceLine id="portal" en={en} />
-                <PriceLine id="support" en={en} />
+                <PriceLine en={en} />
 
-                <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                  <Link className="link-stylus" href="/contacto">
-                    {t('ctaPrimary')} →
+                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  <Link className="btn-primary" href="/contacto">
+                    {t('ctaPrimary')}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                   <Link className="link-stylus" href="/sobre-mi">
                     {t('ctaTertiary')} →
@@ -194,7 +191,7 @@ export default async function ServicesHubPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
-                <HeroStage kind="services" en={en} />
+                <HeroVisual kind="modules" en={en} />
                 <div className="margin-row">
                   <span className="margin-key">
                     {en ? 'channels' : 'canales'}

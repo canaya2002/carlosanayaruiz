@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from '@/i18n/navigation'
-import { ProductUi, type UiKind } from '@/components/visuals/product-ui'
+import { Visual, type VisualKind } from '@/components/visuals/scenes'
+
+type UiKind = 'seo' | 'portal' | 'flow' | 'board'
+
+const SCENE: Record<UiKind, VisualKind> = {
+  portal: 'portal',
+  board: 'kpi',
+  flow: 'pipeline',
+  seo: 'lighthouse',
+}
 
 const ITEMS: {
   es: string
@@ -118,7 +127,9 @@ export function Showcase({ en }: { en: boolean }) {
         </div>
         <div className="showcase-stage">
           <div className="showcase-window">
-            <ProductUi kind={item.ui} en={en} />
+            <div className="app-ui vis-host" data-kind={item.ui}>
+              <Visual key={item.ui} kind={SCENE[item.ui]} en={en} />
+            </div>
           </div>
         </div>
       </div>

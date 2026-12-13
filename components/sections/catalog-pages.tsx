@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { HeroStage } from '@/components/visuals/hero-stage'
+import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
 import { AgendaCta } from '@/components/agenda-cta'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { routing } from '@/i18n/routing'
@@ -32,6 +32,15 @@ import {
 } from '@/lib/schema'
 import { routeUrl } from '@/lib/constants'
 import type { StaticPathname } from '@/i18n/routing'
+
+const INDUSTRY_VISUAL: Record<IndustryId, VisualKind> = {
+  construccion: 'site',
+  distribuidores: 'orders',
+  logistica: 'shipments',
+  manufactura: 'line',
+  salud: 'agenda',
+  'servicios-profesionales': 'matters',
+}
 
 const PRICE_INCLUDES: Record<PriceId, { es: string[]; en: string[] }> = {
   first: {
@@ -79,14 +88,35 @@ function moneyTiles(locale: Locale) {
   ]
 }
 
-export function PriceLine({ id, en }: { id: PriceId; en: boolean }) {
-  const price = priceById(id)
-  const copy = en ? price.en : price.es
+/**
+ * The one price sentence every service page carries, so the promise reads the
+ * same everywhere: the first version is free and built on the client's own
+ * process; continuing is a closed price in writing. Amounts come from
+ * `data/offers.ts`, the source of truth for prices.
+ */
+/** «KPI dashboard» stays as is; «Tablero de…» becomes «tablero de…». */
+function lowerFirst(text: string): string {
+  return /^[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ]/.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1)
+}
+
+export function PriceLine({ id, en }: { id?: PriceId; en: boolean }) {
+  const price = id ? priceById(id) : null
   return (
-    <p className="mt-6 max-w-[54ch] text-sm text-ink">
-      <span className="stamp mr-3">{en ? 'from' : 'desde'}</span>
-      <span className="font-mono tabular-nums">{priceLabel(price, en ? 'en' : 'es')}</span>
-      <span className="text-ink-muted"> — {copy.name}. </span>
+    <p className="price-line mt-6 max-w-[54ch] text-ink">
+      <span>
+        {en ? 'First version: ' : 'Primera versión: '}
+        <strong className="font-mono tabular-nums">$0 MXN</strong>
+        {en ? ', built on your own process. ' : ', sobre tu propio proceso. '}
+      </span>
+      <span className="text-ink-muted">
+        {price
+          ? en
+            ? `If you continue, ${lowerFirst(price.en.name)} ${priceLabel(price, 'en')}, closed price in writing. `
+            : `Si sigues, ${lowerFirst(price.es.name)} ${priceLabel(price, 'es')}, precio cerrado por escrito. `
+          : en
+            ? 'If you continue, a closed price in writing. '
+            : 'Si sigues, precio cerrado por escrito. '}
+      </span>
       <Link className="link-stylus" href="/precios">
         {en ? 'All prices' : 'Todos los precios'}
       </Link>
@@ -105,8 +135,8 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
       ? 'Pricing for businesses in Mexico, from $0'
       : 'Precios para empresas en México, desde $0',
     description: en
-      ? 'For businesses in Mexico. First version at $0 MXN. Kickoff at $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000, support from $2,500 a month. Plus VAT.'
-      : 'Para empresas en México. Primera versión a $0 MXN. Arranque a $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000, soporte desde $2,500 al mes. Más IVA.',
+      ? 'First version at $0. Kickoff $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000. Support from $2,500 a month. Plus VAT.'
+      : 'Primera versión a $0. Arranque $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000. Soporte desde $2,500 al mes. Más IVA.',
   })
 }
 
@@ -203,7 +233,7 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind="services" en={en} />
+                <HeroVisual kind="quote" en={en} />
               </aside>
             </div>
             <dl className="count-grid mt-14">
@@ -335,12 +365,17 @@ export async function IndustryView({
         <Rail />
         <div className="min-w-0">
           <section className="hero-in relative px-(--gutter) pt-16 pb-16 sm:px-10">
-            <div className="ledger">
-              <div className="min-w-0">
+            {/* En móvil el visual va JUSTO después de la frase de entrada:
+                antes caía bajo los dolores y el CTA, fuera de la primera
+                pantalla. Ver `.ledger-industry` en visuals.css. */}
+            <div className="ledger ledger-industry">
+              <div className="ind-intro min-w-0">
                 <p className="stamp">{en ? 'industry · Mexico' : 'industria · México'}</p>
                 <h1 className="mt-6 max-w-[16ch] text-hero text-ink">{copy.title}</h1>
                 <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">{copy.description}</p>
-                <ul className="mt-8 max-w-[58ch] space-y-3 text-ink-muted">
+              </div>
+              <div className="ind-rest min-w-0">
+                <ul className="max-w-[58ch] space-y-3 text-ink-muted">
                   {copy.pains.map((pain) => (
                     <li key={pain}>{pain}</li>
                   ))}
@@ -353,7 +388,7 @@ export async function IndustryView({
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind={row.plate === 'flow' ? 'flow' : row.plate === 'board' ? 'board' : 'portal'} en={en} />
+                <HeroVisual kind={INDUSTRY_VISUAL[row.id]} en={en} />
               </aside>
             </div>
           </section>
@@ -509,7 +544,7 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind="services" en={en} />
+                <HeroVisual kind="industries" en={en} />
               </aside>
             </div>
             <ul className="cover-grid mt-14">
@@ -563,8 +598,8 @@ export async function partnersMetadata(params: Promise<{ locale: string }>): Pro
     route: 'aliados',
     title: en ? 'Partners' : 'Aliados',
     description: en
-      ? 'For agencies, accounting firms, and Odoo or CONTPAQi partners. I do the technical work. You keep the client. 10% of the first project only if it sells, or white-label.'
-      : 'Para agencias, despachos contables y partners de Odoo o CONTPAQi. Yo hago la parte técnica. Tú conservas al cliente. 10% del primer proyecto solo si hay venta, o marca blanca.',
+      ? 'For agencies, firms, and Odoo or CONTPAQi partners. I do the technical work. You keep the client. 10% if the first project sells, or white-label.'
+      : 'Para agencias, despachos y partners de Odoo o CONTPAQi. Yo hago lo técnico. Tú conservas al cliente. 10% del primer proyecto si hay venta, o marca blanca.',
   })
 }
 
@@ -641,7 +676,7 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind="about" en={en} />
+                <HeroVisual kind="whitelabel" en={en} />
               </aside>
             </div>
             <ol className="offer-grid mt-14">

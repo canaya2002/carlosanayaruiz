@@ -22,7 +22,7 @@ import { MotionRoot } from '@/components/motion/root'
 import { RouteFinish } from '@/components/visuals/route-finish'
 import { PageBento } from '@/components/visuals/bento'
 import { VibeStage } from '@/components/vibe/stage'
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import { GoogleTags } from '@/components/analytics/google-tags'
 import { GA_ID, GTM_ID } from '@/lib/measure-ids'
 import { RouteViews } from '@/components/analytics/route-views'
 import { ConversionClicks } from '@/components/analytics/conversion-clicks'
@@ -270,7 +270,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
-        <GoogleTagManager gtmId={GTM_ID} />
+        <GoogleTags gtmId={GTM_ID} gaId={GA_ID} />
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -280,7 +280,6 @@ export default async function LocaleLayout({
             title="Google Tag Manager"
           />
         </noscript>
-        <GoogleAnalytics gaId={GA_ID} />
         <RouteViews />
         <ConversionClicks />
         <VibeStage />
@@ -309,8 +308,14 @@ export default async function LocaleLayout({
             label={locale === 'en' ? 'Book 15 minutes' : 'Agenda 15 minutos'}
           />
         </NextIntlClientProvider>
-        <SpeedInsights />
-        <Analytics />
+        {/* Solo en Vercel: fuera de ahí `/_vercel/*` no existe y los dos
+            scripts responden 404 en la consola. */}
+        {process.env.VERCEL ? (
+          <>
+            <SpeedInsights />
+            <Analytics />
+          </>
+        ) : null}
       </body>
     </html>
   )

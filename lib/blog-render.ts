@@ -308,7 +308,7 @@ export function renderArticle(markdown: string): RenderedArticle {
         ? `<span class="code-lang" aria-hidden="true">${escapeHtml(lang)}</span>`
         : ''
       out.push(
-        `<div class="code">${label}<pre><code>${escapeHtml(buf.join('\n'))}</code></pre></div>`
+        `<div class="code">${label}<pre tabindex="0"><code>${escapeHtml(buf.join('\n'))}</code></pre></div>`
       )
       continue
     }

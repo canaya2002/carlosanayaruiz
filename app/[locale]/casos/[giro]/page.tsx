@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { SITE_CONFIG } from '@/lib/constants'
+import { OG_SIZE } from '@/lib/og'
 import {
   generateBreadcrumbSchema,
   type JsonLdNode,
@@ -12,6 +13,16 @@ import {
 import type { Locale } from '@/data/types'
 import { CASE_GROUPS, sectorBySlug, sectorPath } from '@/data/case-register'
 import { ProjectSheet, SectorLink } from '@/components/sections/project-sheet'
+import { Visual, type VisualKind } from '@/components/visuals/scenes'
+
+const GROUP_VISUAL: Record<string, VisualKind> = {
+  web: 'portal',
+  automation: 'pipeline-invoices',
+  ai: 'chat',
+  cloud: 'systems-cloud',
+  integrations: 'systems',
+  dashboards: 'kpi-ops',
+}
 
 interface Props {
   params: Promise<{ locale: string; giro: string }>
@@ -55,8 +66,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: lc === 'en' ? 'en_US' : 'es_MX',
       siteName: SITE_CONFIG.name,
       type: 'website',
+      images: [
+        {
+          url: `${canonical}/opengraph-image`,
+          width: OG_SIZE.width,
+          height: OG_SIZE.height,
+          alt: title,
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${canonical}/opengraph-image`],
+    },
   }
 }
 
@@ -126,7 +150,7 @@ export default async function SectorCasesPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
       />
-      <section className="saas-section case-hero">
+      <section className={GROUP_VISUAL[group.id] ? 'saas-section case-hero has-visual' : 'saas-section case-hero'}>
         <p className="section-more">
           <Link href="/casos">{en ? 'All cases' : 'Todos los casos'}</Link>
         </p>
@@ -135,6 +159,11 @@ export default async function SectorCasesPage({ params }: Props) {
         <p className="section-more">
           <Link href={group.service}>{en ? 'Related service' : 'Servicio relacionado'} →</Link>
         </p>
+        {GROUP_VISUAL[group.id] ? (
+          <div className="case-hero-visual">
+            <Visual kind={GROUP_VISUAL[group.id]} en={en} />
+          </div>
+        ) : null}
       </section>
       {group.projects.map((project) => (
         <section key={project.n} className="saas-section">

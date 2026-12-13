@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { InkArt } from '@/components/visuals/renders'
-import type { UiKind } from '@/components/visuals/product-ui'
+type UiKind = 'seo' | 'portal' | 'flow' | 'board'
 
 export function PageInk({
   title,
