@@ -9442,6 +9442,9 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) article.hero-in::before
 .wa-sticky:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 47.99rem) {
   .sticky-agenda { display: flex; gap: 0.625rem; align-items: stretch; }
+  /* Esta regla va fuera de @layer y le ganaba a la de @layer base:
+     con el menú móvil abierto la barra seguía visible. */
+  html.menu-open .sticky-agenda { display: none; }
 }
 
 /* ── WhatsApp en la portada, móvil (vista previa) ──
