@@ -16,7 +16,7 @@ import { useEffect } from 'react'
  * `transform`; nada de layout.
  */
 const TILT =
-  '[data-tilt], .tilt-card, .case-card, .specialty-list > li, .industry-strip > li, .pv-track-card, .saas-steps > li, .pv-calc-result, .work-phases > li, .svc-card'
+  '[data-tilt], .tilt-card, .case-card, .specialty-list > li, .industry-strip > li, .pv-track-card, .saas-steps > li, .pv-calc-result, .work-phases > li, .svc-card, .pv-profile-photo'
 const MAGNET = '.btn-primary, [data-magnetic]'
 
 export function FxRoot() {
@@ -51,6 +51,8 @@ export function FxRoot() {
       el.removeAttribute('data-tilting')
       el.style.setProperty('--rx', '0deg')
       el.style.setProperty('--ry', '0deg')
+      el.style.setProperty('--px', '0')
+      el.style.setProperty('--py', '0')
     }
 
     const run = () => {
@@ -76,6 +78,8 @@ export function FxRoot() {
         card.style.setProperty('--ry', `${((px - 0.5) * 11 * k).toFixed(2)}deg`)
         card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`)
         card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`)
+        card.style.setProperty('--px', (px - 0.5).toFixed(3))
+        card.style.setProperty('--py', (py - 0.5).toFixed(3))
       }
 
       const btn = target?.closest<HTMLElement>(MAGNET) ?? null

@@ -15,7 +15,9 @@ import { Story } from '@/components/home/story'
 import { TrackRecord } from '@/components/home/track-record'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
-import { FlowArt, InkArt } from '@/components/visuals/renders'
+import { InkArt } from '@/components/visuals/renders'
+import { FiveDays } from '@/components/home/five-days'
+import { StackMarquee } from '@/components/home/stack-marquee'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -112,20 +114,7 @@ export default async function HomePage({ params }: Props) {
       </div>
 
 
-      <div className="stack-marquee" aria-hidden="true">
-        <ul>
-          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n', 'OpenAI'].map(
-            (name) => (
-              <li key={name}>{name}</li>
-            )
-          )}
-          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n', 'OpenAI'].map(
-            (name) => (
-              <li key={`${name}-2`}>{name}</li>
-            )
-          )}
-        </ul>
-      </div>
+      <StackMarquee />
 
       <Story en={en} />
 
@@ -202,8 +191,8 @@ export default async function HomePage({ params }: Props) {
       <section className="saas-section reveal" aria-labelledby="como">
         <div className="how-head">
           <h2 id="como">{en ? 'How it works' : 'Cómo funciona'}</h2>
-          <FlowArt />
         </div>
+        <FiveDays en={en} />
         <ol className="saas-steps">
           <li>
             <span>01</span>

@@ -60,14 +60,24 @@ export function Story({ en }: { en: boolean }) {
     const update = () => {
       if (!pinned.matches) {
         node.style.removeProperty('--p')
+        node.style.removeProperty('--sp')
         return
       }
       const box = node.getBoundingClientRect()
       const total = node.offsetHeight - window.innerHeight
       const progress = total <= 0 ? 1 : Math.min(1, Math.max(0, -box.top / total))
       node.style.setProperty('--p', progress.toFixed(3))
-      const step = String(Math.min(STEPS.length - 1, Math.floor(progress * STEPS.length * 0.999)))
-      if (node.dataset.step !== step) node.dataset.step = step
+      const raw = progress * STEPS.length * 0.999
+      const n = Math.min(STEPS.length - 1, Math.floor(raw))
+      // Progreso DENTRO de la escena: alimenta la deriva 3D de la maqueta activa.
+      node.style.setProperty('--sp', (raw - n).toFixed(3))
+      const step = String(n)
+      if (node.dataset.step !== step) {
+        node.dataset.step = step
+        node.querySelectorAll<HTMLElement>('.pv-story-scene').forEach((scene, i) => {
+          scene.dataset.state = i < n ? 'past' : i === n ? 'now' : 'next'
+        })
+      }
     }
     const onScroll = () => {
       cancelAnimationFrame(frame)
@@ -100,6 +110,11 @@ export function Story({ en }: { en: boolean }) {
           <div className="pv-story-progress" aria-hidden="true">
             <span />
           </div>
+          <ol className="pv-story-dots" aria-hidden="true">
+            {STEPS.map((step, i) => (
+              <li key={step.id} data-i={i} />
+            ))}
+          </ol>
           <ol className="pv-story-lines" aria-hidden="true">
             {STEPS.map((step, i) => (
               <li key={step.id} data-i={i}>
@@ -109,8 +124,9 @@ export function Story({ en }: { en: boolean }) {
           </ol>
         </div>
         <div className="pv-story-stage">
+          <span className="pv-story-halo" aria-hidden="true" />
           {STEPS.map(({ id, word, line, Mock }, i) => (
-            <div key={id} className="pv-story-scene" data-i={i}>
+            <div key={id} className="pv-story-scene" data-i={i} data-state={i === 0 ? 'now' : 'next'}>
               <div className="pv-story-scene-head">
                 <h3>{word[lang]}</h3>
                 <p>{line[lang]}</p>

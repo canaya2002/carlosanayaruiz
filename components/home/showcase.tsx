@@ -95,18 +95,28 @@ export function Showcase({ en }: { en: boolean }) {
   const [visible, setVisible] = useState(false)
   const [reduce, setReduce] = useState(false)
   const [drag, setDrag] = useState(0)
+  const [stopped, setStopped] = useState(false)
+  const [moveMs, setMoveMs] = useState(MOVE_MS)
   const busy = useRef(false)
   const posRef = useRef(1)
   const settleTimer = useRef<number | undefined>(undefined)
   const rootRef = useRef<HTMLElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
-  const pointer = useRef<{ x: number; y: number; id: number; w: number; horizontal: boolean | null } | null>(null)
+  const pointer = useRef<{
+    x: number
+    y: number
+    id: number
+    w: number
+    horizontal: boolean | null
+    samples: { x: number; t: number }[]
+  } | null>(null)
 
   const active = ((pos - 1 + N) % N + N) % N
 
   const settle = useCallback(() => {
     window.clearTimeout(settleTimer.current)
     busy.current = false
+    setMoveMs(MOVE_MS)
     const current = posRef.current
     if (current <= 0 || current >= N + 1) {
       const real = current <= 0 ? N : 1
@@ -159,12 +169,12 @@ export function Showcase({ en }: { en: boolean }) {
 
   // Autoavance: solo visible, sin pausa, sin movimiento reducido y con la pestaña al frente.
   useEffect(() => {
-    if (reduce || paused || !visible) return
+    if (reduce || paused || stopped || !visible) return
     const timer = window.setInterval(() => {
       if (document.visibilityState === 'visible') next()
     }, AUTOPLAY_MS)
     return () => window.clearInterval(timer)
-  }, [reduce, paused, visible, next])
+  }, [reduce, paused, stopped, visible, next])
 
   useEffect(() => () => window.clearTimeout(settleTimer.current), [])
 
@@ -186,6 +196,7 @@ export function Showcase({ en }: { en: boolean }) {
       id: event.pointerId,
       w: event.currentTarget.offsetWidth || 1,
       horizontal: null,
+      samples: [{ x: event.clientX, t: performance.now() }],
     }
   }
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -197,18 +208,36 @@ export function Showcase({ en }: { en: boolean }) {
       p.horizontal = Math.abs(dx) > Math.abs(dy)
       if (p.horizontal) viewportRef.current?.setPointerCapture(event.pointerId)
     }
-    if (p.horizontal) setDrag((dx / p.w) * 100)
+    if (p.horizontal) {
+      p.samples.push({ x: event.clientX, t: performance.now() })
+      if (p.samples.length > 6) p.samples.shift()
+      setDrag((dx / p.w) * 100)
+    }
   }
   const onPointerEnd = (event: PointerEvent<HTMLDivElement>) => {
     const p = pointer.current
     pointer.current = null
     if (!p || p.id !== event.pointerId || !p.horizontal) {
       setDrag(0)
+      // Un toque sobre una diapositiva vecina (coverflow) lleva a ella.
+      if (p && p.id === event.pointerId && p.horizontal === null && event.type === 'pointerup') {
+        const current = viewportRef.current?.querySelector<HTMLElement>('.pv-slide[data-current]')
+        const box = current?.getBoundingClientRect()
+        if (box && event.clientX < box.left) prev()
+        else if (box && event.clientX > box.right) next()
+      }
       return
     }
     const dx = event.clientX - p.x
+    // Inercia: la velocidad de los últimos ~100 ms decide un lanzamiento
+    // aunque el recorrido sea corto, y acorta la transición de llegada.
+    const now = performance.now()
+    const first = p.samples.find((sample) => now - sample.t < 110) ?? p.samples[0]!
+    const velocity = (event.clientX - first.x) / Math.max(16, now - first.t)
     setDrag(0)
-    if (Math.abs(dx) > Math.min(80, p.w * 0.18)) {
+    const flick = Math.abs(velocity) > 0.45 && Math.abs(dx) > 24
+    if (Math.abs(dx) > Math.min(80, p.w * 0.18) || flick) {
+      setMoveMs(Math.round(Math.max(280, Math.min(MOVE_MS, MOVE_MS - Math.abs(velocity) * 160))))
       if (dx < 0) next()
       else prev()
     }
@@ -240,6 +269,29 @@ export function Showcase({ en }: { en: boolean }) {
           </h2>
         </div>
         <div className="pv-carousel-controls">
+          <button
+            type="button"
+            className="pv-icon-btn pv-play"
+            aria-pressed={stopped}
+            aria-label={en ? 'Pause carousel' : 'Pausar carrusel'}
+            onClick={() => setStopped((value) => !value)}
+          >
+            <svg className="pv-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+              <circle cx="22" cy="22" r="20" className="pv-ring-track" />
+              <circle
+                key={`${pos}-${paused}-${stopped}`}
+                cx="22"
+                cy="22"
+                r="20"
+                pathLength={1}
+                className="pv-ring-run"
+                data-run={!paused && !stopped && visible && !reduce ? '1' : undefined}
+              />
+            </svg>
+            <svg className="pv-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d={stopped ? 'M8 5.5v13l10.5-6.5z' : 'M8.5 6v12M15.5 6v12'} />
+            </svg>
+          </button>
           <button type="button" className="pv-icon-btn" onClick={prev} aria-label={en ? 'Previous slide' : 'Anterior'}>
             <Chevron dir="left" />
           </button>
@@ -261,7 +313,11 @@ export function Showcase({ en }: { en: boolean }) {
           className="pv-carousel-track"
           data-animate={animate && drag === 0 && !reduce ? '1' : undefined}
           data-dragging={drag !== 0 ? '1' : undefined}
-          style={{ transform: `translate3d(${-pos * 100 + offset}%, 0, 0)` }}
+          style={{
+            ['--pos' as string]: pos,
+            ['--drag' as string]: `${offset}%`,
+            ['--move' as string]: `${moveMs}ms`,
+          }}
           onTransitionEnd={(event) => {
             if (event.target === event.currentTarget && event.propertyName === 'transform') settle()
           }}
@@ -280,6 +336,7 @@ export function Showcase({ en }: { en: boolean }) {
                 aria-hidden={current ? undefined : true}
                 inert={!current}
                 data-current={current ? '1' : undefined}
+                data-near={index === pos - 1 ? 'prev' : index === pos + 1 ? 'next' : undefined}
               >
                 <div className="pv-slide-copy">
                   <p className="pv-slide-index">

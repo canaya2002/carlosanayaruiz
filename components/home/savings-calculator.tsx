@@ -210,6 +210,7 @@ export function SavingsCalculator({ en }: { en: boolean }) {
           <div className="pv-calc-layer pv-calc-layer-2" aria-hidden="true" />
           <div className="pv-calc-layer pv-calc-layer-1" aria-hidden="true" />
           <div className="pv-calc-card" aria-live="polite">
+            <span className="pv-calc-glare" aria-hidden="true" />
             <p className="pv-calc-kicker">{en ? 'Estimated per year' : 'Estimado al año'}</p>
             <div className="pv-calc-big">
               <CountUp value={hoursYear} format={(v) => group(v)} />
@@ -230,6 +231,7 @@ export function SavingsCalculator({ en }: { en: boolean }) {
                 </dd>
               </div>
             </dl>
+            <HoursChart hoursYear={hoursYear} en={en} />
             <p className="pv-calc-formula">
               <span>{en ? 'Formula' : 'Fórmula'}</span>
               <code>
@@ -372,4 +374,44 @@ function group(value: number) {
   return Math.round(value)
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+}
+
+/** Techo «redondo» de la escala: 1, 2 o 5 × 10ⁿ. */
+function niceCeil(value: number) {
+  if (value <= 0) return 10
+  const exp = 10 ** Math.floor(Math.log10(value))
+  const f = value / exp
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * exp
+}
+
+/**
+ * Horas liberadas ACUMULADAS mes a mes: la misma estimación repartida en doce
+ * meses, nada más. La escala salta entre techos redondos, así que las barras
+ * crecen o encogen con los controles. Solo `transform: scaleY`.
+ */
+function HoursChart({ hoursYear, en }: { hoursYear: number; en: boolean }) {
+  const top = niceCeil(hoursYear)
+  const months = en
+    ? ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
+    : ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
+  const perMonth = hoursYear / 12
+  return (
+    <figure className="pv-calc-chart">
+      <figcaption>
+        <span>{en ? 'Cumulative hours freed, by month' : 'Horas liberadas acumuladas, por mes'}</span>
+        <b>
+          ≈ {group(perMonth)} h/{en ? 'mo' : 'mes'}
+        </b>
+      </figcaption>
+      <div className="pv-calc-bars" aria-hidden="true">
+        <span className="pv-calc-axis">{group(top)} h</span>
+        {months.map((m, i) => (
+          <span key={`${m}-${i}`} className="pv-calc-bar">
+            <i style={{ transform: `scaleY(${Math.max(0.02, (perMonth * (i + 1)) / top).toFixed(4)})`, transitionDelay: `${i * 18}ms` }} />
+            <small>{m}</small>
+          </span>
+        ))}
+      </div>
+    </figure>
+  )
 }

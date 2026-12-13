@@ -1,3 +1,7 @@
+'use client'
+
+import { useState } from 'react'
+
 /**
  * Maquetas ilustrativas de la portada. Todo es marcado + SVG en línea: cero
  * JavaScript, cero imágenes y cero librerías de gráficas. Las cifras son de
@@ -50,28 +54,98 @@ function Chrome({ title, badge }: { title: string; badge?: string }) {
 
 /* ═══ TABLERO ═══════════════════════════════════════════════════════ */
 
-const SALES = [42, 48, 45, 53, 51, 58, 61, 59, 66, 71, 69, 78]
-const ONLINE = [20, 22, 24, 23, 27, 29, 31, 30, 34, 37, 36, 41]
+type Period = '7d' | '30d' | '12m'
+
+/** Datos de EJEMPLO por periodo. Ninguna cifra es de un cliente. */
+const SERIES: Record<
+  Period,
+  { total: number[]; online: number[]; unit: string; labels: { es: string[]; en: string[] }; kpi: string[]; delta: string[] }
+> = {
+  '7d': {
+    total: [21, 26, 24, 31, 29, 17, 14],
+    online: [9, 12, 11, 15, 14, 10, 8],
+    unit: 'K',
+    labels: { es: ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
+    kpi: ['$162K', '498', '$3,250', '95.8%'],
+    delta: ['+4.1%', '+2.4%', '+1.7%', '+0.3%'],
+  },
+  '30d': {
+    total: [88, 94, 91, 102, 99, 108, 104, 112, 118, 115],
+    online: [38, 41, 40, 45, 44, 49, 47, 52, 55, 54],
+    unit: 'K',
+    labels: {
+      es: ['1', '4', '7', '10', '13', '16', '19', '22', '25', '28'],
+      en: ['1', '4', '7', '10', '13', '16', '19', '22', '25', '28'],
+    },
+    kpi: ['$1.03M', '3,214', '$3,198', '96.1%'],
+    delta: ['+6.3%', '+2.9%', '−0.8%', '+0.5%'],
+  },
+  '12m': {
+    total: [42, 48, 45, 53, 51, 58, 61, 59, 66, 71, 69, 78],
+    online: [20, 22, 24, 23, 27, 29, 31, 30, 34, 37, 36, 41],
+    unit: 'K',
+    labels: {
+      es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+      en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    },
+    kpi: ['$1.24M', '3,862', '$3,210', '96.4%'],
+    delta: ['+8.2%', '+3.1%', '−1.4%', '+0.6%'],
+  },
+}
+
+const CW = 560
+const CH = 196
+const PAD = 8
+
+function points(values: number[], max: number) {
+  const step = (CW - PAD * 2) / (values.length - 1)
+  return values.map((v, i) => ({ x: PAD + i * step, y: PAD + (CH - PAD * 2) * (1 - v / max) }))
+}
+function toPath(pts: { x: number; y: number }[]) {
+  return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
+}
 
 export function DashboardMock({ lang }: { lang: Lang }) {
   const en = lang === 'en'
-  const months = en
-    ? ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
-    : ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
-  const area = linePath(SALES, 560, 196, 6)
-  const area2 = linePath(ONLINE.map((v) => v + 18), 560, 196, 6)
+  const [period, setPeriod] = useState<Period>('12m')
+  const data = SERIES[period]
+  const [active, setActive] = useState<number | null>(null)
+  const max = Math.max(...data.total) * 1.12
+  const pts = points(data.total, max)
+  const pts2 = points(data.online, max)
+  const line = toPath(pts)
+  const line2 = toPath(pts2)
+  const labels = data.labels[lang]
+  const shown = active ?? pts.length - 1
+  const tip = pts[shown]!
+  const periodName = { '7d': en ? 'last 7 days' : 'últimos 7 días', '30d': en ? 'last 30 days' : 'últimos 30 días', '12m': en ? 'last 12 months' : 'últimos 12 meses' }[period]
+
   const kpis = [
-    { k: en ? 'Revenue' : 'Ventas', v: '$1.24M', d: '+8.2%', tone: 'good' as const, s: SALES },
-    { k: en ? 'Orders' : 'Pedidos', v: '3,862', d: '+3.1%', tone: 'good' as const, s: [30, 34, 33, 38, 36, 41, 40, 44] },
-    { k: en ? 'Avg. ticket' : 'Ticket medio', v: '$3,210', d: '−1.4%', tone: 'warn' as const, s: [50, 48, 49, 46, 47, 45, 46, 44] },
-    { k: en ? 'On-time' : 'A tiempo', v: '96.4%', d: '+0.6%', tone: 'brand' as const, s: [90, 92, 91, 93, 94, 93, 95, 96] },
-  ]
+    { k: en ? 'Revenue' : 'Ventas', s: data.total },
+    { k: en ? 'Orders' : 'Pedidos', s: data.online },
+    { k: en ? 'Avg. ticket' : 'Ticket medio', s: data.total.map((v, i) => v / (data.online[i] || 1)) },
+    { k: en ? 'On-time' : 'A tiempo', s: data.online.map((_, i) => 92 + i * 0.35 + (i % 3) * 0.25) },
+  ].map((kpi, i) => {
+    const d = data.delta[i]!
+    const tone: 'good' | 'warn' | 'brand' = i === 3 ? 'brand' : d.startsWith('−') ? 'warn' : 'good'
+    return { ...kpi, v: data.kpi[i]!, d, tone }
+  })
   const rows = [
     { n: en ? 'North branch' : 'Sucursal Norte', v: '$412K', p: 82, s: en ? 'On track' : 'En meta', t: 'good' },
     { n: en ? 'Online store' : 'Tienda en línea', v: '$356K', p: 71, s: en ? 'On track' : 'En meta', t: 'good' },
     { n: en ? 'Wholesale' : 'Mayoreo', v: '$298K', p: 58, s: en ? 'Watch' : 'Revisar', t: 'warn' },
     { n: en ? 'South branch' : 'Sucursal Sur', v: '$174K', p: 44, s: en ? 'Below' : 'Bajo meta', t: 'bad' },
   ]
+
+  const pick = (clientX: number, box: DOMRect) => {
+    const x = ((clientX - box.left) / box.width) * CW
+    let best = 0
+    pts.forEach((p, i) => {
+      if (Math.abs(p.x - x) < Math.abs(pts[best]!.x - x)) best = i
+    })
+    setActive(best)
+  }
+
   return (
     <figure className="pv-mock pv-mock-dash">
       <div className="pv-mock-stack">
@@ -82,7 +156,31 @@ export function DashboardMock({ lang }: { lang: Lang }) {
           <i />
         </div>
         <div className="pv-mock-window">
-          <Chrome title={en ? 'Sales · last 12 months' : 'Ventas · últimos 12 meses'} badge={en ? 'Live' : 'En vivo'} />
+          <div className="pv-mock-bar">
+            <span className="pv-mock-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <strong>
+              {en ? 'Sales' : 'Ventas'} · {periodName}
+            </strong>
+            <div className="pv-period" role="group" aria-label={en ? 'Period' : 'Periodo'}>
+              {(['7d', '30d', '12m'] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  aria-pressed={period === p}
+                  onClick={() => {
+                    setPeriod(p)
+                    setActive(null)
+                  }}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="pv-dash">
             <aside className="pv-dash-side" aria-hidden="true">
               <b />
@@ -96,8 +194,12 @@ export function DashboardMock({ lang }: { lang: Lang }) {
                 {kpis.map((kpi) => (
                   <li key={kpi.k}>
                     <span>{kpi.k}</span>
-                    <strong>{kpi.v}</strong>
-                    <em className={`pv-delta pv-delta-${kpi.tone}`}>{kpi.d}</em>
+                    <strong key={`${period}-v`} className="pv-morph">
+                      {kpi.v}
+                    </strong>
+                    <em key={`${period}-d`} className={`pv-delta pv-delta-${kpi.tone} pv-morph`}>
+                      {kpi.d}
+                    </em>
                     <Spark values={kpi.s} tone={kpi.tone} />
                   </li>
                 ))}
@@ -113,35 +215,68 @@ export function DashboardMock({ lang }: { lang: Lang }) {
                       {en ? 'Online' : 'En línea'}
                     </span>
                   </p>
-                  <svg viewBox="0 0 560 222" className="pv-area" aria-hidden="true" focusable="false">
-                    <defs>
-                      <linearGradient id="pv-area-g" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#4f46e5" stopOpacity="0.32" />
-                        <stop offset="1" stopColor="#4f46e5" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    {[40, 92, 144, 196].map((y) => (
-                      <line key={y} x1="0" x2="560" y1={y} y2={y} className="pv-grid-line" />
-                    ))}
-                    <path d={`${area} L554 196 L6 196 Z`} fill="url(#pv-area-g)" />
-                    <path d={area} className="pv-area-line" />
-                    <path d={area2} className="pv-area-line2" />
-                    <circle cx="504" cy="44" r="5" className="pv-area-dot" />
-                    {months.map((m, i) => (
-                      <text
-                        key={`${m}-${i}`}
-                        x={6 + i * (548 / 11)}
-                        y="218"
-                        textAnchor={i === 0 ? 'start' : i === months.length - 1 ? 'end' : 'middle'}
-                        className="pv-axis"
-                      >
-                        {m}
-                      </text>
-                    ))}
-                  </svg>
-                  <span className="pv-tip" aria-hidden="true">
-                    {en ? 'Nov · $118K' : 'Nov · $118K'}
-                  </span>
+                  <div
+                    className="pv-chart-hit"
+                    tabIndex={0}
+                    role="img"
+                    aria-label={`${en ? 'Sales chart' : 'Gráfica de ventas'}, ${periodName}. ${labels[shown]}: $${data.total[shown]}${data.unit}. ${en ? 'Use the arrow keys to move between points.' : 'Usa las flechas para moverte entre puntos.'}`}
+                    onPointerMove={(event) => pick(event.clientX, event.currentTarget.getBoundingClientRect())}
+                    onPointerLeave={() => setActive(null)}
+                    onKeyDown={(event) => {
+                      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+                      event.preventDefault()
+                      const dir = event.key === 'ArrowRight' ? 1 : -1
+                      setActive(Math.min(pts.length - 1, Math.max(0, shown + dir)))
+                    }}
+                  >
+                    <svg viewBox={`0 0 ${CW} 222`} className="pv-area" aria-hidden="true" focusable="false">
+                      <defs>
+                        <linearGradient id="pv-area-g" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stopColor="#4f46e5" stopOpacity="0.32" />
+                          <stop offset="1" stopColor="#4f46e5" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      {[40, 92, 144, 196].map((y) => (
+                        <line key={y} x1="0" x2={CW} y1={y} y2={y} className="pv-grid-line" />
+                      ))}
+                      <g key={period} className="pv-draw">
+                        <path d={`${line} L${CW - PAD} ${CH} L${PAD} ${CH} Z`} fill="url(#pv-area-g)" className="pv-area-fill" />
+                        <path d={line} className="pv-area-line" pathLength={1} />
+                        <path d={line2} className="pv-area-line2" />
+                      </g>
+                      <line x1={tip.x} x2={tip.x} y1={PAD} y2={CH} className="pv-cross" />
+                      {pts.map((p, i) => (
+                        <circle key={`${period}-${i}`} cx={p.x} cy={p.y} r={i === shown ? 5.5 : 3} className={i === shown ? 'pv-area-dot' : 'pv-area-pt'} />
+                      ))}
+                      {labels.map((m, i) => (
+                        <text
+                          key={`${m}-${i}`}
+                          x={pts[i]!.x}
+                          y="218"
+                          textAnchor={i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'}
+                          className="pv-axis"
+                        >
+                          {m}
+                        </text>
+                      ))}
+                    </svg>
+                    <span
+                      className="pv-tip"
+                      aria-hidden="true"
+                      style={{
+                        left: `${(tip.x / CW) * 100}%`,
+                        top: `${(tip.y / 222) * 100}%`,
+                      }}
+                      data-edge={tip.x > CW * 0.8 ? 'r' : tip.x < CW * 0.2 ? 'l' : undefined}
+                    >
+                      <b>{labels[shown]}</b> ${data.total[shown]}
+                      {data.unit}
+                      <small>
+                        {en ? 'online' : 'en línea'} ${data.online[shown]}
+                        {data.unit}
+                      </small>
+                    </span>
+                  </div>
                 </div>
                 <div className="pv-panel pv-donut-panel">
                   <p className="pv-panel-title">{en ? 'By channel' : 'Por canal'}</p>
