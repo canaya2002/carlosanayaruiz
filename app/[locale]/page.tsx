@@ -85,17 +85,6 @@ export default async function HomePage({ params }: Props) {
           <span />
         </div>
         <div className="saas-hero-copy">
-          <p className="saas-who">
-            <Image
-              src="/carlos-anaya-ruiz.jpg"
-              alt=""
-              width={800}
-              height={800}
-              sizes="40px"
-              className="saas-avatar"
-            />
-            <span>Carlos Anaya Ruiz</span>
-          </p>
           <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
           <h1 className="hero-offer">
             <Words
@@ -166,6 +155,7 @@ export default async function HomePage({ params }: Props) {
           </p>
         </GlassHero>
       </section>
+      </div>
 
       <SavingsCalculator en={en} />
 
@@ -182,7 +172,6 @@ export default async function HomePage({ params }: Props) {
             )
           )}
         </ul>
-      </div>
       </div>
 
       <Story en={en} />

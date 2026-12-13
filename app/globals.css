@@ -9004,7 +9004,7 @@ main section h2.text-d1 {
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
-@media (min-width: 720px) {
+@media (min-width: 960px) {
   .calc-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .calc-out, .calc-form .btn-primary { grid-column: 1 / -1; }
   .calc-out { grid-template-columns: 1fr 1fr; }
@@ -9013,4 +9013,140 @@ main section h2.text-d1 {
 }
 @media (min-width: 1100px) {
   .case-grid-full { grid-template-columns: 1fr 1fr; }
+}
+
+/* ══ Home hero: text and visual never share a pixel ══ */
+.hero-screen {
+  display: block;
+  min-height: 0;
+  padding-bottom: 0;
+}
+.hero-screen .saas-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  width: min(72rem, calc(100% - 2rem));
+  max-width: none;
+  margin-inline: auto;
+  gap: 2rem;
+  padding: 1.25rem 0 0;
+}
+.hero-screen h1.hero-offer {
+  max-width: 18em;
+  font-size: clamp(1.7rem, 0.85rem + 2.4vw, 3.15rem);
+  line-height: 1.08;
+}
+.hero-screen .saas-actions { margin-top: 1.15rem; }
+.hero-stats-block { margin-top: 1.75rem; }
+.hero-stats-note { margin-top: 0.75rem; }
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem 0.75rem;
+}
+.hero-stats li {
+  min-width: 0;
+  padding-inline: 0.45rem 0.35rem;
+  container-type: inline-size;
+}
+.hero-stats strong {
+  font-size: clamp(1.35rem, 28cqi, 3rem);
+  white-space: nowrap;
+}
+.hero-stats li:last-child strong {
+  font-size: clamp(1.05rem, 16cqi, 2.5rem);
+}
+.hero-screen .glass-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "plate"
+    "demo"
+    "photo";
+  gap: 1rem;
+  min-height: 0;
+  height: auto;
+  perspective: none;
+  overflow: visible;
+}
+.hero-screen .glass-shift { grid-area: plate; }
+.hero-screen .ui-shift { grid-area: demo; }
+.hero-screen .hero-portrait { grid-area: photo; }
+.hero-screen .glass-shift,
+.hero-screen .ui-shift,
+.hero-screen .glass-float,
+.hero-screen .ui-float,
+.hero-screen .glass-hero .plate-art,
+.hero-screen .glass-hero .portal-mock,
+.hero-screen .glass-hero .hero-portrait,
+.hero-screen .glass-hero .kanban-card,
+.hero-screen .glass-hero .toast-card {
+  position: relative;
+  inset: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  width: min(100%, 32rem);
+  height: auto;
+  min-height: 0;
+  margin: 0;
+}
+.hero-screen .glass-hero .plate-art { width: min(100%, 18rem); margin-inline: auto; }
+.hero-screen .glass-hero .hero-portrait { width: min(100%, 12rem); }
+.hero-screen .kanban-card,
+.hero-screen .toast-card { display: none; }
+.calc {
+  margin-top: 4.5rem;
+  padding-top: 0;
+}
+.calc-form,
+.calc-out { overflow: visible; }
+.calc-out strong { line-height: 1.15; padding-bottom: 0.1rem; }
+@media (max-width: 767px) {
+  .saas-page { padding-bottom: 5.5rem; }
+  .calc-form { grid-template-columns: 1fr; }
+  .calc-out { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .hero-stats li:last-child {
+    grid-column: 1 / -1;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    padding-top: 0.7rem;
+    border-top: 1px solid #e5e7eb;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-screen .saas-hero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+    gap: 2rem 2.75rem;
+    width: min(85rem, calc(100% - 4rem));
+    align-items: center;
+  }
+  .hero-screen .glass-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "plate"
+      "demo"
+      "photo";
+  }
+  .hero-screen .ui-shift,
+  .hero-screen .glass-hero .portal-mock { width: 100%; }
+  .hero-screen .hero-window,
+  .hero-screen .hero-window .app-ui {
+    height: auto;
+    overflow: visible;
+  }
+  .hero-screen .hero-window .app-pane { position: relative; height: auto; }
+  .hero-screen .hero-window .app-pane[aria-hidden="true"] { display: none; }
+  .hero-screen .hero-window .app-body { padding-right: 0; }
+  .hero-screen h1.hero-offer {
+    max-width: 16em;
+    font-size: clamp(2.15rem, 0.4rem + 2vw, 3.25rem);
+  }
+  .hero-stats li:last-child strong { font-size: clamp(1.05rem, 16cqi, 2.5rem); }
 }

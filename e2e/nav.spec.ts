@@ -248,6 +248,51 @@ test('cases pages list the register without client names', async ({ page }) => {
   await expect(page.locator('#proyecto-01')).toContainText('Estimated:')
 })
 
+test('home hero does not overflow or cover its own text', async ({ page }) => {
+  const widths = [320, 360, 375, 390, 414, 768, 834, 1024, 1280, 1440, 1920]
+  const heights = [640, 800, 1080]
+  for (const width of widths) {
+    for (const height of heights) {
+      if (width >= 1024 && height === 640) continue
+      if (width < 768 && height === 1080) continue
+      await page.setViewportSize({ width, height })
+      await page.goto('/es')
+      const fit = await page.evaluate(() => {
+        const overflow = document.documentElement.scrollWidth - window.innerWidth
+        const copy = document.querySelector('.saas-hero-copy')?.getBoundingClientRect()
+        const visual = document.querySelector('.hero-screen .glass-hero')?.getBoundingClientRect()
+        const money = document.querySelector('.hero-stats li:last-child strong')
+        const moneyBox = money?.getBoundingClientRect()
+        const overlaps =
+          copy &&
+          visual &&
+          copy.width > 0 &&
+          visual.width > 0 &&
+          !(
+            copy.right <= visual.left + 1 ||
+            visual.right <= copy.left + 1 ||
+            copy.bottom <= visual.top + 1 ||
+            visual.bottom <= copy.top + 1
+          )
+        const clipped = money
+          ? money.scrollWidth - money.clientWidth > 1 ||
+            (moneyBox ? moneyBox.right > window.innerWidth + 1 : false)
+          : true
+        const calc = document.querySelector('.calc-out strong')
+        const calcCut = calc
+          ? calc.getBoundingClientRect().height < 8 || calc.scrollHeight - calc.clientHeight > 2
+          : true
+        return { overflow, overlaps, clipped, text: money?.textContent || '', calcCut }
+      })
+      expect(fit.overflow, `${width}x${height} overflow`).toBeLessThanOrEqual(1)
+      expect(fit.overlaps, `${width}x${height} text covered by visual`).toBe(false)
+      expect(fit.clipped, `${width}x${height} USD 150K* clipped`).toBe(false)
+      expect(fit.calcCut, `${width}x${height} calculator result clipped`).toBe(false)
+      expect(fit.text).toContain('150')
+    }
+  }
+})
+
 test('home keeps a poster and a scroll story', async ({ page }) => {
   await page.goto('/es')
   await expect(page.locator('.product-stage')).toBeVisible()
