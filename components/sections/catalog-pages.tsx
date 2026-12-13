@@ -105,8 +105,8 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
       ? 'Pricing for businesses in Mexico, from $0'
       : 'Precios para empresas en México, desde $0',
     description: en
-      ? 'For businesses in Mexico. First version at $0 MXN. Kickoff at $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000, support from $2,500 a month. Plus VAT.'
-      : 'Para empresas en México. Primera versión a $0 MXN. Arranque a $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000, soporte desde $2,500 al mes. Más IVA.',
+      ? 'First version at $0. Kickoff $6,500. Automation from $15,000, a dashboard from $25,000, a portal from $45,000. Support from $2,500 a month. Plus VAT.'
+      : 'Primera versión a $0. Arranque $6,500. Automatización desde $15,000, tablero desde $25,000, portal desde $45,000. Soporte desde $2,500 al mes. Más IVA.',
   })
 }
 
@@ -563,8 +563,8 @@ export async function partnersMetadata(params: Promise<{ locale: string }>): Pro
     route: 'aliados',
     title: en ? 'Partners' : 'Aliados',
     description: en
-      ? 'For agencies, accounting firms, and Odoo or CONTPAQi partners. I do the technical work. You keep the client. 10% of the first project only if it sells, or white-label.'
-      : 'Para agencias, despachos contables y partners de Odoo o CONTPAQi. Yo hago la parte técnica. Tú conservas al cliente. 10% del primer proyecto solo si hay venta, o marca blanca.',
+      ? 'For agencies, firms, and Odoo or CONTPAQi partners. I do the technical work. You keep the client. 10% if the first project sells, or white-label.'
+      : 'Para agencias, despachos y partners de Odoo o CONTPAQi. Yo hago lo técnico. Tú conservas al cliente. 10% del primer proyecto si hay venta, o marca blanca.',
   })
 }
 

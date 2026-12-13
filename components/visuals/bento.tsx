@@ -83,7 +83,7 @@ export function BentoGrid({ en }: { en: boolean }) {
       {tiles.map((tile) => (
         <article key={tile.title} className={`bento-tile tilt-card ${tile.size}`}>
           <Visual kind={tile.kind} />
-          <h2>{tile.title}</h2>
+          <p className="bento-label">{tile.title}</p>
           <p>{tile.body}</p>
         </article>
       ))}

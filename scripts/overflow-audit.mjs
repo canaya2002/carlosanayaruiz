@@ -19,7 +19,7 @@ import { resolveChrome } from './chrome-path.mjs'
 const CHROME = resolveChrome()
 
 const url = process.argv[2] ?? 'http://localhost:3600/es'
-const WIDTHS = [320, 360, 390, 414, 768, 1024, 1440]
+const WIDTHS = [320, 360, 390, 414, 768, 1024, 1440, 1920]
 const PORT = 9455
 
 /**

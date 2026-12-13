@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
@@ -13,10 +13,11 @@ import { GlassHero } from '@/components/home/glass-hero'
 import { Story } from '@/components/home/story'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
-import { FlowArt, GlassPlate, InkArt } from '@/components/visuals/renders'
+import { FlowArt, InkArt } from '@/components/visuals/renders'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
+import { SEO_IMAGES } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateHomeGraph } from '@/lib/schema'
 import type { Locale } from '@/data/types'
@@ -34,8 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Portals and automations for businesses in Mexico'
-      : 'Portales y automatizaciones para empresas en México',
+      ? 'Custom software developer in Mexico City | Carlos Anaya Ruiz'
+      : 'Desarrollador de software a la medida en CDMX | Carlos Anaya Ruiz',
     description: en
       ? 'Custom software in Mexico: web portals, dashboards, process automation, integrations, and AI for businesses. The first version is free.'
       : 'Desarrollo de software a medida en México: portales web, tableros, automatización de procesos, integraciones e IA para empresas. La primera versión, sin costo.',
@@ -69,6 +70,7 @@ export default async function HomePage({ params }: Props) {
           <span />
           <span />
         </div>
+        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} />
         <div className="saas-hero-copy">
           <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
           <h1 className="hero-offer">
@@ -103,11 +105,6 @@ export default async function HomePage({ params }: Props) {
         </div>
 
         <GlassHero>
-          <div className="glass-shift">
-            <div className="glass-float">
-              <GlassPlate priority sizes="(max-width: 800px) 92vw, 640px" />
-            </div>
-          </div>
           <div className="ui-shift">
             <div className="ui-float">
               <aside className="portal-mock hero-window" aria-hidden="true">
@@ -115,20 +112,6 @@ export default async function HomePage({ params }: Props) {
               </aside>
             </div>
           </div>
-          <figure className="hero-portrait">
-            <Image
-              src="/carlos-anaya-ruiz.jpg"
-              alt=""
-              width={800}
-              height={800}
-              sizes="(min-width: 1100px) 184px, 42vw"
-              className="hero-portrait-img"
-            />
-            <figcaption>
-              <b>Carlos Anaya Ruiz</b>
-              <span>{en ? 'Mexico City' : 'Ciudad de México'}</span>
-            </figcaption>
-          </figure>
           <aside className="kanban-card" aria-hidden="true">
             <p>{en ? 'This week' : 'Esta semana'}</p>
             <ul>
@@ -221,11 +204,11 @@ export default async function HomePage({ params }: Props) {
 
       <section className="saas-section profile-block">
         <Image
-          src="/carlos-anaya-ruiz.jpg"
-          alt=""
-          width={800}
-          height={800}
-          sizes="(min-width: 800px) 280px, 70vw"
+          src={SEO_IMAGES.studio}
+          alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
+          width={SEO_IMAGES.studioWidth}
+          height={SEO_IMAGES.studioHeight}
+          sizes="(min-width: 800px) 480px, 80vw"
           className="profile-photo"
         />
         <div>
@@ -334,11 +317,11 @@ export default async function HomePage({ params }: Props) {
           ))}
         </div>
         <div className="saas-cta">
-          <h2>
+          <p className="saas-cta-line">
             {en
               ? 'The first version, at no cost.'
               : 'La primera versión, sin costo.'}
-          </h2>
+          </p>
           <AgendaCta className="btn-primary" location="close">
             {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
             <span className="btn-arrow" aria-hidden="true">→</span>
@@ -346,5 +329,44 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
     </div>
+  )
+}
+
+/**
+ * Dos encuadres del mismo retrato. En el móvil el navegador pide el recorte
+ * de rostro; desde 1024 pide el de cuerpo. `priority` va en el que se pinta
+ * en escritorio, que es el candidato a LCP ahí. El recorte de móvil pesa
+ * 20 KB y no se precarga aparte.
+ */
+function HeroStudio({ alt }: { alt: string }) {
+  const face = getImageProps({
+    alt,
+    src: SEO_IMAGES.studioFace,
+    width: SEO_IMAGES.studioFaceWidth,
+    height: SEO_IMAGES.studioFaceHeight,
+    sizes: '160px',
+  })
+  const stand = getImageProps({
+    alt,
+    src: SEO_IMAGES.studio,
+    width: SEO_IMAGES.studioWidth,
+    height: SEO_IMAGES.studioHeight,
+    sizes: '(min-width: 1024px) 560px, 160px',
+  })
+  return (
+    <figure className="hero-studio">
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet={stand.props.srcSet}
+        imageSizes={stand.props.sizes}
+        media="(min-width: 1024px)"
+        fetchPriority="high"
+      />
+      <picture>
+        <source media="(max-width: 1023px)" srcSet={face.props.srcSet} />
+        <img {...stand.props} alt={alt} className="hero-studio-img" />
+      </picture>
+    </figure>
   )
 }

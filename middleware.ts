@@ -7,6 +7,38 @@ import { isPublished } from '@/lib/blog-order'
 const handleI18n = createMiddleware(routing)
 
 export default function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl
+
+  /**
+   * /cv, /dashboards y /contacto no negocian idioma: el sitio es México
+   * primero y esas tres rutas canónicas son las de /es. 308, no el 307 con
+   * el que next-intl manda el resto de las rutas sin prefijo. `/` se deja
+   * al middleware de idioma.
+   */
+  const permanent: Record<string, string> = {
+    '/cv': '/es/cv',
+    '/dashboards': '/es/dashboards',
+    '/contacto': '/es/contacto',
+  }
+  const target = permanent[pathname]
+  if (target) {
+    const url = request.nextUrl.clone()
+    url.pathname = target
+    return NextResponse.redirect(url, 308)
+  }
+
+  /**
+   * La tarjeta de /en/cases vive en la carpeta `casos`. Sin este rewrite el
+   * HTML apuntaba a /en/casos/.../opengraph-image, una ruta que no es la
+   * pública. El meta declara /en/cases; aquí esa URL llega al archivo.
+   */
+  const caseCard = pathname.match(/^\/en\/cases((?:\/[^/]+)?)\/opengraph-image(.*)$/)
+  if (caseCard) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/en/casos${caseCard[1]}/opengraph-image${caseCard[2]}`
+    return NextResponse.rewrite(url)
+  }
+
   const match = request.nextUrl.pathname.match(/^\/(es|en)\/blog\/([^/]+)$/)
   if (match) {
     const locale = match[1]

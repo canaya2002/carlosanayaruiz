@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { generatePageMetadata } from '@/lib/seo'
 import { routeUrl } from '@/lib/constants'
+import { OG_SIZE } from '@/lib/og'
 import {
   generateBreadcrumbSchema,
   generateWebPageSchema,
@@ -30,14 +31,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
-  return generatePageMetadata({
+  const title = en ? 'Custom software cases in Mexico' : 'Casos de software a medida'
+  const description = en
+    ? 'Custom software in Mexico: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
+    : 'Software a medida en México: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.'
+  const canonical = routeUrl('casos', locale as Locale)
+  const meta = generatePageMetadata({
     locale: locale as Locale,
     route: 'casos',
-    title: en ? 'Custom software cases in Mexico' : 'Casos de software a medida',
-    description: en
-      ? 'Custom software in Mexico: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
-      : 'Software a medida en México: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.',
+    title,
+    description,
   })
+  const card = `${canonical}/opengraph-image`
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      images: [{ url: card, width: OG_SIZE.width, height: OG_SIZE.height, alt: title }],
+    },
+    twitter: {
+      ...meta.twitter,
+      images: [card],
+    },
+  }
 }
 
 export default async function CasesPage({ params }: Props) {

@@ -1,13 +1,21 @@
+import { Link } from '@/i18n/navigation'
 import { INDUSTRY_STRIP, SPECIALTIES, WORK_PHASES } from '@/data/practice'
+import type { StaticPathname } from '@/i18n/routing'
 
 export function IndustryStrip({ en }: { en: boolean }) {
   return (
     <section className="saas-section" aria-labelledby="industrias-title">
       <h2 id="industrias-title">{en ? 'Industries' : 'Industrias'}</h2>
       <ul className="industry-strip">
-        {INDUSTRY_STRIP.map((item) => (
-          <li key={item.en}>{en ? item.en : item.es}</li>
-        ))}
+        {INDUSTRY_STRIP.map((item) => {
+          const label = en ? item.en : item.es
+          const href = 'href' in item ? (item.href as StaticPathname) : undefined
+          return (
+            <li key={item.en}>
+              {href ? <Link href={href}>{label}</Link> : label}
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

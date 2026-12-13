@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // de la sonda —Google recorta alrededor de 160—. La segunda frase se
       // acortó sin perder nada de lo que afirma: 154.
       ? 'NASA Space Apps "Galactic Problem Solver" recognition, first place at a 2022 hackathon, and TOEFL iBT 92. Each one with its issuing organisation and date.'
-      : 'Reconocimiento "Galactic Problem Solver" de NASA Space Apps, primer lugar en hackathon 2022 y TOEFL iBT 92. Cada uno con la organización que lo otorgó y la fecha.',
+      : 'Reconocimiento NASA Space Apps, primer lugar en un hackathon de 2022 y TOEFL iBT 92. Cada uno con quien lo otorgó y la fecha.',
   })
 }
 

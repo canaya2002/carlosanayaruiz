@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
 import { SITE_CONFIG } from '@/lib/constants'
+import { OG_SIZE } from '@/lib/og'
 import {
   generateBreadcrumbSchema,
   type JsonLdNode,
@@ -55,8 +56,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: lc === 'en' ? 'en_US' : 'es_MX',
       siteName: SITE_CONFIG.name,
       type: 'website',
+      images: [
+        {
+          url: `${canonical}/opengraph-image`,
+          width: OG_SIZE.width,
+          height: OG_SIZE.height,
+          alt: title,
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${canonical}/opengraph-image`],
+    },
   }
 }
 

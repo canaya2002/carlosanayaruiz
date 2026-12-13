@@ -33,6 +33,22 @@ const VERCEL_VITALS = 'https://vitals.vercel-insights.com'
 const GOOGLE_TAG = 'https://www.googletagmanager.com'
 const GOOGLE_ANALYTICS = 'https://www.google-analytics.com'
 const GOOGLE_ANALYTICS_REGION = 'https://region1.google-analytics.com'
+/**
+ * GA4 también manda el hit a DoubleClick, y los regionales no son solo
+ * region1. Sin estos orígenes el collect se bloquea y Lighthouse marca
+ * Best Practices. Los tres de Google Ads entran el 15 de diciembre.
+ */
+const GOOGLE_ADS = [
+  'https://www.googleadservices.com',
+  'https://googleads.g.doubleclick.net',
+  'https://www.google.com',
+] as const
+const GOOGLE_COLLECT = [
+  'https://stats.g.doubleclick.net',
+  'https://*.google-analytics.com',
+  'https://*.analytics.google.com',
+  'https://analytics.google.com',
+] as const
 
 /**
  * Ya no hay endpoints de Firebase.
@@ -83,6 +99,7 @@ const scriptSrc = [
   "'unsafe-inline'",
   VERCEL_SCRIPTS,
   GOOGLE_TAG,
+  ...GOOGLE_ADS,
   'https://app.cal.com',
   // webpack/Turbopack dev use eval-based source maps and HMR. Never shipped.
   ...(isDev ? ["'unsafe-eval'"] : []),
@@ -104,7 +121,7 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
   // and data: cover canvas/inline SVG. https: is kept so an inline social
   // badge or a future CDN asset cannot blank the page — images are not an
   // execution vector.
-  'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+  'img-src': ["'self'", 'data:', 'blob:', ...GOOGLE_ADS, 'https:'],
   'connect-src': [
     "'self'",
     VERCEL_SCRIPTS,
@@ -112,7 +129,8 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
     GOOGLE_TAG,
     GOOGLE_ANALYTICS,
     GOOGLE_ANALYTICS_REGION,
-    'https://analytics.google.com',
+    ...GOOGLE_COLLECT,
+    ...GOOGLE_ADS,
     // HMR websocket. `'self'` should already cover ws:// on a matching
     // host/port, but browser behaviour there has been inconsistent enough
     // that it is not worth debugging a broken dev server over. Dev only.
@@ -125,8 +143,8 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
   'worker-src': ["'self'", 'blob:'],
   // Nothing on this site embeds a third party. The preview toolbar does.
   'frame-src': isPreview
-    ? ["'self'", 'https://vercel.live', 'https://cal.com', 'https://app.cal.com', GOOGLE_TAG]
-    : ["'self'", 'https://cal.com', 'https://app.cal.com', GOOGLE_TAG],
+    ? ["'self'", 'https://vercel.live', 'https://cal.com', 'https://app.cal.com', GOOGLE_TAG, ...GOOGLE_ADS]
+    : ["'self'", 'https://cal.com', 'https://app.cal.com', GOOGLE_TAG, ...GOOGLE_ADS],
   // No Flash/Java/applets, ever.
   'object-src': ["'none'"],
   // Stops an injected <base> from re-pointing every relative URL.
@@ -181,6 +199,8 @@ const IMMUTABLE_ASSETS = [
    */
   '/carlos-anaya-ruiz-bn.webp',
   '/carlos-anaya-ruiz-retrato.webp',
+  '/carlos-anaya-ruiz-estudio.webp',
+  '/carlos-anaya-ruiz-estudio-rostro.webp',
   '/blog/:slug*',
   '/credenciales/:slug*',
 ]
@@ -314,8 +334,8 @@ const nextConfig: NextConfig = {
    * Quitarla las rompe todas de inmediato.
    */
   outputFileTracingIncludes: {
-    '/[locale]/opengraph-image': ['./assets/fonts/**'],
-    '/[locale]/**/opengraph-image': ['./assets/fonts/**'],
+    '/[locale]/opengraph-image': ['./assets/fonts/**', './assets/portraits/**'],
+    '/[locale]/**/opengraph-image': ['./assets/fonts/**', './assets/portraits/**'],
 
     /**
      * EL CUERPO DE LOS ARTÍCULOS.
