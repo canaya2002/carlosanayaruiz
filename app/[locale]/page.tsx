@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image, { getImageProps } from 'next/image'
+import Image from 'next/image'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
@@ -308,56 +308,54 @@ export default async function HomePage({ params }: Props) {
  * El retrato de estudio ES la imagen del héroe. Dos encuadres del mismo
  * archivo fuente: en el teléfono, rostro y hombros (851×710); desde 760 px,
  * el cuerpo (851×1417) recortado a 4:5 desde arriba, así que la cara nunca
- * se corta. Los `sizes` piden como máximo el ancho real de la fuente a 2×:
- * nada se amplía. Los dos encuadres se precargan con su `media`, porque en
- * cada ancho la foto es el candidato a LCP.
+ * se corta. Los dos se precargan con su `media`, porque en cada ancho la foto
+ * es el candidato a LCP.
+ *
+ * Van como el ARCHIVO ORIGINAL a densidad 1, no por `/_next/image` con
+ * `srcset`. Next genera candidatos de `deviceSizes` sin tope (1080w, 1200w…)
+ * para una fuente de 851 px que no amplía, así que rotula 851 px como 1080w:
+ * WebKit a 2× los elige y divide por la densidad que el descriptor declara
+ * (`naturalWidth` 340, foto blanda). Con descriptores honestos tampoco
+ * cuadra: a 2× cualquier candidato `w` reporta el ancho de la ranura, no el
+ * del archivo. El encuadre más ancho que se pinta son 432 px CSS = 864 a 2×,
+ * o sea el archivo entero, y los dos pesan 40 y 30 KB. Ya van como
+ * inmutables en `next.config.ts`.
  */
 function HeroStudio({ alt }: { alt: string }) {
-  const face = getImageProps({
-    alt,
-    src: SEO_IMAGES.studioFace,
-    width: SEO_IMAGES.studioFaceWidth,
-    height: SEO_IMAGES.studioFaceHeight,
-    sizes: 'calc(100vw - 2rem)',
-  })
-  const stand = getImageProps({
-    alt,
-    src: SEO_IMAGES.studio,
-    width: SEO_IMAGES.studioWidth,
-    height: SEO_IMAGES.studioHeight,
-    sizes: '(min-width: 1280px) 432px, 36vw',
-  })
   return (
     <figure className="hero-studio">
       <link
         rel="preload"
         as="image"
-        imageSrcSet={face.props.srcSet}
-        imageSizes={face.props.sizes}
+        href={SEO_IMAGES.studioFace}
+        type="image/webp"
         media="(max-width: 759px)"
         fetchPriority="high"
       />
       <link
         rel="preload"
         as="image"
-        imageSrcSet={stand.props.srcSet}
-        imageSizes={stand.props.sizes}
+        href={SEO_IMAGES.studio}
+        type="image/webp"
         media="(min-width: 760px)"
         fetchPriority="high"
       />
       <picture>
         <source
           media="(max-width: 759px)"
-          srcSet={face.props.srcSet}
-          sizes={face.props.sizes}
+          srcSet={SEO_IMAGES.studioFace}
+          type="image/webp"
           width={SEO_IMAGES.studioFaceWidth}
           height={SEO_IMAGES.studioFaceHeight}
         />
         <img
-          {...stand.props}
+          src={SEO_IMAGES.studio}
+          width={SEO_IMAGES.studioWidth}
+          height={SEO_IMAGES.studioHeight}
           alt={alt}
           className="hero-studio-img"
           loading="eager"
+          decoding="async"
           fetchPriority="high"
         />
       </picture>
