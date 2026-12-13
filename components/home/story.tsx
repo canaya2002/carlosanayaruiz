@@ -1,34 +1,72 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Visual, type VisualKind } from '@/components/visuals/scenes'
+import { DashboardMock, FlowMock, PortalMock, SeoMock } from '@/components/home/mocks'
 
-const SCENES: VisualKind[] = ['portal', 'pipeline', 'kpi', 'lighthouse']
-
-const LINES = [
-  { es: 'Portales.', en: 'Portals.' },
-  { es: 'Automatizaciones.', en: 'Automations.' },
-  { es: 'Tableros.', en: 'Boards.' },
-  { es: 'SEO.', en: 'SEO.' },
+const STEPS = [
+  {
+    id: 'portal',
+    word: { es: 'Portales.', en: 'Portals.' },
+    line: {
+      es: 'Tus clientes consultan sin escribirte.',
+      en: 'Your clients check in without emailing you.',
+    },
+    Mock: PortalMock,
+  },
+  {
+    id: 'flow',
+    word: { es: 'Automatizaciones.', en: 'Automations.' },
+    line: {
+      es: 'El trabajo repetitivo se hace solo.',
+      en: 'Repetitive work runs on its own.',
+    },
+    Mock: FlowMock,
+  },
+  {
+    id: 'board',
+    word: { es: 'Tableros.', en: 'Dashboards.' },
+    line: {
+      es: 'Las cifras del negocio, en una pantalla.',
+      en: 'The numbers of the business, on one screen.',
+    },
+    Mock: DashboardMock,
+  },
+  {
+    id: 'seo',
+    word: { es: 'SEO.', en: 'SEO.' },
+    line: {
+      es: 'Que Google encuentre lo que vendes.',
+      en: 'So Google finds what you sell.',
+    },
+    Mock: SeoMock,
+  },
 ]
 
+/**
+ * Secuencia fijada SOLO en escritorio con movimiento permitido (≥ 1100 px):
+ * el texto a la izquierda y la maqueta, centrada y grande, a la derecha. En
+ * cualquier otro caso las cuatro escenas se apilan completas, cada una con su
+ * título: nada depende de un observador para existir.
+ */
 export function Story({ en }: { en: boolean }) {
   const ref = useRef<HTMLElement>(null)
+  const lang = en ? 'en' : 'es'
 
   useEffect(() => {
     const node = ref.current
     if (!node) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      node.style.setProperty('--p', '1')
-      return
-    }
+    const pinned = window.matchMedia('(min-width: 1100px) and (prefers-reduced-motion: no-preference)')
     let frame = 0
     const update = () => {
+      if (!pinned.matches) {
+        node.style.removeProperty('--p')
+        return
+      }
       const box = node.getBoundingClientRect()
       const total = node.offsetHeight - window.innerHeight
       const progress = total <= 0 ? 1 : Math.min(1, Math.max(0, -box.top / total))
       node.style.setProperty('--p', progress.toFixed(3))
-      const step = String(Math.min(3, Math.floor(progress * 3.99)))
+      const step = String(Math.min(STEPS.length - 1, Math.floor(progress * STEPS.length * 0.999)))
       if (node.dataset.step !== step) node.dataset.step = step
     }
     const onScroll = () => {
@@ -37,33 +75,49 @@ export function Story({ en }: { en: boolean }) {
     }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    pinned.addEventListener('change', onScroll)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      pinned.removeEventListener('change', onScroll)
     }
   }, [])
 
   return (
-    <section className="story" ref={ref} data-step="0" aria-labelledby="story-title">
-      <div className="story-pin">
-        <div className="story-copy">
-          <h2 id="story-title">
-            {LINES.map((line) => (
-              <span key={line.en}>{en ? line.en : line.es}</span>
+    <section className="pv-story" ref={ref} data-step="0" aria-labelledby="story-title">
+      <div className="pv-story-pin">
+        <div className="pv-story-copy">
+          <p className="pv-eyebrow">{en ? 'One practice, four outcomes' : 'Una práctica, cuatro resultados'}</p>
+          <h2 id="story-title" className="pv-story-words">
+            {STEPS.map((step, i) => (
+              <span key={step.id} data-i={i}>
+                {step.word[lang]}
+              </span>
             ))}
           </h2>
-          <div className="story-progress" aria-hidden="true">
+          <div className="pv-story-progress" aria-hidden="true">
             <span />
           </div>
-        </div>
-        <div className="story-stage">
-          <div className="story-scenes">
-            {SCENES.map((kind, index) => (
-              <div key={kind} className="story-scene" data-i={index}>
-                <Visual kind={kind} en={en} />
-              </div>
+          <ol className="pv-story-lines" aria-hidden="true">
+            {STEPS.map((step, i) => (
+              <li key={step.id} data-i={i}>
+                {step.line[lang]}
+              </li>
             ))}
-          </div>
+          </ol>
+        </div>
+        <div className="pv-story-stage">
+          {STEPS.map(({ id, word, line, Mock }, i) => (
+            <div key={id} className="pv-story-scene" data-i={i}>
+              <div className="pv-story-scene-head">
+                <h3>{word[lang]}</h3>
+                <p>{line[lang]}</p>
+              </div>
+              <Mock lang={lang} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

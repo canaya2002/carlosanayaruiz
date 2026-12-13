@@ -4,12 +4,14 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HeroStats } from '@/components/home/hero-stats'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { Story } from '@/components/home/story'
+import { TrackRecord } from '@/components/home/track-record'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { FlowArt, InkArt } from '@/components/visuals/renders'
@@ -34,11 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Custom software developer in Mexico City | Carlos Anaya Ruiz'
-      : 'Desarrollador de software a la medida en CDMX | Carlos Anaya Ruiz',
+      ? 'Custom software developer for businesses | Carlos Anaya Ruiz'
+      : 'Desarrollador de software a la medida | Carlos Anaya Ruiz',
     description: en
-      ? 'Custom software in Mexico: web portals, dashboards, process automation, integrations, and AI for businesses. The first version is free.'
-      : 'Desarrollo de software a medida en México: portales web, tableros, automatización de procesos, integraciones e IA para empresas. La primera versión, sin costo.',
+      ? 'Custom software for businesses in Mexico and abroad: portals, dashboards, automation, integrations, and AI. Free first version in 5 business days.'
+      : 'Software a medida para empresas en México y el extranjero: portales, tableros, automatización, integraciones e IA. Primera versión sin costo en 5 días hábiles.',
   })
 }
 
@@ -65,28 +67,33 @@ export default async function HomePage({ params }: Props) {
       <div className="hero-screen">
       <section className="saas-hero home-hero">
         <div className="saas-hero-copy">
-          <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
+          <p className="cred-pill">PMP · Scrum Master</p>
           <h1 className="hero-offer">
             {en ? (
               <>
-                Portals, dashboards, and automations for businesses in Mexico.{' '}
+                Portals, dashboards, and automations for businesses.{' '}
                 <span className="hero-swash">The first version, at no cost.</span>
               </>
             ) : (
               <>
-                Portales, tableros y automatizaciones para empresas en México.{' '}
+                Portales, tableros y automatizaciones para empresas.{' '}
                 <span className="hero-swash">La primera versión, sin costo.</span>
               </>
             )}
           </h1>
           <p className="saas-lead">
             {en
-              ? 'No cost and no commitment. If it is useful, we continue on a closed scope.'
-              : 'Sin costo y sin compromiso. Si te sirve, seguimos con alcance cerrado.'}
+              ? 'Built on your real process in 5 business days, at no cost. A closed price only if you like it. I work remotely with clients in any country.'
+              : 'Construida sobre tu proceso real en 5 días hábiles, sin costo. Precio cerrado solo si te gusta. Trabajo remoto con clientes de cualquier país.'}
           </p>
+          <ul className="pv-promise" aria-label={en ? 'How it works' : 'Cómo funciona'}>
+            <li>{en ? 'Free first version' : 'Primera versión sin costo'}</li>
+            <li>{en ? '5 business days' : '5 días hábiles'}</li>
+            <li>{en ? 'Closed price, only if you like it' : 'Precio cerrado solo si te gusta'}</li>
+          </ul>
           <div className="saas-actions">
             <AgendaCta className="btn-primary" location="hero">
-              {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+              {en ? 'Get your free first version' : 'Pide tu primera versión sin costo'}
               <span className="btn-arrow" aria-hidden="true">→</span>
             </AgendaCta>
             <WhatsAppCta placement="hero" />
@@ -139,7 +146,7 @@ export default async function HomePage({ params }: Props) {
           </li>
           <li>
             <strong>3</strong>
-            <span>Amazon · IBM · Wan Hai Lines</span>
+            <span>IBM · Wan Hai Lines · {en ? 'US firm' : 'despacho en EE. UU.'}</span>
           </li>
           <li>
             <strong>2</strong>
@@ -147,7 +154,7 @@ export default async function HomePage({ params }: Props) {
           </li>
         </ol>
         <ul className="wordmarks" aria-hidden="true">
-          {['Amazon', 'IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master'].map((name) => (
+          {['IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master'].map((name) => (
             <li key={name}>{name}</li>
           ))}
         </ul>
@@ -175,28 +182,39 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="saas-section profile-block">
-        <Image
-          src={SEO_IMAGES.studio}
-          alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
-          width={SEO_IMAGES.studioWidth}
-          height={SEO_IMAGES.studioHeight}
-          sizes="(min-width: 800px) 480px, 80vw"
-          className="profile-photo"
-        />
-        <div>
-          <p className="profile-live">
-            <i />
+      <section className="pv-section pv-profile" aria-labelledby="perfil-title">
+        <figure className="pv-profile-photo">
+          <Image
+            src={SEO_IMAGES.studioProfile}
+            alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
+            width={SEO_IMAGES.studioProfileWidth}
+            height={SEO_IMAGES.studioProfileHeight}
+            sizes="(min-width: 900px) 400px, min(400px, 86vw)"
+            unoptimized
+            loading="lazy"
+          />
+        </figure>
+        <div className="pv-profile-copy">
+          <p className="pv-badge pv-badge-live">
+            <i aria-hidden="true" />
             {en ? 'Replies within 24 h' : 'Responde en menos de 24 h'}
           </p>
-          <h2>Carlos Anaya Ruiz</h2>
-          <p>{en ? 'Freelance developer · Mexico City' : 'Desarrollador freelance · Ciudad de México'}</p>
-          <ul>
+          <h2 id="perfil-title" className="pv-h2">Carlos Anaya Ruiz</h2>
+          <p className="pv-lead">
+            {en
+              ? 'Freelance software developer. Based in Mexico City, working remotely with companies in Mexico and abroad. I build the first version myself, on your real process.'
+              : 'Desarrollador de software freelance. Desde Ciudad de México, trabajo en remoto con empresas en México y el extranjero. La primera versión la construyo yo, sobre tu proceso real.'}
+          </p>
+          <ul className="pv-chips pv-chips-lg">
             <li>PMP</li>
             <li>Scrum Master</li>
-            <li>{en ? 'Spanish' : 'Español'}</li>
-            <li>English</li>
+            <li>{en ? 'Spanish · English' : 'Español · inglés'}</li>
+            <li>{en ? 'Remote, any time zone' : 'Remoto, cualquier zona horaria'}</li>
           </ul>
+          <Link className="pv-link-arrow" href="/sobre-mi">
+            {en ? 'More about me' : 'Más sobre mí'}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
@@ -255,29 +273,7 @@ export default async function HomePage({ params }: Props) {
         </p>
       </section>
 
-      <section className="saas-section reveal" aria-labelledby="trayectoria">
-        <h2 id="trayectoria">{en ? 'Track record' : 'Trayectoria'}</h2>
-        <ol className="saas-timeline">
-          {experiences.map((item) => (
-            <li key={item.id}>
-              <strong>{item.company}</strong>
-              <span>{item.position}</span>
-              <time>
-                {item.yearOnly ? item.startDate.slice(0, 4) : item.startDate}
-                {' – '}
-                {item.endDate
-                  ? item.yearOnly
-                    ? item.endDate.slice(0, 4)
-                    : item.endDate
-                  : en
-                    ? 'now'
-                    : 'hoy'}
-              </time>
-            </li>
-          ))}
-        </ol>
-        <p className="saas-note">PMP · Scrum Master</p>
-      </section>
+      <TrackRecord items={experiences} en={en} />
 
       <section className="saas-section reveal" aria-labelledby="faq">
         <h2 id="faq">{en ? 'Questions' : 'Preguntas'}</h2>

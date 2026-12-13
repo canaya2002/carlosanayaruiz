@@ -108,31 +108,12 @@ export function startMotion(): () => void {
 
   document.querySelectorAll<HTMLElement>('.stat-row strong, .kpi-row b, .count-num').forEach(tick)
 
-  const line = document.querySelector<HTMLElement>('.saas-timeline, .role-line')
-  if (line) {
-    gsap.fromTo(
-      line,
-      { '--draw': 0 },
-      {
-        '--draw': 1,
-        ease: 'none',
-        scrollTrigger: { trigger: line, start: 'top 75%', end: 'bottom 60%', scrub: true },
-      }
-    )
-  }
-  gsap.utils.toArray<HTMLElement>('.saas-timeline li').forEach((card, i) => {
-    gsap.fromTo(
-      card,
-      { x: i % 2 === 0 ? -24 : 24, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        duration: 0.6,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: card, start: 'top 88%', once: true },
-      }
-    )
-  })
+  /* La trayectoria NO se anima desde JS. Antes un `gsap.fromTo` ponía cada
+     tarjeta en opacity 0 y esperaba un ScrollTrigger `once` calculado antes de
+     que el héroe y la historia fijada asentaran su alto: con enlace directo, un
+     scroll rápido o Lenis, las tarjetas se quedaban invisibles y solo se veía
+     el título y la línea. El contenido ahora es visible por defecto; la
+     entrada vive en CSS (`.pv-track`) ligada a `view()`, que es determinista. */
 
   const marquee = document.querySelector<HTMLElement>('.stack-marquee ul')
   if (marquee && fine) {
@@ -159,11 +140,11 @@ export function startMotion(): () => void {
 
   if (fine) {
     const cards = document.querySelectorAll<HTMLElement>(
-      '.saas-steps li, .stat-row li, .saas-timeline li, .entry, .tilt-card'
+      '.saas-steps li, .stat-row li, .entry, .tilt-card'
     )
     const onMove = (event: PointerEvent) => {
       const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(
-        '.saas-steps li, .stat-row li, .saas-timeline li, .entry, .tilt-card'
+        '.saas-steps li, .stat-row li, .entry, .tilt-card'
       )
       cards.forEach((el) => {
         if (el !== card) {

@@ -51,7 +51,7 @@
  * barrido de codepoints, no por intuición.
  * ════════════════════════════════════════════════════════════════
  */
-import { Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Inter } from 'next/font/google'
 
 /**
  * Una sola sans. Inter cubre el titular, el cuerpo y las cifras.
@@ -65,7 +65,19 @@ export const inter = Inter({
   adjustFontFallback: true,
 })
 
-export const FONT_VARS = inter.variable
+/**
+ * Cara de display: Bricolage Grotesque (eje óptico). Solo titulares h1–h4;
+ * el cuerpo sigue en Inter. Variable propia para no tocar `--font-archivo`.
+ */
+export const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-bricolage',
+  axes: ['opsz'],
+  adjustFontFallback: true,
+})
+
+export const FONT_VARS = `${inter.variable} ${bricolage.variable}`
 
 /** @deprecated alias: la cara única es Inter, declarada arriba. */
 export const archivo = inter

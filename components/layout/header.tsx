@@ -173,7 +173,7 @@ const TRAJECTORY_HREFS: readonly Pathname[] = TRAJECTORY_ITEMS.map(
  * en uno de servidor no cuesta un byte al navegador.
  */
 const NAV_LINK_BASE =
-  'group press relative inline-flex h-11 items-center whitespace-nowrap px-1 text-sm transition-colors hover:text-ink'
+  'nav-pill group press relative inline-flex h-11 items-center whitespace-nowrap px-1 text-sm transition-colors hover:text-ink'
 
 /**
  * Con la gota. Los grupos con desplegable NO la usan aquí: ahí la gota va en
@@ -218,6 +218,7 @@ export function Header() {
 
   const menuPanelRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
 
   const inServices =
     pathname === '/servicios' || SERVICE_HREFS.includes(pathname)
@@ -296,6 +297,29 @@ export function Header() {
       }) satisfies Record<GroupId, () => void>,
     []
   )
+
+  /* Cristal al hacer scroll: arriba del todo la barra flota sobre la página;
+     a partir de 8 px se condensa (fondo translúcido + desenfoque + regla).
+     Se escribe un atributo, no estado: no re-renderiza el header. */
+  useEffect(() => {
+    const node = headerRef.current
+    if (!node) return
+    let frame = 0
+    const sync = () => {
+      frame = 0
+      const on = window.scrollY > 8
+      if ((node.dataset.scrolled === '1') !== on) node.dataset.scrolled = on ? '1' : '0'
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(sync)
+    }
+    sync()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
 
   const closeMenu = useCallback((returnFocus: boolean) => {
     setMenuOpen(false)
@@ -442,7 +466,8 @@ export function Header() {
          Y por eso mismo el cristal va DENTRO de `.sheet` y no aquí: el
          panel móvil también es hijo del header, así que un `inset: 0` a
          este nivel le pintaría vidrio encima. */
-      className="sticky top-0 z-50"
+      ref={headerRef}
+      className="site-header sticky top-0 z-50"
     >
       {/* `.sheet` y no `mx-auto max-w-6xl`: el contenido de las páginas va a
           sangre desde el canto del riel, así que un nav centrado dejaba la
@@ -516,7 +541,7 @@ export function Header() {
               // una fila de 960 → 154px de desborde en todas las páginas.
               // El nav pide ~1139px de contenido, así que no cabe en lg (1024)
               // aunque los dos no chocaran; el primer ancho donde entra es xl.
-              'hidden items-center gap-7 xl:flex'
+              'site-nav hidden items-center gap-7 xl:flex'
             )}
           >
             <Link
@@ -936,7 +961,8 @@ function NavDropdown({
       /* La gota envuelve etiqueta + chevron: un solo control, una sola
          gota. Sustituye al lavado de fondo `bg-brand-wash/70`, que era una
          cápsula heredada del sistema anterior. */
-      className="drop group/nav relative flex items-center"
+      data-active={group.active ? '' : undefined}
+      className="drop nav-group group/nav relative flex items-center"
       onBlur={handleBlur}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -1120,7 +1146,7 @@ function NavUnderline({
     <span
       aria-hidden="true"
       className={clsx(
-        'pointer-events-none absolute inset-x-1 bottom-2 h-px origin-left bg-paper transition-transform duration-300',
+        'nav-underline pointer-events-none absolute inset-x-1 bottom-2 h-px origin-left bg-paper transition-transform duration-300',
         active ? 'scale-x-100' : 'scale-x-0',
         className
       )}

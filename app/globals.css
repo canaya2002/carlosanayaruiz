@@ -196,7 +196,7 @@
      no están compradas. Todo el sistema apunta a estas TRES
      variables y a nada más: cuando lleguen los .woff2, se cambian
      estas tres líneas y el sitio entero cambia de voz. */
-  --face-display: var(--font-archivo);
+  --face-display: var(--font-bricolage, var(--font-archivo));
   --font-chivo-mono: var(--font-archivo);
   --font-fraunces: var(--font-archivo);
   --face-mono: var(--font-chivo-mono);
