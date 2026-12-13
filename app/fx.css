@@ -403,9 +403,10 @@ header.site-header .drop-panel.mega-panel {
 
 /* ═══ ENTRADAS POR SCROLL ═══════════════════════════════════════════
    `translate`/`scale` individuales (no `transform`): así no pisan la
-   inclinación de las tarjetas, que vive en `transform`. Parten VISIBLES
-   (opacidad 0.4) y el rango de `view()` se desplaza por columna para el
-   escalonado. Sin soporte o con movimiento reducido: estado final. */
+   inclinación de las tarjetas, que vive en `transform`. Sin opacidad: el
+   texto conserva su contraste AA en todo momento. El rango de `view()` se
+   desplaza por columna para el escalonado. Sin soporte o con movimiento
+   reducido: estado final. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .pv-head > *,
@@ -440,8 +441,8 @@ header.site-header .drop-panel.mega-panel {
   }
 }
 @keyframes fx-rise {
-  from { opacity: 0.55; translate: 0 28px; scale: 0.985; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from { translate: 0 32px; scale: 0.98; }
+  to { translate: 0 0; scale: 1; }
 }
 
 /* ═══ LOS 5 DÍAS HÁBILES ════════════════════════════════════════════ */
@@ -508,9 +509,9 @@ header.site-header .drop-panel.mega-panel {
 @keyframes fx-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes fx-draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes fx-pop {
-  from { scale: 0.6; opacity: 0.5; }
+  from { scale: 0.6; }
   70% { scale: 1.12; }
-  to { scale: 1; opacity: 1; }
+  to { scale: 1; }
 }
 
 /* ═══ HISTORIA FIJADA: una maqueta que se transforma ══════════════════
