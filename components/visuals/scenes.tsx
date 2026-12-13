@@ -377,14 +377,6 @@ function Node({
 
 /** A split (or a join) drawn with borders, so it lines up with the 2-column
  * branch at every width instead of stretching an SVG over the nodes. */
-function Fork({ join = false }: { join?: boolean }) {
-  return (
-    <span className={join ? 'v-tee is-join' : 'v-tee'} aria-hidden="true">
-      <i />
-    </span>
-  )
-}
-
 function Pipeline({ en, invoices }: { en: boolean; invoices?: boolean }) {
   const ok = <Glyph name="check" />
   const n = invoices
@@ -429,12 +421,20 @@ function Pipeline({ en, invoices }: { en: boolean; invoices?: boolean }) {
         <Node glyph={n[0][0] as GlyphName} name={n[0][1]} sub={n[0][2]} state={<time>09:41</time>} i={0} />
         <span className="v-wire" />
         <Node glyph={n[1][0] as GlyphName} name={n[1][1]} sub={n[1][2]} state={ok} i={1} />
-        <Fork />
+        {/* La rama paralela: el bus y sus derivaciones los dibuja
+            `.v-branch` en su propio relleno, así que ninguna línea entra
+            en una tarjeta ni pasa por detrás de ella. Mismo nodo que el
+            resto del flujo. */}
         <div className="v-branch">
-          <Node glyph={n[2][0] as GlyphName} name={n[2][1]} sub={n[2][2]} state={ok} i={2} />
-          <Node glyph={n[3][0] as GlyphName} name={n[3][1]} sub={n[3][2]} state={ok} i={3} />
+          <span className="v-par">{en ? 'In parallel' : 'En paralelo'}</span>
+          <div className="v-lane">
+            <Node glyph={n[2][0] as GlyphName} name={n[2][1]} sub={n[2][2]} state={ok} i={2} />
+          </div>
+          <div className="v-lane">
+            <Node glyph={n[3][0] as GlyphName} name={n[3][1]} sub={n[3][2]} state={ok} i={3} />
+          </div>
         </div>
-        <Fork join />
+        <span className="v-wire" />
         <Node
           glyph={n[4][0] as GlyphName}
           name={n[4][1]}

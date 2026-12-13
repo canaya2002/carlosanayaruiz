@@ -1,4 +1,4 @@
-import { sendGAEvent, sendGTMEvent } from '@next/third-parties/google'
+import { sendGAEvent, sendGTMEvent } from '@/lib/gtag'
 import { GA_ID } from '@/lib/measure-ids'
 
 export { GA_ID, GTM_ID } from '@/lib/measure-ids'

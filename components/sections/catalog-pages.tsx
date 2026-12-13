@@ -365,12 +365,17 @@ export async function IndustryView({
         <Rail />
         <div className="min-w-0">
           <section className="hero-in relative px-(--gutter) pt-16 pb-16 sm:px-10">
-            <div className="ledger">
-              <div className="min-w-0">
+            {/* En móvil el visual va JUSTO después de la frase de entrada:
+                antes caía bajo los dolores y el CTA, fuera de la primera
+                pantalla. Ver `.ledger-industry` en visuals.css. */}
+            <div className="ledger ledger-industry">
+              <div className="ind-intro min-w-0">
                 <p className="stamp">{en ? 'industry · Mexico' : 'industria · México'}</p>
                 <h1 className="mt-6 max-w-[16ch] text-hero text-ink">{copy.title}</h1>
                 <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">{copy.description}</p>
-                <ul className="mt-8 max-w-[58ch] space-y-3 text-ink-muted">
+              </div>
+              <div className="ind-rest min-w-0">
+                <ul className="max-w-[58ch] space-y-3 text-ink-muted">
                   {copy.pains.map((pain) => (
                     <li key={pain}>{pain}</li>
                   ))}

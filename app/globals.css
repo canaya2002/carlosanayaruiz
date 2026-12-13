@@ -6105,9 +6105,12 @@ h1.hero-offer {
 @keyframes tick-on { to { opacity: 1; } }
 @keyframes bar-grow { to { transform: scaleY(1); } }
 @keyframes chip-run { to { transform: translateX(-50%); } }
+/* Solo `transform`: con opacidad, el texto a media entrada se componía
+   contra el fondo (#334155 al 72% = #6a7381, 4.39:1) y axe lo marcaba.
+   Ningún estado intermedio de un texto puede bajar de 4.5. */
 @keyframes reveal-up {
-  from { opacity: 0.72; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(14px); }
+  to { transform: none; }
 }
 @keyframes draw-x { to { transform: scaleX(1); } }
 @keyframes draw-y { to { transform: scaleY(1); } }

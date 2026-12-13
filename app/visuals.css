@@ -302,20 +302,90 @@
 .v-wire { position: relative; justify-self: center; width: 2px; height: 1rem; background: #cfd3e0; overflow: hidden; }
 .v-wire::after,
 .v-fork path { stroke: var(--v-line); }
-.v-branch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.v-branch .v-node { flex-direction: column; align-items: flex-start; gap: 0.4rem; position: relative; padding-right: 1.9rem; }
-.v-branch .v-node .v-grow { min-width: 0; overflow-wrap: anywhere; }
-.v-branch .v-node-st { position: absolute; top: 0.5rem; right: 0.5rem; }
-.v-tee { position: relative; display: block; height: 1.25rem; }
-.v-tee::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; width: 2px; height: 50%; background: #cfd3e0; }
-.v-tee i { position: absolute; left: calc(25% - 0.125rem); right: calc(25% - 0.125rem); top: calc(50% - 1px); bottom: 0; border: 2px solid #cfd3e0; border-bottom: 0; border-radius: 6px 6px 0 0; }
-.v-tee.is-join::before { top: 50%; }
-.v-tee.is-join i { top: 0; bottom: calc(50% - 1px); border: 2px solid #cfd3e0; border-top: 0; border-radius: 0 0 6px 6px; }
-@container (max-width: 20rem) {
-  .v-branch { grid-template-columns: 1fr; }
-  .v-tee i { display: none; }
-  .v-tee::before { height: 100%; top: 0; }
-  .v-tee.is-join::before { top: 0; }
+/* La rama paralela. Los conectores los pinta la rama en su PROPIO relleno
+   y en los huecos entre tarjetas: ninguna línea pasa por detrás de un nodo
+   ni entra en su borde. Las dos tarjetas usan el mismo nodo que el tronco.
+   Ancho: dos carriles, con un bus horizontal entre los centros de carril
+   (centro = 25% − gap/4 y 75% + gap/4). Estrecho: un solo carril y el
+   tronco baja por el eje de los iconos, con una derivación a cada nodo. */
+.v-branch {
+  --gap: 0.5rem;
+  --drop: 0.875rem;
+  --wire: #cfd3e0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding-block: var(--drop);
+}
+.v-branch::before,
+.v-branch::after {
+  content: "";
+  position: absolute;
+  left: calc(25% - var(--gap) / 4 - 1px);
+  right: calc(25% - var(--gap) / 4 - 1px);
+  height: 2px;
+  background: var(--wire);
+}
+.v-branch::before { top: 0; }
+.v-branch::after { bottom: 0; }
+.v-lane { position: relative; display: grid; min-width: 0; }
+.v-lane::before,
+.v-lane::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: var(--drop);
+  background: var(--wire);
+}
+.v-lane::before { bottom: 100%; }
+.v-lane::after { top: 100%; }
+.v-lane .v-node .v-grow { min-width: 0; }
+.v-par {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (max-width: 26rem) {
+  .v-wire { justify-self: start; margin-left: 1.5625rem; }
+  .v-branch {
+    grid-template-columns: 1fr;
+    padding-block: 0;
+    padding-left: 2.5rem;
+  }
+  .v-branch::before {
+    left: 1.5625rem;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+  }
+  .v-branch::after { display: none; }
+  .v-lane::before {
+    bottom: auto;
+    top: calc(50% - 1px);
+    left: calc(-2.5rem + 1.5625rem + 2px);
+    width: calc(2.5rem - 1.5625rem - 2px);
+    height: 2px;
+  }
+  .v-lane::after { display: none; }
+  .v-par {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    padding-block: 0.125rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--v-label);
+  }
 }
 .v-spin { width: 0.875rem; height: 0.875rem; border-radius: 99px; border: 2px solid var(--v-brand-wash); border-top-color: var(--v-brand); }
 
@@ -642,7 +712,19 @@
     background: var(--v-brand);
     animation: v-pulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
-  .v-node.is-live { animation: v-rise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both, v-glow 2.4s 1s ease-in-out infinite; animation-delay: calc(0.12s + var(--d, 0) * 60ms), 1s; }
+  /* El latido va en un anillo aparte: si bajaba la opacidad del nodo,
+     su texto (#5b6578) se componía en #6f7788 (4.49:1) a mitad de ciclo. */
+  .v-node.is-live { position: relative; }
+  .v-node.is-live::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 13px;
+    box-shadow: 0 0 0 2px #c7cbfb;
+    opacity: 0;
+    pointer-events: none;
+    animation: v-ring 2.4s 1s ease-in-out infinite;
+  }
   .v-now::before { animation: v-blink 2s ease-in-out infinite; }
 }
 @keyframes v-rise { from { opacity: 0; transform: translateY(10px); } }
@@ -653,7 +735,7 @@
 @keyframes v-blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes v-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 @keyframes v-pulse { to { transform: translateY(1.5rem); } }
-@keyframes v-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+@keyframes v-ring { 50% { opacity: 1; } }
 
 /* ═══ Colocación: el héroe de las páginas internas ═══════════ */
 .hero-visual { width: 100%; min-width: 0; }
@@ -753,3 +835,123 @@
 .vis .v-confirm .v-btn { color: #fff; }
 
 
+
+/* ═══ LA HOJA DE ALCANCE — bajo el visual del héroe de servicio ═══
+   Tres bandas de una sola tarjeta, el mismo material que `.vis-win`:
+   primera versión, alcance cerrado y lo que no aplica. Todo sale de
+   `data/offers.ts` y `data/services.ts` (ver scope-sheet.tsx). */
+.scope {
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 34rem;
+  overflow: hidden;
+  border: 1px solid #e5e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0b1220;
+  box-shadow: 0 1px 1px rgb(11 18 32 / 0.04), 0 6px 14px -6px rgb(11 18 32 / 0.08);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.scope-tier { padding: 1rem 1.125rem 1.125rem; }
+.scope-tier + .scope-tier { border-top: 1px solid #e5e8f0; }
+.scope-tier.is-out { background: #f7f8fb; }
+.scope-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.625rem;
+}
+.scope-head > span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+.scope-price {
+  font-size: 0.875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: #0b1220;
+}
+.scope-price.is-free { color: #3730a3; }
+.scope-list { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.scope-list li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+}
+.scope-mark {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.1rem;
+  fill: none;
+  stroke: #4f46e5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scope-mark.is-x { stroke: #4b5563; }
+.scope-tier.is-out li { color: #334155; }
+.scope-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* /construccion, /salud…: tres piezas en vez de dos. En móvil el orden
+   es entrada → visual → dolores y CTA, así que el visual asoma en la
+   primera pantalla; en escritorio el visual ocupa la columna derecha a
+   lo alto de las dos piezas de texto. */
+.ledger-industry .ind-intro { order: 1; }
+.ledger-industry .margin { order: 2; }
+.ledger-industry .ind-rest { order: 3; }
+@media (max-width: 1099px) {
+  .hero-in:has(.hero-visual) .ledger-industry { gap: 2rem; }
+}
+@media (min-width: 1100px) {
+  .hero-in:has(.hero-visual) .ledger-industry { row-gap: 2rem; }
+  .ledger-industry .ind-intro { grid-column: 1; grid-row: 1; }
+  .ledger-industry .ind-rest { grid-column: 1; grid-row: 2; }
+  .ledger-industry .margin { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ═══ La cinta sin movimiento ═══
+   Con `prefers-reduced-motion: reduce` la cinta no corre, y una fila de
+   etiquetas quieta que se sale de la pantalla no es una marquesina: es
+   texto cortado. Ahí se vuelve una lista que PARTE en renglones, sin la
+   copia del bucle ni las repeticiones de relleno, y sin máscara. */
+@media (prefers-reduced-motion: reduce) {
+  .ribbon { mask-image: none; -webkit-mask-image: none; overflow: visible; padding-inline: var(--gutter, 1.25rem); }
+  .ribbon-track { width: auto; animation: none; transform: none; will-change: auto; }
+  .ribbon-copy { flex: 1 1 auto; flex-wrap: wrap; row-gap: 0.5rem; }
+  .ribbon-item { white-space: normal; padding-inline: 0 1.25rem; }
+  .ribbon-copy[aria-hidden="true"],
+  .ribbon-item.ribbon-rep { display: none; }
+}
+
+/* ═══ Lo que está bajo el pliegue no se calcula al cargar ═══
+   Medido con Lighthouse móvil: «Style & Layout» era 1.4 s del hilo
+   principal en /es (≈1 100 nodos contra ~200 KB de reglas, muchas con
+   `:has()`). Con `content-visibility: auto` el navegador se salta el
+   estilo y el layout de cada bloque hasta que se acerca al viewport.
+
+   ⚠ Es OPT-IN y solo sobre bloques CLAROS. Aplicado a toda sección,
+   axe-core no puede resolver el fondo de un bloque oscuro que todavía
+   no se pinta (la banda de tinta, el bento, la placa) y reporta texto
+   blanco sobre #f6f5f2: 22–30 falsos «color-contrast» por corrida.
+   `auto` en el tamaño intrínseco recuerda el alto real una vez medido,
+   así que la barra de desplazamiento no salta de vuelta. */
+#main-content section.saas-section:not(.case-hero, .calc, .reveal, [aria-labelledby^="group-"]):not(:has(.saas-cta, .ink-band, .bento-tile, .page-ink, .plate, .v-card, .map-hit-tip, details, .case-meta, .btn-primary, [class*="chip"])),
+#main-content section.showcase:not(:has(.ink-band, .bento-tile, .page-ink, .plate, .case-meta, .btn-primary, [class*="chip"])) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}

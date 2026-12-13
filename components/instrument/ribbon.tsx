@@ -102,7 +102,10 @@ export function Ribbon({
       <div className="ribbon-track">
         <ul className="ribbon-copy" aria-label={label}>
           {copy.map((item, i) => (
-            <li key={`a-${i}-${item}`} className="ribbon-item">
+            <li
+              key={`a-${i}-${item}`}
+              className={i < items.length ? 'ribbon-item' : 'ribbon-item ribbon-rep'}
+            >
               {item}
             </li>
           ))}

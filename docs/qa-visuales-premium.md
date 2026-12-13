@@ -1,48 +1,65 @@
-# QA — visuales premium, pasada 2 (2026-12-12)
+# QA — visuales premium, pasada 3 (2026-12-12)
 
-Contra el build de producción (`npm run build && next start -p 3322`), con
-Playwright 1.51 / Chromium. Rutas: las 114 del sitemap (57 es + 57 en) + 2
-artículos del blog + una 404. Anchos: 360, 390, 414, 768, 1024, 1280, 1440,
-1920. Los scripts de la sonda no están en el repo: son de una sola corrida.
+Contra el build de producción (`next build && next start -p 3322`), con
+Playwright / Chromium y axe-core local. Rutas: las 114 del sitemap (57 es +
+57 en) + 2 artículos del blog + una 404. Anchos de layout: 360, 390, 414, 768,
+1024, 1280, 1440, 1920. Los scripts de la sonda no están en el repo: son de una
+sola corrida.
+
+## Hallazgos del auditor y qué se hizo
+
+| # | hallazgo | arreglo |
+|---|---|---|
+| 1 | Flujo de /automatizacion-ia: los dos nodos paralelos con otra anatomía y conectores que entraban en las tarjetas | Todos los nodos usan la misma anatomía (icono a la izquierda). La rama dibuja sus propios conectores en su relleno: bus horizontal entre los centros de carril (25% − gap/4 y 75% + gap/4) y derivaciones que terminan en el canto de cada tarjeta. Contenedor < 26rem: un carril, el tronco baja por el eje de los iconos con una derivación a cada nodo y el rótulo «En paralelo». Verificado a 360 y 1280 |
+| 2 | «RESULTADOS 6 / renglones en el alcance» + «NO APLICA» bajo los héroes de servicio | `<ScopeSheet>` (components/sections/scope-sheet.tsx): primera versión `$0 MXN` con sus cuatro condiciones (`PRICES.first`), alcance cerrado con el precio del servicio y los seis entregables reales (`service.includes`), y «no aplica» con la primera frase de cada `notFor` + enlace a `#no-aplica`. Sin cifras nuevas: todo sale de `data/offers.ts` y `data/services.ts`. En las 4 páginas de servicio, es y en |
+| 3 | Industrias en móvil: visual bajo el pliegue | `.ledger-industry`: entrada → visual → dolores y CTA en móvil; en escritorio el visual ocupa la columna derecha a lo alto. Medido: el visual empieza en y = 335–397 px a 360×640, 390×844 y 414×896 en las 6 páginas |
+| 4 | axe color-contrast: `#6a7381` en `.reveal > p` y `#6f7788` en `.is-live small` | No era el token: eran mezclas por opacidad. `reveal-up` arrancaba en `opacity: 0.72` (#334155 al 72% = #6a7381) y el latido del nodo en curso bajaba el nodo a 0.82 (#5b6578 → #6f7788). Ahora `reveal-up` es solo `transform` y el latido es un anillo aparte. Ningún estado intermedio de un texto baja de 4.5 |
+| 5 | /proyectos/independiente: rótulos en columna estrecha | La ficha ya se reparte en dos columnas de tarjetas desde 900 px; el rótulo va ENCIMA del valor. «Ciudad de México» y «Desarrollador de software freelance» en una línea a 1280 |
+| 6 | Filas de herramientas fuera de pantalla a 360 | Con movimiento es una cinta intencional: corre, lleva máscara de 7rem en los dos cantos y `aria-label`. Con `prefers-reduced-motion: reduce` deja de ser cinta: parte en renglones, sin la copia del bucle ni las repeticiones de relleno y sin máscara, así que ninguna etiqueta queda cortada |
+| 7 | Lighthouse móvil 89–90 | (a) GTM y gtag.js con `lazyOnload` mediante `<GoogleTags>`, mismos ids, mismo `dataLayer` y mismo arranque en línea; `sendGAEvent`/`sendGTMEvent` propios en `lib/gtag.ts` con la misma semántica. Antes salían a los 58 ms con prioridad alta (~320 KB) compitiendo con CSS, fuente e imagen del LCP. (b) `content-visibility: auto` OPT-IN en las secciones claras de la portada y de /casos (ver abajo). Se probó `experimental.inlineCss` y se descartó: bajaba el LCP pero el HTML pasaba a 174 KB gz y el TBT subía a 240–300 ms |
+
+Dos defectos de accesibilidad que salieron al pasar axe con TODOS los impactos
+(antes solo se contaban serious/critical): `region` en 114 rutas a 390 (la barra
+fija de «Agenda 15 minutos» estaba fuera de todo landmark; ahora es un `<aside>`
+etiquetado) y `landmark-unique` en /en (dos secciones «Experience»; la de la
+trayectoria ahora es «Track record», en español sigue «Trayectoria»).
+
+⚠ **`content-visibility` y axe.** Aplicado a toda sección, axe no puede resolver
+el fondo de un bloque oscuro o de una píldora que todavía no se pinta y reporta
+texto blanco sobre #f6f5f2: 22–30 falsos positivos por corrida, distintos en cada
+corrida. Por eso la regla es opt-in y excluye todo bloque con tinta, bento,
+placa, CTA, chips, `case-meta` o `details`. Si se amplía, re-correr axe dos veces.
+
+## Tabla
 
 | check | result | notes |
 |---|---|---|
 | Typecheck (`tsc --noEmit`) | pass | |
-| Lint (`npm run lint`) | pass | |
+| Lint (`npm run lint`) | pass | 0 errores, 0 avisos |
 | Build (`next build`) | pass | |
 | `npm run test:unit` | pass | 3/3 |
-| `npm run test:e2e -- --project=chromium` | pass | 23/23. Dos pruebas de la portada se actualizaron al héroe nuevo (`.hero-studio` en vez de `.glass-hero`/`.product-stage`) y la de retrato comprueba nitidez (ancho natural ≥ ancho pintado × DPR) y que nada flote sobre él |
-| `npm run check:blog` | pass | 100 artículos, 0 problemas, 198 bloques de código |
-| Héroe = retrato de estudio, cara completa y nítida | pass | 360/390/414: 4:3 rostro y hombros; ≥760: columna 4:5 desde arriba; sin tarjeta encima; `sizes` sin ampliación a 2×; precarga por `media` |
-| Sin miniatura cuadrada flotante | pass | 0 en el sitio |
+| `npm run test:e2e -- --project=chromium` | pass | 23/23 |
+| `npm run check:blog` | pass* / fail (previo) | `blog-check.mjs`: 100 artículos sin residuos. `check-blog-dates.mjs` falla igual en HEAD: lee `app/sitemap.ts`, que ya es `app/sitemap.xml/route.ts`. No se tocó en esta pasada |
 | Desbordamiento horizontal (8 anchos × 117 rutas) | pass | 0 |
-| Texto cortado / fuera de pantalla | pass | 0 (se excluye el campo cebo antibot, a −9999 px a propósito) |
-| Palabras partidas letra por letra | pass | 0 |
-| Solapes dentro de los visuales y texto sobre imagen | pass | 0. Se corrigieron: el flujo de /automatizacion-ia y «hoy» encima de «S9» en el Gantt de /construccion a 360 |
-| Filas vacías/desvanecidas | pass | `<Pens>` y `<WorkScene>` fuera de los héroes; todo `.reveal` llega a opacidad 1 en el centro del viewport (52/52 medidos) |
-| Enlaces internos (150 únicos) | pass | 0 con estado ≠ 200 tras redirecciones |
-| Imágenes rotas | pass | 0 |
-| Alt de imágenes con significado | pass | Retrato con alt descriptivo nuevo. `alt=""` solo en el avatar del logo (junto al nombre) y en arte decorativo |
-| Errores de consola | pass | 0 (la 404 de prueba registra su propio 404, esperado). Se quitaron los 404 de `/_vercel/*` fuera de Vercel y el «Unhandled Action» de `embed.js` de Cal.com |
+| Texto cortado / fuera de pantalla / solapes / letra por letra | pass | 0 en 8 anchos × 117 rutas |
+| Flujo de /automatizacion-ia | pass | Misma anatomía; conectores terminan en el canto; 360 y 1280 capturados |
+| Hoja de alcance en servicios (es/en) | pass | 4/4 páginas, precio y entregables de los datos |
+| Visual de industria en la primera pantalla | pass | 6/6 a 360×640, 390×844, 414×896 |
+| Ficha de /proyectos/[slug] | pass | Rótulo en una línea, valor sin partir a 1280 |
+| Cintas a 360 | pass | Con movimiento: máscara en los cantos; con reduce: renglones, nada cortado |
+| Enlaces internos (150 únicos) | pass | 0 con estado ≠ 200 |
+| Imágenes rotas | pass | 0. `alt=""` solo en el avatar del logo junto al nombre (decorativo) |
+| Errores de consola | pass | 0 (la 404 de prueba registra su propio 404, esperado) |
 | Violaciones CSP | pass | 0 |
-| axe-core serious/critical, 1280 | pass | 0 en 117 rutas (movimiento reducido) |
-| axe-core serious/critical, 390 | pass | 0 en 117 rutas |
-| axe-core con movimiento activo | pass* | Los únicos avisos son `.reveal` a media entrada bajo el pliegue (fondo y tinta mezclados por la opacidad); en vista llegan a 1 |
-| Texto oscuro sobre oscuro / claro sobre claro | pass | `--ink-plate` #e2e8f0 sobre blanco (1.23:1) era el caso real; ahora 7.5:1 |
-| Foco de teclado visible | pass | Anillo índigo único con `:focus-visible`; 45 tabulaciones en 5 páginas, 0 sin anillo |
-| Orden de tabulación / skip link | pass | El primer Tab es «Saltar al contenido», visible; Enter mueve el foco a `#main-content` |
-| prefers-reduced-motion | pass | 0 animaciones largas o infinitas corriendo con `reduce` |
-| Paridad es/en | pass | 57/57 rutas. Sin español en los visuales en inglés; lo único en español en /en son el nombre oficial de un curso y una dirección postal |
-| Título, descripción, canónico y OG por página | pass | 117/117 con un solo H1; títulos únicos (se separó /proyectos/amazon es/en) |
-| Placeholder / TODO / lorem | pass | 0 en el texto servido |
-| Acentos | pass | Barrido sobre el texto servido en es: 0 |
+| axe-core, TODOS los impactos, 1280, reduce | pass | 0 en 117 rutas (dos corridas) |
+| axe-core, TODOS los impactos, 390, reduce | pass | 0 en 117 rutas (dos corridas) |
+| axe-core, TODOS los impactos, 1280 y 390, con movimiento | pass | 0 en 117 rutas |
+| prefers-reduced-motion | pass | 0 animaciones largas o infinitas corriendo con `reduce` en 117 rutas |
+| Paridad es/en | pass | Hoja de alcance, «En paralelo / In parallel» y rótulos en los dos idiomas |
+| GA4 / GTM | pass | `window.gtag` definido; gtm.js y gtag.js cargan tras `load`; `g/collect` del page_view inicial y otro en navegación de cliente; mismos ids |
+| CSP / SEO | pass | CSP sin cambios; JSON-LD sin cambios |
+| «Ex Amazon», «USD 150K*» + nota, «Ejemplo ilustrativo / Illustrative example» | pass | Sin cambios, servidos |
 | «Manuel Solís», «7974», «hotmail» | pass | 0 en app, components, data, messages, lib, content |
-| Formulario /contacto (es y en) | pass | Se pinta; vacío marca nombre, correo y mensaje con su mensaje; un correo mal escrito se rechaza |
-| Formulario /revision-ficha-google | pass | Cerró el 30/11/2026 por fecha: la página muestra el estado cerrado en vez del formulario, a propósito |
-| Precios y promesas consistentes | pass | Una sola frase de precio (`PriceLine`) con cifras de `data/offers.ts`; ver la tabla en docs/visuales-premium-plan.md |
-| «USD 150K* ahorro anual estimado» + nota | pass | Sin cambios de texto; la nota ahora pasa AA |
-| GA4, CSP, SEO | pass | Sin cambios en GA4/GTM ni en la CSP; JSON-LD sin cambios |
-| Lighthouse escritorio: /es, /es/dashboards, /es/blog, artículo | pass | 100 / 100 / 100 / 100 en las cuatro categorías |
-| Lighthouse móvil, accesibilidad/SEO/buenas prácticas | pass | 100 / 100 / 100 en las cuatro rutas (antes: buenas prácticas 96) |
-| Lighthouse móvil, rendimiento ≥ 95 | fail (parcial) | Varía según la corrida: /es 90–96, /es/dashboards 92–97, /es/blog 96, artículo 91. CLS 0. El LCP pesa ≤11 KB pero comparte ancho de banda simulado con GTM + gtag (~313 KB). Antes de esta pasada: /es 74–90, /es/dashboards 92, así que no hay regresión. La solución (cargar la analítica más tarde o quitar el contenedor vacío de GTM) toca GA4 y queda para el dueño |
-| `npm run palette:check` | fail (previo) | 7 avisos de deriva de tokens de antes de esta pasada + `--ink-plate` medido contra la placa oscura de «Papel Ahumado», que ya no se sirve; axe sobre la página real da 7.5:1 |
+| Lighthouse móvil, accesibilidad / buenas prácticas / SEO | pass | 100 / 100 / 100 en las tres rutas |
+| Lighthouse móvil, rendimiento ≥ 95 | parcial | Mediana /es 94, casos 97, artículo 96. 3 corridas: /es 95·94·94, /es/casos/plataformas 97·97·95, artículo 96·90·97. CLS 0, TBT 160–190 ms. Antes: 89–91. El LCP simulado es bimodal (≈2.0 s o ≈3.2 s) según si las peticiones de JS arrancan antes del LCP observado (≈250–330 ms); no depende del código de la página |
+| `npm run palette:check` | fail (previo) | Sin cambios respecto a la pasada 2 |

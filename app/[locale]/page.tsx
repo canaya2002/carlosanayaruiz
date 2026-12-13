@@ -255,7 +255,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <section className="saas-section reveal" aria-labelledby="trayectoria">
-        <h2 id="trayectoria">{en ? 'Experience' : 'Trayectoria'}</h2>
+        <h2 id="trayectoria">{en ? 'Track record' : 'Trayectoria'}</h2>
         <ol className="saas-timeline">
           {experiences.map((item) => (
             <li key={item.id}>

@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 import { GA_ID } from '@/lib/measure-ids'
-import { sendGAEvent, sendGTMEvent } from '@next/third-parties/google'
+import { sendGAEvent, sendGTMEvent } from '@/lib/gtag'
 
 /**
  * gtag `config` already sends the first page_view. This sends the ones

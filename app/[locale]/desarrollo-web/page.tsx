@@ -7,6 +7,7 @@ import { MediaSlot } from '@/components/instrument/media-slot'
 import { anySlotFilled } from '@/data/media-slots'
 import { Rail } from '@/components/instrument/rail'
 import { HeroVisual } from '@/components/visuals/scenes'
+import { ScopeSheet } from '@/components/sections/scope-sheet'
 import { BlogStrip } from '@/components/sections/blog-strip'
 import { ContactChannels } from '@/components/sections/contact-channels'
 import { Ribbon } from '@/components/instrument/ribbon'
@@ -258,31 +259,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
                   página. */}
               <aside className="margin margin-sticky">
                 <HeroVisual kind="vitals" en={en} />
-
-                <div className="margin-row">
-                  <span className="margin-key">
-                    {en ? 'line items' : 'renglones'}
-                  </span>
-                  <span className="margin-read">{service.includes.length}</span>
-                  <span className="margin-val">
-                    {en
-                      ? 'items in the scope, written out below.'
-                      : 'renglones en el alcance, escritos abajo.'}
-                  </span>
-                </div>
-
-                {/* El descalificador, en el margen. Es donde un técnico
-                    anota lo que el aparato NO mide, y es lo que separa una
-                    página de servicio de un folleto. Sale del campo notFor,
-                    que el repo obliga a mantener sincero. */}
-                {service.notFor[0] ? (
-                  <div className="margin-row">
-                    <span className="margin-key">
-                      {en ? 'not a fit' : 'no aplica'}
-                    </span>
-                    <span className="margin-prose">{service.notFor[0]}</span>
-                  </div>
-                ) : null}
+                <ScopeSheet service={service} priceId="portal" en={en} />
               </aside>
             </div>
           </section>
@@ -425,7 +402,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
                 </ul>
               </div>
 
-              <div className="min-w-0">
+              <div id="no-aplica" className="min-w-0">
                 <p className="stamp">{en ? 'not a fit' : 'no encaja'}</p>
                 <h3 className="mt-4 text-d2 text-ink">
                   {en ? 'Who this is not for' : 'Para quién no es'}
