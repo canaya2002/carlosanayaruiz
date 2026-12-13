@@ -86,8 +86,8 @@ export default async function HomePage({ params }: Props) {
           </h1>
           <p className="saas-lead">
             {en
-              ? 'I build the first version of a client portal, an internal tool, or an automation. No cost and no commitment. If it is useful, we continue on a closed scope.'
-              : 'Construyo la primera versión de un portal de clientes, una herramienta interna o una automatización. Sin costo y sin compromiso. Si te sirve, seguimos con alcance cerrado.'}
+              ? 'No cost and no commitment. If it is useful, we continue on a closed scope.'
+              : 'Sin costo y sin compromiso. Si te sirve, seguimos con alcance cerrado.'}
           </p>
           <div className="saas-actions">
             <AgendaCta className="btn-primary" location="hero">

@@ -60,6 +60,9 @@ export function SavingsCalculator({ en }: { en: boolean }) {
           id="calc-hours"
           label={en ? 'Manual hours per week' : 'Horas manuales por semana'}
           value={hours}
+          min={0}
+          max={80}
+          step={1}
           onChange={(value) => {
             setHours(value)
             onEdit()
@@ -69,6 +72,9 @@ export function SavingsCalculator({ en }: { en: boolean }) {
           id="calc-people"
           label={en ? 'People involved' : 'Personas involucradas'}
           value={people}
+          min={0}
+          max={40}
+          step={1}
           onChange={(value) => {
             setPeople(value)
             onEdit()
@@ -78,6 +84,9 @@ export function SavingsCalculator({ en }: { en: boolean }) {
           id="calc-rate"
           label={en ? 'Cost per hour (USD)' : 'Costo por hora (MXN)'}
           value={rate}
+          min={0}
+          max={en ? 80 : 800}
+          step={en ? 1 : 10}
           onChange={(value) => {
             setRate(value)
             onEdit()
@@ -116,27 +125,47 @@ function Field({
   id,
   label,
   value,
+  min,
+  max,
+  step,
   onChange,
 }: {
   id: string
   label: string
   value: string
+  min: number
+  max: number
+  step: number
   onChange: (value: string) => void
 }) {
+  const numeric = Number(value)
+  const rangeValue = Number.isFinite(numeric) ? Math.min(max, Math.max(min, numeric)) : min
   return (
-    <label className="calc-field" htmlFor={id}>
-      <span>{label}</span>
+    <div className="calc-field">
+      <label className="calc-field-top" htmlFor={id}>
+        <span>{label}</span>
+        <input
+          id={id}
+          name={id}
+          type="number"
+          inputMode="decimal"
+          min={0}
+          step="any"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      </label>
       <input
-        id={id}
-        name={id}
-        type="number"
-        inputMode="decimal"
-        min={0}
-        step="any"
-        value={value}
+        className="calc-range"
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={rangeValue}
+        aria-label={label}
         onChange={(event) => onChange(event.target.value)}
       />
-    </label>
+    </div>
   )
 }
 
