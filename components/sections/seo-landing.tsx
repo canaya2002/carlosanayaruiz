@@ -219,6 +219,8 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                 <p className="stamp mt-6">{cfg.stamp}</p>
                 <h1 className="mt-6 max-w-[16ch] text-hero text-ink">{doc.title}</h1>
                 <div className="article landing-intro mt-10 max-w-[60ch]" dangerouslySetInnerHTML={{ __html: intro.html }} />
+                <p className="mt-8 font-mono text-sm tabular-nums text-ink">40 proyectos · 25 empresas · USD 150K* ahorro anual estimado</p>
+                <p className="mt-2 max-w-[56ch] text-xs text-ink-subtle">*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.</p>
                 <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
                   <NextLink className="btn-primary" href="/es/agenda">
                     Quiero mi primera versión sin costo

@@ -5,9 +5,6 @@ description: "Portales de clientes a la medida en CDMX: te armo una versión ini
 ---
 Un portal de clientes es el lugar donde tu cliente entra por sí mismo a ver el estado de su pedido, su expediente, sus facturas o su cotización, sin llamarte ni escribirte para preguntarlo. Yo diseño y desarrollo **portales web a la medida para empresas en México**: con acceso por roles, conectados a los sistemas que ya usas y con una **versión inicial sin costo, armada con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
 
-**40 proyectos · 25 empresas · USD 150K* ahorro anual estimado**
-
-*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.
 
 > **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 

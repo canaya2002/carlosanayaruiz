@@ -5,9 +5,6 @@ description: "Integración de ERP, CRM, facturación y pagos por API. Te armo un
 ---
 Si tu equipo copia datos de un sistema a otro, cada día, a mano, tienes un problema de integración. Yo conecto **ERP, CRM, facturación, pagos, logística y herramientas internas** por API y webhook para que el dato se capture una sola vez y llegue donde tiene que llegar. Desarrollo desde Ciudad de México para empresas en todo el país, y **te armo una versión inicial sin costo con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
 
-**40 proyectos · 25 empresas · USD 150K* ahorro anual estimado**
-
-*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.
 
 > **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 

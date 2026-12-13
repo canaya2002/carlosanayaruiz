@@ -5,9 +5,6 @@ description: "Desarrollador Python freelance en CDMX: te armo una versión inici
 ---
 Soy Carlos Anaya Ruiz, desarrollador de software freelance en Ciudad de México. Python es el lenguaje con el que más he trabajado, y lo uso para lo que más le piden las empresas: APIs, automatizaciones, integraciones entre sistemas, procesamiento de datos e IA aplicada. Trabajo en remoto con equipos de todo México y **te armo una versión inicial sin costo con tu propio proceso; si te gusta y te funciona, seguimos con un precio cerrado**.
 
-**40 proyectos · 25 empresas · USD 150K* ahorro anual estimado**
-
-*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.
 
 > **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 
