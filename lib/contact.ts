@@ -331,7 +331,7 @@ export async function sendLead(
     mensaje: String(raw.mensaje ?? '')
       .trim()
       .slice(0, LIMITES.mensaje),
-    origen: limpio(raw.origen, 120) || undefined,
+    origen: limpio(raw.origen, 300) || undefined,
     locale: raw.locale === 'en' ? 'en' : 'es',
   }
 
