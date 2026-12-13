@@ -26,6 +26,7 @@ import { GoogleTags } from '@/components/analytics/google-tags'
 import { GA_ID, GTM_ID } from '@/lib/measure-ids'
 import { RouteViews } from '@/components/analytics/route-views'
 import { ConversionClicks } from '@/components/analytics/conversion-clicks'
+import { Attribution } from '@/components/analytics/attribution'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -282,6 +283,7 @@ export default async function LocaleLayout({
         </noscript>
         <RouteViews />
         <ConversionClicks />
+        <Attribution />
         <VibeStage />
         <NextIntlClientProvider messages={clientMessages}>
           <a href="#main-content" className="skip-to-content">
