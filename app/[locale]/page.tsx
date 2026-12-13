@@ -111,7 +111,7 @@ export default async function HomePage({ params }: Props) {
           <div className="ui-shift">
             <div className="ui-float">
               <aside className="portal-mock hero-window" aria-hidden="true">
-                <ProductUi kind="portal" en={en} />
+                <ProductUi kind="portal" en={en} rich />
               </aside>
             </div>
           </div>
