@@ -6,24 +6,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 let lenis: Lenis | null = null
 
-function splitHeading(el: HTMLElement) {
-  if (el.dataset.split === '1' || el.querySelector('.hero-word') || el.children.length > 0) return
-  const text = el.textContent?.trim()
-  if (!text) return
-  el.dataset.split = '1'
-  el.textContent = ''
-  for (const word of text.split(/\s+/)) {
-    const mask = document.createElement('span')
-    mask.className = 'word-mask'
-    const inner = document.createElement('span')
-    inner.className = 'word-rise'
-    inner.textContent = word
-    mask.appendChild(inner)
-    el.appendChild(mask)
-    el.appendChild(document.createTextNode(' '))
-  }
-}
-
 function tick(el: HTMLElement) {
   if (el.dataset.countArmed === '1' || el.children.length > 0) return
   const raw = (el.dataset.countFinal ?? el.textContent ?? '').trim()
@@ -90,22 +72,6 @@ export function startMotion(): () => void {
       lenis = null
     })
   }
-
-  document.querySelectorAll<HTMLElement>('h1, .saas-section h2, .ink-band h2, .page-ink h2, .route-finish h2').forEach((el) => {
-    splitHeading(el)
-  })
-  gsap.utils.toArray<HTMLElement>('.word-rise').forEach((el) => {
-    gsap.fromTo(
-      el,
-      { yPercent: 110 },
-      {
-        yPercent: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-      }
-    )
-  })
 
   const showcase = document.querySelector('.showcase')
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.showcase button'))

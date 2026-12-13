@@ -297,13 +297,20 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
         const calcCut = calc
           ? calc.getBoundingClientRect().height < 8 || calc.scrollHeight - calc.clientHeight > 2
           : true
-        return { overflow, overlaps, clipped, text: money?.textContent || '', calcCut, gap }
+        const title = document.querySelector('#calc-title')
+        const titleBox = title?.getBoundingClientRect()
+        const titleSeen =
+          title && titleBox && titleBox.top < window.innerHeight && titleBox.bottom > 0
+            ? Number(getComputedStyle(title).opacity) < 0.99 || title.querySelector('.word-rise') !== null
+            : false
+        return { overflow, overlaps, clipped, text: money?.textContent || '', calcCut, gap, titleSeen }
       })
       expect(fit.gap, `${width}x${height} headline overlaps lead after settle`).toBeGreaterThanOrEqual(8)
       expect(fit.overflow, `${width}x${height} overflow`).toBeLessThanOrEqual(1)
       expect(fit.overlaps, `${width}x${height} text covered by visual`).toBe(false)
       expect(fit.clipped, `${width}x${height} USD 150K* clipped`).toBe(false)
       expect(fit.calcCut, `${width}x${height} calculator result clipped`).toBe(false)
+      expect(fit.titleSeen, `${width}x${height} calculator heading hidden`).toBe(false)
       expect(fit.text).toBe('USD 150K*')
     }
   }

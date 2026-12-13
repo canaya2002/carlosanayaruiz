@@ -7831,7 +7831,7 @@ html:is(
 }
 @media (max-width: 1099px) {
   @supports (animation-timeline: view()) {
-    h2, .saas-steps li, .entry, .saas-timeline li, .mini-ui {
+    .saas-steps li, .entry, .saas-timeline li, .mini-ui {
       animation: rise-in linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 20%;
@@ -7845,8 +7845,8 @@ html:is(
   }
 }
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(18px); }
+  to { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   h2, .saas-steps li, .entry, .saas-timeline li, .mini-ui, .saas-timeline::before { animation: none; }
@@ -8458,8 +8458,7 @@ html:is(
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .visual-cards > *,
-    .reveal-stagger > li.band,
-    .hero-in ~ section h2 {
+    .reveal-stagger > li.band {
       animation: rise-in linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 32%;
@@ -9179,4 +9178,9 @@ main section h2.text-d1 {
     margin-bottom: 1.1rem;
   }
   .hero-stats li:last-child strong { font-size: clamp(1.15rem, 18cqi, 2.75rem); }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .hero-screen .glass-hero { padding-right: 1.5rem; box-sizing: border-box; }
+  .hero-screen .ui-shift,
+  .hero-screen .glass-hero .portal-mock { width: 100%; max-width: 100%; }
 }
