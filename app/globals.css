@@ -8177,8 +8177,15 @@ html:is(
   stroke-width: 0.7;
   stroke-linecap: round;
   stroke-dasharray: 2.2 2.8;
-  animation: flow-dash 2.8s linear infinite;
 }
+/* El trazo avanza con el SCROLL, no en bucle: stroke-dashoffset no se compone,
+   y en bucle eran ~180 recálculos de estilo por cada 3 s de reposo. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-lines path { animation: flow-dash-scroll linear both; animation-timeline: view(); }
+  }
+}
+@keyframes flow-dash-scroll { to { stroke-dashoffset: -40; } }
 .plate-stage .plate-art { width: min(100%, 22rem); }
 @keyframes beam-shimmer {
   0%, 100% { transform: translate3d(-8%, 0, 0); opacity: 0.35; }

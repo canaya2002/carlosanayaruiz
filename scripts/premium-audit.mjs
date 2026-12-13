@@ -127,7 +127,7 @@ async function auditOne(browser, route, vp) {
 }
 
 /* Corre DENTRO de la página. */
-function collect({ w }) {
+function collect() {
   const out = {}
   const doc = document.scrollingElement
   out.overflow = doc.scrollWidth - innerWidth

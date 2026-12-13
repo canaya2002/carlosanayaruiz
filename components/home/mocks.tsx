@@ -128,7 +128,13 @@ export function DashboardMock({ lang }: { lang: Lang }) {
                     <path d={area2} className="pv-area-line2" />
                     <circle cx="504" cy="44" r="5" className="pv-area-dot" />
                     {months.map((m, i) => (
-                      <text key={`${m}-${i}`} x={6 + i * (548 / 11)} y="218" className="pv-axis">
+                      <text
+                        key={`${m}-${i}`}
+                        x={6 + i * (548 / 11)}
+                        y="218"
+                        textAnchor={i === 0 ? 'start' : i === months.length - 1 ? 'end' : 'middle'}
+                        className="pv-axis"
+                      >
                         {m}
                       </text>
                     ))}

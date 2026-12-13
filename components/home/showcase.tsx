@@ -260,6 +260,7 @@ export function Showcase({ en }: { en: boolean }) {
         <div
           className="pv-carousel-track"
           data-animate={animate && drag === 0 && !reduce ? '1' : undefined}
+          data-dragging={drag !== 0 ? '1' : undefined}
           style={{ transform: `translate3d(${-pos * 100 + offset}%, 0, 0)` }}
           onTransitionEnd={(event) => {
             if (event.target === event.currentTarget && event.propertyName === 'transform') settle()

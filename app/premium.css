@@ -520,7 +520,8 @@
   letter-spacing: -0.04em;
 }
 .pv-story-progress, .pv-story-lines { display: none; }
-.pv-story-stage { display: grid; gap: var(--pv-s-7); padding-bottom: var(--pv-s-8); }
+.pv-story-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pv-s-7); padding-bottom: var(--pv-s-8); }
+.pv-story-scene { min-width: 0; }
 .pv-story-scene-head { display: grid; gap: 0.35rem; margin-bottom: var(--pv-s-4); }
 .pv-story-scene-head h3 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 650; letter-spacing: -0.03em; color: var(--pv-ink); }
 .pv-story-scene-head p { margin: 0; color: var(--pv-muted); font-size: 1.0625rem; }
@@ -1348,3 +1349,10 @@ header.site-header .drop-all { letter-spacing: 0; text-transform: none; font-fam
 }
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible { outline: 2px solid var(--pv-brand); outline-offset: 3px; }
+
+/* Las diapositivas fuera de cuadro no se pintan: ya son inert + aria-hidden,
+   y así tampoco cuentan como texto recortado. Se ocultan con 0.6 s de retraso
+   para que la saliente se vea durante el desplazamiento (0.56 s), y el arrastre
+   enseña a las vecinas mientras el dedo tira. */
+.pv-slide:not([data-current]) { visibility: hidden; transition: visibility 0s linear 0.6s; }
+.pv-slide[data-current], .pv-carousel-track[data-dragging] .pv-slide { visibility: visible; transition-delay: 0s; }
