@@ -50,8 +50,21 @@
 }
 .hero-screen[data-spot="1"] .hero-spot { opacity: 1; }
 
-/* Tarjetas de cristal en perspectiva. */
+/* Tarjetas de cristal en perspectiva. En teléfono, solo la del tablero,
+   pequeña, quieta y opaca (sin desenfoque), en el canto inferior. */
 .hero-deck { display: none; }
+@media (max-width: 759px) {
+  .hero-deck { position: absolute; z-index: 2; inset: 0; display: block; pointer-events: none; }
+  .deck-portal, .deck-flow { display: none; }
+  .deck-board { position: absolute; right: 0.6rem; bottom: 0.6rem; width: 9.5rem; }
+  .deck-board .deck-inner { padding: 0.5rem 0.6rem; border-radius: 0.8rem; background: rgb(255 255 255 / 0.94); box-shadow: 0 12px 24px -12px rgb(30 27 75 / 0.5); font-size: 0.625rem; }
+  .deck-board .deck-title { display: flex; align-items: center; margin: 0 0 0.25rem; font-weight: 700; font-size: 0.6875rem; color: #0b0b14; }
+  .deck-board .deck-title b { margin-left: auto; color: #0f7a43; }
+  .deck-board .deck-chart { display: block; width: 100%; height: auto; }
+  .deck-board .deck-line { fill: none; stroke: #4f46e5; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .deck-board .deck-tip { fill: #fff; stroke: #4f46e5; stroke-width: 2; }
+  .deck-board .deck-cap { margin: 0.2rem 0 0; color: #575f70; font-size: 0.5625rem; font-weight: 600; }
+}
 @media (min-width: 760px) {
   .home-hero .hero-studio { transform-style: preserve-3d; }
   .hero-deck {
@@ -473,7 +486,7 @@ header.site-header .drop-panel.mega-panel {
 }
 .five-days-list li[data-last] .five-days-node { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; box-shadow: 0 0 0 4px rgb(79 70 229 / 0.18), 0 10px 22px -8px rgb(79 70 229 / 0.6); }
 .five-days-day { margin: 0.1rem 0 0; color: var(--pv-brand-ink, #3730a3); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.five-days-list h3 { margin: 0.1rem 0 0.15rem; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--pv-ink); }
+.five-days-list h3 { margin: 0.1rem 0 0.15rem; font-size: 1.05rem; font-weight: 650; letter-spacing: -0.02em; color: var(--pv-ink); }
 .five-days-list li > p:last-child { margin: 0; color: var(--pv-muted); font-size: 0.92rem; line-height: 1.5; }
 @media (min-width: 900px) {
   .five-days-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }

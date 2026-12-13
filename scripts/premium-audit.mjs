@@ -19,7 +19,7 @@ const args = process.argv.slice(2)
 const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1]
 const positional = args.filter((a) => !a.startsWith('--'))
 const BASE = (positional[0] || 'http://localhost:3417').replace(/\/$/, '')
-const OUT = positional[1] || '/workspace/claude-redesign/shots/premium-v2'
+const OUT = positional[1] || '/workspace/claude-redesign/shots/premium-v3'
 const SHOTS = path.join(OUT, 'audit')
 const VIEWPORTS = [
   { w: 1440, h: 900, dpr: 2 },
@@ -216,7 +216,7 @@ async function checkCarousel(page) {
   const root = page.locator('.pv-carousel')
   if (!(await root.count())) return { present: false }
   await root.scrollIntoViewIfNeeded()
-  const next = root.locator('.pv-carousel-controls button').nth(1)
+  const next = root.locator('.pv-carousel-controls button:not(.pv-play)').nth(1)
   const titles = []
   for (let i = 0; i < 9; i++) {
     await next.click()
@@ -229,7 +229,8 @@ async function checkCarousel(page) {
     for (let t = 0; t < 20; t++) {
       const r = el.getBoundingClientRect()
       const v = el.closest('.pv-carousel-viewport').getBoundingClientRect()
-      if (Math.abs(r.left - v.left) < 2 && r.width > 0) return true
+      // Coverflow: la actual va CENTRADA en el visor (y entera dentro de él).
+      if (Math.abs(r.left + r.width / 2 - (v.left + v.width / 2)) < 3 && r.left >= v.left - 1 && r.right <= v.right + 1 && r.width > 0) return true
       await new Promise((ok) => setTimeout(ok, 100))
     }
     return false
