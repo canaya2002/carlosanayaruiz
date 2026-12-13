@@ -3,6 +3,7 @@
     "home": "Inicio",
     "services": "Servicios",
     "trajectory": "Trayectoria",
+    "cases": "Casos",
     "projects": "Proyectos",
     "awards": "Premios",
     "certifications": "Certificaciones",
@@ -40,7 +41,7 @@
     "ctaTertiary": "Conoce mi trayectoria",
     "locationNote": "GMT-6. Trabajo remoto, en línea para todo México.",
     "operatorLead": "Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Ex Software Development Engineer II en Amazon y ex Gerente Nacional de TI en Wan Hai Lines.",
-    "operatorNote": "En un despacho de inmigración en EE. UU. dirigí la infraestructura digital: automatización legal con IA, el portal interno y el sitio de la firma. El costo operativo bajó USD $10,000 al mes y «abogado de inmigración» pasó de la página 4 a la página 1."
+    "operatorNote": "En un despacho de inmigración en EE. UU. dirigí la infraestructura digital: automatización legal con IA, el portal interno y el sitio de la firma."
   },
   "trust": {
     "companies": "Amazon · Wan Hai Lines · despacho de inmigración en EE. UU.",
@@ -125,7 +126,7 @@
     "subtitle": "Todas empiezan midiendo y terminan con algo que puedes verificar tú mismo.",
     "viewService": "Ver el servicio",
     "process": "Cómo trabajo",
-    "processSubtitle": "Las cuatro fases son iguales en todos los proyectos. Los pasos concretos de cada servicio están en su página.",
+    "processSubtitle": "Cinco fases, las mismas en cada entrega. Los pasos concretos de cada servicio están en su página.",
     "step1Title": "Auditoría",
     "step1Desc": "Mido el estado actual antes de tocar nada: qué hay, de dónde salen los datos y contra qué vamos a comparar después. Sales con una lista priorizada por impacto, no con un PDF de ochenta páginas que nadie abre.",
     "step2Title": "Plan",

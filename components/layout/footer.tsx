@@ -93,6 +93,7 @@ export async function Footer() {
        y el middleware con `alternateLinks: false`; el nav era el tercer
        canal, y el de más volumen. */
     { href: '/blog', label: tn('blog') },
+    { href: '/casos', label: tn('cases') },
     { href: '/proyectos', label: tn('projects') },
     { href: '/premios', label: tn('awards') },
     { href: '/certificaciones', label: tn('certifications') },

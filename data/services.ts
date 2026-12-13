@@ -194,7 +194,7 @@ const servicesData: Localized<Service[]> = {
       route: 'automatizacionIa',
       title: 'Automatización e IA para pymes',
       headline: 'Procesos que hoy se hacen a mano, corriendo solos',
-      description: 'Automatización para pymes: flujos que quitan trabajo manual, asistentes con control de datos y documentos que salen del dato que ya tienes. En un despacho de inmigración en EE. UU. el intake genera borradores de briefs, apelaciones, motions y memos para revisión del equipo legal, y el costo operativo bajó USD $10,000 al mes.',
+      description: 'Automatización para pymes: flujos que quitan trabajo manual, asistentes con control de datos y documentos que salen del dato que ya tienes. En un despacho de inmigración en EE. UU. el intake genera borradores de briefs, apelaciones, motions y memos para revisión del equipo legal.',
       benefits: [
         'Chatbots con contexto y memoria que entienden tu negocio',
         'Integración segura con tus sistemas existentes (CRM, ERP, APIs)',
@@ -473,7 +473,7 @@ const servicesData: Localized<Service[]> = {
       route: 'automatizacionIa',
       title: 'Automation and AI for small businesses',
       headline: 'Work that is done by hand today, running on its own',
-      description: 'Automation for small and mid-size businesses: flows that remove manual work, assistants with data controls, and documents generated from data you already have. At a US immigration law firm, intake produces drafts of briefs, appeals, motions, and memos for the legal team to review, and operating cost fell by USD $10,000 a month.',
+      description: 'Automation for small and mid-size businesses: flows that remove manual work, assistants with data controls, and documents generated from data you already have. At a US immigration law firm, intake produces drafts of briefs, appeals, motions, and memos for the legal team to review.',
       benefits: [
         'Context-aware chatbots that understand your business',
         'Secure integration with your existing systems (CRM, ERP, APIs)',

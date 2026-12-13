@@ -2,7 +2,7 @@ export type UiKind = 'seo' | 'portal' | 'flow' | 'board'
 
 const KINDS: UiKind[] = ['seo', 'portal', 'flow', 'board']
 
-export function ProductUi({ kind, en }: { kind: UiKind; en: boolean }) {
+export function ProductUi({ kind, en, rich = false }: { kind: UiKind; en: boolean; rich?: boolean }) {
   return (
     <div className="app-ui" data-kind={kind}>
       {KINDS.map((id) => (
@@ -23,7 +23,7 @@ export function ProductUi({ kind, en }: { kind: UiKind; en: boolean }) {
           </div>
           <span className="live-toast">{en ? 'Updated' : 'Actualizado'}</span>
             {id === 'seo' ? <Seo en={en} /> : null}
-            {id === 'portal' ? <Portal en={en} /> : null}
+            {id === 'portal' ? <Portal en={en} rich={rich} /> : null}
             {id === 'flow' ? <Flow en={en} /> : null}
             {id === 'board' ? <Board en={en} /> : null}
           </div>
@@ -91,7 +91,7 @@ function Seo({ en }: { en: boolean }) {
   )
 }
 
-function Portal({ en }: { en: boolean }) {
+function Portal({ en, rich = false }: { en: boolean; rich?: boolean }) {
   const rows = en
     ? [
         ['AR', 'Ana R.', 'File reviewed', 'up to date'],
@@ -107,6 +107,16 @@ function Portal({ en }: { en: boolean }) {
       ]
   return (
     <div className="app-body">
+      {rich ? (
+        <>
+          <p className="demo-title">{en ? 'Client portal' : 'Portal de clientes'}</p>
+          <div className="demo-kpis">
+            <p><b>12</b><span>{en ? 'open' : 'abiertos'}</span></p>
+            <p><b>4</b><span>{en ? 'waiting' : 'en espera'}</span></p>
+            <p><b>24 h</b><span>{en ? 'reply' : 'respuesta'}</span></p>
+          </div>
+        </>
+      ) : null}
       <ul className="ui-table people">
         {rows.map(([initials, name, item, status]) => (
           <li key={name}>

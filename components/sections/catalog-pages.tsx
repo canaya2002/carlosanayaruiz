@@ -22,6 +22,7 @@ import {
   type IndustryId,
   type PriceId,
 } from '@/data/offers'
+import { SAVINGS_EXAMPLE } from '@/data/practice'
 import { generatePageMetadata } from '@/lib/seo'
 import {
   generateBreadcrumbSchema,
@@ -242,6 +243,11 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                 )
               })}
             </ol>
+            <aside className="savings-example" aria-label={en ? SAVINGS_EXAMPLE.en.label : SAVINGS_EXAMPLE.es.label}>
+              <p className="stamp">{en ? SAVINGS_EXAMPLE.en.label : SAVINGS_EXAMPLE.es.label}</p>
+              <h3>{en ? SAVINGS_EXAMPLE.en.title : SAVINGS_EXAMPLE.es.title}</h3>
+              <p>{en ? SAVINGS_EXAMPLE.en.body : SAVINGS_EXAMPLE.es.body}</p>
+            </aside>
           </section>
 
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">

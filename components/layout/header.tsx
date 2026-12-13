@@ -91,6 +91,7 @@ const SERVICE_ITEMS: readonly GroupSource[] = [
  * existe detrás de un menú es un hub que ningún crawler sigue.
  */
 const TRAJECTORY_ITEMS: readonly GroupSource[] = [
+  { href: '/casos', key: 'cases' },
   { href: '/proyectos', key: 'projects' },
   { href: '/premios', key: 'awards' },
   { href: '/certificaciones', key: 'certifications' },

@@ -5,10 +5,14 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { AgendaCta } from '@/components/agenda-cta'
+import { HeroStats } from '@/components/home/hero-stats'
 import { Showcase } from '@/components/home/showcase'
+import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { ProductUi } from '@/components/visuals/product-ui'
 import { GlassHero } from '@/components/home/glass-hero'
 import { Story } from '@/components/home/story'
+import { CasesPreview } from '@/components/sections/cases-preview'
+import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { FlowArt, GlassPlate, InkArt } from '@/components/visuals/renders'
 import { BentoGrid } from '@/components/visuals/bento'
 import { getExperiences } from '@/data/experience'
@@ -33,24 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Portals and automations for businesses in Mexico'
       : 'Portales y automatizaciones para empresas en México',
     description: en
-      ? 'Software developer in Mexico. Portals, dashboards, and automations for businesses. PMP and Scrum Master. The first version is free. Published prices start at $0 MXN.'
-      : 'Desarrollador de software en México. Portales, tableros y automatizaciones para empresas. PMP y Scrum Master. La primera versión, sin costo. Precios públicos desde $0 MXN.',
+      ? 'Custom software in Mexico: web portals, dashboards, process automation, integrations, and AI for businesses. The first version is free.'
+      : 'Desarrollo de software a medida en México: portales web, tableros, automatización de procesos, integraciones e IA para empresas. La primera versión, sin costo.',
   })
-}
-
-function Words({ text, markFrom }: { text: string; markFrom: number }) {
-  const words = text.split(' ')
-  return words.map((word, i) => (
-    <span key={`${word}-${i}`}>
-      <span
-        className={i >= markFrom ? 'hero-word swash' : 'hero-word'}
-        style={{ animationDelay: `${i * 42}ms` }}
-      >
-        {word}
-      </span>
-      {i < words.length - 1 ? ' ' : null}
-    </span>
-  ))
 }
 
 export default async function HomePage({ params }: Props) {
@@ -81,31 +70,24 @@ export default async function HomePage({ params }: Props) {
           <span />
         </div>
         <div className="saas-hero-copy">
-          <p className="saas-who">
-            <Image
-              src="/carlos-anaya-ruiz.jpg"
-              alt=""
-              width={800}
-              height={800}
-              sizes="40px"
-              className="saas-avatar"
-            />
-            <span>Carlos Anaya Ruiz</span>
-          </p>
+          <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
           <h1 className="hero-offer">
-            <Words
-              markFrom={10}
-              text={
-                en
-                  ? 'Portals and automations for businesses in Mexico. The first version, at no cost.'
-                  : 'Portales y automatizaciones para empresas en México. La primera versión, sin costo.'
-              }
-            />
+            {en ? (
+              <>
+                Portals, dashboards, and automations for businesses in Mexico.{' '}
+                <span className="hero-swash">The first version, at no cost.</span>
+              </>
+            ) : (
+              <>
+                Portales, tableros y automatizaciones para empresas en México.{' '}
+                <span className="hero-swash">La primera versión, sin costo.</span>
+              </>
+            )}
           </h1>
           <p className="saas-lead">
             {en
-              ? 'I build the first version of a client portal, an internal tool, or an automation. No cost and no commitment. If it is useful, we continue on a closed scope.'
-              : 'Construyo la primera versión de un portal de clientes, una herramienta interna o una automatización. Sin costo y sin compromiso. Si te sirve, seguimos con alcance cerrado.'}
+              ? 'No cost and no commitment. If it is useful, we continue on a closed scope.'
+              : 'Sin costo y sin compromiso. Si te sirve, seguimos con alcance cerrado.'}
           </p>
           <div className="saas-actions">
             <AgendaCta className="btn-primary" location="hero">
@@ -117,6 +99,7 @@ export default async function HomePage({ params }: Props) {
               <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
           </div>
+          <HeroStats en={en} />
         </div>
 
         <GlassHero>
@@ -128,7 +111,7 @@ export default async function HomePage({ params }: Props) {
           <div className="ui-shift">
             <div className="ui-float">
               <aside className="portal-mock hero-window" aria-hidden="true">
-                <ProductUi kind="portal" en={en} />
+                <ProductUi kind="portal" en={en} rich />
               </aside>
             </div>
           </div>
@@ -160,6 +143,9 @@ export default async function HomePage({ params }: Props) {
           </p>
         </GlassHero>
       </section>
+      </div>
+
+      <SavingsCalculator en={en} />
 
       <div className="stack-marquee" aria-hidden="true">
         <ul>
@@ -175,9 +161,16 @@ export default async function HomePage({ params }: Props) {
           )}
         </ul>
       </div>
-      </div>
 
       <Story en={en} />
+
+      <IndustryStrip en={en} />
+
+      <CasesPreview en={en} />
+
+      <Specialties en={en} />
+
+      <HowIWork en={en} />
 
       <BentoGrid en={en} />
 

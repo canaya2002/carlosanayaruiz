@@ -207,8 +207,9 @@ test('english blog index is a real page', async ({ page }) => {
 })
 
 test('showcase window follows the pressed service', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/es')
-  const button = page.locator('.showcase button').nth(3)
+  const button = page.locator('.showcase').getByRole('button', { name: 'Tablero' })
   await button.scrollIntoViewIfNeeded()
   await button.click()
   await expect(page.locator('.showcase-window .app-ui')).toHaveAttribute('data-kind', 'board')
@@ -229,6 +230,90 @@ test('nav and footer links resolve', async ({ page, request }) => {
   }
   expect((await request.get('/es/recursos')).status()).toBeLessThan(400)
   expect((await request.get('/en/resources')).status()).toBeLessThan(400)
+})
+
+test('cases pages list the register without client names', async ({ page }) => {
+  const index = await page.goto('/es/casos')
+  expect(index?.status()).toBeLessThan(400)
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('body')).toContainText('estimado')
+  await expect(page.locator('body')).not.toContainText(/solis/i)
+  const sector = await page.goto('/es/casos/plataformas')
+  expect(sector?.status()).toBeLessThan(400)
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('#proyecto-01')).toContainText('Estimado:')
+  const english = await page.goto('/en/cases/platforms')
+  expect(english?.status()).toBeLessThan(400)
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('#proyecto-01')).toContainText('Estimated:')
+})
+
+test('home hero does not overflow or cover its own text', async ({ page }) => {
+  test.setTimeout(180_000)
+  const widths = [320, 360, 375, 390, 414, 768, 834, 1024, 1280, 1440, 1920]
+  const heights = [640, 800, 1080]
+  for (const width of widths) {
+    for (const height of heights) {
+      if (width >= 1024 && height === 640) continue
+      if (width < 768 && height === 1080) continue
+      await page.setViewportSize({ width, height })
+      await page.goto('/es', { waitUntil: 'commit' })
+      const pair = () => {
+        const h1 = document.querySelector('.hero-screen h1.hero-offer')?.getBoundingClientRect()
+        const lead = document.querySelector('.hero-screen .saas-lead')?.getBoundingClientRect()
+        const gap = h1 && lead && h1.height > 8 ? lead.top - h1.bottom : -1
+        return { gap, text: document.querySelector('.hero-stats li:last-child strong')?.textContent || '' }
+      }
+      const early = await page.evaluate(pair)
+      expect(early.gap, `${width}x${height} headline overlaps lead at t=0`).toBeGreaterThanOrEqual(8)
+      expect(early.text, `${width}x${height} stat not final at t=0`).toBe('USD 150K*')
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(1000)
+      const fit = await page.evaluate(() => {
+        const overflow = document.documentElement.scrollWidth - window.innerWidth
+        const copy = document.querySelector('.saas-hero-copy')?.getBoundingClientRect()
+        const visual = document.querySelector('.hero-screen .glass-hero')?.getBoundingClientRect()
+        const h1 = document.querySelector('.hero-screen h1.hero-offer')?.getBoundingClientRect()
+        const lead = document.querySelector('.hero-screen .saas-lead')?.getBoundingClientRect()
+        const gap = h1 && lead && h1.height > 8 ? lead.top - h1.bottom : -1
+        const money = document.querySelector('.hero-stats li:last-child strong')
+        const moneyBox = money?.getBoundingClientRect()
+        const overlaps =
+          copy &&
+          visual &&
+          copy.width > 0 &&
+          visual.width > 0 &&
+          !(
+            copy.right <= visual.left + 1 ||
+            visual.right <= copy.left + 1 ||
+            copy.bottom <= visual.top + 1 ||
+            visual.bottom <= copy.top + 1
+          )
+        const clipped = money
+          ? money.scrollWidth - money.clientWidth > 1 ||
+            (moneyBox ? moneyBox.right > window.innerWidth + 1 : false)
+          : true
+        const calc = document.querySelector('.calc-out strong')
+        const calcCut = calc
+          ? calc.getBoundingClientRect().height < 8 || calc.scrollHeight - calc.clientHeight > 2
+          : true
+        const title = document.querySelector('#calc-title')
+        const titleBox = title?.getBoundingClientRect()
+        const titleSeen =
+          title && titleBox && titleBox.top < window.innerHeight && titleBox.bottom > 0
+            ? Number(getComputedStyle(title).opacity) < 0.99 || title.querySelector('.word-rise') !== null
+            : false
+        return { overflow, overlaps, clipped, text: money?.textContent || '', calcCut, gap, titleSeen }
+      })
+      expect(fit.gap, `${width}x${height} headline overlaps lead after settle`).toBeGreaterThanOrEqual(8)
+      expect(fit.overflow, `${width}x${height} overflow`).toBeLessThanOrEqual(1)
+      expect(fit.overlaps, `${width}x${height} text covered by visual`).toBe(false)
+      expect(fit.clipped, `${width}x${height} USD 150K* clipped`).toBe(false)
+      expect(fit.calcCut, `${width}x${height} calculator result clipped`).toBe(false)
+      expect(fit.titleSeen, `${width}x${height} calculator heading hidden`).toBe(false)
+      expect(fit.text).toBe('USD 150K*')
+    }
+  }
 })
 
 test('home keeps a poster and a scroll story', async ({ page }) => {
