@@ -58,8 +58,8 @@ export function DashboardMock({ lang }: { lang: Lang }) {
   const months = en
     ? ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
     : ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
-  const area = linePath(SALES, 560, 150, 6)
-  const area2 = linePath(ONLINE.map((v) => v + 18), 560, 150, 6)
+  const area = linePath(SALES, 560, 196, 6)
+  const area2 = linePath(ONLINE.map((v) => v + 18), 560, 196, 6)
   const kpis = [
     { k: en ? 'Revenue' : 'Ventas', v: '$1.24M', d: '+8.2%', tone: 'good' as const, s: SALES },
     { k: en ? 'Orders' : 'Pedidos', v: '3,862', d: '+3.1%', tone: 'good' as const, s: [30, 34, 33, 38, 36, 41, 40, 44] },
@@ -113,22 +113,22 @@ export function DashboardMock({ lang }: { lang: Lang }) {
                       {en ? 'Online' : 'En línea'}
                     </span>
                   </p>
-                  <svg viewBox="0 0 560 170" className="pv-area" aria-hidden="true" focusable="false">
+                  <svg viewBox="0 0 560 222" className="pv-area" aria-hidden="true" focusable="false">
                     <defs>
                       <linearGradient id="pv-area-g" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0" stopColor="#4f46e5" stopOpacity="0.32" />
                         <stop offset="1" stopColor="#4f46e5" stopOpacity="0" />
                       </linearGradient>
                     </defs>
-                    {[30, 70, 110, 150].map((y) => (
+                    {[40, 92, 144, 196].map((y) => (
                       <line key={y} x1="0" x2="560" y1={y} y2={y} className="pv-grid-line" />
                     ))}
-                    <path d={`${area} L554 150 L6 150 Z`} fill="url(#pv-area-g)" />
+                    <path d={`${area} L554 196 L6 196 Z`} fill="url(#pv-area-g)" />
                     <path d={area} className="pv-area-line" />
                     <path d={area2} className="pv-area-line2" />
-                    <circle cx="504" cy="34" r="5" className="pv-area-dot" />
+                    <circle cx="504" cy="44" r="5" className="pv-area-dot" />
                     {months.map((m, i) => (
-                      <text key={`${m}-${i}`} x={6 + i * (548 / 11)} y="168" className="pv-axis">
+                      <text key={`${m}-${i}`} x={6 + i * (548 / 11)} y="218" className="pv-axis">
                         {m}
                       </text>
                     ))}

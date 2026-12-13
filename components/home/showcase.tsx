@@ -118,7 +118,9 @@ export function Showcase({ en }: { en: boolean }) {
 
   const go = useCallback(
     (target: number) => {
-      if (busy.current) return
+      // Durante una transición se puede encadenar otro paso, salvo si la pista
+      // está sobre un clon: ahí primero tiene que saltar a su gemelo real.
+      if (busy.current && (posRef.current <= 0 || posRef.current >= N + 1)) return
       busy.current = true
       setAnimate(true)
       posRef.current = target

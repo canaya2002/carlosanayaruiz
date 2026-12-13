@@ -1,12 +1,13 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { clsx } from 'clsx'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { Mark } from '@/components/brand/mark'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 import type { Pathname, StaticPathname } from '@/i18n/routing'
 
 /**
@@ -219,6 +220,7 @@ export function Header() {
   const menuPanelRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const headerRef = useRef<HTMLElement>(null)
+  const en = useLocale() === 'en'
 
   const inServices =
     pathname === '/servicios' || SERVICE_HREFS.includes(pathname)
@@ -780,6 +782,15 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <div className="menu-promo">
+            <p>
+              <strong>{en ? 'Free first version' : 'Primera versión sin costo'}</strong>{' '}
+              {en
+                ? 'in 5 business days, built on your real process. Closed price only if you like it.'
+                : 'en 5 días hábiles, sobre tu proceso real. Precio cerrado solo si te gusta.'}
+            </p>
+            <WhatsAppCta placement="menu" />
+          </div>
         </nav>
         {/* Pinned to the sheet, not the page. On a 360×640 phone the link
             list is taller than the viewport; the list scrolls and this

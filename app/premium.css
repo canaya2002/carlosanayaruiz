@@ -403,7 +403,7 @@
 
 /* ═══ CARRUSEL ═══════════════════════════════════════════════════════ */
 .pv-carousel { padding-bottom: calc(var(--pv-s-8) * 0.8); }
-.pv-carousel-controls { display: flex; gap: 0.5rem; flex: none; }
+.pv-carousel-controls { display: flex !important; flex-direction: row !important; gap: 0.5rem; flex: none; }
 .pv-carousel-viewport {
   position: relative;
   overflow: hidden;
@@ -882,7 +882,7 @@
 }
 .pv-calc-kicker { margin: 0; color: #c4c2f0; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; }
 .pv-calc-big { display: grid; gap: 0.2rem; }
-.pv-calc-big .pv-num { color: #fff; font-family: var(--font-display); font-size: clamp(3rem, 2rem + 4vw, 4.75rem); font-weight: 650; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.pv-calc-big .pv-num { color: #fff; font-family: var(--font-display); font-size: clamp(3rem, 2rem + 4vw, 4.75rem); font-weight: 650; line-height: 1.12; padding-bottom: 0.08em; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
 .pv-calc-big span { color: #c9c7ef; font-size: 1rem; font-weight: 560; }
 .pv-calc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0; }
 .pv-calc-stats > div { display: grid; gap: 0.25rem; padding: 0.85rem 0.9rem; border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--pv-r); background: rgb(255 255 255 / 0.06); }
@@ -1231,3 +1231,25 @@ html.menu-open header.site-header {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+header.site-header .drop-all { letter-spacing: 0; text-transform: none; font-family: inherit; }
+.menu-fold-summary { padding-inline: 0 !important; }
+.menu-promo {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #dcd9f7;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #f5f4ff, #faf7ff);
+}
+.menu-promo p { margin: 0; color: var(--pv-muted); font-size: 0.9375rem; line-height: 1.5; }
+.menu-promo strong { color: var(--pv-brand-ink); }
+.menu-promo .wa-cta { justify-self: start; }
+.pv-calc-cta.btn-primary { padding-inline: 1rem; white-space: normal; text-align: center; line-height: 1.2; }
+@media (max-width: 480px) {
+  .pv-calc-layer-2 { transform: translate(10px, 16px) rotate(1.5deg); }
+  .pv-calc-layer-1 { transform: translate(5px, 8px) rotate(0.8deg); }
+  .pv-calc-cta.btn-primary { font-size: 0.95rem; }
+}
+@media (max-height: 720px) { .menu-promo { display: none; } }

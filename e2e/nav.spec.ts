@@ -215,13 +215,50 @@ test('english blog index is a real page', async ({ page }) => {
   await expect(page.locator('body')).toContainText('These articles are written in Spanish.')
 })
 
-test('showcase window follows the pressed service', async ({ page }) => {
+test('showcase carousel follows its tabs and loops past the last slide', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/es')
-  const button = page.locator('.showcase').getByRole('button', { name: 'Tablero' })
-  await button.scrollIntoViewIfNeeded()
-  await button.click()
-  await expect(page.locator('.showcase-window .app-ui')).toHaveAttribute('data-kind', 'board')
+  const carousel = page.locator('.pv-carousel')
+  await carousel.scrollIntoViewIfNeeded()
+  const current = carousel.locator('.pv-slide[data-current] h3')
+  await carousel.getByRole('tab', { name: 'Tablero de operación' }).click()
+  await expect(current).toHaveText('Tablero de operación')
+  // Dos vueltas completas hacia adelante: la última debe volver a la primera.
+  const next = carousel.getByRole('button', { name: 'Siguiente' })
+  const seen: string[] = []
+  for (let i = 0; i < 8; i++) {
+    await next.click()
+    await page.waitForTimeout(750)
+    seen.push((await current.textContent()) || '')
+  }
+  expect(seen).toEqual([
+    'Automatización',
+    'SEO técnico',
+    'Portal de clientes',
+    'Tablero de operación',
+    'Automatización',
+    'SEO técnico',
+    'Portal de clientes',
+    'Tablero de operación',
+  ])
+  // Y hacia atrás desde la primera.
+  await carousel.getByRole('tab', { name: 'Portal de clientes' }).click()
+  await page.waitForTimeout(750)
+  await carousel.getByRole('button', { name: 'Anterior' }).click()
+  await page.waitForTimeout(750)
+  await expect(current).toHaveText('SEO técnico')
+  await expect(carousel.locator('.pv-slide[data-current]')).toBeInViewport()
+})
+
+test('track record is visible without scrolling into it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/es#trayectoria')
+  await page.waitForTimeout(1500)
+  const opacities = await page
+    .locator('.pv-track-card')
+    .evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)))
+  expect(opacities.length).toBeGreaterThan(3)
+  for (const o of opacities.slice(0, 2)) expect(o).toBeGreaterThan(0.9)
 })
 
 test('nav and footer links resolve', async ({ page, request }) => {
@@ -302,7 +339,7 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
           ? money.scrollWidth - money.clientWidth > 1 ||
             (moneyBox ? moneyBox.right > window.innerWidth + 1 : false)
           : true
-        const calc = document.querySelector('.calc-out strong')
+        const calc = document.querySelector('.pv-calc-big .pv-num')
         const calcCut = calc
           ? calc.getBoundingClientRect().height < 8 || calc.scrollHeight - calc.clientHeight > 2
           : true
@@ -337,7 +374,7 @@ test('home keeps the studio portrait as the hero image and a scroll story', asyn
   expect(fit.natural).toBeGreaterThanOrEqual(Math.min(fit.drawn, 851) - 1)
   // Nothing floats over the face.
   await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
-  await expect(page.locator('.story')).toBeVisible()
+  await expect(page.locator('.pv-story')).toBeVisible()
   await expect(page.locator('.bento')).toBeVisible()
 })
 
