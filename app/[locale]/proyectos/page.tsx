@@ -10,7 +10,7 @@ import { MediaSlot } from '@/components/instrument/media-slot'
 import { PresenceMap } from '@/components/map/presence-map'
 import { ProjectGallery } from '@/components/projects/gallery'
 import { PageInk } from '@/components/visuals/page-ink'
-import { HeroStage } from '@/components/visuals/hero-stage'
+import { HeroVisual } from '@/components/visuals/scenes'
 import { AgendaCta } from '@/components/agenda-cta'
 import { getDemoMock, getDemos } from '@/data/demos'
 import { toneFor, type MockVariant } from '@/components/visuals/product-mock'
@@ -370,7 +370,7 @@ export default async function ProyectosPage({ params }: Props) {
                   `justify-between`: la cifra acababa a 350 px de su propia
                   etiqueta y el resto de la hoja en negro. */}
               <aside className="margin margin-sticky">
-                <HeroStage kind="projects" en={en} />
+                <HeroVisual kind="portal-orders" en={en} />
                 <dl>
                   {stats.map((stat) => (
                     <div key={stat.label} className="margin-row">

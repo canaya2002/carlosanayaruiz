@@ -20,7 +20,6 @@ import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
-import { HeroStage } from '@/components/visuals/hero-stage'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -284,6 +283,7 @@ export default async function AboutPage({ params }: Props) {
               </div>
 
               <aside className="margin">
+                <div className="hero-visual hero-photo">
                 <figure className="portrait-frame m-0">
                   <Image
                     src={SEO_IMAGES.studioFace}
@@ -295,7 +295,7 @@ export default async function AboutPage({ params }: Props) {
                     priority
                   />
                 </figure>
-                <HeroStage kind="about" en={en} />
+                </div>
               </aside>
             </div>
           </section>

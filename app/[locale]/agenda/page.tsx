@@ -6,7 +6,7 @@ import { routing } from '@/i18n/routing'
 import { SOCIAL_LINKS } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import type { Locale } from '@/data/types'
-import { HeroStage } from '@/components/visuals/hero-stage'
+import { HeroVisual } from '@/components/visuals/scenes'
 import { CalBooking } from '@/components/analytics/cal-booking'
 
 interface Props {
@@ -70,7 +70,7 @@ export default async function AgendaPage({ params }: Props) {
             {en ? 'Open the calendar in a new page' : 'Abrir el calendario en otra página'}
           </a>
         </div>
-        <HeroStage kind="contact" en={en} />
+        <HeroVisual kind="calendar" en={en} />
         <CalBooking />
         <iframe
           className="agenda-frame"

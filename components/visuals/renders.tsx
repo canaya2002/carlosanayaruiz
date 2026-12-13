@@ -1,31 +1,7 @@
 import Image from 'next/image'
 
-const GLASS = '/3d/hero-glass-stack.jpg'
 const INK = '/3d/ink-band-3d.jpg'
 const FLOW = '/3d/flow-3d.jpg'
-
-export function GlassPlate({
-  priority = false,
-  mirror = false,
-  sizes,
-}: {
-  priority?: boolean
-  mirror?: boolean
-  sizes: string
-}) {
-  return (
-    <Image
-      src={GLASS}
-      alt=""
-      width={1152}
-      height={864}
-      sizes={sizes}
-      quality={58}
-      priority={priority}
-      className={mirror ? 'plate-art is-mirror' : 'plate-art'}
-    />
-  )
-}
 
 export function InkArt() {
   return (

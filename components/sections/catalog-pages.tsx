@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { HeroStage } from '@/components/visuals/hero-stage'
+import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
 import { AgendaCta } from '@/components/agenda-cta'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { routing } from '@/i18n/routing'
@@ -32,6 +32,15 @@ import {
 } from '@/lib/schema'
 import { routeUrl } from '@/lib/constants'
 import type { StaticPathname } from '@/i18n/routing'
+
+const INDUSTRY_VISUAL: Record<IndustryId, VisualKind> = {
+  construccion: 'site',
+  distribuidores: 'orders',
+  logistica: 'shipments',
+  manufactura: 'line',
+  salud: 'agenda',
+  'servicios-profesionales': 'matters',
+}
 
 const PRICE_INCLUDES: Record<PriceId, { es: string[]; en: string[] }> = {
   first: {
@@ -203,7 +212,7 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind="services" en={en} />
+                <HeroVisual kind="quote" en={en} />
               </aside>
             </div>
             <dl className="count-grid mt-14">
@@ -353,7 +362,7 @@ export async function IndustryView({
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind={row.plate === 'flow' ? 'flow' : row.plate === 'board' ? 'board' : 'portal'} en={en} />
+                <HeroVisual kind={INDUSTRY_VISUAL[row.id]} en={en} />
               </aside>
             </div>
           </section>
@@ -509,7 +518,7 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind="services" en={en} />
+                <HeroVisual kind="industries" en={en} />
               </aside>
             </div>
             <ul className="cover-grid mt-14">
@@ -641,7 +650,7 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroStage kind="about" en={en} />
+                <HeroVisual kind="whitelabel" en={en} />
               </aside>
             </div>
             <ol className="offer-grid mt-14">

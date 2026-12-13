@@ -8,7 +8,7 @@ import { AgendaCta } from '@/components/agenda-cta'
 import { HeroStats } from '@/components/home/hero-stats'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
-import { ProductUi } from '@/components/visuals/product-ui'
+import { Visual } from '@/components/visuals/scenes'
 import { GlassHero } from '@/components/home/glass-hero'
 import { Story } from '@/components/home/story'
 import { CasesPreview } from '@/components/sections/cases-preview'
@@ -105,25 +105,9 @@ export default async function HomePage({ params }: Props) {
         </div>
 
         <GlassHero>
-          <div className="ui-shift">
-            <div className="ui-float">
-              <aside className="portal-mock hero-window" aria-hidden="true">
-                <ProductUi kind="portal" en={en} rich />
-              </aside>
-            </div>
+          <div className="hero-card">
+            <Visual kind="portal" en={en} compact />
           </div>
-          <aside className="kanban-card" aria-hidden="true">
-            <p>{en ? 'This week' : 'Esta semana'}</p>
-            <ul>
-              <li>{en ? 'Scope' : 'Alcance'}</li>
-              <li className="on">{en ? 'First version' : 'Primera versión'}</li>
-              <li>{en ? 'Review' : 'Revisión'}</li>
-            </ul>
-          </aside>
-          <p className="toast-card" aria-hidden="true">
-            <i />
-            {en ? 'Approval received' : 'Aprobación recibida'}
-          </p>
         </GlassHero>
       </section>
       </div>

@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { HeroStage } from '@/components/visuals/hero-stage'
 import { Span } from '@/components/instrument/span'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { getAwards } from '@/data/awards'
@@ -396,7 +395,6 @@ export default async function CertificationsPage({ params }: Props) {
 
               {/* ── EL MARGEN DE ANOTACIÓN ── */}
               <aside className="margin margin-sticky">
-                <HeroStage kind="seo" en={en} />
                 <Span
                   entries={spanEntries}
                   label={en ? 'the span' : 'el tramo'}

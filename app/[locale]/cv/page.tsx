@@ -6,7 +6,6 @@ import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
-import { HeroStage } from '@/components/visuals/hero-stage'
 import { Span } from '@/components/instrument/span'
 import { PrintButton } from './print-button'
 import { getPersonalInfo } from '@/data/personal'
@@ -526,7 +525,6 @@ export default async function CvPage({ params }: Props) {
               <h1 className="mt-6 max-w-[14ch] text-hero text-ink">
                 {personal.name}
               </h1>
-              <HeroStage kind="portal" en={locale === 'en'} />
 
               <p className="mt-6 max-w-[34ch] text-d2 text-ink-muted">
                 {personal.title}
