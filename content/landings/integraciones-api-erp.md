@@ -70,7 +70,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Casos relacionados
 
-Trabajos como desarrollador externo para empresas en México, sin nombres por confidencialidad; el resultado de cada ficha es estimado.
+Trabajos como desarrollador externo para empresas en México y el extranjero, sin nombres por confidencialidad; el resultado de cada ficha es estimado.
 
 - **Fintech de pagos (2025):** recepción de webhooks, estados del pago y conciliación. Ver [casos de integraciones](/es/casos/integraciones).
 - **Logística de envíos (2025):** solicitudes y estados por webhook con aviso de cambio. Ver [casos de automatización](/es/casos/automatizacion).

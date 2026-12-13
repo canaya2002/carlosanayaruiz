@@ -290,7 +290,8 @@ export default async function AboutPage({ params }: Props) {
                     alt={SEO_IMAGES.studioAlt[locale]}
                     width={SEO_IMAGES.studioFaceWidth}
                     height={SEO_IMAGES.studioFaceHeight}
-                    sizes="216px"
+                    sizes="(max-width: 480px) 90vw, 425px"
+                    quality={95}
                     className="portrait-shot"
                     priority
                   />
@@ -332,7 +333,8 @@ export default async function AboutPage({ params }: Props) {
                   alt={SEO_IMAGES.studioAlt[locale]}
                   width={SEO_IMAGES.studioWidth}
                   height={SEO_IMAGES.studioHeight}
-                  sizes="(min-width: 900px) 420px, 90vw"
+                  sizes="(max-width: 480px) 90vw, 425px"
+                  quality={95}
                   className="portrait-shot studio-main"
                 />
                 <figcaption>

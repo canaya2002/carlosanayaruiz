@@ -68,7 +68,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Trabajos relacionados
 
-Proyectos que hice como desarrollador externo para empresas en México. Por confidencialidad no publico sus nombres y el resultado de cada ficha es estimado.
+Proyectos que hice como desarrollador externo para empresas en México y el extranjero. Por confidencialidad no publico sus nombres y el resultado de cada ficha es estimado.
 
 - **Facturación electrónica** (Python, FastAPI, PostgreSQL): emisión y seguimiento de CFDI con validación y un lugar claro para el error. Ver [casos de automatización](/es/casos/automatizacion).
 - **Clasificación de documentos con IA** (Python, LLM, OCR) para una aseguradora digital. Ver [casos de IA aplicada](/es/casos/ia-aplicada).

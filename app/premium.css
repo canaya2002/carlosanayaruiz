@@ -1396,3 +1396,12 @@ header.site-header .drop-all { letter-spacing: 0; text-transform: none; font-fam
       #0b0b14;
   }
 }
+
+/* Retrato de /sobre-mi: el original mide 851 px de ancho. Se limita a
+   425 px CSS para que en pantallas 2× nunca se escale por encima de 1:1
+   y se vea nítido hasta que haya una foto de mayor resolución. */
+.hero-photo .portrait-frame,
+.fact-stage .fact-portrait {
+  max-width: 425px;
+  margin-inline: auto;
+}
