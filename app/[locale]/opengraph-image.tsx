@@ -46,7 +46,7 @@ export default async function Image({ params }: Params) {
       ? 'Software developer. PMP and Scrum Master. The first version is free.'
       : 'Desarrollador de software. PMP y Scrum Master. La primera versión, sin costo.',
     facts: en
-      ? ['Mexico City', 'First version free', 'PMP · Scrum Master']
-      : ['CDMX', 'Primera versión sin costo', 'PMP · Scrum Master'],
+      ? ['CDMX · Remote', 'First version free', 'PMP · Scrum Master']
+      : ['CDMX · En línea', 'Primera versión sin costo', 'PMP · Scrum Master'],
   })
 }

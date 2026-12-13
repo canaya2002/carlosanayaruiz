@@ -290,35 +290,45 @@ export async function renderOgCard({
               izquierdo, así que van de cristal: blanco translúcido con borde
               blanco, la traducción de .glass a lo que Satori sí sabe pintar.
               El texto es tinta, nunca blanco. */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: portraitSrc ? 8 : 12,
+              flexWrap: portraitSrc ? 'nowrap' : 'wrap',
+            }}
+          >
             {facts.slice(0, 3).map((fact) => (
               <div
                 key={fact}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  padding: '11px 21px',
+                  padding: portraitSrc ? '8px 12px' : '11px 21px',
                   borderRadius: 999,
                   background: GLASS.bg,
                   border: `1px solid ${GLASS.border}`,
-                  fontSize: 21,
+                  fontSize: portraitSrc ? 16 : 21,
                   fontWeight: 600,
                   color: C.ink,
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {fact}
               </div>
             ))}
-            <div
-              style={{
-                display: 'flex',
-                marginLeft: 'auto',
-                fontSize: 19,
-                color: C.inkMuted,
-              }}
-            >
-              {locale === 'en' ? 'Remote · Mexico' : 'En línea · México'}
-            </div>
+            {portraitSrc ? null : (
+              <div
+                style={{
+                  display: 'flex',
+                  marginLeft: 'auto',
+                  fontSize: 19,
+                  color: C.inkMuted,
+                }}
+              >
+                {locale === 'en' ? 'Remote · Mexico' : 'En línea · México'}
+              </div>
+            )}
           </div>
         </div>
         {portraitSrc ? (
