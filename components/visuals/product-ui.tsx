@@ -110,7 +110,7 @@ function Portal({ en, rich = false }: { en: boolean; rich?: boolean }) {
       {rich ? (
         <>
           <p className="demo-title">{en ? 'Client portal' : 'Portal de clientes'}</p>
-          <div className="kpi-row">
+          <div className="demo-kpis">
             <p><b>12</b><span>{en ? 'open' : 'abiertos'}</span></p>
             <p><b>4</b><span>{en ? 'waiting' : 'en espera'}</span></p>
             <p><b>24 h</b><span>{en ? 'reply' : 'respuesta'}</span></p>

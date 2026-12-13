@@ -5611,6 +5611,9 @@
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   mask-image: none !important;
+  /* The fade used to hang 2.5rem below the bar. As a solid white sheet
+     that overhang covers the first line under the header. */
+  inset: 0;
 }
 header {
   background: #fff;
@@ -7168,10 +7171,10 @@ body, .vibe-root { background: #f6f5f2; }
   white-space: nowrap;
 }
 .app-body { display: flex; flex: 1; flex-direction: column; gap: 0.65rem; min-height: 0; padding: 0.75rem; }
-.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-.kpi-row p { margin: 0; padding: 0.45rem 0.5rem; border-radius: 0.55rem; background: #f6f5f2; }
-.kpi-row b { display: block; font-size: 1.2rem; letter-spacing: -0.03em; line-height: 1; }
-.kpi-row span { color: #5c5966; font-size: 0.7rem; }
+.kpi-row, .demo-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.kpi-row p, .demo-kpis p { margin: 0; padding: 0.45rem 0.5rem; border-radius: 0.55rem; background: #f6f5f2; }
+.kpi-row b, .demo-kpis b { display: block; font-size: 1.2rem; letter-spacing: -0.03em; line-height: 1; }
+.kpi-row span, .demo-kpis span { color: #5c5966; font-size: 0.7rem; }
 .bar-chart { display: flex; flex: 1; align-items: end; gap: 0.35rem; min-height: 7.5rem; }
 .bar-chart i { flex: 1; border-radius: 0.3rem 0.3rem 0.12rem 0.12rem; background: linear-gradient(#7c3aed, #4f46e5); }
 .ui-table { display: grid; gap: 0.28rem; margin: 0; padding: 0; list-style: none; }
@@ -9132,7 +9135,11 @@ main section h2.text-d1 {
   overflow: visible;
   transform: none;
 }
-.hero-screen .hero-window .app-body { padding-right: 0; flex: none; }
+.hero-screen .hero-window .app-body {
+  flex: none;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
 .hero-screen .bar-chart {
   display: flex;
   flex: none;
