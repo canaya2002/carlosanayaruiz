@@ -110,7 +110,7 @@ export default async function HomePage({ params }: Props) {
           <HeroStats en={en} />
         </div>
 
-        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} en={en} />
+        <HeroStudio alt={SEO_IMAGES.hdAlt[en ? 'en' : 'es']} en={en} />
       </section>
       </div>
 
@@ -182,10 +182,10 @@ export default async function HomePage({ params }: Props) {
         <section className="pv-section pv-profile" aria-labelledby="perfil-title">
           <figure className="pv-profile-photo">
             <Image
-              src={SEO_IMAGES.studioProfile}
-              alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
-              width={SEO_IMAGES.studioProfileWidth}
-              height={SEO_IMAGES.studioProfileHeight}
+              src="/carlos-anaya-ruiz-retrato-fondo-negro-640.webp"
+              alt={SEO_IMAGES.hdAlt[en ? 'en' : 'es']}
+              width={SEO_IMAGES.hdBlackWidth}
+              height={SEO_IMAGES.hdBlackHeight}
               sizes="(min-width: 900px) 400px, min(400px, 86vw)"
               unoptimized
               loading="lazy"
@@ -338,46 +338,24 @@ function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
         LCP móvil: el recorte en AVIF a 640 px (8.6 KB) para el teléfono
         típico y a 851 px para 3×. El WebP queda como respaldo.
       */}
+      {/* Ronda 7: retrato HD de Carlos sin fondo, sobre el degradado del héroe. */}
       <link
         rel="preload"
         as="image"
-        imageSrcSet={SEO_IMAGES.studioFaceAvif}
-        imageSizes="calc(100vw - 2rem)"
+        imageSrcSet={SEO_IMAGES.hdCutAvif}
+        imageSizes="(min-width: 760px) 440px, calc(100vw - 2rem)"
         type="image/avif"
-        media="(max-width: 759px)"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href={SEO_IMAGES.studioAvif}
-        type="image/avif"
-        media="(min-width: 760px)"
         fetchPriority="high"
       />
       <picture>
-        <source
-          media="(max-width: 759px)"
-          srcSet={SEO_IMAGES.studioFaceAvif}
-          sizes="calc(100vw - 2rem)"
-          type="image/avif"
-          width={SEO_IMAGES.studioFaceWidth}
-          height={SEO_IMAGES.studioFaceHeight}
-        />
-        <source
-          media="(max-width: 759px)"
-          srcSet={SEO_IMAGES.studioFace}
-          type="image/webp"
-          width={SEO_IMAGES.studioFaceWidth}
-          height={SEO_IMAGES.studioFaceHeight}
-        />
-        <source media="(min-width: 760px)" srcSet={SEO_IMAGES.studioAvif} type="image/avif" />
+        <source srcSet={SEO_IMAGES.hdCutAvif} sizes="(min-width: 760px) 440px, calc(100vw - 2rem)" type="image/avif" />
+        <source srcSet={SEO_IMAGES.hdCutWebp} sizes="(min-width: 760px) 440px, calc(100vw - 2rem)" type="image/webp" />
         <img
-          src={SEO_IMAGES.studio}
-          width={SEO_IMAGES.studioWidth}
-          height={SEO_IMAGES.studioHeight}
+          src={SEO_IMAGES.hdCut}
+          width={SEO_IMAGES.hdCutWidth}
+          height={SEO_IMAGES.hdCutHeight}
           alt={alt}
-          className="hero-studio-img"
+          className="hero-studio-img r7-hero-cut"
           loading="eager"
           decoding="async"
           fetchPriority="high"

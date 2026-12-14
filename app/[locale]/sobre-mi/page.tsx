@@ -287,10 +287,10 @@ export default async function AboutPage({ params }: Props) {
                 <div className="hero-visual hero-photo">
                 <figure className="portrait-frame m-0">
                   <Image
-                    src={SEO_IMAGES.studioFace}
-                    alt={SEO_IMAGES.studioAlt[locale]}
-                    width={SEO_IMAGES.studioFaceWidth}
-                    height={SEO_IMAGES.studioFaceHeight}
+                    src={SEO_IMAGES.hdBlack}
+                    alt={SEO_IMAGES.hdAlt[locale]}
+                    width={SEO_IMAGES.hdBlackWidth}
+                    height={SEO_IMAGES.hdBlackHeight}
                     sizes="(max-width: 480px) 90vw, 425px"
                     quality={95}
                     className="portrait-shot"
@@ -330,10 +330,10 @@ export default async function AboutPage({ params }: Props) {
             <div className="fact-stage">
               <figure className="fact-portrait">
                 <Image
-                  src={SEO_IMAGES.studio}
-                  alt={SEO_IMAGES.studioAlt[locale]}
-                  width={SEO_IMAGES.studioWidth}
-                  height={SEO_IMAGES.studioHeight}
+                  src={SEO_IMAGES.hdBlack}
+                  alt={SEO_IMAGES.hdAlt[locale]}
+                  width={SEO_IMAGES.hdBlackWidth}
+                  height={SEO_IMAGES.hdBlackHeight}
                   sizes="(max-width: 480px) 90vw, 425px"
                   quality={95}
                   className="portrait-shot studio-main"

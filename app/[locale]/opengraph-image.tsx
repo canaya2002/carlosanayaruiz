@@ -33,7 +33,7 @@ export default async function Image({ params }: Params) {
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
   const portrait = await readFile(
-    path.join(process.cwd(), 'assets/portraits/carlos-anaya-ruiz-estudio.jpg')
+    path.join(process.cwd(), 'assets/portraits/carlos-anaya-ruiz-retrato-fondo-negro.jpg')
   )
   return renderOgCard({
     locale: locale as Locale,

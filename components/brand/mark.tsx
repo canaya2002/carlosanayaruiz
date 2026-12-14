@@ -28,7 +28,7 @@ export function Mark() {
   return (
     <span className="logo-mark" aria-hidden="true">
       <Image
-        src="/carlos-anaya-ruiz.jpg"
+        src="/carlos-anaya-ruiz-avatar-384.webp"
         alt=""
         width={128}
         height={128}

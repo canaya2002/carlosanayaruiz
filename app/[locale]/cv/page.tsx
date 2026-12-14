@@ -587,10 +587,10 @@ export default async function CvPage({ params }: Props) {
                     <span className="figure-bw">
                       <span className="portrait-shutter" aria-hidden="true" />
                       <Image
-                        src="/carlos-anaya-ruiz.jpg"
-                        alt={SEO_IMAGES.portraitBwAlt[locale]}
-                        width={800}
-                        height={800}
+                        src="/carlos-anaya-ruiz-retrato-fondo-negro-640.webp"
+                        alt={SEO_IMAGES.hdAlt[locale]}
+                        width={640}
+                        height={960}
                         sizes="(min-width: 768px) 240px, 120px"
                         /* `loading="eager"` y NO `priority`. La foto se pinta a 15rem
                            dentro del héroe, así que tiene que pedirse de inmediato — pero

@@ -145,3 +145,29 @@ main details.r7-faq > summary { list-style: none; }
   .offer-grid.swipe-row:has(> .r7-symptom) { display: grid; overflow: visible; scroll-snap-type: none; }
   .offer-grid.swipe-row > .r7-symptom { flex: none; }
 }
+
+/* ══ Ronda 7 — retrato HD de Carlos sin fondo en el héroe, sobre un degradado azul-morado ══ */
+.home-hero .hero-studio-img.r7-hero-cut {
+  aspect-ratio: 1111 / 1415 !important;
+  object-fit: contain !important;
+  object-position: 50% 100% !important;
+  background:
+    radial-gradient(120% 80% at 50% 12%, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 55%),
+    linear-gradient(160deg, #dbe7ff 0%, #c7d2fe 38%, #ddd6fe 70%, #ede9fe 100%) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 30px 60px -36px rgb(79 70 229 / 0.55) !important;
+  padding-top: 4%;
+}
+/* Móvil: el retrato conserva la proporción apaisada del antes, para que el titular siga en la primera pantalla. */
+@media (max-width: 759.98px) {
+  .home-hero .hero-studio-img.r7-hero-cut {
+    aspect-ratio: 3 / 2 !important;
+    object-fit: cover !important;
+    object-position: 50% 0% !important;
+    padding-top: 2%;
+  }
+}
+@media (max-width: 759.98px) {
+  .home-hero .hero-studio .ed-print { display: none !important; }
+  .home-hero .hero-studio { margin-bottom: 0.75rem !important; }
+}
