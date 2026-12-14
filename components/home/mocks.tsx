@@ -440,7 +440,7 @@ export function FlowMock({ lang }: { lang: Lang }) {
           <span className="pv-toast-icon">⚡</span>
           <div>
             <strong>{en ? 'No copy-paste' : 'Sin copiar y pegar'}</strong>
-            <span>{en ? 'Human approval on step 3' : 'Aprobación humana en el paso 3'}</span>
+            <span>{en ? 'Human approval at step\u00a03' : 'Aprobación humana en el paso\u00a03'}</span>
           </div>
         </div>
       </div>

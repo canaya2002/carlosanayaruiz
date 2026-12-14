@@ -17,7 +17,7 @@ export function TrackRecord({ items, en }: { items: Experience[]; en: boolean })
       <header className="pv-head" id="trayectoria">
         <p className="pv-eyebrow">{en ? 'Track record' : 'Trayectoria'}</p>
         <h2 id="trayectoria-title" className="pv-h2">
-          {en ? 'Six years shipping software people use.' : 'Seis años entregando software que se usa.'}
+          {en ? 'Software that gets used, delivered end to end.' : 'Software que se usa, entregado de principio a fin.'}
         </h2>
         <p className="pv-lead">
           {en

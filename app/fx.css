@@ -389,6 +389,9 @@ header.site-header .drop-panel.mega-panel {
 .mega-rings { display: flex; gap: 0.35rem; }
 .mega-rings i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 3px solid #34d399; font-style: normal; font-weight: 700; font-size: 0.62rem; }
 .mega-cap { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.6rem; margin: 0; color: rgb(255 255 255 / 0.78); font-size: 0.66rem; font-weight: 600; }
+/* Dos renglones intencionales: la oferta arriba, el plazo abajo. */
+.mega-cap span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+.mega-cap span + span { font-weight: 500; }
 /* Por defecto, la primera; luego la de la fila bajo el puntero o con foco. */
 .mega-panel .mega-shot-0 { opacity: 1; transform: none; }
 .mega-panel:has(li:nth-child(2) .drop-row:is(:hover, :focus-visible)) .mega-shot-0,

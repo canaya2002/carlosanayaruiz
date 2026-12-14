@@ -1315,7 +1315,10 @@ function MegaPreview({ en }: { en: boolean }) {
         <b>SEO</b>
         <span className="mega-rings"><i>98</i><i>100</i><i>100</i></span>
       </div>
-      <p className="mega-cap">{en ? 'Free first version · 5 business days' : 'Primera versión sin costo · 5 días hábiles'}</p>
+      <p className="mega-cap">
+        <span>{en ? 'Free first version' : 'Primera versión sin costo'}</span>
+        <span>{en ? '5 business days' : '5 días hábiles'}</span>
+      </p>
     </div>
   )
 }
