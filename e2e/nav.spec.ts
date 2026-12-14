@@ -403,10 +403,11 @@ test('home keeps the studio portrait as the hero image and a scroll story', asyn
   // Nothing floats over the face.
   await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
   await expect(page.locator('.pv-story')).toBeVisible()
-  // Ronda 4: fotografía real en vez de tarjetas de UI y bento.
+  // Ronda 4: fotografía real en el héroe. Ronda 6: vuelve el mosaico interactivo (bento).
   await expect(page.locator('.hero-screen .ed-print img')).toHaveCount(3)
   await expect(page.locator('.hero-screen .deck-card')).toHaveCount(0)
-  await expect(page.locator('.bento')).toHaveCount(0)
+  await expect(page.locator('.bento')).toHaveCount(1)
+  await expect(page.locator('.bento .bento-tile')).toHaveCount(6)
 })
 
 test('inner pages close with an ink band', async ({ page }) => {
