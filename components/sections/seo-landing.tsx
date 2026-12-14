@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { AgendaCta } from '@/components/agenda-cta'
 import { SectionPhoto } from '@/components/visuals/section-photo'
 import type { PhotoKey } from '@/data/photos'
 import path from 'node:path'
@@ -269,10 +270,10 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                 <p className="mt-8 font-mono text-sm tabular-nums text-ink"><Count value={40} /> proyectos · <Count value={25} /> empresas · USD <Count value={150} />K* ahorro anual estimado</p>
                 <p className="mt-2 max-w-[56ch] text-xs text-ink-subtle">*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.</p>
                 <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-                  <NextLink className="btn-primary" href="/es/agenda">
+                  <AgendaCta className="btn-primary" location="landing-hero">
                     Quiero mi primera versión sin costo
                     <span className="btn-arrow" aria-hidden="true">→</span>
-                  </NextLink>
+                  </AgendaCta>
                   <WhatsAppCta placement="landing-hero" />
                   <NextLink className="link-stylus" href="/es/precios">Precios publicados →</NextLink>
                 </p>
