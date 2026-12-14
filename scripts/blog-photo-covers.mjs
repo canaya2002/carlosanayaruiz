@@ -7,7 +7,8 @@
  * El tratamiento va horneado en el archivo para que el índice, el artículo,
  * la tarjeta OG, el feed y el correo muestren exactamente la misma imagen.
  *
- * Entrada: scripts/blog-photo-catalog.tsv (cluster, id de Pexels, autor, alt)
+ * Entrada: scripts/blog-photo-catalog.tsv (cluster, id de Pexels, autor, alt
+ *          y, desde la ronda 5, una 5.ª columna que mete el id en el nombre)
  *          y los originales en assets/blog-photos/{id}.jpg (fuera de git).
  * Salida:  public/blog/{slug}-foto-carlos-anaya-ruiz.webp,
  *          data/blog-covers.json y data/blog-photo-credits.json.
@@ -36,9 +37,9 @@ const pools = {}
 const meta = {}
 for (const line of readFileSync('scripts/blog-photo-catalog.tsv', 'utf8').split('\n')) {
   if (!line.trim()) continue
-  const [k, id, author, alt] = line.split('\t')
+  const [k, id, author, alt, rev] = line.split('\t')
   ;(pools[k] ??= []).push(id)
-  meta[id] = { author, alt }
+  meta[id] = { author, alt, rev: Boolean(rev) }
 }
 
 const src = readFileSync('data/blog.ts', 'utf8')
@@ -63,7 +64,14 @@ for (const p of posts) {
   const k = CLUSTER_KEY[p.cluster]
   if (!k) throw new Error(`clúster desconocido: ${p.cluster}`)
   const id = take(k)
-  const file = `${p.slug}-foto-carlos-anaya-ruiz.webp`
+  // `/blog/*` se sirve `immutable`: una foto NUEVA tiene que llegar con un nombre
+  // NUEVO o el visitante que ya la tiene en caché seguiría viendo la vieja. Las
+  // líneas del catálogo con 5.ª columna (ronda 5 en adelante) llevan el id de
+  // Pexels en el nombre, así que cambiar la foto cambia la URL sola. Las líneas
+  // sin ella conservan el nombre histórico: si cambias su id, añade la columna.
+  const file = meta[id].rev
+    ? `${p.slug}-foto-${id}-carlos-anaya-ruiz.webp`
+    : `${p.slug}-foto-carlos-anaya-ruiz.webp`
   keep.add(file)
   const out = `public/blog/${file}`
   if (!existsSync(out)) {

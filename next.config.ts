@@ -412,17 +412,40 @@ const nextConfig: NextConfig = {
         destination: '/es/proyectos/despacho-inmigracion-eeuu',
         permanent: true,
       },
-      // El empleo multinacional ya no se nombra: la ficha vieja consolida en la nueva.
+      // Los empleadores ya no se nombran (ronda 5): cada ficha vieja consolida
+      // en su slug genérico, en UN salto y ya con el segmento de cada idioma
+      // (`/es/proyectos/…`, `/en/projects/…`), sin pasar por el middleware.
+      // Los `source` llevan el nombre a propósito: no se sirven en HTML.
+      // Blacknel ya no se presenta en el sitio (ronda 5): su ficha consolida
+      // en el listado de proyectos.
       {
-        source: '/:locale(es|en)/proyectos/amazon',
-        destination: '/:locale/proyectos/empresa-tecnologica-multinacional',
+        source: '/es/:seg(proyectos|projects)/blacknel',
+        destination: '/es/proyectos',
         permanent: true,
       },
       {
-        source: '/:locale(es|en)/projects/amazon',
-        destination: '/:locale/projects/empresa-tecnologica-multinacional',
+        source: '/en/:seg(proyectos|projects)/blacknel',
+        destination: '/en/projects',
         permanent: true,
       },
+      ...(
+        [
+          ['amazon', 'empresa-tecnologica-multinacional'],
+          ['wan-hai-lines', 'naviera-internacional'],
+          ['ibm', 'multinacional-tecnologia'],
+        ] as const
+      ).flatMap(([old, slug]) => [
+        {
+          source: `/es/:seg(proyectos|projects)/${old}`,
+          destination: `/es/proyectos/${slug}`,
+          permanent: true,
+        },
+        {
+          source: `/en/:seg(proyectos|projects)/${old}`,
+          destination: `/en/projects/${slug}`,
+          permanent: true,
+        },
+      ]),
       {
         source: '/:locale(es|en)/proyectos/master-loyalty-group',
         destination: '/:locale/proyectos',

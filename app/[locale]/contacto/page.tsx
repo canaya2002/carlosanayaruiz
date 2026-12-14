@@ -281,8 +281,8 @@ export default async function ContactPage({ params }: Props) {
                 <p className="stamp mt-8">{t('responseTime')}</p>
                 <p className="mt-3 max-w-[54ch] text-sm text-ink-subtle">
                   {en
-                    ? 'I reply in English or Spanish, and you write to the engineer who does the work.'
-                    : 'Respondo en español o inglés, y le escribes al ingeniero que hace el trabajo.'}
+                    ? 'Replies in English or Spanish. Carlos personally leads every project.'
+                    : 'Respuesta en español o inglés. Carlos dirige personalmente cada proyecto.'}
                 </p>
               </div>
 
@@ -345,26 +345,6 @@ export default async function ContactPage({ params }: Props) {
               </aside>
             </div>
           </section>
-
-          <PageInk
-            en={en}
-            kind="flow"
-            title={en ? 'What is included, in writing.' : 'Lo que entra, por escrito.'}
-            body={
-              en
-                ? 'Tell me the portal, the tool, or the process. What the first version includes is written down before I start.'
-                : 'Cuéntame el portal, la herramienta o el proceso. Qué entra en la primera versión queda por escrito antes de empezar.'
-            }
-            action={
-              <div className="wa-row">
-                <AgendaCta className="btn-primary" location="contact-ink">
-                  {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-                  <span className="btn-arrow" aria-hidden="true">→</span>
-                </AgendaCta>
-                <WhatsAppCta placement="contact-ink" variant="ink" />
-              </div>
-            }
-          />
 
           {/* ═══ EL MENSAJE ══════════════════════════════════════
               El formulario trae su propio h2, sus propias regiones aria-live y
@@ -522,6 +502,26 @@ export default async function ContactPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <PageInk
+            en={en}
+            kind="flow"
+            title={en ? 'What is included, in writing.' : 'Lo que entra, por escrito.'}
+            body={
+              en
+                ? 'Tell me the portal, the tool, or the process. What the first version includes is written down before I start.'
+                : 'Cuéntame el portal, la herramienta o el proceso. Qué entra en la primera versión queda por escrito antes de empezar.'
+            }
+            action={
+              <div className="wa-row">
+                <AgendaCta className="btn-primary" location="contact-ink">
+                  {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                  <span className="btn-arrow" aria-hidden="true">→</span>
+                </AgendaCta>
+                <WhatsAppCta placement="contact-ink" variant="ink" />
+              </div>
+            }
+          />
 
           {/* ═══ LA PLACA DESPEJADA ══════════════════════════════
               El material se invierte una sola vez por página, y aquí toca a lo

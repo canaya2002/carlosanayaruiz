@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { clsx } from 'clsx'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitcher } from '@/components/language-switcher'
-import { Mark } from '@/components/brand/mark'
+import { Wordmark } from '@/components/brand/mark'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import type { Pathname, StaticPathname } from '@/i18n/routing'
@@ -566,13 +566,9 @@ export function Header() {
               del sitio usa para «esto está vivo». */}
           <Link
             href="/"
-            className="group press inline-flex h-11 items-center gap-2.5 text-ink"
+            className="group press inline-flex min-h-11 items-center text-ink"
           >
-            {/* Punto quieto, no `.live`: el latido vive UNA sola vez por
-                página, en el héroe, junto a la medición que de verdad está
-                corriendo. Dos latidos costaban el doble de presupuesto y
-                competían entre sí por la atención. */}
-            <Mark />
+            {/* La firma, sin avatar (ronda 5): ver components/brand/mark.tsx. */}
             {/* `text-base` en el ancho mas estrecho y `text-xl` desde sm.
                 A 360px la fila tiene 320px utiles y con text-lg pedia 336:
                 el nombre medía 157px y el grupo de controles 119, mas 12 de
@@ -580,9 +576,7 @@ export function Header() {
                 px-5 del contenedor y dejaba la hamburguesa a 4px del borde
                 en vez de 20, que es peor porque ningun chequeo de desborde
                 lo ve. Con text-base el nombre mide 139 y sobran 9px. */}
-            <span className="whitespace-nowrap font-display text-base font-bold tracking-tight transition-colors group-hover:text-brand-strong sm:text-xl">
-              Carlos Anaya Ruiz
-            </span>
+            <Wordmark en={en} />
           </Link>
 
           {/* ══ NAV DE ESCRITORIO ══════════════════════════════════

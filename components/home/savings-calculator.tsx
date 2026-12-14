@@ -39,7 +39,22 @@ const COST = {
   USD: { min: 3, max: 100, step: 1, def: 20 },
 }
 
-export function SavingsCalculator({ en }: { en: boolean }) {
+export function SavingsCalculator({
+  en,
+  idPrefix = 'calc',
+  location = 'calculadora',
+  sectionId,
+  className = '',
+}: {
+  en: boolean
+  /** Prefijo de los `id` internos: dos calculadoras no pueden compartirlos. */
+  idPrefix?: string
+  /** El `location` del clic de agenda (GA4). En la portada, «calculadora». */
+  location?: string
+  /** Ancla de la sección (selector de `HydrateNear` fuera de la portada). */
+  sectionId?: string
+  className?: string
+}) {
   const pathname = usePathname()
   const [preset, setPreset] = useState<PresetId>('data')
   const [hours, setHours] = useState(10)
@@ -97,10 +112,10 @@ export function SavingsCalculator({ en }: { en: boolean }) {
   const range = COST[currency]
 
   return (
-    <section className="pv-section pv-calc" aria-labelledby="calc-title">
+    <section id={sectionId} className={`pv-section pv-calc ${className}`} aria-labelledby={`${idPrefix}-title`}>
       <header className="pv-head pv-head-center">
         <p className="pv-eyebrow">{en ? 'Savings estimate' : 'Estimación de ahorro'}</p>
-        <h2 id="calc-title" className="pv-h2">
+        <h2 id={`${idPrefix}-title`} className="pv-h2">
           {en ? 'How much time could you free up?' : '¿Cuánto tiempo podrías liberar?'}
         </h2>
         <p className="pv-lead">
@@ -132,7 +147,7 @@ export function SavingsCalculator({ en }: { en: boolean }) {
           </fieldset>
 
           <Slider
-            id="calc-hours"
+            id={`${idPrefix}-hours`}
             label={en ? 'Manual hours per person, per week' : 'Horas manuales por persona, por semana'}
             value={hours}
             min={1}
@@ -142,7 +157,7 @@ export function SavingsCalculator({ en }: { en: boolean }) {
             onChange={(v) => change(setHours, v)}
           />
           <Slider
-            id="calc-people"
+            id={`${idPrefix}-people`}
             label={en ? 'People doing it' : 'Personas que lo hacen'}
             value={people}
             min={1}
@@ -152,7 +167,7 @@ export function SavingsCalculator({ en }: { en: boolean }) {
             onChange={(v) => change(setPeople, v)}
           />
           <Slider
-            id="calc-rate"
+            id={`${idPrefix}-rate`}
             label={en ? 'Share actually automated' : 'Parte que realmente se automatiza'}
             hint={en ? 'Rarely 100%: exceptions stay human.' : 'Casi nunca es 100%: las excepciones siguen siendo humanas.'}
             value={rate}
@@ -165,8 +180,8 @@ export function SavingsCalculator({ en }: { en: boolean }) {
 
           <div className="pv-calc-cost">
             <div className="pv-calc-cost-head">
-              <span id="calc-currency-label">{en ? 'Currency' : 'Moneda'}</span>
-              <div className="pv-seg" role="group" aria-labelledby="calc-currency-label">
+              <span id={`${idPrefix}-currency-label`}>{en ? 'Currency' : 'Moneda'}</span>
+              <div className="pv-seg" role="group" aria-labelledby={`${idPrefix}-currency-label`}>
                 {(['MXN', 'USD'] as const).map((c) => (
                   <button key={c} type="button" aria-pressed={currency === c} onClick={() => switchCurrency(c)}>
                     {c}
@@ -175,7 +190,7 @@ export function SavingsCalculator({ en }: { en: boolean }) {
               </div>
             </div>
             <Slider
-              id="calc-cost"
+              id={`${idPrefix}-cost`}
               label={en ? `Loaded cost per hour (${currency})` : `Costo por hora con prestaciones (${currency})`}
               value={cost}
               min={range.min}
@@ -187,8 +202,8 @@ export function SavingsCalculator({ en }: { en: boolean }) {
           </div>
 
           <div className="pv-calc-weeks">
-            <span id="calc-weeks-label">{en ? 'Working weeks per year' : 'Semanas laborables al año'}</span>
-            <div className="pv-seg" role="group" aria-labelledby="calc-weeks-label">
+            <span id={`${idPrefix}-weeks-label`}>{en ? 'Working weeks per year' : 'Semanas laborables al año'}</span>
+            <div className="pv-seg" role="group" aria-labelledby={`${idPrefix}-weeks-label`}>
               {([48, 52] as const).map((w) => (
                 <button
                   key={w}
@@ -238,7 +253,7 @@ export function SavingsCalculator({ en }: { en: boolean }) {
                 {hours} h × {people} {people_} × {weeks} {en ? 'wks' : 'sem'} × {rate}% = {group(hoursYear)} h
               </code>
             </p>
-            <AgendaCta className="btn-primary pv-calc-cta" location="calculadora">
+            <AgendaCta className="btn-primary pv-calc-cta" location={location}>
               {en ? 'Get your free first version' : 'Pide tu primera versión sin costo'}
               <span className="btn-arrow" aria-hidden="true">
                 →

@@ -95,8 +95,8 @@ export default async function BooksPage({ params }: Props) {
       kind: en ? 'Background' : 'Trayectoria',
       title: en ? 'Background' : 'Trayectoria',
       desc: en
-        ? 'Engineering graduate of Tecnológico de Monterrey, Wan Hai Lines, and a US immigration law firm.'
-        : 'Egresado de Ingeniería del Tec de Monterrey, Wan Hai Lines y un despacho de inmigración en EE. UU.',
+        ? 'Engineering graduate of Tecnológico de Monterrey; a multinational tech company, a shipping line, and a US immigration law firm.'
+        : 'Egresado de Ingeniería del Tec de Monterrey; una tecnológica multinacional, una naviera y un despacho de inmigración en EE. UU.',
       href: '/sobre-mi',
       photo: 'perfil-escritorio',
     },

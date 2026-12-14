@@ -19,6 +19,7 @@ import {
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { DocViewer } from '@/components/pages/doc-viewer'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -352,6 +353,16 @@ export default async function AwardsPage({ params }: Props) {
                         h1, y este documento vive dos pantallas más abajo. */}
                     {award.image ? (
                       <figure className="mt-8 m-0 max-w-[54rem]">
+                        <a
+                          className="doc-open block"
+                          href={award.image}
+                          data-doc=""
+                          data-alt={award.imageAlt ?? award.title}
+                          data-caption={award.title}
+                          data-w={1600}
+                          data-h={1075}
+                          aria-label={`${en ? 'View document' : 'Ver documento'}: ${award.title}`}
+                        >
                         <span className="credential credential-wide">
                           <Image
                             src={award.image}
@@ -366,6 +377,10 @@ export default async function AwardsPage({ params }: Props) {
                             loading="lazy"
                           />
                         </span>
+                        <span className="doc-open-hint" aria-hidden="true">
+                          {en ? 'View document' : 'Ver documento'}
+                        </span>
+                        </a>
                         <figcaption className="stamp mt-4">
                           {en
                             ? 'the certificate, as issued'
@@ -449,6 +464,13 @@ export default async function AwardsPage({ params }: Props) {
           </section>
         </div>
       </div>
+      <DocViewer
+        labels={
+          en
+            ? { close: 'Close', prev: 'Previous', next: 'Next', of: 'of' }
+            : { close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', of: 'de' }
+        }
+      />
       <PreFooterCta />
     </>
   )

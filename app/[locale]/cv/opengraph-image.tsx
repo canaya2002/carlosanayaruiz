@@ -23,8 +23,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType,
       alt:
         locale === 'en'
-          ? 'CV of Carlos Anaya Ruiz — freelance software developer, Mexico City'
-          : 'CV de Carlos Anaya Ruiz — desarrollador de software freelance, Ciudad de México',
+          ? 'CV of Carlos Anaya Ruiz — founder of the software consultancy, Mexico City'
+          : 'CV de Carlos Anaya Ruiz — fundador de la consultora de software, Ciudad de México',
     },
   ]
 }

@@ -35,8 +35,8 @@ export interface CaseGroup {
 }
 
 const ROLE: Bilingual = {
-  es: 'Desarrollador externo: del diseño a la entrega.',
-  en: 'Outside developer: from design through delivery.',
+  es: 'Desarrollo externo, dirigido por Carlos: del diseño a la entrega.',
+  en: 'External development, led by Carlos: from design through delivery.',
 }
 
 function job(
@@ -161,8 +161,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     },
     h1: { es: 'Automatización de procesos', en: 'Process automation' },
     intro: {
-      es: 'Automatización de procesos que hoy se hacen a mano: el flujo queda escrito, conectado y con manejo de error. Trabajo como desarrollador externo para equipos de cualquier país. No hay nombre de empresa en estas fichas.',
-      en: 'Automation of processes that are done by hand today: the flow is written down, connected, and able to handle errors. I work as an outside developer for teams in any country. These records do not name a company.',
+      es: 'Automatización de procesos que hoy se hacen a mano: el flujo queda escrito, conectado y con manejo de error. Trabajamos como consultora externa para equipos de cualquier país. No hay nombre de empresa en estas fichas.',
+      en: 'Automation of processes that are done by hand today: the flow is written down, connected, and able to handle errors. We work as an outside consultancy for teams in any country. These records do not name a company.',
     },
     projects: [
       job(10, 2024, ['Facturación electrónica', 'Electronic invoicing'],
@@ -299,8 +299,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     },
     h1: { es: 'Cloud y DevOps', en: 'Cloud and DevOps' },
     intro: {
-      es: 'La infraestructura que sostiene el software a medida: contenedores, despliegues, secretos y un lugar donde ver si el servicio sigue en pie. Hecho como desarrollador externo. Sin nombres.',
-      en: 'The infrastructure under the custom software: containers, deploys, secrets, and a place to see whether the service is still up. Built as an outside developer. No names.',
+      es: 'La infraestructura que sostiene el software a medida: contenedores, despliegues, secretos y un lugar donde ver si el servicio sigue en pie. Hecho como consultora externa. Sin nombres.',
+      en: 'The infrastructure under the custom software: containers, deploys, secrets, and a place to see whether the service is still up. Built as an outside consultancy. No names.',
     },
     projects: [
       job(27, 2024, ['Hosting', 'Hosting'],

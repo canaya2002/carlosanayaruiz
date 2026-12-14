@@ -436,8 +436,8 @@ function generatePersonImageSchema(locale: Locale): JsonLdNode {
 export function generatePersonSchema(locale: Locale): JsonLdNode {
   const jobTitle =
     locale === 'en'
-      ? 'Freelance software developer'
-      : 'Desarrollador de software freelance'
+      ? 'Founder, Carlos Anaya Ruiz software consultancy'
+      : 'Fundador, Carlos Anaya Ruiz consultora de software'
 
   return {
     '@type': 'Person',
@@ -451,8 +451,8 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
     jobTitle,
     description:
       locale === 'en'
-        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City, working with clients in any country: custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Formerly Software Development Engineer II and National IT Manager at Wan Hai Lines.'
-        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México, con clientes de cualquier país: software a la medida, portales de clientes y automatización para pymes. La primera versión, sin costo ni compromiso. Ex Software Development Engineer II y ex Gerente Nacional de TI en Wan Hai Lines.',
+        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder of Carlos Anaya Ruiz, a software consultancy in Mexico City working with clients in any country: custom software, client portals, and automation for small and mid-size businesses. He personally leads every project. The first version is free, built on the client\'s own process in 5 business days. Formerly SDE II at a multinational technology company and National IT Manager at an international shipping line.'
+        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador de Carlos Anaya Ruiz, consultora de software en Ciudad de México con clientes de cualquier país: software a la medida, portales de clientes y automatización para pymes. Dirige personalmente cada proyecto. La primera versión, sin costo, sobre el proceso del cliente en 5 días hábiles. Ex Software Development Engineer II en una empresa tecnológica multinacional y ex Gerente Nacional de TI en una naviera internacional.',
     email: `mailto:${NAP.email}`,
     nationality: { '@type': 'Country', name: 'Mexico' },
     knowsLanguage: KNOWS_LANGUAGE,
@@ -577,14 +577,19 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
   return {
     '@type': ['ProfessionalService', 'LocalBusiness'],
     '@id': ID.business,
-    name: SITE_CONFIG.businessName,
-    alternateName: SITE_CONFIG.name,
+    name: SITE_CONFIG.name,
+    alternateName:
+      locale === 'en' ? 'Software consultancy' : 'Consultora de software',
+    slogan:
+      locale === 'en'
+        ? 'Carlos personally leads every project.'
+        : 'Cada proyecto lo dirige Carlos personalmente.',
     url: BASE_URL,
     image: { '@id': ID.personImage },
     description:
       locale === 'en'
-        ? 'Freelance software practice in Mexico City, serving clients in any country: custom software, client and employee portals, internal tools, and AI automation for small and mid-size businesses. The first version is free, with no commitment.'
-        : 'Desarrollo de software freelance en Ciudad de México, para clientes de cualquier país: software a la medida, portales de clientes y de empleados, herramientas internas y automatización con IA para pymes. La primera versión, sin costo ni compromiso.',
+        ? 'Software consultancy in Mexico City, serving clients in any country: custom software, client and employee portals, internal tools, and AI automation for small and mid-size businesses. Carlos Anaya Ruiz, the founder, personally leads every project. The first version is free, built on the client\'s own process in 5 business days; a fixed price only if they like it.'
+        : 'Consultora de software en Ciudad de México, para clientes de cualquier país: software a la medida, portales de clientes y de empleados, herramientas internas y automatización con IA para pymes. Carlos Anaya Ruiz, el fundador, dirige personalmente cada proyecto. La primera versión, sin costo, sobre el proceso del cliente en 5 días hábiles; precio cerrado solo si le gusta.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: locale === 'en' ? 'Mexico City' : 'Ciudad de México',
@@ -865,12 +870,12 @@ export function generateHomeGraph(
       pageUrl,
       name:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — Custom software for small businesses'
-          : 'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
+          ? 'Carlos Anaya Ruiz — software consultancy'
+          : 'Carlos Anaya Ruiz — consultora de software',
       description:
         locale === 'en'
-          ? 'Freelance software developer in Mexico City, clients anywhere. Custom software, client portals, and automation. The first version is free, with no commitment.'
-          : 'Desarrollador freelance en CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. Primera versión sin costo.',
+          ? 'Software consultancy in Mexico City, clients anywhere. Custom software, client portals, and automation. The first version is free, in 5 business days.'
+          : 'Consultora de software desde CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. Primera versión sin costo en 5 días hábiles.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       ...dates,
@@ -1008,12 +1013,12 @@ export function generateProfilePageGraph(
          sitio no debe mezclarlas. */
       name:
         locale === 'en'
-          ? 'About Carlos Anaya Ruiz — Freelance software developer'
-          : 'Sobre Carlos Anaya Ruiz — Desarrollador de software freelance',
+          ? 'Carlos Anaya Ruiz — founder of the software consultancy'
+          : 'Carlos Anaya Ruiz — fundador de la consultora de software',
       description:
         locale === 'en'
-          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Freelance software developer in Mexico City. Formerly Software Development Engineer II at a multinational technology company, Software Development Manager at a US immigration law firm, and National IT Manager at Wan Hai Lines.'
-          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollador de software freelance en Ciudad de México. Ex Software Development Engineer II en una empresa tecnológica multinacional, Software Development Manager en un despacho de inmigración en EE. UU. y Gerente Nacional de TI en Wan Hai Lines.',
+          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder of Carlos Anaya Ruiz, a software consultancy in Mexico City; he personally leads every project. Formerly SDE II at a multinational technology company, Software Development Manager at a US immigration law firm, and National IT Manager at an international shipping line.'
+          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador de Carlos Anaya Ruiz, consultora de software en Ciudad de México; dirige personalmente cada proyecto. Ex Software Development Engineer II en una empresa tecnológica multinacional, Software Development Manager en un despacho de inmigración en EE. UU. y Gerente Nacional de TI en una naviera internacional.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       hasBreadcrumb: true,
@@ -1023,7 +1028,7 @@ export function generateProfilePageGraph(
       [
         homeCrumb(locale),
         {
-          name: locale === 'en' ? 'About' : 'Sobre mí',
+          name: locale === 'en' ? 'Founder' : 'Fundador',
           route: 'sobreMi',
         },
       ],

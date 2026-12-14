@@ -117,7 +117,7 @@ Si hoy alguien en tu equipo captura facturas a mano, vale la pena medirlo. En 15
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
-Ver también: [precios](/es/precios), [automatización e IA para pymes](/es/automatizacion-ia) y [desarrollador Python freelance](/es/desarrollador-python-freelance).
+Ver también: [precios](/es/precios), [automatización e IA para pymes](/es/automatizacion-ia) y [desarrollo en Python](/es/desarrollador-python-freelance).
 
 ### Fuentes
 

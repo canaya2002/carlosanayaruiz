@@ -29,7 +29,7 @@ test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
-const DESTINATIONS = ['Servicios', 'Trayectoria', 'Sobre mí', 'Recursos'] as const
+const DESTINATIONS = ['Servicios', 'Trayectoria', 'Fundador', 'Recursos'] as const
 
 async function assertLandsAtTop(page: Page, click: () => Promise<void>) {
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
@@ -142,7 +142,7 @@ test('menu agenda button stays on short screens', async ({ page }) => {
     if (height <= 667) {
       const cta = await page.locator('.menu-sheet-cta').boundingBox()
       expect(cta).not.toBeNull()
-      for (const name of ['Inicio', 'Servicios', 'Trayectoria', 'Sobre mí', 'Blog', 'Recursos', 'Contacto']) {
+      for (const name of ['Inicio', 'Servicios', 'Trayectoria', 'Fundador', 'Blog', 'Recursos', 'Contacto']) {
         const link = await page
           .locator('#header-mobile-menu')
           .getByRole('link', { name, exact: true })
@@ -300,6 +300,7 @@ test('cases pages list the register without client names', async ({ page }) => {
   await expect(page.locator('h1')).toHaveCount(1)
   await expect(page.locator('body')).toContainText('estimado')
   await expect(page.locator('body')).not.toContainText(/solis/i)
+  await expect(page.locator('body')).not.toContainText(/amazon|wan ?hai|\bibm\b/i)
   const sector = await page.goto('/es/casos/plataformas')
   expect(sector?.status()).toBeLessThan(400)
   await expect(page.locator('h1')).toHaveCount(1)
@@ -413,4 +414,21 @@ test('inner pages close with an ink band', async ({ page }) => {
   await expect(page.locator('.route-finish')).toBeVisible()
   await page.goto('/es')
   await expect(page.locator('.route-finish')).toBeHidden()
+})
+
+test('former employers are never named, and old employer slugs redirect', async ({ page, request }) => {
+  for (const path of ['/es', '/en', '/es/proyectos', '/en/projects', '/es/sobre-mi', '/es/cv', '/en/cv']) {
+    await page.goto(path)
+    await expect(page.locator('body'), path).not.toContainText(/amazon|wan ?hai|\bibm\b|\bsol[ií]s\b|blacknel|freelancer?\b/i)
+  }
+  for (const [from, to] of [
+    ['/es/proyectos/wan-hai-lines', '/es/proyectos/naviera-internacional'],
+    ['/en/projects/ibm', '/en/projects/multinacional-tecnologia'],
+    ['/es/proyectos/amazon', '/es/proyectos/empresa-tecnologica-multinacional'],
+    ['/es/proyectos/blacknel', '/es/proyectos'],
+  ]) {
+    const response = await request.get(from, { maxRedirects: 0 })
+    expect(response.status(), from).toBe(308)
+    expect(response.headers()['location'], from).toContain(to)
+  }
 })

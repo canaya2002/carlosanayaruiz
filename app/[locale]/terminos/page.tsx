@@ -55,6 +55,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { ScrollSpy } from '@/components/pages/reading'
 import { Rail } from '@/components/instrument/rail'
 import { NAP, SITE_CONFIG } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
@@ -837,9 +838,11 @@ export default async function TermsPage({ params }: Props) {
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
             <div className="grid gap-14 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16">
               <nav
+                id="indice-legal"
                 aria-label={en ? 'Contents' : 'Contenido'}
-                className="min-w-0 lg:sticky lg:top-24 lg:self-start"
+                className="r5-toc min-w-0 lg:sticky lg:top-24 lg:self-start"
               >
+                <ScrollSpy nav="#indice-legal" />
                 <p className="stamp">{en ? 'Contents' : 'Contenido'}</p>
                 <ol className="mt-5">
                   {sections.map((section, index) => (

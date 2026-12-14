@@ -44,6 +44,14 @@ const COPY = {
 
 type Exit = { href: StaticPathname; label: string }
 
+/** Accesos directos a los cuatro servicios: lo útil de una 404. */
+const SERVICES: { href: StaticPathname; label: [string, string]; note: [string, string] }[] = [
+  { href: '/desarrollo-web', label: ['Desarrollo web', 'Web development'], note: ['Portales y sistemas a la medida', 'Portals and custom systems'] },
+  { href: '/automatizacion-ia', label: ['Automatización con IA', 'AI automation'], note: ['Flujos, integraciones e IA', 'Workflows, integrations and AI'] },
+  { href: '/dashboards', label: ['Dashboards', 'Dashboards'], note: ['Las cifras del negocio en una pantalla', 'Business figures on one screen'] },
+  { href: '/seo-tecnico', label: ['SEO técnico', 'Technical SEO'], note: ['Que Google encuentre lo que vendes', 'Get found on Google'] },
+]
+
 export default function LocaleNotFound() {
   const locale = useLocale()
   const en = locale === 'en'
@@ -135,6 +143,22 @@ export default function LocaleNotFound() {
               {en ? 'Illustrative photo' : 'Foto ilustrativa'}
             </figcaption>
           </figure>
+          <section className="r5-404-svc" aria-labelledby="svc-404">
+            <h2 id="svc-404">
+              {en ? 'Or go straight to a service' : 'O ve directo a un servicio'}
+            </h2>
+            <ul>
+              {SERVICES.map((svc) => (
+                <li key={svc.href}>
+                  <Link href={svc.href}>
+                    <strong>{svc.label[en ? 1 : 0]}</strong>
+                    <span>{svc.note[en ? 1 : 0]}</span>
+                    <i aria-hidden="true">→</i>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </section>
       </div>
     </div>

@@ -14,7 +14,7 @@ import {
   type CountryCode,
 } from '@/data/companies'
 import { getDemoMock, getDemoSlugs, getDemos } from '@/data/demos'
-import { ProductMock, toneFor } from '@/components/visuals/product-mock'
+import { DEMO_TYPE, WorkStage } from '@/components/pages/work-visual'
 import { routing } from '@/i18n/routing'
 import { NAP, ROUTES, SITE_CONFIG, getSiteConfig } from '@/lib/constants'
 import { generateBreadcrumbSchema, type JsonLdNode } from '@/lib/schema'
@@ -384,15 +384,13 @@ export default async function ProjectPage({ params }: Props) {
                   {company.name}
                 </h1>
 
-                {company.kind === 'demo' ? (
-                  <ProductMock
-                    variant={getDemoMock(company.slug)}
-                    tone={toneFor(company.slug)}
-                    locale={en ? 'en' : 'es'}
-                    size="hero"
-                    title={company.name}
-                  />
-                ) : null}
+                <WorkStage
+                  id={company.slug}
+                  type={company.kind === 'demo' ? DEMO_TYPE[getDemoMock(company.slug)] : 'portal'}
+                  hint={`${company.slug} ${company.name} ${company.role}`}
+                  en={en}
+                  demo={company.kind === 'demo'}
+                />
 
                 <p className="mt-10 max-w-[46ch] font-human text-lead text-ink-muted">
                   {company.summary}

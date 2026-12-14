@@ -8,12 +8,13 @@ import { Rail } from '@/components/instrument/rail'
 import { Ribbon } from '@/components/instrument/ribbon'
 import { MediaSlot } from '@/components/instrument/media-slot'
 import { PresenceMap } from '@/components/map/presence-map'
-import { ProjectGallery } from '@/components/projects/gallery'
+import { WorkGallery, type WorkType } from '@/components/pages/work-gallery'
+import { HydrateNear } from '@/components/motion/hydrate-near'
+import { Tilt } from '@/components/pages/tilt'
 import { PageInk } from '@/components/visuals/page-ink'
 import { HeroVisual } from '@/components/visuals/scenes'
 import { AgendaCta } from '@/components/agenda-cta'
-import { getDemoMock, getDemos } from '@/data/demos'
-import { toneFor, type MockVariant } from '@/components/visuals/product-mock'
+import { getDemoMock, getDemos, type DemoMock } from '@/data/demos'
 import {
   ENGAGEMENTS,
   PUBLIC_ENGAGEMENTS,
@@ -40,6 +41,7 @@ import {
 } from '@/lib/schema'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { CountUp } from '@/components/pages/count-up'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -74,6 +76,22 @@ const KIND_KEY: Record<CompanyKind, string> = {
   cliente: 'kindCliente',
   propio: 'kindPropio',
   demo: 'kindDemo',
+}
+
+/** Tipo de solución para el filtro de la galería. */
+const DEMO_TYPE: Record<DemoMock, WorkType> = {
+  portal: 'portal',
+  calendar: 'portal',
+  board: 'tablero',
+  tracker: 'flujo',
+}
+const ENGAGEMENT_TYPE: Record<EngagementKind, WorkType> = {
+  'sitio-web': 'web',
+  seo: 'web',
+  dashboard: 'tablero',
+  automatizacion: 'flujo',
+  integracion: 'flujo',
+  'software-interno': 'portal',
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -115,8 +133,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Los cinco nombres son los que de verdad están en data/companies.ts. Si se
     // agrega un cliente, esta línea se queda corta, pero nunca se vuelve falsa.
     description: en
-      ? 'A map and a card per project: Wan Hai Lines, a US immigration law firm, Blacknel, DialStrat, and the rest, each with role and dates.'
-      : 'Mapa y ficha de cada proyecto: Wan Hai Lines, un despacho de inmigración en EE. UU., Blacknel, DialStrat y el resto, con rol y periodo.',
+      ? 'A map and a card per project: a shipping line, a US immigration law firm, DialStrat, AuraScope, and the rest, each with role and dates.'
+      : 'Mapa y ficha de cada proyecto: una naviera, un despacho de inmigración en EE. UU., DialStrat, AuraScope y el resto, con rol y periodo.',
   })
 }
 
@@ -363,6 +381,17 @@ export default async function ProyectosPage({ params }: Props) {
                 </p>
 
                 <p className="mt-8 max-w-[62ch] text-ink-muted">{t('lead')}</p>
+
+                <div className="saas-actions mt-10">
+                  <AgendaCta className="btn-primary" location="projects-hero">
+                    {en ? 'Get your free first version' : 'Pide tu primera versión sin costo'}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
+                  </AgendaCta>
+                  <a className="btn-secondary" href="#galeria-title">
+                    {en ? 'See the gallery' : 'Ver la galería'}
+                    <span aria-hidden="true"> ↓</span>
+                  </a>
+                </div>
               </div>
 
               {/* ── EL MARGEN DE ANOTACIÓN ──
@@ -375,7 +404,9 @@ export default async function ProyectosPage({ params }: Props) {
                   {stats.map((stat) => (
                     <div key={stat.label} className="margin-row">
                       <dt className="margin-key">{stat.label}</dt>
-                      <dd className="margin-read">{stat.value}</dd>
+                      <dd className="margin-read">
+                        <CountUp value={stat.value} />
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -392,14 +423,88 @@ export default async function ProyectosPage({ params }: Props) {
             </div>
           </section>
 
+          {/* ═══ LA GALERÍA ═══════════════════════════════════════
+              Primero lo que se puede mirar: foto real por tipo e industria,
+              una mini-interfaz rotulada «Ejemplo ilustrativo» y filtros que
+              sí sirven (registro, tipo de solución, país). */}
+          <section
+            className="wg-section px-(--gutter) pb-20 pt-14 sm:px-10"
+            aria-labelledby="galeria-title"
+          >
+            <HydrateNear target=".wg">
+              <WorkGallery
+                en={en}
+                cards={[
+                  ...getDemos(locale).map((demo) => ({
+                    id: demo.slug,
+                    href: demo.slug,
+                    name: demo.name,
+                    city: cityName(demo.city ?? '', en ? 'en' : 'es'),
+                    country: demo.country,
+                    kind: 'demo' as const,
+                    type: DEMO_TYPE[getDemoMock(demo.slug)],
+                    hint: `${demo.slug} ${demo.name}`,
+                    summary: demo.summary,
+                  })),
+                  ...PUBLIC_ENGAGEMENTS.map((row) => {
+                    const view = engagementView(row, en ? 'en' : 'es')
+                    return {
+                      id: row.id,
+                      href: '#encargos',
+                      hash: true,
+                      name: view.client,
+                      city: view.city,
+                      country: (row.country === 'MX'
+                        ? 'MEX'
+                        : row.country === 'US'
+                          ? 'USA'
+                          : 'OTHER') as 'MEX' | 'USA' | 'OTHER',
+                      kind: 'cliente' as const,
+                      type: ENGAGEMENT_TYPE[row.kind],
+                      hint: `${row.sector} ${row.client}`,
+                      summary: view.delivered,
+                    }
+                  }),
+                ]}
+                labels={{
+                  title: en ? 'Gallery' : 'Galería',
+                  lead: en
+                    ? 'Demos are concepts with their own page. Client rows are the real engagements, anonymized, and open the log below.'
+                    : 'Los demos son conceptos con su propia página. Las filas de cliente son los encargos reales, anonimizados, y abren el registro de abajo.',
+                  kindGroup: en ? 'Record' : 'Registro',
+                  typeGroup: en ? 'Solution' : 'Solución',
+                  countryGroup: en ? 'Country' : 'País',
+                  all: en ? 'All' : 'Todos',
+                  clients: en ? 'Clients' : 'Clientes',
+                  demos: en ? 'Demos' : 'Demos',
+                  types: en
+                    ? { portal: 'Portals and internal tools', tablero: 'Dashboards', flujo: 'Automation and integrations', web: 'Websites and SEO' }
+                    : { portal: 'Portales y herramientas', tablero: 'Tableros', flujo: 'Automatización e integraciones', web: 'Sitios y SEO' },
+                  anywhere: en ? 'All' : 'Todos',
+                  mexico: en ? 'Mexico' : 'México',
+                  usa: en ? 'United States' : 'Estados Unidos',
+                  demo: en ? 'Demo / Concept' : 'Proyecto demo / Concepto',
+                  client: en ? 'Client' : 'Cliente',
+                  empty: en ? 'Nothing in this filter.' : 'Nada en este filtro.',
+                  showing: en ? 'Showing {n} of {total}' : 'Mostrando {n} de {total}',
+                  reset: en ? 'Clear filters' : 'Quitar filtros',
+                  illustrative: en ? 'Illustrative example' : 'Ejemplo ilustrativo',
+                  photo: en ? 'Illustrative photo' : 'Foto ilustrativa',
+                  open: en ? 'Open' : 'Abrir',
+                }}
+              />
+            </HydrateNear>
+            <Tilt />
+          </section>
+
           <PageInk
             en={en}
             kind="portal"
             title={en ? 'A file you can open.' : 'Un expediente que se puede abrir.'}
             body={
               en
-                ? 'Named employers are IBM and Wan Hai Lines, plus an anonymized multinational technology company and an anonymized U.S. immigration firm. Figures on the rows below are illustrative examples.'
-                : 'Los empleos con nombre son IBM y Wan Hai Lines, más una empresa tecnológica multinacional y un despacho de inmigración en EE. UU. Las cifras de las filas de abajo son ejemplos ilustrativos.'
+                ? 'Former employers are described, not named: a multinational technology company, an international shipping line, a global technology and consulting company, and a U.S. immigration firm. Figures on the rows below are illustrative examples.'
+                : 'Los empleos anteriores se describen sin nombre: una empresa tecnológica multinacional, una naviera internacional, una multinacional de tecnología y consultoría y un despacho de inmigración en EE. UU. Las cifras de las filas de abajo son ejemplos ilustrativos.'
             }
             action={
               <AgendaCta className="btn-primary" location="projects-ink">
@@ -430,62 +535,6 @@ export default async function ProyectosPage({ params }: Props) {
             <div className="reveal mt-8">
               <PresenceMap locale={locale} />
             </div>
-            <ProjectGallery
-              cards={[
-                ...getDemos(locale).map((demo) => ({
-                  id: demo.slug,
-                  href: demo.slug,
-                  name: demo.name,
-                  city: cityName(demo.city ?? '', en ? 'en' : 'es'),
-                  country: demo.country,
-                  kind: 'demo' as const,
-                  summary: demo.summary,
-                  mock: getDemoMock(demo.slug),
-                  tone: toneFor(demo.slug),
-                  locale: en ? ('en' as const) : ('es' as const),
-                })),
-                ...PUBLIC_ENGAGEMENTS.map((row) => {
-                  const view = engagementView(row, en ? 'en' : 'es')
-                  return {
-                  id: row.id,
-                  href: '#encargos',
-                  hash: true,
-                  name: view.client,
-                  city: view.city,
-                  country: (row.country === 'MX'
-                    ? 'MEX'
-                    : row.country === 'US'
-                      ? 'USA'
-                      : 'OTHER') as 'MEX' | 'USA' | 'OTHER',
-                  kind: 'cliente' as const,
-                  summary: view.delivered,
-                  mock: (row.kind === 'dashboard' || row.kind === 'seo'
-                    ? 'board'
-                    : row.kind === 'sitio-web'
-                      ? 'portal'
-                      : 'tracker') as MockVariant,
-                  tone: toneFor(row.id),
-                  locale: en ? ('en' as const) : ('es' as const),
-                  }
-                }),
-              ]}
-              labels={{
-                title: en ? 'Gallery' : 'Galería',
-                lead: en
-                  ? 'Demos are concepts with their own page. Client rows are the real engagements, anonymized, and open the log below.'
-                  : 'Los demos son conceptos con su propia página. Las filas de cliente son los encargos reales, anonimizados, y abren el registro de abajo.',
-                all: en ? 'All' : 'Todos',
-                clients: en ? 'Clients' : 'Clientes',
-                demos: en ? 'Demos' : 'Demos',
-                anywhere: en ? 'All countries' : 'Todos los países',
-                mexico: en ? 'Mexico' : 'México',
-                usa: en ? 'United States' : 'Estados Unidos',
-                demo: en ? 'Demo / Concept' : 'Proyecto demo / Concepto',
-                client: en ? 'Client' : 'Cliente',
-                empty: en ? 'Nothing in this filter.' : 'Nada en este filtro.',
-              }}
-            />
-
             {/* La nota de transparencia sobre los dos tipos de marcador. Es
                 un hueco declarado del registro, así que se dibuja como
                 hueco: regla punteada, sin caja. */}
@@ -675,7 +724,7 @@ export default async function ProyectosPage({ params }: Props) {
 
 
           {/* ═══ EL REGISTRO DE ENCARGOS ═════════════════════════
-              Dieciocho trabajos freelance, en filas y con su eje.
+              Dieciocho encargos externos, en filas y con su eje.
 
               NO llevan página propia a propósito: son encargos de dos a nueve
               semanas, y darle una URL a cada uno crearía dieciocho páginas de
@@ -698,7 +747,7 @@ export default async function ProyectosPage({ params }: Props) {
             <div className="ledger">
               <div className="min-w-0">
                 <p className="stamp">
-                  {en ? 'the log · freelance' : 'el registro · freelance'}
+                  {en ? 'the log · engagements' : 'el registro · encargos'}
                 </p>
 
                 <h2 className="mt-5 max-w-[20ch] text-d1 text-ink">

@@ -31,6 +31,9 @@ import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PriceLine } from '@/components/sections/catalog-pages'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { DemoSection } from '@/components/interactive/demo-section'
+import { HydrateNear } from '@/components/motion/hydrate-near'
+import { SavingsCalculator } from '@/components/home/savings-calculator'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -217,7 +220,7 @@ export default async function AiAutomationPage({ params }: Props) {
                   página. */}
               <aside className="margin margin-sticky">
                 <HeroVisual kind="pipeline" en={en} />
-                <ScopeSheet service={service} priceId="automation" en={en} />
+                <ScopeSheet service={service} priceId="automation" withSupport en={en} />
               </aside>
             </div>
           </section>
@@ -259,6 +262,21 @@ export default async function AiAutomationPage({ params }: Props) {
             </div>
             <SectionPhoto k="story-flujo" en={en} />
           </section>
+
+          {/* ═══ PRUÉBALO — demo con datos de ejemplo (ronda 5) ═══ */}
+          <DemoSection
+            id="demo-flujo"
+            kind="flow:invoice"
+            en={en}
+            title={en ? 'Fire an event and follow it' : 'Dispara un evento y síguelo'}
+            lead={en ? 'Run the flow: email, extraction, validation, ERP, and notice. Send data that does not match and the flow stops for a person to approve it.' : 'Ejecuta el flujo: correo, extracción, validación, ERP y aviso. Envía un dato que no cuadra y el flujo se detiene para que una persona lo apruebe.'}
+          />
+
+          <HydrateNear target="#calc-automatizacion">
+            <div className="r5-calc-wrap">
+              <SavingsCalculator en={en} idPrefix="calc-auto" location="calculadora-automatizacion" sectionId="calc-automatizacion" />
+            </div>
+          </HydrateNear>
 
           {/* ═══ ALCANCE ═════════════════════════════════════════ */}
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">

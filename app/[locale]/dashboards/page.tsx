@@ -22,6 +22,7 @@ import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PriceLine } from '@/components/sections/catalog-pages'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { DemoSection } from '@/components/interactive/demo-section'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -258,6 +259,15 @@ export default async function DashboardsPage({ params }: Props) {
             </div>
             <SectionPhoto k="show-tablero" en={en} />
           </section>
+
+          {/* ═══ PRUÉBALO — demo con datos de ejemplo (ronda 5) ═══ */}
+          <DemoSection
+            id="demo-tablero"
+            kind="board:sales"
+            en={en}
+            title={en ? 'A dashboard that reads itself' : 'Un tablero que se lee solo'}
+            lead={en ? 'Switch the period, hover or tap a bar, or use the arrow keys. One goal line, few numbers, and every reading in words.' : 'Cambia el periodo, pasa el puntero o toca una barra, o usa las flechas. Una línea de meta, pocas cifras y cada lectura en palabras.'}
+          />
 
           {/* ═══ ALCANCE ═════════════════════════════════════════
               Lo que se construye, y qué es distinto después. Son filas de un

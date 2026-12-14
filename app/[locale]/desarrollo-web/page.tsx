@@ -22,6 +22,7 @@ import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PriceLine } from '@/components/sections/catalog-pages'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { DemoSection } from '@/components/interactive/demo-section'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -300,6 +301,15 @@ export default async function DesarrolloWebPage({ params }: Props) {
             </div>
             <SectionPhoto k="hero-laptop" en={en} />
           </section>
+
+          {/* ═══ PRUÉBALO — demo con datos de ejemplo (ronda 5) ═══ */}
+          <DemoSection
+            id="demo-inventario"
+            kind="stock:warehouse"
+            en={en}
+            title={en ? 'An internal portal you can touch' : 'Un portal interno que se puede tocar'}
+            lead={en ? 'Search, filter, and scan an outgoing unit: stock drops and the reorder alert appears on its own. The same logic, on your process, is the free first version.' : 'Busca, filtra y escanea una salida: baja la existencia y la alerta de reorden aparece sola. La misma lógica, sobre tu proceso, es la primera versión sin costo.'}
+          />
 
           {/* ═══ QUÉ CONSTRUYO ═══════════════════════════════════
               Antes: carrusel con flechas, puntos y tarjetas numeradas 01–03.

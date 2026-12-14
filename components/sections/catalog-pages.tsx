@@ -33,7 +33,53 @@ import {
   type JsonLdNode,
 } from '@/lib/schema'
 import { routeUrl } from '@/lib/constants'
+import { DemoSection } from '@/components/interactive/demo-section'
+import { Demo, type DemoKind } from '@/components/interactive/demo'
+import { Tabs } from '@/components/interactive/tabs'
+import { Tilt } from '@/components/interactive/tilt'
+import { Count } from '@/components/interactive/count'
+import { HydrateNear } from '@/components/motion/hydrate-near'
+import { SavingsCalculator } from '@/components/home/savings-calculator'
 import type { StaticPathname } from '@/i18n/routing'
+
+/**
+ * La demo de cada giro (ronda 5). Un solo juego de componentes con
+ * preajustes: inventario, registro de estados o tablero. Datos de ejemplo.
+ * Distribuidores lleva INVENTARIO a propósito: la demo no cotiza en línea, así
+ * que la página no puede sugerir que lo hace.
+ */
+const INDUSTRY_DEMO: Record<IndustryId, { kind: DemoKind; es: [string, string]; en: [string, string] }> = {
+  distribuidores: {
+    kind: 'stock:distributor',
+    es: ['Existencias que avisan solas', 'Busca un SKU, registra salidas y mira cómo aparece la alerta de reorden cuando un producto cruza su mínimo.'],
+    en: ['Stock that warns you', 'Search a SKU, record outgoing units, and watch the reorder alert appear when a product crosses its minimum.'],
+  },
+  construccion: {
+    kind: 'track:site',
+    es: ['El avance de obra, por partida', 'Mueve cada partida de etapa: el porcentaje se actualiza y sale el reporte al residente.'],
+    en: ['Site progress, by work item', 'Move each work item along: the percentage updates and the report goes to the site lead.'],
+  },
+  manufactura: {
+    kind: 'board:oee',
+    es: ['La línea, contra su meta', 'Eficiencia por turno, por día o por mes, con la meta marcada. Pasa el puntero, toca una barra o usa las flechas.'],
+    en: ['The line, against its target', 'Efficiency by shift, by day, or by month, with the target marked. Hover, tap a bar, or use the arrow keys.'],
+  },
+  logistica: {
+    kind: 'track:shipments',
+    es: ['Cada guía, con su estado', 'Avanza un envío y el destinatario recibe el aviso. Nadie llama para preguntar dónde va.'],
+    en: ['Every waybill, with its status', 'Move a shipment along and the recipient gets the notice. Nobody calls to ask where it is.'],
+  },
+  salud: {
+    kind: 'track:agenda',
+    es: ['La agenda del día, sin llamadas', 'Confirma, registra la llegada y cierra cada cita. Cada cambio deja el recordatorio listo.'],
+    en: ["The day's schedule, without calls", 'Confirm, check in, and close each appointment. Every change leaves the reminder ready.'],
+  },
+  'servicios-profesionales': {
+    kind: 'track:matters',
+    es: ['Expedientes con estado visible', 'Filtra por etapa y mueve un expediente: el cliente ve dónde está sin escribir.'],
+    en: ['Matters with a visible status', 'Filter by stage and move a matter along: the client sees where it is without writing.'],
+  },
+}
 
 const INDUSTRY_VISUAL: Record<IndustryId, VisualKind> = {
   construccion: 'site',
@@ -251,7 +297,9 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
             <dl className="count-grid mt-14">
               {moneyTiles(locale).map((stat) => (
                 <div key={stat.label} className="count-tile">
-                  <dd className="count-num m-0">{stat.value}</dd>
+                  <dd className="count-num m-0">
+                    <Count value={Number(stat.value)} />
+                  </dd>
                   <dt>
                     <span>{stat.label}</span>
                     <span className="stamp mt-1 block">{stat.hint}</span>
@@ -291,6 +339,12 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
               <p>{en ? SAVINGS_EXAMPLE.en.body : SAVINGS_EXAMPLE.es.body}</p>
             </aside>
           </section>
+
+          <HydrateNear target="#calc-precios">
+            <div className="r5-calc-wrap">
+              <SavingsCalculator en={en} idPrefix="calc-precios" location="calculadora-precios" sectionId="calc-precios" />
+            </div>
+          </HydrateNear>
 
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
             <p className="stamp">FAQ</p>
@@ -417,6 +471,14 @@ export async function IndustryView({
               ))}
             </ol>
           </section>
+
+          <DemoSection
+            id={`demo-${row.id}`}
+            kind={INDUSTRY_DEMO[row.id].kind}
+            en={en}
+            title={INDUSTRY_DEMO[row.id][en ? 'en' : 'es'][0]}
+            lead={INDUSTRY_DEMO[row.id][en ? 'en' : 'es'][1]}
+          />
 
           {demos.length > 0 ? (
             <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
@@ -564,7 +626,7 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
                 return (
                   <li key={row.id}>
                     <Link href={routeHref(row.route)} className="channel group ed-card">
-                      <span className="ed-card-photo" aria-hidden="true">
+                      <span className="ed-card-photo r5-tilt" aria-hidden="true">
                         <Photo
                           k={INDUSTRY_PHOTO[row.id]}
                           en={en}
@@ -588,7 +650,53 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
                 )
               })}
             </ul>
+            <Tilt />
           </section>
+
+          {/* ═══ UNA DEMO POR GIRO (ronda 5) ═══
+              Pestañas: los seis paneles van en el HTML servido; solo se
+              muestran y ocultan. Se hidrata al acercarse. */}
+          <HydrateNear target="#demos-giro">
+            <section
+              id="demos-giro"
+              className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10"
+              aria-labelledby="demos-giro-title"
+            >
+              <p className="stamp">{en ? 'Try it' : 'Pruébalo'}</p>
+              <h2 id="demos-giro-title" className="mt-5 max-w-[20ch] text-d1 text-ink">
+                {en ? 'One working example per industry' : 'Un ejemplo que funciona, por giro'}
+              </h2>
+              <p className="mt-6 max-w-[52ch] text-lead text-ink-muted">
+                {en
+                  ? 'Pick an industry and use the example: the data is illustrative, the logic is the kind of first version I build on your process.'
+                  : 'Elige un giro y usa el ejemplo: los datos son ilustrativos; la lógica es el tipo de primera versión que construyo sobre tu proceso.'}
+              </p>
+              <Tabs
+                className="mt-12"
+                label={en ? 'Industries' : 'Industrias'}
+                tabs={INDUSTRIES.map((row) => ({ id: `giro-${row.id}`, label: (en ? row.en : row.es).name }))}
+              >
+                {INDUSTRIES.map((row) => {
+                  const d = INDUSTRY_DEMO[row.id]
+                  const c = d[en ? 'en' : 'es']
+                  return (
+                    <div key={row.id} className="r5-lab-panel">
+                      <div>
+                        <h3 className="text-d3 text-ink">{c[0]}</h3>
+                        <p className="mt-3 text-ink-muted">{c[1]}</p>
+                        <p className="mt-6">
+                          <Link className="link-stylus" href={routeHref(row.route)}>
+                            {(en ? row.en : row.es).name} →
+                          </Link>
+                        </p>
+                      </div>
+                      <Demo kind={d.kind} en={en} compact />
+                    </div>
+                  )
+                })}
+              </Tabs>
+            </section>
+          </HydrateNear>
         </div>
       </div>
       <PreFooterCta />
@@ -707,6 +815,18 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
               ))}
             </ol>
           </section>
+
+          <DemoSection
+            id="demo-aliados"
+            kind="track:partners"
+            en={en}
+            title={en ? 'You see where each project is' : 'Ves en qué va cada proyecto'}
+            lead={
+              en
+                ? 'Every project you bring has a visible stage. Move one along and see the notice it would send you.'
+                : 'Cada proyecto que traes tiene una etapa visible. Mueve uno y mira el aviso que te llegaría.'
+            }
+          />
         </div>
       </div>
       <PreFooterCta />

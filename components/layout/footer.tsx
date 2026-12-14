@@ -132,8 +132,13 @@ export async function Footer() {
             de verdad está en curso: el tiempo de respuesta, con el
             punto que late. Es la misma pareja que abre la portada. */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
-          <Link href="/" className="press font-display text-d2 text-ink">
-            {NAP.name}
+          <Link href="/" className="press firm-colophon text-ink">
+            <span className="font-display text-d2">{NAP.name}</span>
+            <span className="firm-colophon-descriptor">
+              {en
+                ? 'Software consultancy · Carlos personally leads every project'
+                : 'Consultora de software · Carlos dirige personalmente cada proyecto'}
+            </span>
           </Link>
           <p className="stamp flex items-center gap-2.5">
             <span className="live" aria-hidden="true" />

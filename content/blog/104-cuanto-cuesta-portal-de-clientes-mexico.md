@@ -115,7 +115,7 @@ Cuéntame qué le pregunta tu cliente a tu equipo todos los días. En 15 minutos
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
-Ver también: [servicios](/es/servicios) y [desarrollador Python freelance](/es/desarrollador-python-freelance).
+Ver también: [servicios](/es/servicios) y [desarrollo en Python](/es/desarrollador-python-freelance).
 
 ### Fuentes
 

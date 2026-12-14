@@ -43,7 +43,7 @@ export function CaseCard({
           <Photo
             k={CASE_PHOTO[item.id] ?? 'caso-erp'}
             en={en}
-            sizes="(min-width: 1100px) 560px, (min-width: 700px) 46vw, 92vw"
+            sizes="(min-width: 1100px) 600px, 96vw"
           />
         </span>
         <figcaption className="vis-cap">{caption}</figcaption>
@@ -67,8 +67,8 @@ export function CasesPreview({ en }: { en: boolean }) {
         <h2 id="casos-title">{en ? 'Cases by industry' : 'Casos por giro'}</h2>
         <p>
           {en
-            ? 'Projects I did as an outside developer for company teams in any country. I do not publish their names.'
-            : 'Proyectos que hice como desarrollador externo para equipos de empresas en cualquier país. Por confidencialidad no publico sus nombres.'}
+            ? 'Projects built as outside development for company teams in any country. We do not publish their names.'
+            : 'Proyectos hechos como desarrollo externo para equipos de empresas en cualquier país. Por confidencialidad no publicamos sus nombres.'}
         </p>
         <p className="proof-line">
           <strong>

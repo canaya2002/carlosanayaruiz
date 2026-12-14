@@ -9,9 +9,16 @@
  * navegador) y `data/photos.ts` con medidas reales y un `blurDataURL` de
  * 16 px. Créditos y licencias: `public/photos/CREDITS.md`.
  *
+ * Ronda 5: cada foto muestra TECNOLOGÍA EN USO acorde a su sección (escáner,
+ * tableta con inventario, tablero en monitor, código, flujo de tareas…). Las
+ * claves no cambiaron, así que el código que las consume tampoco.
+ *
  * Los recortes existen por una razón concreta, no por estética:
- * `caso-seguros` y `show-portal` traen el logo de un fabricante en el
- * canto derecho, `caso-pagos` lo trae en el recibo, y las dos verticales se pasan a horizontal.
+ * `caso-pagos` trae el logo del fabricante en el recibo, `caso-seguros` la
+ * barra del navegador con marcas legibles, `ind-manufactura` el
+ * de la empresa en la camiseta del operario, `cierre-escritorio` los de los
+ * fabricantes de servidores rotulados en el cristal, y las verticales
+ * (`caso-gastos`, `banda-teclado`) se pasan a horizontal.
  */
 import sharp from 'sharp'
 import { writeFile, mkdir } from 'node:fs/promises'
@@ -26,46 +33,44 @@ const PHOTOS = {
     en: 'Hands on a laptop keyboard with a bar-chart dashboard on screen',
   },
   'hero-almacen': {
-    es: 'Vista cenital de un almacén con estantes, tarimas y dos personas revisando una tableta',
-    en: 'Overhead view of a warehouse with shelves, pallets and two people checking a tablet',
+    es: 'Operario de almacén leyendo con un escáner de código de barras y una tableta con el inventario',
+    en: 'Warehouse worker reading a barcode scanner with the inventory on a tablet',
   },
   'hero-equipo': {
-    es: 'Equipo de oficina visto desde arriba, trabajando con laptops y reportes impresos',
-    en: 'Office team seen from above, working with laptops and printed reports',
+    es: 'Equipo alrededor de una laptop con una gráfica de tendencias en pantalla',
+    en: 'Team around a laptop with a trend chart on screen',
   },
   'story-portal': {
-    es: 'Manos registrando un paquete en una tableta sobre una mesa de madera',
-    en: 'Hands logging a parcel on a tablet on a wooden table',
+    es: 'Persona revisando pedidos y cifras de su negocio en una laptop, junto a cajas de envío',
+    en: 'Person reviewing orders and figures for their business on a laptop, next to shipping boxes',
   },
   'story-flujo': {
-    es: 'Pasillo de un almacén en operación, con dos personas moviendo cajas',
-    en: 'Aisle of a warehouse in operation, with two people moving boxes',
+    es: 'Manos escribiendo en una laptop frente a monitores con código y registros de procesos',
+    en: 'Hands typing on a laptop in front of monitors showing code and process logs',
   },
   'story-tablero': {
-    es: 'Sala de juntas con una pantalla que muestra gráficas de barras y de pastel',
-    en: 'Meeting room with a screen showing bar and pie charts',
+    es: 'Persona señalando un tablero de cifras y gráficas en una pantalla grande',
+    en: 'Person pointing at a dashboard of figures and charts on a large screen',
   },
   'story-seo': {
-    es: 'Manos sosteniendo un teléfono frente a una laptop, con café al lado',
-    en: 'Hands holding a phone in front of a laptop, with coffee nearby',
+    es: 'Manos en una laptop con un panel de analítica web: barras, pastel y tendencias',
+    en: 'Hands on a laptop with a web analytics panel: bars, pie and trends',
   },
   'show-portal': {
-    crop: [0, 0, 0.84, 1],
-    es: 'Persona consultando una tableta mientras sostiene paquetes de envío',
-    en: 'Person checking a tablet while holding shipping parcels',
+    es: 'Dos personas consultan en una laptop un panel con clientes y regiones en un mapa',
+    en: 'Two people check a laptop panel with customers and regions on a map',
   },
   'show-tablero': {
-    es: 'Reunión de trabajo alrededor de una laptop con una gráfica de pastel',
-    en: 'Work meeting around a laptop showing a pie chart',
+    es: 'Persona revisando gráficas y tablas en dos monitores',
+    en: 'Person reviewing charts and tables on two monitors',
   },
   'show-flujo': {
-    es: 'Línea de envasado automatizada en una planta',
-    en: 'Automated canning line in a plant',
+    es: 'Tablero de tareas en una pantalla con columnas por hacer, en proceso, en revisión y hecho',
+    en: 'Task board on a screen with to-do, processing, review and done columns',
   },
   'show-seo': {
-    crop: [0, 0.43, 1, 0.5],
-    es: 'Manos usando un teléfono en penumbra',
-    en: 'Hands using a phone in low light',
+    es: 'Mano sosteniendo un teléfono con un mapa de negocios cercanos en pantalla',
+    en: 'Hand holding a phone with a map of nearby businesses on screen',
   },
   'caso-pagos': {
     // el recibo impreso arriba lleva el logo del fabricante de la terminal
@@ -74,47 +79,49 @@ const PHOTOS = {
     en: 'Hands taking a payment on a tablet point-of-sale terminal',
   },
   'caso-erp': {
-    es: 'Dos personas recorren un almacén revisando inventario en una tableta',
-    en: 'Two people walk a warehouse checking inventory on a tablet',
+    es: 'Operario consultando el inventario en una tableta con el escáner en la otra mano',
+    en: 'Worker checking inventory on a tablet with a scanner in the other hand',
   },
   'caso-rh': {
-    es: 'Entrega de un expediente en un portapapeles sobre un escritorio',
-    en: 'A file on a clipboard being handed over across a desk',
+    es: 'Entrevista por videollamada en una laptop, con la solicitud impresa en la mano',
+    en: 'Video-call interview on a laptop, with the printed application in hand',
   },
   'caso-facturas': {
-    es: 'Manos con una calculadora sobre una factura impresa',
-    en: 'Hands with a calculator over a printed invoice',
+    es: 'Dos personas cotejando cifras en dos laptops con una calculadora y reportes',
+    en: 'Two people checking figures on two laptops with a calculator and reports',
   },
   'caso-envios': {
-    crop: [0, 0.2, 1, 0.444],
-    es: 'Almacén en movimiento visto desde arriba, con cajas en estantes',
-    en: 'Busy warehouse seen from above, with boxes on shelves',
+    crop: [0, 0.1, 1, 0.8],
+    es: 'Teléfono leyendo el código de barras de un paquete de envío',
+    en: 'Phone reading the barcode on a shipping parcel',
   },
   'caso-seguros': {
-    crop: [0, 0, 0.83, 1],
-    es: 'Póliza impresa, portapapeles y laptop sobre un escritorio',
-    en: 'Printed policy, clipboard and laptop on a desk',
+    // arriba quedan la barra del navegador y los marcadores, con marcas legibles
+    crop: [0, 0.135, 1, 0.865],
+    es: 'Dos personas llenando una solicitud en línea en una laptop',
+    en: 'Two people filling in an online application on a laptop',
   },
   'caso-whatsapp': {
     es: 'Manos escribiendo un mensaje en un teléfono',
     en: 'Hands typing a message on a phone',
   },
   'caso-firma': {
-    es: 'Mano firmando un documento con pluma',
-    en: 'Hand signing a document with a pen',
+    es: 'Mano firmando con un lápiz digital sobre una tableta',
+    en: 'Hand signing with a digital pen on a tablet',
   },
   'caso-educacion': {
     es: 'Persona tomando notas junto a una laptop con un curso en pantalla',
     en: 'Person taking notes next to a laptop showing a course',
   },
   'caso-gastos': {
-    es: 'Recibos y comprobantes sobre un escritorio blanco',
-    en: 'Receipts and slips on a white desk',
+    // vertical → horizontal: el teléfono escaneando el documento manda
+    crop: [0, 0.3, 1, 0.45],
+    es: 'Teléfono escaneando un comprobante impreso para registrarlo',
+    en: 'Phone scanning a printed slip to log it',
   },
   'perfil-escritorio': {
-    crop: [0, 0.18, 1, 0.75],
-    es: 'Manos escribiendo en una laptop sobre una mesa de madera',
-    en: 'Hands typing on a laptop on a wooden table',
+    es: 'Monitor con código abierto en un editor, en una oficina',
+    en: 'Monitor with code open in an editor, in an office',
   },
   'banda-teclado': {
     // vertical → horizontal: las manos y el teclado mandan; la pantalla, con
@@ -124,37 +131,40 @@ const PHOTOS = {
     en: 'Hands typing at night on a laptop with code on screen',
   },
   'cierre-escritorio': {
-    es: 'Escritorio en penumbra con una laptop abierta y una lámpara',
-    en: 'Dim desk with an open laptop and a lamp',
+    // el cristal del canto derecho lleva rotulados logos de fabricantes
+    crop: [0, 0, 0.86, 1],
+    es: 'Persona con una laptop en un centro de datos, frente a los racks de servidores',
+    en: 'Person with a laptop in a data center, in front of server racks',
   },
   'practica-equipo': {
-    es: 'Tres personas trabajando con laptops y reportes, vistas desde arriba',
-    en: 'Three people working with laptops and reports, seen from above',
+    es: 'Equipo frente a una pantalla grande con un tablero de indicadores',
+    en: 'Team in front of a large screen showing a KPI dashboard',
   },
   'ind-distribuidores': {
-    crop: [0, 0.34, 1, 0.444],
-    es: 'Pasillo de un centro de distribución con estantes llenos de cajas',
-    en: 'Aisle of a distribution center with shelves full of boxes',
+    es: 'Operario de un centro de distribución con escáner de código de barras y tableta',
+    en: 'Distribution center worker with a barcode scanner and a tablet',
   },
   'ind-construccion': {
-    es: 'Dos personas con casco revisan un plano en un terreno en obra',
-    en: 'Two people in hard hats review a plan on a building site',
+    es: 'Residente de obra con casco revisando una tableta junto a un compañero con radio',
+    en: 'Site engineer in a hard hat checking a tablet next to a colleague with a radio',
   },
   'ind-manufactura': {
-    es: 'Interior de una planta de manufactura con bandas transportadoras',
-    en: 'Inside a manufacturing plant with conveyor lines',
+    // la camiseta del operario lleva el logo de su empresa
+    crop: [0, 0.02, 1, 0.58],
+    es: 'Operario tocando la pantalla de control de una línea en planta',
+    en: 'Operator touching the control screen of a plant line',
   },
   'ind-logistica': {
-    es: 'Camioneta de reparto abierta con cajas listas para entregar',
-    en: 'Open delivery van with boxes ready to deliver',
+    es: 'Repartidor revisando la ruta en una tableta junto a la camioneta cargada',
+    en: 'Courier checking the route on a tablet next to the loaded van',
   },
   'ind-servicios': {
-    es: 'Manos revisando documentos con una calculadora en un despacho',
-    en: 'Hands reviewing documents with a calculator in an office',
+    es: 'Profesionista trabajando una hoja de cálculo en una laptop junto a sus expedientes',
+    en: 'Professional working on a spreadsheet on a laptop next to case files',
   },
   'ind-salud': {
-    es: 'Vista cenital de una consulta: notas a mano, laptop y café',
-    en: 'Overhead view of a consultation: handwritten notes, laptop and coffee',
+    es: 'Médica revisando una radiografía en una tableta en su consultorio',
+    en: 'Doctor reviewing an X-ray on a tablet in her office',
   },
 }
 

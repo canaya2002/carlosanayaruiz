@@ -3,7 +3,7 @@ import { Locale } from '@/data/types'
 export const SITE_CONFIG = {
   name: 'Carlos Anaya Ruiz',
   /** Legal/trading name used for the practice, distinct from the person. */
-  businessName: 'Carlos Anaya Ruiz — Software a la medida para pymes',
+  businessName: 'Carlos Anaya Ruiz — consultora de software',
   /**
    * ⚠ HOST CANÓNICO. Tiene que ser el host que REALMENTE sirve 200.
    *
@@ -191,8 +191,8 @@ export const SEO_IMAGES = {
   avatarHeight: 800,
   /** Alt text per locale — describes the person and the role, no stuffing. */
   avatarAlt: {
-    es: 'Carlos Anaya Ruiz, desarrollador de software freelance en Ciudad de México',
-    en: 'Carlos Anaya Ruiz, freelance software developer in Mexico City',
+    es: 'Carlos Anaya Ruiz, fundador de la consultora de software, en Ciudad de México',
+    en: 'Carlos Anaya Ruiz, founder of the software consultancy, in Mexico City',
   } as Record<Locale, string>,
   /**
    * El retrato de medio cuerpo. Es un RECORTE con canal alfa —fondo
@@ -258,8 +258,8 @@ export const SEO_IMAGES = {
   studioProfileWidth: 851,
   studioProfileHeight: 1064,
   studioAlt: {
-    es: 'Carlos Anaya Ruiz, desarrollador de software, en un retrato de estudio con abrigo gris y cuello de tortuga negro',
-    en: 'Carlos Anaya Ruiz, software developer, in a studio portrait wearing a grey overcoat and a black turtleneck',
+    es: 'Carlos Anaya Ruiz, fundador de la consultora de software, en un retrato de estudio con abrigo gris y cuello de tortuga negro',
+    en: 'Carlos Anaya Ruiz, founder of the software consultancy, in a studio portrait wearing a grey overcoat and a black turtleneck',
   } as Record<Locale, string>,
   appleTouchIcon: '/apple-touch-icon.png',
   icon192: '/icon-192.png',
@@ -344,17 +344,15 @@ export function getSiteConfig(locale: Locale) {
     { title: string; description: string; ogLocale: string }
   > = {
     es: {
-      title:
-        'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
+      title: 'Carlos Anaya Ruiz — consultora de software',
       description:
-        'Desarrollador freelance en CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. Primera versión sin costo.',
+        'Consultora de software desde CDMX, clientes en cualquier país: software a la medida, portales y automatización. Primera versión sin costo en 5 días.',
       ogLocale: 'es_MX',
     },
     en: {
-      title:
-        'Carlos Anaya Ruiz — Custom software for small businesses',
+      title: 'Carlos Anaya Ruiz — software consultancy',
       description:
-        'Freelance developer in Mexico City, clients anywhere. Custom software, client portals, and automation for small businesses. First version free, no commitment.',
+        'Software consultancy in Mexico City, clients anywhere: custom software, client portals, and automation. First version free, in 5 business days.',
       ogLocale: 'en_US',
     },
   }

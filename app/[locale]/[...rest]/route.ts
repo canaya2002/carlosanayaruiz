@@ -28,7 +28,99 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;')
 }
 
-function page(locale: Locale): string {
+/**
+ * «¿Buscabas…?» calculado EN EL SERVIDOR con la ruta pedida: similitud de
+ * bigramas (Dice) contra los slugs de las secciones, en los DOS idiomas
+ * (alguien que escribe /es/contact busca /es/contacto) pero enlazando
+ * siempre al idioma de la URL. Sin JS y sin índice que mantener.
+ */
+const LABELS: Partial<Record<keyof typeof ROUTES, [string, string]>> = {
+  services: ['Servicios', 'Services'],
+  seoTecnico: ['SEO técnico', 'Technical SEO'],
+  desarrolloWeb: ['Desarrollo web', 'Web development'],
+  automatizacionIa: ['Automatización con IA', 'AI automation'],
+  dashboards: ['Dashboards', 'Dashboards'],
+  sobreMi: ['Fundador', 'Founder'],
+  contacto: ['Contacto', 'Contact'],
+  agenda: ['Agenda 15 minutos', 'Book 15 minutes'],
+  libros: ['Recursos', 'Resources'],
+  casos: ['Casos', 'Cases'],
+  proyectos: ['Proyectos', 'Projects'],
+  premios: ['Premios', 'Awards'],
+  certificaciones: ['Certificaciones', 'Certifications'],
+  cv: ['CV', 'CV'],
+  blog: ['Blog', 'Blog'],
+  precios: ['Precios', 'Pricing'],
+  industrias: ['Industrias', 'Industries'],
+  distribuidores: ['Distribuidores', 'Distributors'],
+  construccion: ['Construcción', 'Construction'],
+  manufactura: ['Manufactura', 'Manufacturing'],
+  logistica: ['Logística', 'Logistics'],
+  serviciosProfesionales: ['Servicios profesionales', 'Professional services'],
+  salud: ['Salud', 'Healthcare'],
+  privacidad: ['Aviso de privacidad', 'Privacy notice'],
+  terminos: ['Términos', 'Terms'],
+}
+
+function bigrams(s: string): string[] {
+  const t = ` ${s} `
+  const out: string[] = []
+  for (let i = 0; i < t.length - 1; i++) out.push(t.slice(i, i + 2))
+  return out
+}
+
+function dice(a: string, b: string): number {
+  if (!a || !b) return 0
+  const A = bigrams(a)
+  const B = bigrams(b)
+  const pool = new Map<string, number>()
+  for (const g of B) pool.set(g, (pool.get(g) ?? 0) + 1)
+  let hit = 0
+  for (const g of A) {
+    const n = pool.get(g) ?? 0
+    if (n > 0) {
+      hit++
+      pool.set(g, n - 1)
+    }
+  }
+  return (2 * hit) / (A.length + B.length)
+}
+
+function clean(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+function suggest(rest: string[], locale: Locale): { href: string; label: string }[] {
+  const asked = clean(rest.join(' ').slice(0, 120))
+  if (!asked) return []
+  const scored: { key: keyof typeof ROUTES; score: number }[] = []
+  for (const key of Object.keys(LABELS) as (keyof typeof ROUTES)[]) {
+    const r = ROUTES[key]
+    const label = LABELS[key]!
+    const score = Math.max(
+      dice(asked, clean(r.es)),
+      dice(asked, clean(r.en)),
+      dice(asked, clean(label[0])),
+      dice(asked, clean(label[1]))
+    )
+    scored.push({ key, score })
+  }
+  return scored
+    .filter((x) => x.score >= 0.34)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ key }) => ({
+      href: `/${locale}${ROUTES[key][locale]}`,
+      label: LABELS[key]![locale === 'en' ? 1 : 0],
+    }))
+}
+
+function page(locale: Locale, rest: string[] = []): string {
   const en = locale === 'en'
   const copy = en ? messagesEn.notFound : messagesEs.notFound
   const nav = en ? messagesEn.nav : messagesEs.nav
@@ -74,6 +166,30 @@ function page(locale: Locale): string {
     .map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`)
     .join('\n')
   const voice = en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'
+  const guesses = suggest(rest, locale)
+  const guessHtml = guesses.length
+    ? `<section class="guess" aria-labelledby="guess-t">
+<h2 id="guess-t">${en ? 'Were you looking for…' : '¿Buscabas…?'}</h2>
+<ul>${guesses
+        .map((g) => `<li><a href="${esc(g.href)}">${esc(g.label)} <span aria-hidden="true">→</span></a></li>`)
+        .join('')}</ul>
+</section>`
+    : ''
+  const svc: [keyof typeof ROUTES, string, string][] = [
+    ['desarrolloWeb', 'Portales y sistemas a la medida', 'Portals and custom systems'],
+    ['automatizacionIa', 'Flujos, integraciones e IA', 'Workflows, integrations and AI'],
+    ['dashboards', 'Las cifras del negocio en una pantalla', 'Business figures on one screen'],
+    ['seoTecnico', 'Que Google encuentre lo que vendes', 'Get found on Google'],
+  ]
+  const servicesHtml = `<section class="svc" aria-labelledby="svc-t">
+<h2 id="svc-t">${en ? 'Or go straight to a service' : 'O ve directo a un servicio'}</h2>
+<ul>${svc
+    .map(
+      ([key, es, enLabel]) =>
+        `<li><a href="/${locale}${ROUTES[key][locale]}"><strong>${esc(LABELS[key]![en ? 1 : 0])}</strong><span>${esc(en ? enLabel : es)}</span><i aria-hidden="true">→</i></a></li>`
+    )
+    .join('')}</ul>
+</section>`
   const photo = (w: number) => `/_next/image?url=%2Fphotos%2Fcierre-escritorio.jpg&w=${w}&q=75`
 
   return `<!DOCTYPE html>
@@ -132,6 +248,20 @@ function page(locale: Locale): string {
   figure{margin:0}
   figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.375rem;background:#2e2a23}
   figcaption{margin-top:.6rem;font-family:'Instrument Serif',Georgia,serif;font-style:italic;color:var(--muted);font-size:.95rem}
+  .guess,.svc{grid-column:1/-1}
+  .guess{padding:1.25rem 1.25rem 1rem;border-left:3px solid var(--accent);background:#ece7dd;border-radius:.25rem}
+  .guess h2,.svc h2{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .guess ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:.6rem 0 0;padding:0;list-style:none}
+  .guess a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font-size:1.25rem;font-weight:650;letter-spacing:-.02em;text-underline-offset:.25em}
+  .svc ul{display:grid;gap:0;margin:.9rem 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  @media(min-width:700px){.svc ul{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+  .svc a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.15rem 1rem;min-height:4.5rem;padding:.9rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .svc strong{font-size:1.15rem;letter-spacing:-.02em}
+  .svc span{grid-column:1;color:var(--muted);font-size:.95rem}
+  .svc i{grid-row:1/3;grid-column:2;font-style:normal;transition:transform .25s}
+  .svc a:hover strong{text-decoration:underline;text-underline-offset:.25em}
+  .svc a:hover i{transform:translateX(4px)}
+  @media(prefers-reduced-motion:reduce){.svc i{transition:none}}
   footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding:1.4rem clamp(1rem,4vw,2.5rem);border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 </style>
 </head>
@@ -144,7 +274,7 @@ ${links}
 <a class="btn" href="${esc(agenda)}">${agendaLabel} <span aria-hidden="true">→</span></a>
 </nav>
 <div class="compact">
-<a class="lang" href="${esc(other)}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${otherName}">${otherLabel}</a>
+<a class="lang" href="${esc(other)}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${otherLabel} · ${otherName}">${otherLabel}</a>
 <details class="menu">
 <summary aria-label="${en ? 'Menu' : 'Menú'}"><span class="bars" aria-hidden="true"></span><span class="menu-label">${en ? 'Menu' : 'Menú'}</span></summary>
 <nav class="sheet" aria-label="${en ? 'Main' : 'Principal'}">
@@ -179,10 +309,12 @@ ${extra}
 <img src="${photo(1080)}" srcset="${photo(640)} 640w, ${photo(1080)} 1080w" sizes="(min-width: 860px) 36rem, 92vw" width="1080" height="720" alt="" decoding="async" />
 <figcaption>${en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
 </figure>
+${guessHtml}
+${servicesHtml}
 </main>
 <footer>
 <a href="${esc(home)}">Carlos Anaya Ruiz</a>
-<span>${en ? 'Freelance software developer' : 'Desarrollador de software freelance'}</span>
+<span>${en ? 'Software consultancy' : 'Consultora de software'}</span>
 </footer>
 </body>
 </html>
@@ -190,9 +322,9 @@ ${extra}
 }
 
 async function respond(ctx: Ctx) {
-  const { locale } = await ctx.params
+  const { locale, rest } = await ctx.params
   const lang: Locale = locale === 'en' ? 'en' : 'es'
-  return new NextResponse(page(lang), {
+  return new NextResponse(page(lang, rest ?? []), {
     status: 404,
     headers: {
       'content-type': 'text/html; charset=utf-8',

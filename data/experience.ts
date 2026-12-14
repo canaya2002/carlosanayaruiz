@@ -6,8 +6,8 @@ export type ExperienceId =
   | 'inmigracion-manager'
   | 'inmigracion-dev'
   | 'multinacional-sde'
-  | 'wanhai-it'
-  | 'ibm-intern'
+  | 'naviera-it'
+  | 'multinacional-practicas'
 
 /** ISO 3166-1 alpha-2 for the countries in this record. */
 export type WorkCountry = 'MX' | 'US'
@@ -51,7 +51,7 @@ export type Experience = ExperienceRecord & EmploymentPeriod
  * PMP and Scrum Master are credentials he confirmed; they are not rows here.
  * Those contradicted the SDE II line and are not in the CV.
  *
- * The freelance practice overlaps the immigration-firm and SDE II dates. The CV says
+ * The consultancy overlaps the immigration-firm and SDE II dates. The CV says
  * "2024 – Presente", so both are true at once and the timeline shows the
  * overlap instead of hiding it.
  */
@@ -59,8 +59,8 @@ const experienceData: Localized<Experience[]> = {
   es: [
     {
       id: 'independiente',
-      company: 'Independiente',
-      position: 'Desarrollador de software freelance',
+      company: 'Carlos Anaya Ruiz — consultora de software',
+      position: 'Fundador; dirige cada proyecto',
       location: 'Ciudad de México (remoto)',
       country: 'MX',
       startDate: '2024-01',
@@ -143,8 +143,8 @@ const experienceData: Localized<Experience[]> = {
       technologies: ['Java', 'Python', 'AWS', 'TypeScript'],
     },
     {
-      id: 'wanhai-it',
-      company: 'Wan Hai Lines',
+      id: 'naviera-it',
+      company: 'Naviera internacional',
       position: 'Gerente Nacional de TI',
       location: 'Ciudad de México',
       country: 'MX',
@@ -158,9 +158,9 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'ibm-intern',
-      company: 'IBM',
-      position: 'Interno en TI',
+      id: 'multinacional-practicas',
+      company: 'Multinacional de tecnología y consultoría',
+      position: 'Prácticas profesionales en TI',
       location: 'Ciudad de México',
       country: 'MX',
       startDate: '2020-04',
@@ -174,8 +174,8 @@ const experienceData: Localized<Experience[]> = {
   en: [
     {
       id: 'independiente',
-      company: 'Independent',
-      position: 'Freelance software developer',
+      company: 'Carlos Anaya Ruiz — software consultancy',
+      position: 'Founder; leads every project',
       location: 'Mexico City (remote)',
       country: 'MX',
       startDate: '2024-01',
@@ -258,8 +258,8 @@ const experienceData: Localized<Experience[]> = {
       technologies: ['Java', 'Python', 'AWS', 'TypeScript'],
     },
     {
-      id: 'wanhai-it',
-      company: 'Wan Hai Lines',
+      id: 'naviera-it',
+      company: 'International shipping line',
       position: 'National IT Manager',
       location: 'Mexico City',
       country: 'MX',
@@ -273,9 +273,9 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'ibm-intern',
-      company: 'IBM',
-      position: 'IT Intern',
+      id: 'multinacional-practicas',
+      company: 'Global technology and consulting company',
+      position: 'IT internship',
       location: 'Mexico City',
       country: 'MX',
       startDate: '2020-04',

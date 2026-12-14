@@ -43,8 +43,8 @@ export default async function Image({ params }: Params) {
       ? 'Portals, dashboards and automations for businesses'
       : 'Portales, tableros y automatizaciones para empresas',
     subtitle: en
-      ? 'Software developer. PMP and Scrum Master. The first version is free.'
-      : 'Desarrollador de software. PMP y Scrum Master. La primera versión, sin costo.',
+      ? 'Software consultancy. Carlos leads every project. First version free in 5 business days.'
+      : 'Consultora de software. Carlos dirige cada proyecto. Primera versión sin costo en 5 días hábiles.',
     facts: en
       ? ['CDMX · Remote', 'First version free', 'PMP · Scrum Master']
       : ['CDMX · En línea', 'Primera versión sin costo', 'PMP · Scrum Master'],

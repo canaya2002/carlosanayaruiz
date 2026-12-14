@@ -19,6 +19,7 @@ import { NAP } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateRevisionFichaGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
+import { DemoSection } from '@/components/interactive/demo-section'
 
 /** El envío espera el acuse de Resend. El default de 10 s lo corta. */
 export const maxDuration = 25
@@ -231,6 +232,19 @@ export default async function RevisionFichaPage({ params }: Props) {
               </p>
             </section>
           </div>
+
+          {/* ═══ PRUÉBALO — revisión simulada (ronda 5) ═══ */}
+          <DemoSection
+            id="demo-ficha"
+            kind="audit:gbp"
+            en={en}
+            title={en ? 'What a review looks at' : 'Qué mira una revisión'}
+            lead={
+              en
+                ? 'Type a business name or pick an example. It is a simulation: nothing is looked up, and the reading is an example.'
+                : 'Escribe el nombre de un negocio o elige un ejemplo. Es una simulación: no se consulta nada y la lectura es de ejemplo.'
+            }
+          />
 
           {/* ═══ LA SOLICITUD ════════════════════════════════════
               El formulario a la izquierda y, a su lado, el aviso breve que el

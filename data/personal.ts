@@ -63,13 +63,13 @@ const identity = {
 const personalData: Localized<PersonalInfo> = {
   es: {
     ...identity,
-    title: 'Desarrollador de software freelance',
+    title: 'Fundador · Carlos Anaya Ruiz, consultora de software',
     location: `Ciudad de México · Remoto (GMT-6)`,
-    summary: `Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Desarrollo software, portales de clientes y automatizaciones a la medida para pymes de cualquier país, y construyo la primera versión sin costo ni compromiso.
+    summary: `Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador de Carlos Anaya Ruiz, consultora de software: software, portales de clientes y automatizaciones a la medida para pymes de cualquier país. Dirijo personalmente cada proyecto, y la primera versión se construye sin costo sobre el proceso del cliente, en 5 días hábiles.
 
-Ex Software Development Engineer II y ex Gerente Nacional de TI en Wan Hai Lines. En un despacho de inmigración en EE. UU. dirigí la infraestructura digital y la automatización legal con IA.`,
+Ex Software Development Engineer II en una empresa tecnológica multinacional y ex Gerente Nacional de TI en una naviera internacional. En un despacho de inmigración en EE. UU. dirigí la infraestructura digital y la automatización legal con IA.`,
     shortBio:
-      'Desarrollador de software freelance en CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. La primera versión, sin costo ni compromiso.',
+      'Consultora de software desde CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. Carlos dirige cada proyecto. La primera versión, sin costo, en 5 días hábiles.',
     seoTagline:
       'Software a la medida · Portales · Automatización para pymes · Python · Next.js',
     languages: [
@@ -80,13 +80,13 @@ Ex Software Development Engineer II y ex Gerente Nacional de TI en Wan Hai Lines
   },
   en: {
     ...identity,
-    title: 'Freelance software developer',
+    title: 'Founder · Carlos Anaya Ruiz, software consultancy',
     location: `Mexico City · Remote (GMT-6)`,
-    summary: `Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). I build custom software, client portals, and automations for small and mid-size businesses in any country, and I build the first version at no cost and with no commitment.
+    summary: `Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder of Carlos Anaya Ruiz, a software consultancy: custom software, client portals, and automations for small and mid-size businesses in any country. I personally lead every project, and the first version is built at no cost on the client's own process, in 5 business days.
 
-Formerly a Software Development Engineer II and National IT Manager at Wan Hai Lines. At a US immigration law firm I led the digital infrastructure and the legal AI automation.`,
+Formerly a Software Development Engineer II at a multinational technology company and National IT Manager at an international shipping line. At a US immigration law firm I led the digital infrastructure and the legal AI automation.`,
     shortBio:
-      'Freelance software developer in Mexico City, working with clients in any country. Custom software, portals, and automation for small and mid-size businesses. The first version is free, with no commitment.',
+      'Software consultancy based in Mexico City, working with clients in any country. Custom software, portals, and automation for small and mid-size businesses. Carlos leads every project. The first version is free, in 5 business days.',
     seoTagline:
       'Custom software · Client portals · Automation for SMEs · Python · Next.js',
     languages: [

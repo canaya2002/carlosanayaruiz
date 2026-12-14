@@ -14,6 +14,36 @@ import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { renderArticle } from '@/lib/blog-render'
 import { SITE_CONFIG, type RouteKey } from '@/lib/constants'
 import type { Locale } from '@/data/types'
+import { Fragment } from 'react'
+import { DemoSection } from '@/components/interactive/demo-section'
+import type { DemoKind } from '@/components/interactive/demo'
+import { Count } from '@/components/interactive/count'
+import { HydrateNear } from '@/components/motion/hydrate-near'
+import { SavingsCalculator } from '@/components/home/savings-calculator'
+
+/**
+ * La demo de cada landing (ronda 5), justo después de la primera sección de
+ * texto. Datos de ejemplo, «Ejemplo ilustrativo» en el marco. Las landings son
+ * solo en español.
+ */
+const LANDING_DEMO: Record<LandingSlug, { kind: DemoKind; title: string; lead: string; calc?: boolean }> = {
+  'desarrollador-python-freelance': {
+    kind: 'flow:python',
+    title: 'Un script que se ve trabajar',
+    lead: 'Ejecuta el reporte semanal: lee el archivo, limpia, valida, sube por API y envía. Con un dato que no cuadra, se detiene y pregunta.',
+    calc: true,
+  },
+  'portal-de-clientes': {
+    kind: 'track:portal',
+    title: 'El portal, desde el lado del cliente',
+    lead: 'Filtra los pedidos por estado y avanza uno: tu cliente ve el cambio y recibe el aviso sin llamarte.',
+  },
+  'integraciones-api-erp': {
+    kind: 'flow:sync',
+    title: 'Un pedido recorriendo tus sistemas',
+    lead: 'Ejecuta la sincronización: tienda, API, inventario, ERP y facturación. Si falta existencia, se detiene para que alguien decida.',
+  },
+}
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -51,13 +81,13 @@ export interface LandingConfig {
 export const LANDINGS: Record<LandingSlug, LandingConfig> = {
   'desarrollador-python-freelance': {
     slug: 'desarrollador-python-freelance',
-    stamp: 'Python · freelance · CDMX',
+    stamp: 'Python · a la medida · CDMX',
     serviceType: 'Desarrollo de software en Python',
     visual: 'python-run',
     blogRoute: 'automatizacionIa',
     blogTitle: 'Escrito sobre automatización',
     waMessage: 'Hola Carlos, vengo de tu página de desarrollador Python. Mi proceso es ',
-    crumb: 'Desarrollador Python freelance',
+    crumb: 'Desarrollador Python',
     photos: ['show-flujo', 'caso-facturas', 'hero-equipo'],
   },
   'portal-de-clientes': {
@@ -230,7 +260,7 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                 <p className="stamp mt-6">{cfg.stamp}</p>
                 <h1 className="mt-6 max-w-[16ch] text-hero text-ink">{doc.title}</h1>
                 <div className="article landing-intro mt-10 max-w-[60ch]" dangerouslySetInnerHTML={{ __html: intro.html }} />
-                <p className="mt-8 font-mono text-sm tabular-nums text-ink">40 proyectos · 25 empresas · USD 150K* ahorro anual estimado</p>
+                <p className="mt-8 font-mono text-sm tabular-nums text-ink"><Count value={40} /> proyectos · <Count value={25} /> empresas · USD <Count value={150} />K* ahorro anual estimado</p>
                 <p className="mt-2 max-w-[56ch] text-xs text-ink-subtle">*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.</p>
                 <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
                   <NextLink className="btn-primary" href="/es/agenda">
@@ -250,9 +280,10 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
           {main.map((s, i) => {
             const faqSection = FAQ_RE.test(s.heading)
             const photo = faqSection ? undefined : cfg.photos[i]
+            const demo = i === 0 ? LANDING_DEMO[slug] : undefined
             return (
+              <Fragment key={s.heading}>
               <section
-                key={s.heading}
                 className={'border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10' + (photo ? ' ed-split' : '')}
               >
                 <div className="min-w-0">
@@ -265,6 +296,17 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                 </div>
                 {photo ? <SectionPhoto k={photo} en={false} /> : null}
               </section>
+              {demo ? (
+                <DemoSection id={`demo-${slug}`} kind={demo.kind} en={false} title={demo.title} lead={demo.lead} />
+              ) : null}
+              {demo?.calc ? (
+                <HydrateNear target="#calc-landing">
+                  <div className="r5-calc-wrap">
+                    <SavingsCalculator en={false} idPrefix="calc-landing" location={`calculadora-${slug}`} sectionId="calc-landing" />
+                  </div>
+                </HydrateNear>
+              ) : null}
+              </Fragment>
             )
           })}
 
@@ -294,7 +336,7 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
 }
 
 const LINKS: { href: string; label: string; note: string; slug?: LandingSlug }[] = [
-  { href: '/es/desarrollador-python-freelance', slug: 'desarrollador-python-freelance', label: 'Desarrollador Python freelance', note: 'APIs, automatizaciones, datos e IA aplicada en Python.' },
+  { href: '/es/desarrollador-python-freelance', slug: 'desarrollador-python-freelance', label: 'Desarrollador Python', note: 'APIs, automatizaciones, datos e IA aplicada en Python.' },
   { href: '/es/portal-de-clientes', slug: 'portal-de-clientes', label: 'Portal de clientes a la medida', note: 'Pedidos, documentos y estados que tu cliente consulta solo.' },
   { href: '/es/integraciones-api-erp', slug: 'integraciones-api-erp', label: 'Integraciones de sistemas, APIs y ERP', note: 'ERP, CRM, facturación y pagos hablando entre sí.' },
   { href: '/es/blog/automatizar-facturacion-cfdi-4-0', label: 'Automatizar la facturación CFDI 4.0', note: 'Validación, timbrado con PAC y cancelación.' },

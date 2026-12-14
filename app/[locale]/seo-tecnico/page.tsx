@@ -21,6 +21,7 @@ import { generateServicePageGraph } from '@/lib/schema'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { DemoSection } from '@/components/interactive/demo-section'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -247,8 +248,8 @@ export default async function SeoTecnicoPage({ params }: Props) {
                 </p>
                 <p>
                   {en
-                    ? 'I have seen migrations drop a site’s organic traffic because nobody mapped the old URLs before shipping. I have audited platforms where half a template was blocked in robots.txt for months and nobody noticed, because the site looked perfect in a browser. These are engineering defects, so I look for them the way an engineer would: in the repository, in the response headers, and in the HTML that is actually served — not against a generic checklist.'
-                    : 'He visto migraciones tirar el tráfico orgánico de un sitio porque nadie mapeó las URLs viejas antes de desplegar. He auditado plataformas donde media plantilla llevaba meses bloqueada en robots.txt y nadie lo había notado, porque el sitio se veía perfecto desde el navegador. Son defectos de ingeniería, así que los busco como ingeniero: en el repositorio, en los encabezados de respuesta y en el HTML que de verdad se sirve — no contra un checklist genérico.'}
+                    ? 'I have seen migrations drop a site’s organic traffic because nobody mapped the old URLs before shipping. I have audited platforms where half a template was blocked in robots.txt for months and nobody noticed, because the site looked perfect in a browser. These are engineering defects, so we look for them where engineering lives: in the repository, in the response headers, and in the HTML that is actually served — not against a generic checklist.'
+                    : 'He visto migraciones tirar el tráfico orgánico de un sitio porque nadie mapeó las URLs viejas antes de desplegar. He auditado plataformas donde media plantilla llevaba meses bloqueada en robots.txt y nadie lo había notado, porque el sitio se veía perfecto desde el navegador. Son defectos de ingeniería, así que los buscamos donde vive la ingeniería: en el repositorio, en los encabezados de respuesta y en el HTML que de verdad se sirve — no contra un checklist genérico.'}
                 </p>
                 {/* Única frase de la página en la voz humana: es la que admite
                     que a veces la respuesta correcta es no vender nada. */}
@@ -262,6 +263,15 @@ export default async function SeoTecnicoPage({ params }: Props) {
             </div>
             <SectionPhoto k="show-seo" en={en} />
           </section>
+
+          {/* ═══ PRUÉBALO — demo con datos de ejemplo (ronda 5) ═══ */}
+          <DemoSection
+            id="demo-auditoria"
+            kind="audit:seo"
+            en={en}
+            title={en ? 'Watch an audit prioritise' : 'Mira cómo se prioriza una auditoría'}
+            lead={en ? 'Type a URL or pick an example. The checklist fills in with a score and says what to fix first. It is a simulation: nothing is fetched.' : 'Escribe una URL o elige un ejemplo. La lista se completa con un puntaje y dice qué arreglar primero. Es una simulación: no se consulta nada.'}
+          />
 
           {/* ═══ ALCANCE ═════════════════════════════════════════
               Lo que antes era un riel de tarjetas con inclinación 3D es una

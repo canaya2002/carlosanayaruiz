@@ -53,11 +53,13 @@ export default async function Image({ params }: Params) {
       ? 'Where I have worked and what I built'
       : 'Dónde he trabajado y qué construí',
     subtitle: en
-      ? 'Wan Hai Lines, a US immigration law firm, and the products in development.'
-      : 'Wan Hai Lines, un despacho de inmigración en EE. UU. y los productos en desarrollo.',
+      ? 'A multinational tech company, a shipping line, a US law firm, and our own products.'
+      : 'Una tecnológica multinacional, una naviera, un despacho en EE. UU. y productos propios.',
     facts: [
       en ? `${total} projects` : `${total} proyectos`,
-      en ? `${countries} countries` : `${countries} países`,
+      en
+        ? `${countries} ${countries === 1 ? 'country' : 'countries'}`
+        : `${countries} ${countries === 1 ? 'país' : 'países'}`,
       'SDE II',
     ],
   })

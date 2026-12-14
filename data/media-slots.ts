@@ -83,7 +83,7 @@ export const MEDIA_SLOTS: readonly MediaSlot[] = [
     page: '/es',
     where: 'Sección «El operador»',
     what: 'Retrato de medio cuerpo sobre fondo liso (papel de fondo gris medio o blanco), luz pareja, sin fondo de oficina. Ropa lisa oscura, sin logotipos ni rayas finas.',
-    alt: 'Carlos Anaya Ruiz, desarrollador de software',
+    alt: 'Carlos Anaya Ruiz, fundador de la consultora de software',
     priority: 'alta',
     filled: true,
     notes:
@@ -94,15 +94,14 @@ export const MEDIA_SLOTS: readonly MediaSlot[] = [
      Aquí se generaban 20 registros —un logo y tres capturas por cada una de
      las cinco entradas de `data/companies.ts`— y todos se retiraron.
 
-     LAS CAPTURAS: el dueño no puede compartirlas. los empleadores, Master Loyalty Group
-     y Wan Hai Lines son empleos, y las pantallas de sistemas internos de un
+     LAS CAPTURAS: el dueño no puede compartirlas. los empleadores (la multinacional
+     tecnológica, la naviera, el despacho) son empleos, y las pantallas de sistemas internos de un
      empleador no son suyas para publicar. Pedirlas en `docs/MEDIA.md` era
      pedirle algo que no va a llegar nunca, y mientras tanto la ficha de cada
      empresa imprimía «Captura 1 de <empresa>», «Captura 2», «Captura 3» — vacías,
      justo debajo del aviso de que no había capturas.
 
-     LOS LOGOS: además de que tampoco los tiene, un logotipo de un empleador o de Wan
-     Hai es MARCA REGISTRADA y ponerlo en una página comercial propia insinúa
+     LOS LOGOS: además de que tampoco los tiene, un logotipo de un empleador es MARCA REGISTRADA y ponerlo en una página comercial propia insinúa
      endoso. El nombre en texto no; el logo sí. Por eso no vuelven aunque
      lleguen los archivos.
 

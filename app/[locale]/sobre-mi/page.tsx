@@ -20,6 +20,9 @@ import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
+import { RoleTimeline } from '@/components/pages/role-timeline'
+import { CountUp } from '@/components/pages/count-up'
+import { HydrateNear } from '@/components/motion/hydrate-near'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -70,11 +73,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // La plantilla "| Carlos Anaya Ruiz" ya carga el nombre, así que el título
     // en sí no lo repite.
     title: en
-      ? 'About — Freelance developer, Mexico City'
-      : 'Sobre mí — Desarrollador freelance, CDMX',
+      ? 'Founder — software consultancy, Mexico City'
+      : 'Fundador — consultora de software, CDMX',
     description: en
-      ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity). Freelance developer working remotely with clients anywhere. Former SDE II and Wan Hai Lines.'
-      : 'Ingeniero del Tecnológico de Monterrey (Ciberseguridad). Desarrollador freelance, en remoto con clientes de cualquier país. Ex SDE II y Wan Hai Lines.',
+      ? 'Founder of the software consultancy; leads every project. Engineering graduate of Tecnológico de Monterrey. Former SDE II at a multinational tech company.'
+      : 'Fundador de la consultora; dirige cada proyecto. Egresado de Ingeniería del Tec de Monterrey. Ex SDE II en una tecnológica multinacional y TI en una naviera.',
   })
 }
 
@@ -307,8 +310,8 @@ export default async function AboutPage({ params }: Props) {
             title={en ? 'Replies within 24 hours.' : 'Responde en menos de 24 h.'}
             body={
               en
-                ? 'Based in Mexico City, working with clients anywhere. PMP and Scrum Master. Spanish and English. IBM and Wan Hai Lines are on the record.'
-                : 'Desde Ciudad de México, con clientes de cualquier país. PMP y Scrum Master. Español e inglés. IBM y Wan Hai Lines están en el registro.'
+                ? 'Based in Mexico City, working with clients anywhere. PMP and Scrum Master. Spanish and English. Carlos personally leads every project.'
+                : 'Desde Ciudad de México, con clientes de cualquier país. PMP y Scrum Master. Español e inglés. Carlos dirige personalmente cada proyecto.'
             }
             action={
               <AgendaCta className="btn-primary" location="about-ink">
@@ -383,7 +386,16 @@ export default async function AboutPage({ params }: Props) {
             <dl className="count-grid">
               {stats.map((stat) => (
                 <div key={stat.label} className="count-tile tilt-card">
-                  <dd className="count-num m-0">{stat.value}</dd>
+                  <dd className="count-num m-0">
+                    {/^\d+/.test(stat.value) ? (
+                      <CountUp
+                        value={parseInt(stat.value, 10)}
+                        suffix={stat.value.replace(/^\d+/, '')}
+                      />
+                    ) : (
+                      stat.value
+                    )}
+                  </dd>
                   <dt>
                     <span>{stat.label}</span>
                     <span className="stamp mt-1 block">{stat.hint}</span>
@@ -407,61 +419,28 @@ export default async function AboutPage({ params }: Props) {
               {t('experience')}
             </h2>
 
-            <ol className="role-line mt-12">
-              {experiences.map((exp) => (
-                <li key={exp.id} className="band">
-                  <p className="stamp tabular-nums">
-                    <time
-                      dateTime={
-                        exp.yearOnly ? exp.startDate.slice(0, 4) : exp.startDate
-                      }
-                    >
-                      {formatShortDate(exp.startDate, locale, exp.yearOnly)}
-                    </time>
-                    {' – '}
-                    {exp.endDate ? (
-                      <time dateTime={exp.endDate}>
-                        {formatShortDate(exp.endDate, locale)}
-                      </time>
-                    ) : (
-                      <span>{tc('present')}</span>
-                    )}
-                    {' · '}
-                    {exp.location}
-                  </p>
-
-                  <h3 className="mt-4 text-d3 text-ink">{exp.position}</h3>
-                  <p className="mt-1 text-ink">{exp.company}</p>
-                  <p className="mt-4 max-w-[62ch] text-ink-muted">
-                    {exp.description}
-                  </p>
-
-                  {exp.highlights.length > 0 ? (
-                    <ul className="chip-row">
-                      {exp.highlights.map((highlight) => (
-                        <li
-                          key={highlight}
-                          className="grid grid-cols-[1.25rem_minmax(0,1fr)] text-ink-muted"
-                        >
-                          <span aria-hidden="true" className="font-mono">
-                            –
-                          </span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-
-                  {/* El stack del puesto es un renglón de índice impreso, no
-                      una fila de cápsulas. */}
-                  {exp.technologies && exp.technologies.length > 0 ? (
-                    <p className="stamp mt-5 max-w-[68ch] leading-[2]">
-                      {exp.technologies.join(' · ')}
-                    </p>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
+            <div className="mt-12">
+              <HydrateNear target=".rt">
+                <RoleTimeline
+                  label={en ? 'Track record' : 'Trayectoria'}
+                  prev={en ? 'Previous role' : 'Puesto anterior'}
+                  next={en ? 'Next role' : 'Puesto siguiente'}
+                  roles={experiences.map((exp) => ({
+                    id: exp.id,
+                    year: exp.startDate.slice(0, 4),
+                    period: `${formatShortDate(exp.startDate, locale, exp.yearOnly)} – ${
+                      exp.endDate ? formatShortDate(exp.endDate, locale) : tc('present')
+                    }`,
+                    location: exp.location,
+                    position: exp.position,
+                    company: exp.company,
+                    description: exp.description,
+                    highlights: exp.highlights,
+                    technologies: exp.technologies ?? [],
+                  }))}
+                />
+              </HydrateNear>
+            </div>
 
             <p className="mt-10">
               <Link className="link-stylus" href="/cv">

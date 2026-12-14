@@ -37,8 +37,8 @@ export default async function Image({ params }: Params) {
       ? 'Tell me what broke, or what you want to build'
       : 'Cuéntame qué está roto o qué quieres construir',
     subtitle: en
-      ? 'You write to the engineer who does the work — no account manager in between.'
-      : 'Le escribes al ingeniero que hace el trabajo, sin ejecutivo de cuenta en medio.',
+      ? 'Carlos personally leads every project — no account manager in between.'
+      : 'Carlos dirige personalmente cada proyecto, sin ejecutivo de cuenta en medio.',
     facts: en
       ? ['under 24 hours', 'Spanish / English', 'GMT-6']
       : ['menos de 24 horas', 'Español / inglés', 'GMT-6'],

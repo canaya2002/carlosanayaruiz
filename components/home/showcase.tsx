@@ -364,7 +364,7 @@ export function Showcase({ en }: { en: boolean }) {
                     <Photo
                       k={slide.photo}
                       en={en}
-                      sizes="(min-width: 1100px) 620px, (min-width: 760px) 55vw, 92vw"
+                      sizes="(min-width: 1100px) 620px, (min-width: 1024px) 55vw, 92vw"
                     />
                   </span>
                   <figcaption>{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>

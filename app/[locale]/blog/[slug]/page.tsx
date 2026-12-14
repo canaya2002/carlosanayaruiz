@@ -1,3 +1,4 @@
+import { ReadProgress, ScrollSpy } from '@/components/pages/reading'
 import type { Metadata } from 'next'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
@@ -214,6 +215,8 @@ export default async function BlogPostPage({ params }: Props) {
               El h1 queda FUERA de cualquier entrada escalonada: es el
               candidato a LCP de esta página y retrasar su pintado es la
               regresión que este sitio vende arreglar. */}
+          <ReadProgress target=".article" label="Progreso de lectura" />
+          {secciones.length > 1 ? <ScrollSpy nav="#indice-articulo" /> : null}
           <article className="hero-in px-(--gutter) pt-16 pb-20 sm:px-10">
             <div className="ledger">
               <div className="min-w-0">
@@ -346,18 +349,20 @@ export default async function BlogPostPage({ params }: Props) {
                       visible. */}
                   <p className="mt-2 max-w-[58ch] text-sm text-ink-muted">
                     Egresado de Ingeniería del Tecnológico de Monterrey
-                    (especialidad en Ciberseguridad). Desarrollador de software
-                    freelance en Ciudad de México. Ex Software Development
-                    Engineer II y ex Gerente Nacional de TI en Wan
-                    Hai Lines. Software a la medida, portales y automatización
-                    para pymes; la primera versión, sin costo ni compromiso.
+                    (especialidad en Ciberseguridad). Fundador de Carlos Anaya
+                    Ruiz, consultora de software en Ciudad de México; dirige
+                    personalmente cada proyecto. Ex Software Development
+                    Engineer II en una empresa tecnológica multinacional y ex
+                    Gerente Nacional de TI en una naviera internacional.
+                    Software a la medida, portales y automatización para pymes;
+                    la primera versión, sin costo, en 5 días hábiles.
                   </p>
                   <p className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
                     <Link className="link-stylus" href="/contacto">
                       Trabajemos juntos →
                     </Link>
                     <Link className="link-stylus" href="/sobre-mi">
-                      Sobre mí →
+                      El fundador →
                     </Link>
                   </p>
                 </div>
@@ -390,7 +395,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
 
                 {secciones.length > 1 ? (
-                  <nav className="margin-row" aria-label="Contenido">
+                  <nav id="indice-articulo" className="margin-row" aria-label="Contenido">
                     <span className="margin-key">contenido</span>
                     <div className="toc mt-3">
                       {secciones.map((h) => (

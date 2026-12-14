@@ -19,6 +19,7 @@ import { InkArt } from '@/components/visuals/renders'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
+import { DemoLab } from '@/components/interactive/demo-lab'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
 import { SEO_IMAGES } from '@/lib/constants'
@@ -39,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Custom software developer for businesses | Carlos Anaya Ruiz'
-      : 'Desarrollador de software a la medida | Carlos Anaya Ruiz',
+      ? 'Carlos Anaya Ruiz — custom software consultancy'
+      : 'Carlos Anaya Ruiz — consultora de software a la medida',
     description: en
       ? 'Custom software for businesses in any country: portals, dashboards, automation, integrations, and AI. Free first version in 5 business days.'
       : 'Software a medida para empresas de cualquier país: portales, tableros, automatización, integraciones e IA. Primera versión sin costo en 5 días hábiles.',
@@ -69,7 +70,7 @@ export default async function HomePage({ params }: Props) {
       <section className="saas-hero home-hero">
         <div className="saas-hero-copy">
           <p className="ed-kicker">
-            {en ? 'Freelance software developer' : 'Desarrollador de software freelance'}
+            {en ? 'Software consultancy' : 'Consultora de software'}
             <span aria-hidden="true"> · </span>PMP · Scrum Master
           </p>
           <h1 className="hero-offer">
@@ -87,8 +88,8 @@ export default async function HomePage({ params }: Props) {
           </h1>
           <p className="saas-lead">
             {en
-              ? 'Built on your real process in 5 business days, at no cost. A closed price only if you like it. I work remotely with clients in any country.'
-              : 'Construida sobre tu proceso real en 5 días hábiles, sin costo. Precio cerrado solo si te gusta. Trabajo remoto con clientes de cualquier país.'}
+              ? 'Built on your real process in 5 business days, at no cost. A fixed price only if you like it. Carlos personally leads every project, with clients in any country.'
+              : 'Construida sobre tu proceso real en 5 días hábiles, sin costo. Precio cerrado solo si te gusta. Carlos dirige personalmente cada proyecto, con clientes de cualquier país.'}
           </p>
           <ul className="pv-promise" aria-label={en ? 'How it works' : 'Cómo funciona'}>
             <li>{en ? 'Free first version' : 'Primera versión sin costo'}</li>
@@ -127,6 +128,10 @@ export default async function HomePage({ params }: Props) {
 
       <HydrateNear target="#trabajo">
         <Showcase en={en} />
+      </HydrateNear>
+
+      <HydrateNear target="#laboratorio">
+        <DemoLab en={en} />
       </HydrateNear>
 
       <HydrateNear target=".pv-calc">
@@ -195,8 +200,8 @@ export default async function HomePage({ params }: Props) {
             <h2 id="perfil-title" className="pv-h2">Carlos Anaya Ruiz</h2>
             <p className="pv-lead">
               {en
-                ? 'Freelance software developer. Based in Mexico City, working remotely with companies in any country. I build the first version myself, on your real process.'
-                : 'Desarrollador de software freelance. Desde Ciudad de México, trabajo en remoto con empresas de cualquier país. La primera versión la construyo yo, sobre tu proceso real.'}
+                ? 'Founder of the consultancy. Based in Mexico City, working remotely with companies in any country. He personally leads every project, starting with the first version, built on your real process.'
+                : 'Fundador de la consultora. Desde Ciudad de México, en remoto con empresas de cualquier país. Dirige personalmente cada proyecto, empezando por la primera versión, construida sobre tu proceso real.'}
             </p>
             <ul className="ed-facts">
               <li>PMP</li>
