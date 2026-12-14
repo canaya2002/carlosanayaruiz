@@ -176,8 +176,8 @@ export default async function BlogIndexPage({ params }: Props) {
                   </span>
                   <span className="margin-val">
                     {locale === 'en'
-                      ? 'the full series is written.'
-                      : 'la serie completa está escrita.'}
+                      ? `of ${BLOG_POSTS.length} written and scheduled.`
+                      : `de ${BLOG_POSTS.length} escritos y programados.`}
                   </span>
                 </div>
 
