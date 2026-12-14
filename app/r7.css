@@ -338,7 +338,7 @@ main .agenda-copy .stamp { color: #4f46e5; }
   @media (prefers-reduced-motion: no-preference) {
     main .hero-in::before,
     main .agenda-wrap::before { animation: r7-orb 18s ease-in-out infinite alternate; }
-    .r7-strip-item { animation: linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .r7-strip-item { animation: linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .r7-strip-item[data-k='0'] { animation-name: r7-strip-a; }
     .r7-strip-item[data-k='1'] { animation-name: r7-strip-b; }
     .r7-strip-item[data-k='2'] { animation-name: r7-strip-c; }
@@ -346,9 +346,9 @@ main .agenda-copy .stamp { color: #4f46e5; }
   }
 }
 @keyframes r7-orb { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-12%, 14%, 0) scale(1.18); } }
-@keyframes r7-strip-a { from { opacity: 0; transform: translateY(3rem) scale(0.96); clip-path: inset(12% 0 0 0 round 1.1rem); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 1.1rem); } }
-@keyframes r7-strip-b { from { opacity: 0; transform: translateY(5rem) scale(0.96); } to { opacity: 1; transform: translateY(-1.5rem); } }
-@keyframes r7-strip-c { from { opacity: 0; transform: translateY(6.5rem) scale(0.96); } to { opacity: 1; transform: translateY(0.75rem); } }
+@keyframes r7-strip-a { from { transform: translateY(3rem) scale(0.96); clip-path: inset(12% 0 0 0 round 1.1rem); } to { transform: none; clip-path: inset(0 0 0 0 round 1.1rem); } }
+@keyframes r7-strip-b { from { transform: translateY(5rem) scale(0.96); } to { transform: translateY(-1.5rem); } }
+@keyframes r7-strip-c { from { transform: translateY(6.5rem) scale(0.96); } to { transform: translateY(0.75rem); } }
 @keyframes r7-hero-rise { from { opacity: 0.001; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
 @media (max-width: 699px) {
   @supports (animation-timeline: view()) {
@@ -357,7 +357,7 @@ main .agenda-copy .stamp { color: #4f46e5; }
     }
   }
 }
-@keyframes r7-strip-bm { from { opacity: 0; transform: translateY(4rem) scale(0.96); } to { opacity: 1; transform: translateY(-0.8rem); } }
+@keyframes r7-strip-bm { from { transform: translateY(4rem) scale(0.96); } to { transform: translateY(-0.8rem); } }
 
 /* Ronda 7 — el halo de degradado del hero no debe ensanchar la página en móvil. */
 main .hero-in,

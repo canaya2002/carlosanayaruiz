@@ -182,7 +182,7 @@ export default async function HomePage({ params }: Props) {
         <section className="pv-section pv-profile" aria-labelledby="perfil-title">
           <figure className="pv-profile-photo">
             <Image
-              src="/carlos-anaya-ruiz-retrato-fondo-negro-640.webp"
+              src="/carlos-anaya-ruiz-retrato-fondo-negro-1024.webp"
               alt={SEO_IMAGES.hdAlt[en ? 'en' : 'es']}
               width={SEO_IMAGES.hdBlackWidth}
               height={SEO_IMAGES.hdBlackHeight}

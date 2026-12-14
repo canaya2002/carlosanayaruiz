@@ -155,8 +155,8 @@ export default async function BlogIndexPage({ params }: Props) {
 
                 <p className="mt-8 max-w-[62ch] text-ink-muted">
                   {locale === 'en'
-                    ? 'One hundred articles are written and scheduled. The titles and summaries stay in Spanish, because that is the language they were written in.'
-                    : 'Cien artículos escritos y programados. Cada uno compite por una sola búsqueda y ninguno repite la de otro; las guías principales son el hub de su clúster.'}
+                    ? `${BLOG_POSTS.length} articles are written and scheduled; ${posts.length} are published so far. The titles and summaries stay in Spanish, because that is the language they were written in.`
+                    : `${BLOG_POSTS.length} artículos escritos y programados; ${posts.length} ya publicados. Cada uno compite por una sola búsqueda y ninguno repite la de otro; las guías principales son el hub de su clúster.`}
                 </p>
               </div>
 

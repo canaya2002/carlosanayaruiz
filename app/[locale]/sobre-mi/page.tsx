@@ -253,14 +253,14 @@ export default async function AboutPage({ params }: Props) {
                       →
                     </span>
                   </AgendaCta>
-                  <Link
+                  <AgendaCta
                     className="btn-secondary whitespace-normal text-left"
-                    href="/revision-ficha-google"
+                    location="about-primera-version"
                   >
                     {en
-                      ? 'Free review of your Google Business Profile'
-                      : 'Pide una revisión gratis de tu ficha'}
-                  </Link>
+                      ? 'Get your free first version'
+                      : 'Pide tu primera versión sin costo'}
+                  </AgendaCta>
                 </p>
 
                 <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">

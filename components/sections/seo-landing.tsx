@@ -82,7 +82,7 @@ export interface LandingConfig {
 export const LANDINGS: Record<LandingSlug, LandingConfig> = {
   'desarrollador-python-freelance': {
     slug: 'desarrollador-python-freelance',
-    stamp: 'Python · a la medida · CDMX',
+    stamp: 'Python · a la medida · remoto',
     serviceType: 'Desarrollo de software en Python',
     visual: 'python-run',
     blogRoute: 'automatizacionIa',
