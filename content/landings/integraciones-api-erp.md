@@ -75,7 +75,7 @@ Trabajos como desarrollo externo para empresas de cualquier país, sin nombres p
 - **ERP para pymes (2024):** portal de inventarios y órdenes de compra conectado por APIs. Ver [casos de portales](/es/casos/plataformas).
 - **Gastos corporativos (2025):** conciliación de gastos contra comprobantes.
 
-Más páginas relacionadas: [servicios](/es/servicios), [automatización e IA](/es/automatizacion-ia) y [desarrollo en Python](/es/desarrollador-python-freelance).
+Más páginas relacionadas: [servicios](/es/servicios), [automatización e IA](/es/automatizacion-ia) y [desarrollo en Python](/es/desarrollador-python).
 
 ## Preguntas frecuentes
 

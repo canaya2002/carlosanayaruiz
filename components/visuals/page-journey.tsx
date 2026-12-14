@@ -44,7 +44,7 @@ export function PageJourney() {
   const OWN_PROCESS = [
     '/servicios', '/services', '/dashboards', '/automatizacion-ia', '/ai-automation',
     '/seo-tecnico', '/technical-seo', '/desarrollo-web', '/web-development',
-    '/desarrollador-python-freelance', '/integraciones-api-erp', '/portal-de-clientes',
+    '/desarrollador-python', '/integraciones-api-erp', '/portal-de-clientes',
     '/blog/automatizar-facturacion-cfdi-4-0', '/blog/chatbot-whatsapp-empresas',
   ]
   const bare = path.replace(/^\/(es|en)(?=\/|$)/, '') || '/'
