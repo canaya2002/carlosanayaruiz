@@ -40,3 +40,9 @@ Originales a 2000 px en `assets/photos-originales/` (fuera de git). Se regeneran
 | `public/photos/banda-noche.jpg` | [Artem Podrez](https://www.pexels.com/@artempodrez/) | https://www.pexels.com/photo/photo-of-a-person-typing-on-a-laptop-6279113/ | Pexels License |  |
 | `public/photos/cierre-escritorio.jpg` | [Caio](https://www.pexels.com/@caio/) | https://www.pexels.com/photo/gray-laptop-computer-1279109/ | Pexels License |  |
 | `public/photos/practica-equipo.jpg` | [Thirdman](https://www.pexels.com/@thirdman/) | https://www.pexels.com/photo/people-working-with-graphs-in-office-7653571/ | Pexels License |  |
+| `public/photos/ind-distribuidores.jpg` | [Maor Attias](https://www.pexels.com/@maorattias/) | https://www.pexels.com/photo/boxes-on-shelves-inside-a-warehouse-5156696/ | Pexels License | recortada a horizontal |
+| `public/photos/ind-construccion.jpg` | [Mikael Blomkvist](https://www.pexels.com/@mikael-blomkvist/) | https://www.pexels.com/photo/people-with-hard-hard-standing-on-the-construction-site-8961260/ | Pexels License |  |
+| `public/photos/ind-manufactura.jpg` | [Yetkin Ağaç](https://www.pexels.com/@yetkin-agac-664866326/) | https://www.pexels.com/photo/industrial-factory-interior-with-conveyor-34718930/ | Pexels License |  |
+| `public/photos/ind-logistica.jpg` | [Pavel Danilyuk](https://www.pexels.com/@pavel-danilyuk/) | https://www.pexels.com/photo/delivery-van-with-boxes-inside-6407553/ | Pexels License |  |
+| `public/photos/ind-servicios.jpg` | [Mikhail Nilov](https://www.pexels.com/@mikhail-nilov/) | https://www.pexels.com/photo/a-person-examining-a-document-8296977/ | Pexels License |  |
+| `public/photos/ind-salud.jpg` | [Tima Miroshnichenko](https://www.pexels.com/@tima-miroshnichenko/) | https://www.pexels.com/photo/high-angle-shot-of-a-person-writing-on-the-paper-using-a-pen-8376180/ | Pexels License |  |

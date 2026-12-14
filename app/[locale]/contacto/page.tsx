@@ -349,7 +349,7 @@ export default async function ContactPage({ params }: Props) {
           <PageInk
             en={en}
             kind="flow"
-            title={en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'}
+            title={en ? 'What is included, in writing.' : 'Lo que entra, por escrito.'}
             body={
               en
                 ? 'Tell me the portal, the tool, or the process. What the first version includes is written down before I start.'

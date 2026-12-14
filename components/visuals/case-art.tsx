@@ -10,9 +10,9 @@ import type { ArtKind } from '@/data/cases'
  */
 const INK = '#0b0b14'
 const MUTED = '#8a8f9c'
-const LINE = '#ece9f5'
-const BRAND = '#4f46e5'
-const VIOLET = '#7c3aed'
+const LINE = '#e6e0d4'
+const BRAND = '#2340b5'
+const VIOLET = '#2340b5'
 const GOOD = '#16a34a'
 const WARN = '#d97706'
 
@@ -23,8 +23,8 @@ export function CaseArt({ kind, label, en = false }: { kind: ArtKind; label: str
       <title>{label}</title>
       <defs>
         <radialGradient id={`${id}-bg`} cx="85%" cy="0%" r="110%">
-          <stop offset="0" stopColor="#c7d2fe" />
-          <stop offset="0.55" stopColor="#ede9fe" />
+          <stop offset="0" stopColor="#cfc7b9" />
+          <stop offset="0.55" stopColor="#e6e0d4" />
           <stop offset="1" stopColor="#f6f5f2" />
         </radialGradient>
         <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
@@ -32,21 +32,21 @@ export function CaseArt({ kind, label, en = false }: { kind: ArtKind; label: str
           <stop offset="1" stopColor={BRAND} stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${id}-bar`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#818cf8" />
+          <stop offset="0" stopColor="#8e9bd0" />
           <stop offset="1" stopColor={BRAND} />
         </linearGradient>
         <filter id={`${id}-sh`} x="-10%" y="-10%" width="120%" height="140%">
-          <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#1e1b4b" floodOpacity="0.16" />
+          <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#16140f" floodOpacity="0.16" />
         </filter>
       </defs>
       <rect width="320" height="180" rx="14" fill={`url(#${id}-bg)`} />
       <g filter={`url(#${id}-sh)`}>
         <rect x="14" y="14" width="292" height="152" rx="10" fill="#fff" />
       </g>
-      <path d="M24 14h0a10 10 0 0 0-10 10v132a10 10 0 0 0 10 10h14V14z" fill="#16133a" />
+      <path d="M24 14h0a10 10 0 0 0-10 10v132a10 10 0 0 0 10 10h14V14z" fill="#16140f" />
       <circle cx="26" cy="30" r="5" fill={BRAND} />
       {[52, 68, 84, 100].map((y, i) => (
-        <rect key={y} x="21" y={y} width="10" height="3" rx="1.5" fill={i === 0 ? '#a5b4fc' : '#3b3768'} />
+        <rect key={y} x="21" y={y} width="10" height="3" rx="1.5" fill={i === 0 ? '#cfc7b9' : '#1b318c'} />
       ))}
       <g fontFamily="inherit" fontSize="7" fill={INK}>
         {body(kind, id, en ? EN : ES)}
@@ -78,7 +78,7 @@ const EN: Dict = {
 
 function Pill({ x, y, tone, text, end = false }: { x: number; y: number; tone: 'good' | 'warn' | 'brand'; text: string; end?: boolean }) {
   const c = tone === 'good' ? GOOD : tone === 'warn' ? WARN : BRAND
-  const bg = tone === 'good' ? '#e7f6ee' : tone === 'warn' ? '#fdf3dc' : '#eef0ff'
+  const bg = tone === 'good' ? '#e7f6ee' : tone === 'warn' ? '#fdf3dc' : '#efebe3'
   const w = text.length * 4.1 + 10
   if (end) x -= w
   return (
@@ -176,8 +176,8 @@ function body(kind: ArtKind, id: string, t: Dict) {
         <>
           <Head title={t.req} right={t.new3} />
           {[
-            ['#4096', 'good', 'OK', '#a5b4fc'],
-            ['#4097', 'brand', '2/3', '#c4b5fd'],
+            ['#4096', 'good', 'OK', '#cfc7b9'],
+            ['#4097', 'brand', '2/3', '#cfc7b9'],
             ['#4098', 'warn', '1/3', '#fbcfe8'],
             ['#4099', 'good', 'OK', '#bae6fd'],
           ].map(([idn, tone, s, c], i) => (
@@ -220,7 +220,7 @@ function body(kind: ArtKind, id: string, t: Dict) {
           <path d="M141.5 146l3 3 6-6" fill="none" stroke={GOOD} strokeWidth="1.8" strokeLinecap="round" />
           {[0, 1, 2].map((i) => (
             <g key={i}>
-              <rect x="182" y={46 + i * 38} width="114" height="30" rx="6" fill={i === 0 ? '#eef0ff' : '#faf9ff'} stroke={i === 0 ? '#c7d2fe' : LINE} />
+              <rect x="182" y={46 + i * 38} width="114" height="30" rx="6" fill={i === 0 ? '#efebe3' : '#faf9ff'} stroke={i === 0 ? '#cfc7b9' : LINE} />
               <text x="190" y={58 + i * 38} fontSize="6.5" fontWeight="700">
                 A-{1042 + i}
               </text>
@@ -233,12 +233,12 @@ function body(kind: ArtKind, id: string, t: Dict) {
       return (
         <>
           <Head title={t.routes} right={t.ontime} />
-          <rect x="48" y="44" width="160" height="112" rx="6" fill="#eef2ff" />
+          <rect x="48" y="44" width="160" height="112" rx="6" fill="#efebe3" />
           {[60, 80, 100, 120, 140].map((y) => (
-            <line key={y} x1="48" x2="208" y1={y} y2={y} stroke="#dfe3fb" />
+            <line key={y} x1="48" x2="208" y1={y} y2={y} stroke="#e6e0d4" />
           ))}
           {[72, 104, 136, 168].map((x) => (
-            <line key={x} x1={x} x2={x} y1="44" y2="156" stroke="#dfe3fb" />
+            <line key={x} x1={x} x2={x} y1="44" y2="156" stroke="#e6e0d4" />
           ))}
           <path className="ca-line" pathLength="1" d="M62 140 C 90 130, 92 96, 120 100 S 160 70, 192 58" fill="none" stroke={BRAND} strokeWidth="2.4" strokeDasharray="1" strokeLinecap="round" />
           <circle cx="62" cy="140" r="5" fill="#fff" stroke={BRAND} strokeWidth="2" />
@@ -265,10 +265,10 @@ function body(kind: ArtKind, id: string, t: Dict) {
           <Head title={t.claims} right={t.sla} />
           {[0, 1, 2, 3, 4, 5, 6].map((i) => {
             const h = [34, 48, 40, 62, 56, 74, 86][i]!
-            return <rect key={i} x={54 + i * 20} y={152 - h} width="12" height={h} rx="3" fill={i === 6 ? `url(#${id}-bar)` : '#c7d2fe'} />
+            return <rect key={i} x={54 + i * 20} y={152 - h} width="12" height={h} rx="3" fill={i === 6 ? `url(#${id}-bar)` : '#cfc7b9'} />
           })}
           <line x1="50" x2="196" y1="152" y2="152" stroke={LINE} />
-          <path d="M248 48l26 9v20c0 18-12 28-26 33-14-5-26-15-26-33V57z" fill="#eef0ff" stroke={BRAND} strokeWidth="1.6" />
+          <path d="M248 48l26 9v20c0 18-12 28-26 33-14-5-26-15-26-33V57z" fill="#efebe3" stroke={BRAND} strokeWidth="1.6" />
           <path d="M238 78l7 7 14-15" fill="none" stroke={BRAND} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           <Kpi x={214} y={120} w={82} label={t.open} value="37" delta="−12%" />
         </>
@@ -277,15 +277,15 @@ function body(kind: ArtKind, id: string, t: Dict) {
       return (
         <>
           <Head title={t.assist} right={t.online} />
-          <rect x="52" y="46" width="120" height="22" rx="8" fill="#f1f0f7" />
+          <rect x="52" y="46" width="120" height="22" rx="8" fill="#e6e0d4" />
           <rect x="60" y="53" width="90" height="4" rx="2" fill="#c9c6d6" />
           <rect x="60" y="60" width="60" height="4" rx="2" fill="#c9c6d6" />
           <rect x="150" y="76" width="140" height="30" rx="8" fill={BRAND} />
-          <rect x="160" y="84" width="110" height="4" rx="2" fill="#c7d2fe" />
-          <rect x="160" y="92" width="80" height="4" rx="2" fill="#c7d2fe" />
+          <rect x="160" y="84" width="110" height="4" rx="2" fill="#cfc7b9" />
+          <rect x="160" y="92" width="80" height="4" rx="2" fill="#cfc7b9" />
           <circle cx="62" cy="122" r="7" fill={VIOLET} />
           <path d="M59 122l2 2 4-4" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" />
-          <rect x="74" y="114" width="96" height="18" rx="8" fill="#f1f0f7" />
+          <rect x="74" y="114" width="96" height="18" rx="8" fill="#e6e0d4" />
           {[0, 1, 2].map((i) => (
             <circle key={i} className="ca-typing" cx={88 + i * 9} cy="123" r="2.4" fill="#9ca3af" style={{ animationDelay: `${i * 0.15}s` }} />
           ))}
@@ -305,7 +305,7 @@ function body(kind: ArtKind, id: string, t: Dict) {
           <line x1="64" x2="150" y1="142" y2="142" stroke={MUTED} strokeWidth="0.8" />
           {[t.review, t.approve, t.sign].map((step, i) => (
             <g key={step}>
-              <circle cx="190" cy={58 + i * 32} r="8" fill={i < 2 ? BRAND : '#eef0ff'} stroke={BRAND} />
+              <circle cx="190" cy={58 + i * 32} r="8" fill={i < 2 ? BRAND : '#efebe3'} stroke={BRAND} />
               {i < 2 ? <path d={`M186 ${58 + i * 32}l3 3 5-5`} fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" /> : null}
               {i < 2 ? <line x1="190" x2="190" y1={66 + i * 32} y2={82 + i * 32} stroke={BRAND} strokeWidth="1.4" /> : null}
               <text x="204" y={61 + i * 32} fontSize="7" fontWeight="700">
@@ -336,7 +336,7 @@ function body(kind: ArtKind, id: string, t: Dict) {
           })}
           <rect x="262" y="52" width="34" height="96" rx="6" fill="#faf9ff" stroke={LINE} />
           {[0, 1, 2, 3, 4].map((k) => (
-            <rect key={k} x="270" y={62 + k * 17} width="18" height="9" rx="3" fill={k < 3 ? '#c7d2fe' : LINE} />
+            <rect key={k} x="270" y={62 + k * 17} width="18" height="9" rx="3" fill={k < 3 ? '#cfc7b9' : LINE} />
           ))}
         </>
       )

@@ -5,6 +5,8 @@ import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
 import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 import { AgendaCta } from '@/components/agenda-cta'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { routing } from '@/i18n/routing'
@@ -40,6 +42,16 @@ const INDUSTRY_VISUAL: Record<IndustryId, VisualKind> = {
   manufactura: 'line',
   salud: 'agenda',
   'servicios-profesionales': 'matters',
+}
+
+/** Una foto real por giro (Pexels, ver public/photos/CREDITS.md). */
+const INDUSTRY_PHOTO: Record<IndustryId, PhotoKey> = {
+  construccion: 'ind-construccion',
+  distribuidores: 'ind-distribuidores',
+  logistica: 'ind-logistica',
+  manufactura: 'ind-manufactura',
+  salud: 'ind-salud',
+  'servicios-profesionales': 'ind-servicios',
 }
 
 const PRICE_INCLUDES: Record<PriceId, { es: string[]; en: string[] }> = {
@@ -551,7 +563,15 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
                 const copy = en ? row.en : row.es
                 return (
                   <li key={row.id}>
-                    <Link href={routeHref(row.route)} className="channel group">
+                    <Link href={routeHref(row.route)} className="channel group ed-card">
+                      <span className="ed-card-photo" aria-hidden="true">
+                        <Photo
+                          k={INDUSTRY_PHOTO[row.id]}
+                          en={en}
+                          decorative
+                          sizes="(min-width: 800px) 30vw, 92vw"
+                        />
+                      </span>
                       <span className="channel-id">{en ? 'Industry' : 'Industria'}</span>
                       <span>
                         <span className="text-d3">{copy.name}</span>

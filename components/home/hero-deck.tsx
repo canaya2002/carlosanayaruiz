@@ -66,8 +66,8 @@ export function HeroDeck({ en }: { en: boolean }) {
           <svg className="deck-chart" viewBox="0 0 160 52" focusable="false">
             <defs>
               <linearGradient id="deck-g" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#4f46e5" stopOpacity="0.35" />
-                <stop offset="1" stopColor="#4f46e5" stopOpacity="0" />
+                <stop offset="0" stopColor="#2340b5" stopOpacity="0.35" />
+                <stop offset="1" stopColor="#2340b5" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path d="M2 44 L22 38 L42 40 L62 30 L82 32 L102 22 L122 24 L142 12 L158 8 L158 52 L2 52 Z" fill="url(#deck-g)" />

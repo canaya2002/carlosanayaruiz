@@ -717,3 +717,234 @@ header.site-header .drop-panel.mega-panel { border-radius: 0.5rem; }
 .mega-shot-0 img { transform: scale(1); }
 .mega-shot b { position: relative; z-index: 2; color: var(--ed-paper); font-size: 0.8rem; }
 .mega-cap { z-index: 2; color: #e8e2d6 !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PÁGINAS INTERNAS — ronda 4c. «Ninguna ruta con el diseño anterior.»
+
+   La ronda 3 vestía cada lista como una rejilla de tarjetas blancas con
+   radio de 20 px y sombra (`.band`, `.count-tile`, `.channel`, `.stepper`,
+   `.role-line`, `.offer-grid`…), cada página con su «vibe» de degradados.
+   Aquí todo pasa a la gramática de revista que ya usa la portada:
+
+   · una LISTA es una lista: filas con regla de 1 px arriba, sin caja;
+   · una TARJETA que enlaza lleva FOTO arriba, sin borde ni sombra;
+   · un FORMULARIO es la única superficie: papel claro, radio corto;
+   · el acento cobalto solo en enlaces y en la cifra que importa.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Héroes internos: sin el panel redondeado de degradados por página. */
+.hero-in {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit;
+}
+.hero-in::after,
+.vibe-canvas { display: none !important; }
+.logo-mark { background: var(--ed-line) !important; }
+
+/* La «placa»: un cambio de papel, no una tarjeta blanca con borde. */
+.plate {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--ed-paper-2) !important;
+  box-shadow: none !important;
+  color: var(--ed-ink) !important;
+}
+.plate :is(.stamp, .channel-id, .text-ink-muted, .channel-note) { color: var(--ed-muted) !important; }
+.plate .text-ink { color: var(--ed-ink) !important; }
+
+/* 1 · Listas: filas con regla. */
+.visual-cards,
+.reveal-stagger:has(> .band),
+.reveal-stagger:has(> li.band),
+.stepper,
+.fact-bento,
+.offer-grid,
+.count-grid {
+  column-gap: clamp(1.5rem, 3vw, 3rem) !important;
+  row-gap: 0 !important;
+}
+.visual-cards > .band,
+.visual-cards > details.band,
+.visual-cards > li.band,
+.reveal-stagger > .band,
+.reveal-stagger > li.band,
+.stepper > li,
+.role-line > li,
+.fact-bento > .band,
+.offer-grid > article,
+.offer-grid > li,
+.offer-grid > details,
+.count-tile,
+.fact-tile,
+div.band.grid.content-start {
+  margin: 0 !important;
+  padding: 1.35rem 0 1.6rem !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ed-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.offer-grid > article::before,
+.offer-grid > li::before,
+.offer-grid > details::before,
+.price-grid > li::before,
+.price-grid > li:nth-child(3)::before { display: none !important; }
+
+/* La oferta destacada se distingue por la regla de tinta, no por un halo. */
+.price-grid > li[data-lead] {
+  border-top: 2px solid var(--ed-ink) !important;
+}
+.price-grid .price-amount,
+.count-num {
+  color: var(--ed-ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  letter-spacing: -0.05em;
+}
+.count-tile { min-height: 0 !important; justify-content: flex-start !important; }
+.stepper .stamp { color: var(--ed-accent) !important; }
+
+/* La línea de tiempo: un filete de tinta y un punto, sin degradado. */
+.role-line { padding-left: 1.6rem !important; }
+.role-line::before { background: var(--ed-line) !important; }
+.role-line > li::before {
+  background: var(--ed-ink) !important;
+  box-shadow: 0 0 0 4px var(--ed-paper) !important;
+}
+.role-line > li:first-child { border-top: 0 !important; padding-top: 0.2rem !important; }
+
+/* Etiquetas: texto con filete, no píldoras lilas. */
+.chip-row li,
+.saas-page .chip-row li {
+  padding: 0.22rem 0.55rem !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 0.25rem !important;
+  background: transparent !important;
+  color: var(--ed-ink-2) !important;
+  font-weight: 500 !important;
+}
+
+/* 2 · Tarjetas que enlazan: foto arriba, sin caja. */
+.cover-grid { row-gap: 2.25rem !important; column-gap: clamp(1.25rem, 2.5vw, 2.25rem) !important; }
+.cover-grid .channel {
+  min-height: 0 !important;
+  padding: 0 0 1.25rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ed-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.cover-grid .channel::before { display: none !important; }
+.cover-grid .channel:hover { transform: none !important; }
+.ed-card-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: var(--ed-ink-2);
+}
+.ed-card-photo img { object-fit: cover; transition: transform 0.9s var(--ed-ease); }
+.ed-card:hover .ed-card-photo img,
+.ed-card:focus-visible .ed-card-photo img { transform: scale(1.035); }
+.channel-id { color: var(--ed-muted) !important; }
+
+/* 3 · Formularios: la única superficie del sitio. */
+.glass-form,
+.lead-card,
+form.lead-card {
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 0.375rem !important;
+  background: #fbf9f5 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Fichas sueltas que la ronda 3 dejó con radio y sombra. */
+.scope,
+aside.savings-example,
+.fact-portrait,
+.region-map-frame,
+.map-inset-frame,
+.not-found-stage,
+iframe.agenda-frame {
+  border-radius: 0.375rem !important;
+  box-shadow: none !important;
+}
+.scope,
+aside.savings-example { border: 1px solid var(--ed-line) !important; background: #fbf9f5 !important; }
+.scope-price.is-free { color: var(--ed-accent) !important; }
+.pre-footer-cta { border-top-color: var(--ed-line) !important; }
+
+/* 4 · Blog: entradas como en una revista; la portada a tinta. */
+.entry {
+  padding: 0 0 1.4rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ed-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.cover-thumb { border-radius: 0.375rem !important; }
+/* Las portadas del blog son del archivo del dueño (no fotografía de ambiente):
+   se pasan casi a tinta para que el violeta y el cian no rompan la paleta, y
+   recuperan el color al apuntar. Un filtro estático, no animado en bucle. */
+.entry .cover img,
+.cover-thumb img,
+article .cover img {
+  filter: grayscale(0.9) sepia(0.12) contrast(1.04);
+  transition: filter 0.5s var(--ed-ease);
+}
+.entry:hover .cover img,
+.entry:focus-visible .cover img { filter: none; }
+
+/* 5 · Galería de proyectos: filtros como texto subrayado, no píldoras. */
+.gallery-filters button {
+  border-radius: 0.25rem !important;
+  border-color: var(--ed-line) !important;
+  background: transparent !important;
+  color: var(--ed-ink-2) !important;
+  box-shadow: none !important;
+}
+.gallery-filters button[aria-pressed="true"] {
+  background: var(--ed-ink) !important;
+  border-color: var(--ed-ink) !important;
+  color: var(--ed-paper) !important;
+}
+.gallery-grid a {
+  border-radius: 0.375rem !important;
+  border-color: var(--ed-line) !important;
+  background: #fbf9f5 !important;
+  box-shadow: none !important;
+}
+.gallery-grid a:hover { border-color: var(--ed-ink) !important; transform: none !important; }
+.badge { color: var(--ed-muted) !important; background: transparent !important; }
+.map-hit-dot { box-shadow: 0 0 0 5px rgb(35 64 181 / 0.16) !important; }
+
+/* 6 · El 404 dentro del layout: texto y foto. */
+.ed-404 { display: grid; gap: 2.5rem; }
+@media (min-width: 860px) {
+  .ed-404 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; }
+}
+.ed-404-voice { display: block; margin-top: 0.75rem; font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3rem); line-height: 1; }
+.ed-404-photo { margin: 0; }
+.ed-404-photo .ed-photo-frame { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 0.375rem; background: var(--ed-ink-2); }
+.ed-404-photo .ed-photo-frame img { object-fit: cover; }
+.ed-404-photo figcaption { margin-top: 0.6rem; font-family: var(--ed-serif); font-style: italic; color: var(--ed-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-card-photo img, .entry .cover img, .cover-thumb img { transition: none; }
+  .ed-card:hover .ed-card-photo img { transform: none; }
+}
+
+/* La franja «Contacto + Agenda» repetía, en una banda blanca, el mismo CTA que
+   la banda de cierre con foto pone justo debajo en todas las rutas. */
+.pre-footer-cta { display: none !important; }

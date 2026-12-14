@@ -13,7 +13,7 @@ import {
 import type { Locale } from '@/data/types'
 import { CASE_GROUPS, sectorBySlug, sectorPath } from '@/data/case-register'
 import { ProjectSheet, SectorLink } from '@/components/sections/project-sheet'
-import { Visual, type VisualKind } from '@/components/visuals/scenes'
+import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
 
 const GROUP_VISUAL: Record<string, VisualKind> = {
   web: 'portal',
@@ -161,7 +161,7 @@ export default async function SectorCasesPage({ params }: Props) {
         </p>
         {GROUP_VISUAL[group.id] ? (
           <div className="case-hero-visual">
-            <Visual kind={GROUP_VISUAL[group.id]} en={en} />
+            <HeroVisual kind={GROUP_VISUAL[group.id]} en={en} />
           </div>
         ) : null}
       </section>

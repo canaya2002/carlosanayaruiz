@@ -88,8 +88,8 @@ main h1 {
   object-fit: cover;
   object-position: 50% 0;
   border-radius: var(--card-radius);
-  background: #3b3bb8;
-  box-shadow: 0 1px 1px rgb(11 18 32 / 0.04), 0 28px 56px -24px rgb(49 46 129 / 0.3);
+  background: #2340b5;
+  box-shadow: 0 1px 1px rgb(22 20 15 / 0.04), 0 28px 56px -24px rgb(27 49 140 / 0.3);
 }
 .home-hero h1.hero-offer { max-width: 20ch; margin: 0 0 1rem; }
 @media (min-width: 760px) {
@@ -135,7 +135,7 @@ main h1 {
    `summary` y filas enlazadas sin poner nada en su lugar. Un solo
    anillo índigo, el mismo en todo el sitio, y solo con teclado. */
 :is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
-  outline: 2px solid #4f46e5 !important;
+  outline: 2px solid #2340b5 !important;
   outline-offset: 3px !important;
 }
 :is(input, select, textarea):focus-visible { outline-offset: 1px !important; }

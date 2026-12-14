@@ -91,7 +91,7 @@ export function ProductMock({
   )
 }
 
-const TONES = ['#4f46e5', '#0f766e', '#c2410c', '#be123c', '#0369a1', '#7c3aed', '#047857', '#b45309']
+const TONES = ['#2340b5', '#2e2a23', '#5a554c', '#1b318c', '#6b5d3f', '#3f5a4f', '#16140f', '#7a5236']
 
 export function toneFor(id: string): string {
   let n = 0

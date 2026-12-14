@@ -3,6 +3,11 @@ import { FONT_VARS } from '@/lib/fonts'
 import { isRevisionOpen } from '@/data/revision-ficha'
 
 import './globals.css'
+import './visuals.css'
+import './coherence.css'
+import './premium.css'
+import './fx.css'
+import './editorial.css'
 
 /**
  * 404 de una ruta que ni siquiera entra en `[locale]`.

@@ -128,6 +128,31 @@ const PHOTOS = {
     es: 'Tres personas trabajando con laptops y reportes, vistas desde arriba',
     en: 'Three people working with laptops and reports, seen from above',
   },
+  'ind-distribuidores': {
+    crop: [0, 0.34, 1, 0.444],
+    es: 'Pasillo de un centro de distribución con estantes llenos de cajas',
+    en: 'Aisle of a distribution center with shelves full of boxes',
+  },
+  'ind-construccion': {
+    es: 'Dos personas con casco revisan un plano en un terreno en obra',
+    en: 'Two people in hard hats review a plan on a building site',
+  },
+  'ind-manufactura': {
+    es: 'Interior de una planta de manufactura con bandas transportadoras',
+    en: 'Inside a manufacturing plant with conveyor lines',
+  },
+  'ind-logistica': {
+    es: 'Camioneta de reparto abierta con cajas listas para entregar',
+    en: 'Open delivery van with boxes ready to deliver',
+  },
+  'ind-servicios': {
+    es: 'Manos revisando documentos con una calculadora en un despacho',
+    en: 'Hands reviewing documents with a calculator in an office',
+  },
+  'ind-salud': {
+    es: 'Vista cenital de una consulta: notas a mano, laptop y café',
+    en: 'Overhead view of a consultation: handwritten notes, laptop and coffee',
+  },
 }
 
 await mkdir(OUT, { recursive: true })

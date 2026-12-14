@@ -311,8 +311,8 @@ function Kpi({ en, ops }: { en: boolean; ops?: boolean }) {
         <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id={ops ? 'vg-ops' : 'vg-sales'} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#4f46e5" stopOpacity="0.22" />
-              <stop offset="1" stopColor="#4f46e5" stopOpacity="0" />
+              <stop offset="0" stopColor="#2340b5" stopOpacity="0.22" />
+              <stop offset="1" stopColor="#2340b5" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[22, 55, 88].map((y) => (
@@ -1487,6 +1487,9 @@ export function Visual({ kind, en, compact }: { kind: VisualKind; en: boolean; c
  */
 const HERO_PHOTO: Partial<Record<VisualKind, PhotoKey>> = {
   'client-portal': 'story-portal',
+  chat: 'caso-whatsapp',
+  systems: 'hero-laptop',
+  'systems-cloud': 'cierre-escritorio',
   'portal-orders': 'story-portal',
   portal: 'story-portal',
   kpi: 'story-tablero',
@@ -1504,12 +1507,12 @@ const HERO_PHOTO: Partial<Record<VisualKind, PhotoKey>> = {
   quote: 'caso-facturas',
   industries: 'practica-equipo',
   whitelabel: 'hero-laptop',
-  site: 'caso-seguros',
-  orders: 'caso-erp',
-  shipments: 'caso-envios',
-  line: 'show-flujo',
-  agenda: 'caso-rh',
-  matters: 'caso-firma',
+  site: 'ind-construccion',
+  orders: 'ind-distribuidores',
+  shipments: 'ind-logistica',
+  line: 'ind-manufactura',
+  agenda: 'ind-salud',
+  matters: 'ind-servicios',
 }
 
 export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {

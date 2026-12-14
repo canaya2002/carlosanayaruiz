@@ -261,6 +261,66 @@ export const PHOTOS = {
       en: 'Three people working with laptops and reports, seen from above',
     },
   },
+  'ind-distribuidores': {
+    src: '/photos/ind-distribuidores.jpg',
+    width: 1800,
+    height: 1199,
+    blur: 'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoQAAsAA4BaJQBOgMXIdJ1IAAD8AiM8aQMqDLeMn79vDD5ptfZfwZ+IhBFj4v4Blunw7Kvfssjl3XslJpaEIB1im7np7mKKSIDZXMF+G1+32FgAAAA=',
+    alt: {
+      es: 'Pasillo de un centro de distribución con estantes llenos de cajas',
+      en: 'Aisle of a distribution center with shelves full of boxes',
+    },
+  },
+  'ind-construccion': {
+    src: '/photos/ind-construccion.jpg',
+    width: 1800,
+    height: 1201,
+    blur: 'data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAsAA4BaJQBOgCFrj8B4rOAA9pF/c6IU5JLTuEl99j8VXXJFKvon5p5TiCee40qUxZs7qdUGmsExSGz2jBjqZyAAAA==',
+    alt: {
+      es: 'Dos personas con casco revisan un plano en un terreno en obra',
+      en: 'Two people in hard hats review a plan on a building site',
+    },
+  },
+  'ind-manufactura': {
+    src: '/photos/ind-manufactura.jpg',
+    width: 1800,
+    height: 1200,
+    blur: 'data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJYgCdADp9OupQicgAP7SjrScNzj3qsPRSoBfpxEjfQh9FbPu6+8H1bWSRdylBR3V2yxQzhE3/P3Dswfk2fwjfhwr0gThMvJW3B5mQokFHBgAAAA=',
+    alt: {
+      es: 'Interior de una planta de manufactura con bandas transportadoras',
+      en: 'Inside a manufacturing plant with conveyor lines',
+    },
+  },
+  'ind-logistica': {
+    src: '/photos/ind-logistica.jpg',
+    width: 1800,
+    height: 1202,
+    blur: 'data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAsAA4BaJZQAAt0JcEZ21wAA/vHbF7aA/BLLYL0pVSJOuK8ymOxua3Tyy73U/NfoSVsAiE/u220K7dy9bQ4AAAA=',
+    alt: {
+      es: 'Camioneta de reparto abierta con cajas listas para entregar',
+      en: 'Open delivery van with boxes ready to deliver',
+    },
+  },
+  'ind-servicios': {
+    src: '/photos/ind-servicios.jpg',
+    width: 1800,
+    height: 1200,
+    blur: 'data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQAAsAA4BaJaACdAYstlVooOnxW/MAAP7xqPdwapW6e5rYq19OQzemgKo4DAou/HQ7OYHWrF/ZbCOJCDSk8D1vPitKVOsUPsHXtTbe0LinutAZ3sVievEIHp3PsNKlacl56YkjayL3NXza2JAAAA==',
+    alt: {
+      es: 'Manos revisando documentos con una calculadora en un despacho',
+      en: 'Hands reviewing documents with a calculator in an office',
+    },
+  },
+  'ind-salud': {
+    src: '/photos/ind-salud.jpg',
+    width: 1800,
+    height: 1200,
+    blur: 'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAgCdASoQAAsAA4BaJbACdH8AgqjFD/fPCERWAAD+tlXUDxcwrlG9K6ZyAH4hotsp5Llr4WcOWvXLHhYWWdvcc7vjx3wbS3ZUIMbpsT/2zM67aMNhN05JSt6i3SsUPIgAAA==',
+    alt: {
+      es: 'Vista cenital de una consulta: notas a mano, laptop y café',
+      en: 'Overhead view of a consultation: handwritten notes, laptop and coffee',
+    },
+  },
 } satisfies Record<string, Photo>
 
 export type PhotoKey = keyof typeof PHOTOS
