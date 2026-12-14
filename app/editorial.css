@@ -634,3 +634,31 @@ input[type="range"] { accent-color: var(--ed-ink); }
 .step-ui i, .step-ui em { background: #cfc7b9 !important; background-image: none !important; }
 .step-ui i:first-child, .step-scope em { background: var(--ed-ink) !important; }
 .step-call b { background: var(--ed-ink) !important; color: var(--ed-paper) !important; }
+
+/* ═══ HÉROES INTERNOS: la maqueta montada sobre una foto real ══════ */
+.ed-hv { position: relative; isolation: isolate; }
+.ed-hv-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: 0.25rem;
+  background: var(--ed-paper-2);
+}
+.ed-hv-photo img { object-fit: cover; }
+.ed-hv-mock {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  margin: -34% 0 0 auto;
+
+}
+.ed-hv-mock :is(figcaption, .vis-cap, [class*="cap"]) {
+  width: fit-content;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.2rem;
+  background: var(--ed-paper);
+}
+@media (max-width: 47.99rem) {
+  .ed-hv-mock { width: 94%; margin-top: -22%; }
+}

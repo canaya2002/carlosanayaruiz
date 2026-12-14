@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { PRICES, priceLabel, type PriceId } from '@/data/offers'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 
 /**
  * «Fragmentos de producto» — un recorte del software que vende cada página.
@@ -1477,10 +1479,49 @@ export function Visual({ kind, en, compact }: { kind: VisualKind; en: boolean; c
 }
 
 /** Hero wrapper: the column the page layout reserves for its visual. */
+/**
+ * Foto real por tipo de página (Pexels, ver public/photos/CREDITS.md): la
+ * maqueta ilustrativa se monta ENCIMA de una fotografía, no flota sola. La
+ * foto es ambiente —el tipo de lugar donde se usa el software—, nunca el
+ * cliente. Es el elemento más grande del héroe, así que va con `priority`.
+ */
+const HERO_PHOTO: Partial<Record<VisualKind, PhotoKey>> = {
+  'client-portal': 'story-portal',
+  'portal-orders': 'story-portal',
+  portal: 'story-portal',
+  kpi: 'story-tablero',
+  'kpi-ops': 'story-tablero',
+  vitals: 'story-seo',
+  lighthouse: 'story-seo',
+  listing: 'show-seo',
+  pipeline: 'show-flujo',
+  'pipeline-invoices': 'show-flujo',
+  modules: 'hero-equipo',
+  'python-run': 'hero-laptop',
+  'erp-map': 'caso-erp',
+  calendar: 'cierre-escritorio',
+  inbox: 'caso-whatsapp',
+  quote: 'caso-facturas',
+  industries: 'practica-equipo',
+  whitelabel: 'hero-laptop',
+  site: 'caso-seguros',
+  orders: 'caso-erp',
+  shipments: 'caso-envios',
+  line: 'show-flujo',
+  agenda: 'caso-rh',
+  matters: 'caso-firma',
+}
+
 export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {
+  const photo = HERO_PHOTO[kind] ?? 'hero-equipo'
   return (
-    <div className="hero-visual">
-      <Visual kind={kind} en={en} />
+    <div className="hero-visual ed-hv">
+      <span className="ed-hv-photo" aria-hidden="true">
+        <Photo k={photo} en={en} decorative priority sizes="(min-width: 1024px) 34rem, 92vw" />
+      </span>
+      <div className="ed-hv-mock">
+        <Visual kind={kind} en={en} />
+      </div>
     </div>
   )
 }
