@@ -14,10 +14,10 @@ import type { CSSProperties } from 'react'
 const v = (n: number) => ({ ['--i' as string]: n }) as CSSProperties
 
 const SRC_AVIF =
-  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.avif 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.avif 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.avif 1120w'
+  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.avif 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-640.avif 640w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.avif 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.avif 1120w'
 const SRC_WEBP =
-  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.webp 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.webp 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.webp 1120w'
-const SIZES = '(min-width: 1100px) 440px, (min-width: 760px) 44vw, calc(100vw - 2rem)'
+  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.webp 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-640.webp 640w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.webp 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.webp 1120w'
+const SIZES = '(min-width: 1100px) 440px, (min-width: 760px) 44vw, min(22rem, calc(100vw - 2rem))'
 
 export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
   const t = (es: string, enText: string) => (en ? enText : es)
