@@ -219,7 +219,19 @@
 @media (prefers-reduced-motion: no-preference) {
   .r9-count { animation: r9-count 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s backwards; }
   @supports (animation-timeline: view()) {
-    .vis .r9-count { animation: r9-count linear backwards; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .vis .r9-count { animation: r9-count linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   }
 }
 @keyframes r9-count { from { --r9n: 0; } }
+
+/* demos interactivas: marca Acme y equipo en línea */
+.r9-demo-tag { display: inline-flex; align-items: center; gap: 0.35rem; }
+.r9-demo-live { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; flex: none; }
+.r9-demo-live small { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.6875rem; color: #5b6578; white-space: nowrap; }
+.r9-demo-live small i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgb(34 197 94 / 0.18); }
+.r9-demo-live + .r5-demo-tools { margin-left: 0.75rem; }
+@media (max-width: 700px) { .r9-demo-live { display: none; } }
+.r5-demo-compact .r9-demo-live { display: none; }
+.r5-demo[data-lit] { box-shadow: 0 0 0 1px rgb(124 58 237 / 0.3), 0 30px 70px -30px rgb(79 70 229 / 0.45); }
+.r9-demo-tag { font-family: inherit; font-style: normal; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em; }
+.bento .bv-people .r9-av { margin-right: -0.55rem; box-shadow: 0 0 0 3px #fff, 0 6px 14px -6px rgb(22 20 15 / 0.5); }

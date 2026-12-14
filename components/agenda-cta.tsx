@@ -30,11 +30,13 @@ export function AgendaCta({
     <Link
       className={className}
       href="/agenda"
+      data-agenda-cta=""
+      data-cta-location={location}
       onClick={() => {
         onNavigate?.()
         const page = pathname || '/'
         trackVercel('agenda_click', { page, location })
-        track('click_agenda', { page, location })
+        track('click_agenda', { page, location, cta_location: location })
         pushDataLayer({ event: 'schedule_click', page, location })
       }}
     >

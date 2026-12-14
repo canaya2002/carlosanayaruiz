@@ -7,7 +7,7 @@ import { useEffect } from 'react'
  * escuchador delegado; escribe --mx/--my en la tarjeta bajo el puntero y el
  * CSS pinta un degradado radial. Solo puntero fino y sin movimiento reducido.
  */
-const SEL = '.r9-spot, .vis-win, .v8-fc, .pv-mock-window'
+const SEL = '.r9-spot, .vis-win, .v8-fc, .pv-mock-window, .r5-demo'
 
 export function Spotlight() {
   useEffect(() => {
