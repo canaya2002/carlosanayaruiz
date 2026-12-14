@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { DashboardMock, FlowMock, PortalMock, SeoMock } from '@/components/home/mocks'
 import { Photo } from '@/components/visuals/photo'
 import type { PhotoKey } from '@/data/photos'
 
@@ -14,7 +13,6 @@ const STEPS = [
       es: 'Tus clientes consultan sin escribirte.',
       en: 'Your clients check in without emailing you.',
     },
-    Mock: PortalMock,
   },
   {
     id: 'flow',
@@ -24,7 +22,6 @@ const STEPS = [
       es: 'El trabajo repetitivo se hace solo.',
       en: 'Repetitive work runs on its own.',
     },
-    Mock: FlowMock,
   },
   {
     id: 'board',
@@ -34,7 +31,6 @@ const STEPS = [
       es: 'Las cifras del negocio, en una pantalla.',
       en: 'The numbers of the business, on one screen.',
     },
-    Mock: DashboardMock,
   },
   {
     id: 'seo',
@@ -44,13 +40,12 @@ const STEPS = [
       es: 'Que Google encuentre lo que vendes.',
       en: 'So Google finds what you sell.',
     },
-    Mock: SeoMock,
   },
 ]
 
 /**
  * Secuencia fijada SOLO en escritorio con movimiento permitido (≥ 1100 px):
- * el texto a la izquierda y la maqueta, centrada y grande, a la derecha. En
+ * el texto a la izquierda y la foto a sangre como protagonista, sin maqueta. En
  * cualquier otro caso las cuatro escenas se apilan completas, cada una con su
  * título: nada depende de un observador para existir.
  */
@@ -143,10 +138,13 @@ export function Story({ en }: { en: boolean }) {
               </li>
             ))}
           </ol>
+          {/* Nota 4c: la foto es la protagonista. Ya no hay maqueta de interfaz
+              encima; solo este pie, texto sobre el velo. */}
+          <p className="ed-story-credit">{en ? 'Illustrative photo' : 'Foto ilustrativa'}</p>
         </div>
         <div className="pv-story-stage">
           <span className="pv-story-halo" aria-hidden="true" />
-          {STEPS.map(({ id, word, line, Mock, photo }, i) => (
+          {STEPS.map(({ id, word, line, photo }, i) => (
             <div key={id} className="pv-story-scene" data-i={i} data-state={i === 0 ? 'now' : 'next'}>
               <div className="ed-scene-photo" aria-hidden="true">
                 <Photo k={photo} en={en} decorative sizes="(min-width: 760px) 720px, 100vw" />
@@ -155,7 +153,7 @@ export function Story({ en }: { en: boolean }) {
                 <h3>{word[lang]}</h3>
                 <p>{line[lang]}</p>
               </div>
-              <Mock lang={lang} />
+              <p className="ed-story-cap">{en ? 'Illustrative photo' : 'Foto ilustrativa'}</p>
             </div>
           ))}
         </div>

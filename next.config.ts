@@ -202,6 +202,9 @@ const IMMUTABLE_ASSETS = [
   '/carlos-anaya-ruiz-estudio-hd.webp',
   '/carlos-anaya-ruiz-estudio-perfil.webp',
   '/carlos-anaya-ruiz-estudio-hombros-hd.webp',
+  '/carlos-anaya-ruiz-estudio-hombros-640.avif',
+  '/carlos-anaya-ruiz-estudio-hombros-851.avif',
+  '/carlos-anaya-ruiz-estudio-hd.avif',
   '/blog/:slug*',
   '/credenciales/:slug*',
 ]

@@ -387,7 +387,18 @@ test('home keeps the studio portrait as the hero image and a scroll story', asyn
     natural: img.naturalWidth,
     drawn: img.getBoundingClientRect().width * window.devicePixelRatio,
   }))
-  expect(fit.natural).toBeGreaterThanOrEqual(Math.min(fit.drawn, 851) - 1)
+  // Playwright's Linux WebKit advertises image/avif but cannot decode it
+  // (every AVIF, next/image included, loads with naturalWidth 0). Real Safari
+  // decodes AVIF since 16, so the sharpness check only runs where it can.
+  const avifDecodes = await page.evaluate(async () => {
+    const im = new Image()
+    im.src = '/carlos-anaya-ruiz-estudio-hombros-640.avif'
+    return im.decode().then(
+      () => true,
+      () => false
+    )
+  })
+  if (avifDecodes) expect(fit.natural).toBeGreaterThanOrEqual(Math.min(fit.drawn, 851) - 1)
   // Nothing floats over the face.
   await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
   await expect(page.locator('.pv-story')).toBeVisible()

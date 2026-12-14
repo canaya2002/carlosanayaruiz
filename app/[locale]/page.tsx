@@ -325,23 +325,36 @@ export default async function HomePage({ params }: Props) {
 function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
   return (
     <figure className="hero-studio ed-comp">
+      {/*
+        LCP móvil: el recorte en AVIF a 640 px (8.6 KB) para el teléfono
+        típico y a 851 px para 3×. El WebP queda como respaldo.
+      */}
       <link
         rel="preload"
         as="image"
-        href={SEO_IMAGES.studioFace}
-        type="image/webp"
+        imageSrcSet={SEO_IMAGES.studioFaceAvif}
+        imageSizes="calc(100vw - 2rem)"
+        type="image/avif"
         media="(max-width: 759px)"
         fetchPriority="high"
       />
       <link
         rel="preload"
         as="image"
-        href={SEO_IMAGES.studio}
-        type="image/webp"
+        href={SEO_IMAGES.studioAvif}
+        type="image/avif"
         media="(min-width: 760px)"
         fetchPriority="high"
       />
       <picture>
+        <source
+          media="(max-width: 759px)"
+          srcSet={SEO_IMAGES.studioFaceAvif}
+          sizes="calc(100vw - 2rem)"
+          type="image/avif"
+          width={SEO_IMAGES.studioFaceWidth}
+          height={SEO_IMAGES.studioFaceHeight}
+        />
         <source
           media="(max-width: 759px)"
           srcSet={SEO_IMAGES.studioFace}
@@ -349,6 +362,7 @@ function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
           width={SEO_IMAGES.studioFaceWidth}
           height={SEO_IMAGES.studioFaceHeight}
         />
+        <source media="(min-width: 760px)" srcSet={SEO_IMAGES.studioAvif} type="image/avif" />
         <img
           src={SEO_IMAGES.studio}
           width={SEO_IMAGES.studioWidth}

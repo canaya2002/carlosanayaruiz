@@ -249,6 +249,10 @@ export const SEO_IMAGES = {
   studioFace: '/carlos-anaya-ruiz-estudio-hombros-hd.webp',
   studioFaceWidth: 851,
   studioFaceHeight: 710,
+  /** AVIF del mismo recorte (8.6 y 15.5 KB contra 45 KB del WebP): es el LCP móvil. */
+  studioFaceAvif: '/carlos-anaya-ruiz-estudio-hombros-640.avif 640w, /carlos-anaya-ruiz-estudio-hombros-851.avif 851w',
+  /** AVIF del retrato completo (30 KB contra 90 KB). */
+  studioAvif: '/carlos-anaya-ruiz-estudio-hd.avif',
   /** Recorte 4:5 para la ficha «Sobre mí». Fuente máx. 851 px de ancho: pintar a ≤ 26rem para 2×. */
   studioProfile: '/carlos-anaya-ruiz-estudio-perfil.webp',
   studioProfileWidth: 851,

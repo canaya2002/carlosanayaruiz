@@ -1033,3 +1033,67 @@ article .cover img {
 
 /* El calendario embebido se carga en tema claro; mientras llega, papel y no un bloque negro. */
 iframe.agenda-frame { background: #fbf9f5 !important; border: 1px solid var(--ed-line) !important; }
+
+/* Héroe en teléfono (nota 4c): el retrato queda limpio y las tres copias van
+   DEBAJO, en fila, sin tocarlo. A 3:2, el formato de los archivos, cada
+   escena se ve completa — «Equipos» ya no es un recorte de cabezas. */
+@media (max-width: 759.98px) {
+  .home-hero .hero-studio {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.5rem;
+    row-gap: 0.75rem;
+    margin-bottom: 0.5rem !important;
+  }
+  .home-hero .hero-studio > picture { grid-column: 1 / -1; }
+  .home-hero .hero-studio .ed-print {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: auto !important;
+    rotate: 0deg !important;
+    padding: 4px 4px 0;
+    box-shadow: 0 1px 1px rgb(22 20 15 / 0.08), 0 10px 18px -14px rgb(22 20 15 / 0.45);
+  }
+  .home-hero .hero-studio .ed-print-img { aspect-ratio: 3 / 2; }
+  .home-hero .hero-studio .ed-print-img img { object-position: 50% 50%; }
+  .home-hero .hero-studio .ed-print-cap { font-size: 0.75rem; padding: 0.25rem 0.1rem 0.3rem; }
+}
+
+/* Historia (nota 4c): la foto es la protagonista. Sin maqueta encima; un pie
+   de texto discreto, sin tarjeta, sin vidrio y sin sombra. */
+.ed-story-credit { display: none; }
+.ed-story-cap {
+  margin: 0.5rem 0 0;
+  color: var(--ed-muted);
+  font-family: var(--ed-serif);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  /* El escenario de la derecha ya no pinta nada: la foto a sangre ocupa el
+     sitio. Las escenas siguen en el DOM (son el texto accesible de cada paso)
+     pero fuera de la vista. */
+  .pv-story .pv-story-stage {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap;
+  }
+  .ed-story-credit {
+    display: block;
+    margin: 1.75rem 0 0;
+    color: #cfc7b9;
+    font-family: var(--ed-serif);
+    font-size: 0.9375rem;
+    font-style: italic;
+  }
+  /* Con la maqueta fuera, el velo se abre más: la foto se ve casi entera. */
+  .ed-story-veil {
+    background:
+      linear-gradient(90deg, rgb(19 17 13 / 0.9) 0%, rgb(19 17 13 / 0.78) 28%, rgb(19 17 13 / 0.28) 55%, rgb(19 17 13 / 0.06) 100%),
+      linear-gradient(0deg, rgb(19 17 13 / 0.35), transparent 28%) !important;
+  }
+}
