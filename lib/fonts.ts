@@ -51,7 +51,7 @@
  * barrido de codepoints, no por intuición.
  * ════════════════════════════════════════════════════════════════
  */
-import { Bricolage_Grotesque, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Serif, Inter } from 'next/font/google'
 
 /**
  * Una sola sans. Inter cubre el titular, el cuerpo y las cifras.
@@ -77,7 +77,20 @@ export const bricolage = Bricolage_Grotesque({
   adjustFontFallback: true,
 })
 
-export const FONT_VARS = `${inter.variable} ${bricolage.variable}`
+/**
+ * Voz editorial: SOLO la frase-promesa en itálica («La primera versión, sin
+ * costo.») y los pies de foto. Una cara de un solo peso; con restricción.
+ */
+export const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  adjustFontFallback: true,
+})
+
+export const FONT_VARS = `${inter.variable} ${bricolage.variable} ${instrumentSerif.variable}`
 
 /** @deprecated alias: la cara única es Inter, declarada arriba. */
 export const archivo = inter

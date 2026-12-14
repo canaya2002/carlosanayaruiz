@@ -1,11 +1,29 @@
 import { Link } from '@/i18n/navigation'
-import { CaseArt } from '@/components/visuals/case-art'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 import {
   CASE_PROJECTS,
   COMPANY_COUNT,
   FEATURED_CASES,
   type FeaturedCase,
 } from '@/data/cases'
+
+/**
+ * Una foto de AMBIENTE por giro (Pexels, ver public/photos/CREDITS.md). No
+ * es el cliente ni su oficina: los nombres no se publican, y el pie lo dice.
+ */
+const CASE_PHOTO: Record<string, PhotoKey> = {
+  fintech: 'caso-pagos',
+  erp: 'caso-erp',
+  hr: 'caso-rh',
+  cfdi: 'caso-facturas',
+  shipping: 'caso-envios',
+  insurance: 'caso-seguros',
+  whatsapp: 'caso-whatsapp',
+  legaltech: 'caso-firma',
+  education: 'caso-educacion',
+  expenses: 'caso-gastos',
+}
 
 export function CaseCard({
   item,
@@ -17,20 +35,17 @@ export function CaseCard({
   heading?: 'h2' | 'h3'
 }) {
   const Title = heading
-  const sector = en ? item.sector.en : item.sector.es
-  const caption = en ? 'Illustrative example' : 'Ejemplo ilustrativo'
+  const caption = en ? 'Illustrative photo' : 'Foto ilustrativa'
   return (
     <article className="case-card">
-      <figure>
-        <CaseArt
-          en={en}
-          kind={item.art}
-          label={
-            en
-              ? `Illustrative image of a ${sector} screen, with no company logo`
-              : `Imagen ilustrativa de una pantalla de ${sector}, sin logo de empresa`
-          }
-        />
+      <figure className="ed-case-photo">
+        <span className="ed-photo-frame">
+          <Photo
+            k={CASE_PHOTO[item.id] ?? 'caso-erp'}
+            en={en}
+            sizes="(min-width: 1100px) 560px, (min-width: 700px) 46vw, 92vw"
+          />
+        </span>
         <figcaption className="vis-cap">{caption}</figcaption>
       </figure>
       <p className="case-meta">

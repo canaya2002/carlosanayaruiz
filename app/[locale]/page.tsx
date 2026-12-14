@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HeroStats } from '@/components/home/hero-stats'
-import { HeroDeck } from '@/components/home/hero-deck'
+import { Photo } from '@/components/visuals/photo'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { Story } from '@/components/home/story'
@@ -18,7 +18,6 @@ import { IndustryStrip, Specialties } from '@/components/sections/practice-block
 import { InkArt } from '@/components/visuals/renders'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
-import { BentoGrid } from '@/components/visuals/bento'
 import { HydrateNear } from '@/components/motion/hydrate-near'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -65,23 +64,24 @@ export default async function HomePage({ params }: Props) {
           __html: JSON.stringify(generateHomeGraph(lc, faq)),
         }}
       />
-      <span className="saas-blob saas-blob-a" aria-hidden="true" />
-      <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
       <div className="hero-screen">
       <section className="saas-hero home-hero">
         <div className="saas-hero-copy">
-          <p className="cred-pill">PMP · Scrum Master</p>
+          <p className="ed-kicker">
+            {en ? 'Freelance software developer' : 'Desarrollador de software freelance'}
+            <span aria-hidden="true"> · </span>PMP · Scrum Master
+          </p>
           <h1 className="hero-offer">
             {en ? (
               <>
                 Portals, dashboards, and automations for businesses.{' '}
-                <span className="hero-swash">The first version, at no cost.</span>
+                <em className="ed-voice">The first version, at no cost.</em>
               </>
             ) : (
               <>
                 Portales, tableros y automatizaciones para empresas.{' '}
-                <span className="hero-swash">La primera versión, sin costo.</span>
+                <em className="ed-voice">La primera versión, sin costo.</em>
               </>
             )}
           </h1>
@@ -110,8 +110,6 @@ export default async function HomePage({ params }: Props) {
 
         <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} en={en} />
       </section>
-      <span className="hero-mesh" aria-hidden="true" />
-      <span className="hero-spot" aria-hidden="true" />
       </div>
 
 
@@ -144,11 +142,7 @@ export default async function HomePage({ params }: Props) {
       </HydrateNear>
 
       <HydrateNear target='[aria-labelledby="especialidades-title"]'>
-        <Specialties en={en} />
-      </HydrateNear>
-
-      <HydrateNear target=".bento">
-        <BentoGrid en={en} />
+        <Specialties en={en} photo />
       </HydrateNear>
 
 
@@ -187,6 +181,11 @@ export default async function HomePage({ params }: Props) {
               unoptimized
               loading="lazy"
             />
+            <span className="ed-print ed-print-profile" aria-hidden="true">
+              <span className="ed-print-img">
+                <Photo k="perfil-escritorio" en={en} decorative sizes="(min-width: 900px) 13rem, 40vw" />
+              </span>
+            </span>
           </figure>
           <div className="pv-profile-copy">
             <p className="pv-badge pv-badge-live">
@@ -199,7 +198,7 @@ export default async function HomePage({ params }: Props) {
                 ? 'Freelance software developer. Based in Mexico City, working remotely with companies in Mexico and abroad. I build the first version myself, on your real process.'
                 : 'Desarrollador de software freelance. Desde Ciudad de México, trabajo en remoto con empresas en México y el extranjero. La primera versión la construyo yo, sobre tu proceso real.'}
             </p>
-            <ul className="pv-chips pv-chips-lg">
+            <ul className="ed-facts">
               <li>PMP</li>
               <li>Scrum Master</li>
               <li>{en ? 'Spanish · English' : 'Español · inglés'}</li>
@@ -285,7 +284,8 @@ export default async function HomePage({ params }: Props) {
               </details>
             ))}
           </div>
-          <div className="saas-cta">
+          <div className="saas-cta ed-cta-photo">
+            <InkArt photo="cierre-escritorio" />
             <p className="saas-cta-line">
               {en
                 ? 'The first version, at no cost.'
@@ -324,8 +324,7 @@ export default async function HomePage({ params }: Props) {
  */
 function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
   return (
-    <figure className="hero-studio">
-      <HeroDeck en={en} />
+    <figure className="hero-studio ed-comp">
       <link
         rel="preload"
         as="image"
@@ -361,6 +360,31 @@ function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
           fetchPriority="high"
         />
       </picture>
+      {/*
+        Tres impresiones de ambiente —almacén, tablero, equipo— alrededor del
+        retrato: dónde se usa lo que construyo. Son fotos de stock con
+        licencia (public/photos/CREDITS.md), no clientes, y por eso el rótulo
+        dice el TIPO de lugar y nada más. Decorativas: el contenido del héroe
+        es el h1 y el retrato. Nunca tapan la cara: van en los cantos.
+      */}
+      <div className="ed-print ed-print-a" aria-hidden="true">
+        <span className="ed-print-img">
+          <Photo k="hero-almacen" en={en} decorative sizes="(min-width: 1100px) 15rem, (min-width: 760px) 12rem, 38vw" />
+        </span>
+        <span className="ed-print-cap">{en ? 'Inventory' : 'Inventario'}</span>
+      </div>
+      <div className="ed-print ed-print-b" aria-hidden="true">
+        <span className="ed-print-img">
+          <Photo k="hero-laptop" en={en} decorative sizes="(min-width: 1100px) 17rem, (min-width: 760px) 13rem, 42vw" />
+        </span>
+        <span className="ed-print-cap">{en ? 'Dashboards' : 'Tableros'}</span>
+      </div>
+      <div className="ed-print ed-print-c" aria-hidden="true">
+        <span className="ed-print-img">
+          <Photo k="hero-equipo" en={en} decorative sizes="(min-width: 1100px) 12rem, 30vw" />
+        </span>
+        <span className="ed-print-cap">{en ? 'Teams' : 'Equipos'}</span>
+      </div>
     </figure>
   )
 }

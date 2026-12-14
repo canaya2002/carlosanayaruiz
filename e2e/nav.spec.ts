@@ -380,7 +380,7 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
 
 test('home keeps the studio portrait as the hero image and a scroll story', async ({ page }) => {
   await page.goto('/es')
-  const portrait = page.locator('.hero-studio img')
+  const portrait = page.locator('img.hero-studio-img')
   await expect(portrait).toBeVisible()
   // Sharp: the browser never paints it wider than the file it downloaded.
   const fit = await portrait.evaluate((img: HTMLImageElement) => ({
@@ -391,7 +391,10 @@ test('home keeps the studio portrait as the hero image and a scroll story', asyn
   // Nothing floats over the face.
   await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
   await expect(page.locator('.pv-story')).toBeVisible()
-  await expect(page.locator('.bento')).toBeVisible()
+  // Ronda 4: fotografía real en vez de tarjetas de UI y bento.
+  await expect(page.locator('.hero-screen .ed-print img')).toHaveCount(3)
+  await expect(page.locator('.hero-screen .deck-card')).toHaveCount(0)
+  await expect(page.locator('.bento')).toHaveCount(0)
 })
 
 test('inner pages close with an ink band', async ({ page }) => {

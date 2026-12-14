@@ -22,7 +22,6 @@ import { MotionRoot } from '@/components/motion/root'
 import { FxRoot } from '@/components/motion/fx-root'
 import { OffscreenPause } from '@/components/motion/offscreen-pause'
 import { RouteFinish } from '@/components/visuals/route-finish'
-import { PageBento } from '@/components/visuals/bento'
 import { VibeStage } from '@/components/vibe/stage'
 import { GoogleTags } from '@/components/analytics/google-tags'
 import { GA_ID, GTM_ID } from '@/lib/measure-ids'
@@ -302,7 +301,6 @@ export default async function LocaleLayout({
             <ScrollToTop />
             <main id="main-content" className="flex-1">
               {children}
-              <PageBento />
               <RouteFinish locale={locale as Locale} />
             </main>
             <MotionRoot />

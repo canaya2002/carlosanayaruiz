@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link } from '@/i18n/navigation'
-import { Visual, type VisualKind } from '@/components/visuals/scenes'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 
 type Href = '/seo-tecnico' | '/desarrollo-web' | '/automatizacion-ia' | '/dashboards'
 
 interface Slide {
   id: string
-  kind: VisualKind
+  photo: PhotoKey
   href: Href
   title: { es: string; en: string }
   note: { es: string; en: string }
@@ -18,7 +19,7 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     id: 'portal',
-    kind: 'portal-orders',
+    photo: 'show-portal',
     href: '/desarrollo-web',
     title: { es: 'Portal de clientes', en: 'Client portal' },
     note: {
@@ -32,7 +33,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'board',
-    kind: 'kpi-ops',
+    photo: 'show-tablero',
     href: '/dashboards',
     title: { es: 'Tablero de operación', en: 'Operations dashboard' },
     note: {
@@ -46,7 +47,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'flow',
-    kind: 'pipeline-invoices',
+    photo: 'show-flujo',
     href: '/automatizacion-ia',
     title: { es: 'Automatización', en: 'Automation' },
     note: {
@@ -60,7 +61,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'seo',
-    kind: 'vitals',
+    photo: 'show-seo',
     href: '/seo-tecnico',
     title: { es: 'SEO técnico', en: 'Technical SEO' },
     note: {
@@ -358,11 +359,16 @@ export function Showcase({ en }: { en: boolean }) {
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-                <div className="pv-slide-visual">
-                  <div className="app-ui vis-host">
-                    <Visual kind={slide.kind} en={en} />
-                  </div>
-                </div>
+                <figure className="pv-slide-visual ed-slide-photo">
+                  <span className="ed-photo-frame">
+                    <Photo
+                      k={slide.photo}
+                      en={en}
+                      sizes="(min-width: 1100px) 620px, (min-width: 760px) 55vw, 92vw"
+                    />
+                  </span>
+                  <figcaption>{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+                </figure>
               </div>
             )
           })}

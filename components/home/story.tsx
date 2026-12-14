@@ -2,10 +2,13 @@
 
 import { useEffect, useRef } from 'react'
 import { DashboardMock, FlowMock, PortalMock, SeoMock } from '@/components/home/mocks'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 
 const STEPS = [
   {
     id: 'portal',
+    photo: 'story-portal' as PhotoKey,
     word: { es: 'Portales.', en: 'Portals.' },
     line: {
       es: 'Tus clientes consultan sin escribirte.',
@@ -15,6 +18,7 @@ const STEPS = [
   },
   {
     id: 'flow',
+    photo: 'story-flujo' as PhotoKey,
     word: { es: 'Automatizaciones.', en: 'Automations.' },
     line: {
       es: 'El trabajo repetitivo se hace solo.',
@@ -24,6 +28,7 @@ const STEPS = [
   },
   {
     id: 'board',
+    photo: 'story-tablero' as PhotoKey,
     word: { es: 'Tableros.', en: 'Dashboards.' },
     line: {
       es: 'Las cifras del negocio, en una pantalla.',
@@ -33,6 +38,7 @@ const STEPS = [
   },
   {
     id: 'seo',
+    photo: 'story-seo' as PhotoKey,
     word: { es: 'SEO.', en: 'SEO.' },
     line: {
       es: 'Que Google encuentre lo que vendes.',
@@ -98,6 +104,21 @@ export function Story({ en }: { en: boolean }) {
   return (
     <section className="pv-story" ref={ref} data-step="0" aria-labelledby="story-title">
       <div className="pv-story-pin">
+        {/*
+          Fijada en escritorio: una foto a sangre por resultado, apiladas, y
+          solo la activa tiene opacidad (fundido de 0.9 s, compositor puro).
+          El velo oscurece el lado del texto para AA. Fuera del modo fijado
+          esta capa no se pinta (display: none), así que sus imágenes
+          perezosas no se descargan: cada escena trae la suya arriba.
+        */}
+        <div className="ed-story-bg" aria-hidden="true">
+          {STEPS.map((step, i) => (
+            <div key={step.id} className="ed-story-bg-i" data-i={i}>
+              <Photo k={step.photo} en={en} decorative sizes="100vw" />
+            </div>
+          ))}
+          <span className="ed-story-veil" />
+        </div>
         <div className="pv-story-copy">
           <p className="pv-eyebrow">{en ? 'One practice, four outcomes' : 'Una práctica, cuatro resultados'}</p>
           <h2 id="story-title" className="pv-story-words">
@@ -125,8 +146,11 @@ export function Story({ en }: { en: boolean }) {
         </div>
         <div className="pv-story-stage">
           <span className="pv-story-halo" aria-hidden="true" />
-          {STEPS.map(({ id, word, line, Mock }, i) => (
+          {STEPS.map(({ id, word, line, Mock, photo }, i) => (
             <div key={id} className="pv-story-scene" data-i={i} data-state={i === 0 ? 'now' : 'next'}>
+              <div className="ed-scene-photo" aria-hidden="true">
+                <Photo k={photo} en={en} decorative sizes="(min-width: 760px) 720px, 100vw" />
+              </div>
               <div className="pv-story-scene-head">
                 <h3>{word[lang]}</h3>
                 <p>{line[lang]}</p>
