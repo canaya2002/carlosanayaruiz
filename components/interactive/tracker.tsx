@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useAutoPlay } from './use-auto'
 import { DemoFrame } from './frame'
 
 /**
@@ -132,22 +133,33 @@ export function Tracker({ preset = 'portal', en, compact = false }: { preset?: T
   const lang = en ? 'en' : 'es'
   const last = p.stages.length - 1
   const [stages, setStages] = useState(() => p.rows.map((row) => row.stage))
-  const [filter, setFilter] = useState<number | null>(null)
+  const [filter] = useState<number | null>(null)
   const [moved, setMoved] = useState<number | null>(null)
   const [log, setLog] = useState<string[]>([])
-
-  const advance = (i: number) => {
-    const next = Math.min(last, stages[i]! + 1)
-    setStages((s) => s.map((v, k) => (k === i ? next : v)))
-    setMoved(i)
-    setLog((l) => [`${p.notice[lang]}: ${p.rows[i]!.label[lang]} → ${p.stages[next]![lang]}`, ...l].slice(0, compact ? 1 : 3))
-  }
-  const reset = () => {
-    setStages(p.rows.map((row) => row.stage))
-    setFilter(null)
-    setMoved(null)
-    setLog([])
-  }
+  const frameRef = useRef<HTMLDivElement>(null)
+  const turn = useRef(0)
+  // r7: los renglones avanzan solos de etapa; al terminar todos, vuelve al inicio.
+  useAutoPlay(frameRef, () => {
+    setStages((cur) => {
+      if (cur.every((v) => v >= last)) {
+        setMoved(null)
+        setLog([])
+        return p.rows.map((row) => row.stage)
+      }
+      const n = cur.length
+      for (let k = 0; k < n; k++) {
+        const i = (turn.current + k) % n
+        if (cur[i]! < last) {
+          turn.current = i + 1
+          const next = cur[i]! + 1
+          setMoved(i)
+          setLog((l) => [(p.notice[lang] + ': ' + p.rows[i]!.label[lang] + ' → ' + p.stages[next]![lang]), ...l].slice(0, compact ? 1 : 3))
+          return cur.map((v, j) => (j === i ? next : v))
+        }
+      }
+      return cur
+    })
+  }, 2100)
 
   const counts = p.stages.map((_, s) => stages.filter((v) => v === s).length)
   const rows = p.rows.map((row, i) => ({ row, i })).filter(({ i }) => filter === null || stages[i] === filter)
@@ -157,26 +169,20 @@ export function Tracker({ preset = 'portal', en, compact = false }: { preset?: T
       en={en}
       compact={compact}
       title={p.title[lang]}
-      tools={
-        <button type="button" className="r5-btn" onClick={reset}>
-          {en ? 'Reset' : 'Reiniciar'}
-        </button>
-      }
+      frameRef={frameRef}
     >
-      <div className="r5-stages" role="group" aria-label={en ? 'Filter by stage' : 'Filtrar por etapa'}>
-        <button type="button" className="r5-chip" aria-pressed={filter === null} onClick={() => setFilter(null)}>
+      <div className="r5-stages r7-ind-group" aria-label={en ? 'Filter by stage' : 'Filtrar por etapa'}>
+        <span className="r5-chip r7-ind" data-on={filter === null ? '' : undefined}>
           {en ? 'All' : 'Todos'} <span className="r5-mono">{p.rows.length}</span>
-        </button>
+        </span>
         {p.stages.map((stage, s) => (
-          <button
+          <span
             key={stage.es}
-            type="button"
-            className="r5-chip"
-            aria-pressed={filter === s}
-            onClick={() => setFilter(filter === s ? null : s)}
+            className="r5-chip r7-ind"
+            data-on={filter === s ? '' : undefined}
           >
             {stage[lang]} <span className="r5-mono">{counts[s]}</span>
-          </button>
+          </span>
         ))}
       </div>
 
@@ -203,19 +209,7 @@ export function Tracker({ preset = 'portal', en, compact = false }: { preset?: T
                 </span>
                 {preset === 'site' ? <span className="r5-mono"> · {pct}%</span> : null}
               </p>
-              <button
-                type="button"
-                className="r5-icon-btn"
-                onClick={() => advance(i)}
-                disabled={s === last}
-                aria-label={
-                  s === last
-                    ? `${row.label[lang]}: ${p.stages[last]![lang]}`
-                    : `${en ? 'Move to' : 'Pasar a'} ${p.stages[s + 1]![lang]}: ${row.label[lang]}`
-                }
-              >
-                {s === last ? '✓' : '→'}
-              </button>
+
             </li>
           )
         })}
@@ -225,7 +219,7 @@ export function Tracker({ preset = 'portal', en, compact = false }: { preset?: T
       <ol className="r5-log" aria-live="polite" aria-label={en ? 'Notices' : 'Avisos'}>
         {log.length === 0 ? (
           <li className="r5-log-empty">
-            {en ? 'Press → on a row: the stage moves and the notice goes out.' : 'Pulsa → en un renglón: cambia la etapa y sale el aviso.'}
+            {en ? 'Each row moves to the next stage on its own and the notice goes out.' : 'Cada renglón avanza solo de etapa y sale el aviso.'}
           </li>
         ) : (
           log.map((line, k) => <li key={`${log.length - k}`}>{line}</li>)

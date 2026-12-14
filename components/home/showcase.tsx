@@ -269,37 +269,7 @@ export function Showcase({ en }: { en: boolean }) {
             {en ? 'Four kinds of work, one way of delivering.' : 'Cuatro tipos de trabajo, una sola forma de entregar.'}
           </h2>
         </div>
-        <div className="pv-carousel-controls">
-          <button
-            type="button"
-            className="pv-icon-btn pv-play"
-            aria-pressed={stopped}
-            aria-label={en ? 'Pause carousel' : 'Pausar carrusel'}
-            onClick={() => setStopped((value) => !value)}
-          >
-            <svg className="pv-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-              <circle cx="22" cy="22" r="20" className="pv-ring-track" />
-              <circle
-                key={`${pos}-${paused}-${stopped}`}
-                cx="22"
-                cy="22"
-                r="20"
-                pathLength={1}
-                className="pv-ring-run"
-                data-run={!paused && !stopped && visible && !reduce ? '1' : undefined}
-              />
-            </svg>
-            <svg className="pv-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path d={stopped ? 'M8 5.5v13l10.5-6.5z' : 'M8.5 6v12M15.5 6v12'} />
-            </svg>
-          </button>
-          <button type="button" className="pv-icon-btn" onClick={prev} aria-label={en ? 'Previous slide' : 'Anterior'}>
-            <Chevron dir="left" />
-          </button>
-          <button type="button" className="pv-icon-btn" onClick={next} aria-label={en ? 'Next slide' : 'Siguiente'}>
-            <Chevron dir="right" />
-          </button>
-        </div>
+        {/* r7: sin botones de pausa ni flechas; el carrusel avanza solo. */}
       </header>
 
       <div
@@ -375,34 +345,22 @@ export function Showcase({ en }: { en: boolean }) {
         </div>
       </div>
 
-      <div className="pv-dots" role="tablist" aria-label={en ? 'Choose a slide' : 'Elegir diapositiva'}>
+      <div className="pv-dots" aria-hidden="true">
         {SLIDES.map((slide, index) => (
-          <button
+          <span
             key={slide.id}
-            type="button"
-            role="tab"
-            aria-selected={active === index}
-            aria-label={slide.title[lang]}
             className="pv-dot"
+            data-active={active === index ? '1' : undefined}
             data-run={active === index && !paused && visible && !reduce ? '1' : undefined}
-            onClick={() => go(index + 1)}
           >
             <span className="pv-dot-label">{slide.title[lang]}</span>
             <span className="pv-dot-bar" aria-hidden="true">
               <i key={`${pos}-${paused}`} />
             </span>
-          </button>
+          </span>
         ))}
       </div>
     </section>
-  )
-}
-
-function Chevron({ dir }: { dir: 'left' | 'right' }) {
-  return (
-    <svg className="pv-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-      <path d={dir === 'left' ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6'} />
-    </svg>
   )
 }
 

@@ -1,6 +1,7 @@
 ---
 n: 3
 title: "ChatGPT vs Claude vs Gemini: cuál conviene a tu negocio"
+seoTitle: "ChatGPT vs Claude vs Gemini: comparativa para empresas"
 slug: "chatgpt-vs-claude-vs-gemini-empresas"
 description: "Comparativa honesta entre ChatGPT, Claude y Gemini para uso empresarial: precio, contexto, privacidad, código y en qué gana cada uno."
 category: "Inteligencia Artificial"

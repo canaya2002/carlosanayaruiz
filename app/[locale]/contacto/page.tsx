@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : 'Contacto — portales y automatización',
     description: en
       ? 'Write by form or email, or book 15 minutes. Portals, dashboards, and automations for businesses anywhere. The first version is free.'
-      : 'Escríbeme por formulario o correo, o agenda 15 minutos. Portales, tableros y automatizaciones para empresas de cualquier país. La primera versión, sin costo.',
+      : 'Escríbeme por formulario o correo, o agenda 15 minutos. Portales, tableros y automatizaciones para empresas de cualquier país. Primera versión sin costo.',
   })
 }
 

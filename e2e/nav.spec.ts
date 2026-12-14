@@ -215,36 +215,33 @@ test('english blog index is a real page', async ({ page }) => {
   await expect(page.locator('body')).toContainText('These articles are written in Spanish.')
 })
 
-test('showcase carousel follows its tabs and loops past the last slide', async ({ page }) => {
+test('showcase carousel autoplays and loops past the last slide without control buttons', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/es')
   const carousel = page.locator('.pv-carousel')
   await carousel.scrollIntoViewIfNeeded()
+  await page.mouse.move(4, 4)
+  // r7: sin botones de pausa, flechas ni pestañas; el carrusel avanza solo.
+  await expect(carousel.locator('button')).toHaveCount(0)
   const current = carousel.locator('.pv-slide[data-current] h3')
-  await carousel.getByRole('tab', { name: 'Tablero de operación' }).click()
-  await expect(current).toHaveText('Tablero de operación')
-  // Dos vueltas completas hacia adelante: la última debe volver a la primera.
-  const next = carousel.getByRole('button', { name: 'Siguiente' })
+  const first = (await current.textContent()) || ''
+  await expect(current).not.toHaveText(first, { timeout: 15000 })
+  // Dos vueltas completas hacia adelante con las flechas del teclado: la última vuelve a la primera.
+  const order = ['Tablero de operación', 'Automatización', 'SEO técnico', 'Portal de clientes']
+  const start = order.indexOf((await current.textContent()) || '')
   const seen: string[] = []
   for (let i = 0; i < 8; i++) {
-    await next.click()
+    await carousel.press('ArrowRight')
     await page.waitForTimeout(750)
     seen.push((await current.textContent()) || '')
   }
-  expect(seen).toEqual([
-    'Automatización',
-    'SEO técnico',
-    'Portal de clientes',
-    'Tablero de operación',
-    'Automatización',
-    'SEO técnico',
-    'Portal de clientes',
-    'Tablero de operación',
-  ])
+  expect(seen).toEqual([...Array(8)].map((_, i) => order[(start + 1 + i) % 4]))
   // Y hacia atrás desde la primera.
-  await carousel.getByRole('tab', { name: 'Portal de clientes' }).click()
-  await page.waitForTimeout(750)
-  await carousel.getByRole('button', { name: 'Anterior' }).click()
+  while (((await current.textContent()) || '') !== 'Portal de clientes') {
+    await carousel.press('ArrowRight')
+    await page.waitForTimeout(750)
+  }
+  await carousel.press('ArrowLeft')
   await page.waitForTimeout(750)
   await expect(current).toHaveText('SEO técnico')
   await expect(carousel.locator('.pv-slide[data-current]')).toBeInViewport()

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useAutoPlay } from './use-auto'
 import { DemoFrame } from './frame'
 import { reducedMotion } from './use-seen'
 
@@ -90,10 +91,20 @@ export function FlowRun({ preset = 'invoice', en, compact = false }: { preset?: 
   const [states, setStates] = useState<NodeState[]>(() => p.nodes.map(() => 'idle'))
   const [log, setLog] = useState<string[]>([])
   const [runs, setRuns] = useState(0)
-  const [faulty, setFaulty] = useState(false)
+  const [faulty] = useState(true)
   const [running, setRunning] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const t0 = useRef(0)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const auto = useRef({ running: false, hold: -1, run: () => {}, approve: () => {}, runs: 0 })
+  const approveTimer = useRef<number | undefined>(undefined)
+  // r7: el flujo se ejecuta solo; si un dato no cuadra, la aprobación llega sola tras un momento.
+  useAutoPlay(frameRef, () => {
+    const A = auto.current
+    if (A.hold >= 0) return
+    if (A.running) return
+    A.run()
+  }, 2600)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
@@ -138,6 +149,14 @@ export function FlowRun({ preset = 'invoice', en, compact = false }: { preset?: 
     step(holdAt + 1, false)
   }
 
+  useEffect(() => {
+    auto.current = { running, hold: holdAt, run, approve, runs }
+  })
+  useEffect(() => {
+    if (holdAt < 0) return
+    approveTimer.current = window.setTimeout(() => auto.current.approve(), 2200)
+    return () => window.clearTimeout(approveTimer.current)
+  })
   const label: Record<NodeState, string> = {
     idle: en ? 'waiting' : 'en espera',
     run: en ? 'running' : 'en curso',
@@ -166,6 +185,7 @@ export function FlowRun({ preset = 'invoice', en, compact = false }: { preset?: 
       en={en}
       compact={compact}
       title={p.title[lang]}
+      frameRef={frameRef}
       tools={
         <p className="r5-status" data-state={holdAt >= 0 ? 'hold' : running ? 'run' : runs ? 'done' : 'idle'}>
           <i aria-hidden="true" />
@@ -200,22 +220,10 @@ export function FlowRun({ preset = 'invoice', en, compact = false }: { preset?: 
             <strong>{en ? 'Human approval' : 'Aprobación humana'}</strong>
             {p.nodes[holdAt]!.check![lang]}
           </p>
-          <button type="button" className="r5-btn r5-btn-ink" onClick={approve}>
-            {en ? 'Approve and continue' : 'Aprobar y continuar'}
-          </button>
+          <span className="r5-fine r7-ind">{en ? 'Approves on its own in a moment.' : 'Se aprueba sola en un momento.'}</span>
         </div>
       ) : null}
 
-      <div className="r5-flow-actions">
-        <button type="button" className="r5-btn r5-btn-ink" onClick={run} disabled={running && holdAt < 0}>
-          {runs > 0 ? (en ? 'Run again' : 'Ejecutar de nuevo') : en ? 'Run' : 'Ejecutar'}
-          <span aria-hidden="true"> ▸</span>
-        </button>
-        <label className="r5-check">
-          <input type="checkbox" checked={faulty} onChange={(event) => setFaulty(event.target.checked)} />
-          <span>{en ? 'Send data that does not match' : 'Enviar un dato que no cuadra'}</span>
-        </label>
-      </div>
 
       {!compact || log.length > 0 ? (
         <ol className="r5-log" aria-live="polite" aria-label={en ? 'Run log' : 'Bitácora'}>

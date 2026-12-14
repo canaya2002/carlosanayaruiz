@@ -1,7 +1,7 @@
 ---
 n: 9
 title: "Chatbots con IA: cómo construir uno que realmente venda"
-seoTitle: "Chatbot con IA que vende: arquitectura, prompts y costo"
+seoTitle: "Chatbot de ventas con IA: cómo vender más, prompts y costo"
 slug: "chatbot-con-inteligencia-artificial-que-vende"
 description: "Cómo construir un chatbot con IA que califica leads y cierra ventas: arquitectura, prompts, métricas y costo. Te armo una versión inicial sin costo."
 category: "Inteligencia Artificial"

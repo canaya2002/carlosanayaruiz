@@ -56,7 +56,7 @@ export function Story({ en }: { en: boolean }) {
   useEffect(() => {
     const node = ref.current
     if (!node) return
-    const pinned = window.matchMedia('(min-width: 1100px) and (prefers-reduced-motion: no-preference)')
+    const pinned = window.matchMedia('(prefers-reduced-motion: no-preference)') /* r7: fijada también en móvil, como el antes */
     let frame = 0
     const update = () => {
       if (!pinned.matches) {

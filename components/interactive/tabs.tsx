@@ -1,5 +1,6 @@
 'use client'
 
+import { useAutoPlay } from './use-auto'
 import { Children, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 /**
@@ -28,6 +29,9 @@ export function Tabs({
   const [ready, setReady] = useState(false)
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   const base = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
+  // r7: las pestañas cambian solas mientras el bloque está a la vista.
+  useAutoPlay(rootRef, () => setActive((a) => (a + 1) % Math.max(1, tabs.length)), 4200)
 
   useEffect(() => {
     const fromHash = () => {
@@ -60,7 +64,7 @@ export function Tabs({
   }
 
   return (
-    <div className={`r5-tabs ${ready ? '' : 'r5-tabs-nojs'} ${className}`}>
+    <div ref={rootRef} className={`r5-tabs ${ready ? '' : 'r5-tabs-nojs'} ${className}`}>
       <div className="r5-tablist" role="tablist" aria-label={label} onKeyDown={onKey}>
         {tabs.map((tab, i) => (
           <button

@@ -1,7 +1,7 @@
 ---
 title: "Portal de clientes a la medida, para empresas de cualquier país"
-seoTitle: "Portal de clientes a la medida | Carlos Anaya, CDMX"
-description: "Portales de clientes a la medida, desde CDMX para cualquier país: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
+seoTitle: "Portal de clientes a la medida | Carlos Anaya Ruiz"
+description: "Portales de clientes a la medida para empresas de cualquier país: versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
 ---
 Un portal de clientes es el lugar donde tu cliente entra por sí mismo a ver el estado de su pedido, su expediente, sus facturas o su cotización, sin llamarte ni escribirte para preguntarlo. Diseñamos y desarrollamos **portales web a la medida para empresas de cualquier país**, con acceso seguro por cliente y conectados a los sistemas que ya usas. Cada proyecto lo dirige Carlos personalmente.
 

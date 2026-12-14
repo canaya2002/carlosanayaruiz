@@ -1,0 +1,116 @@
+/* ══ Ronda 7 — tipografía del «antes» (7e9137b): sans bold, acento azul-violeta,
+   botón píldora con degradado. Sin la itálica serif editorial. ══ */
+:root { --r7-grad: linear-gradient(100deg, #2563eb 0%, #4f46e5 45%, #7c3aed 100%); }
+
+/* Titulares: la sans bold del antes. */
+h1, h2, h3, .pv-h2, .pv-story-words { font-family: var(--font-archivo), 'Inter', system-ui, sans-serif; }
+h1 { font-weight: 800; letter-spacing: -0.035em; }
+h2, .pv-h2 { font-weight: 750; letter-spacing: -0.03em; }
+.home-hero h1.hero-offer { font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+
+/* La frase-promesa: sans bold con degradado azul→violeta, como el antes. */
+.ed-voice,
+.home-hero h1.hero-offer .ed-voice,
+.statement em {
+  font-family: var(--font-archivo), 'Inter', system-ui, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em;
+  background-image: var(--r7-grad) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #4f46e5 !important;
+}
+.home-hero h1.hero-offer .ed-voice { padding-bottom: 0.06em; }
+
+/* Pies de foto, números de paso, índices: sans, sin serif. */
+.ed-print-cap, .ed-slide-photo figcaption, .vis-cap, .ed-hv-cap,
+.ed-split-photo figcaption, .ed-story-cap, .ed-story-credit, .ed-404-photo figcaption,
+.r5-demo-tag, .r5-svc-photo figcaption, .pv-slide-index,
+.saas-steps > li > span:first-child, .pv-story-lines li,
+.saas-cta.ed-cta-photo .saas-cta-line {
+  font-family: var(--font-archivo), 'Inter', system-ui, sans-serif !important;
+}
+.pv-story-lines li { font-style: normal; font-weight: 500; }
+
+/* Botón principal: píldora con degradado azul→violeta del antes. */
+.btn-primary:not(.pv-calc-cta),
+a.btn-primary:not(.pv-calc-cta),
+header.site-header .btn-primary.btn-compact {
+  border-radius: 999px !important;
+  background: #5b4bf0 !important;
+  background-image: linear-gradient(100deg, #4f46e5 0%, #6d4df2 55%, #7c3aed 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 26px -14px rgb(99 70 230 / 0.75) !important;
+}
+.btn-primary:not(.pv-calc-cta):hover { background-image: linear-gradient(100deg, #4338ca, #6d28d9) !important; }
+
+/* Cifras del héroe en degradado, como el antes. */
+.hero-stats strong, .hero-stats-block strong, .hero-stats .hero-stat-value {
+  background-image: var(--r7-grad);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+/* Cifras con degradado (.grad), apagadas por la hoja editorial. */
+.grad, .grad-text {
+  background: var(--r7-grad) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: #4f46e5 !important;
+}
+
+/* ══ Ronda 7 — la secuencia fijada de la portada también en móvil y tableta,
+   como en el antes (7e9137b): al bajar, la escena cambia sola. ══ */
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+  .pv-story { height: 340vh; }
+  .pv-story-pin {
+    position: sticky; top: 0;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    gap: 1rem; align-content: start;
+    height: 100vh; height: 100dvh;
+    padding: 4.75rem 1rem 5.5rem;
+    overflow: hidden; isolation: isolate;
+    background: var(--ed-night, #0f0e0c); color: var(--ed-paper, #f4f1eb);
+  }
+  .ed-story-bg { position: absolute; z-index: -1; inset: 0; display: block; }
+  .ed-story-bg-i { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s var(--ed-ease, ease); }
+  .ed-story-bg-i img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 2.6s var(--ed-ease, ease); }
+  .pv-story[data-step="0"] .ed-story-bg-i[data-i="0"],
+  .pv-story[data-step="1"] .ed-story-bg-i[data-i="1"],
+  .pv-story[data-step="2"] .ed-story-bg-i[data-i="2"],
+  .pv-story[data-step="3"] .ed-story-bg-i[data-i="3"] { opacity: 1; }
+  .pv-story[data-step="0"] .ed-story-bg-i[data-i="0"] img,
+  .pv-story[data-step="1"] .ed-story-bg-i[data-i="1"] img,
+  .pv-story[data-step="2"] .ed-story-bg-i[data-i="2"] img,
+  .pv-story[data-step="3"] .ed-story-bg-i[data-i="3"] img { transform: scale(1); }
+  .ed-story-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 14 12 / 0.88) 0%, rgb(15 14 12 / 0.62) 45%, rgb(15 14 12 / 0.35) 100%); }
+  .pv-story-copy { margin: 0; color: #f4f1eb; }
+  .pv-story-copy .pv-eyebrow { color: #cfc7b9; }
+  .pv-story-words { display: flex; flex-wrap: wrap; gap: 0 0.4em; font-size: clamp(1.9rem, 1rem + 4vw, 3rem); }
+  .pv-story-words span { color: rgb(244 241 235 / 0.38) !important; transition: color 0.45s ease; }
+  .pv-story[data-step="0"] .pv-story-words [data-i="0"],
+  .pv-story[data-step="1"] .pv-story-words [data-i="1"],
+  .pv-story[data-step="2"] .pv-story-words [data-i="2"],
+  .pv-story[data-step="3"] .pv-story-words [data-i="3"] { color: #fff !important; }
+  .pv-story-progress { display: block; height: 3px; max-width: 22rem; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / 0.2); margin-top: 0.75rem; }
+  .pv-story-progress span { display: block; height: 100%; background: linear-gradient(90deg, #4f46e5, #7c3aed) !important; transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .pv-story-lines { display: grid; margin: 0.6rem 0 0; padding: 0; list-style: none; min-height: 1.6em; }
+  .pv-story-lines li { grid-area: 1 / 1; color: #e6e0d4; font-size: 1.05rem; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s ease; }
+  .pv-story[data-step="0"] .pv-story-lines [data-i="0"],
+  .pv-story[data-step="1"] .pv-story-lines [data-i="1"],
+  .pv-story[data-step="2"] .pv-story-lines [data-i="2"],
+  .pv-story[data-step="3"] .pv-story-lines [data-i="3"] { opacity: 1; transform: none; }
+  .pv-story-stage { position: relative; display: grid; padding: 0; min-height: 0; }
+  .pv-story-scene { grid-area: 1 / 1; min-width: 0; min-height: 0; opacity: 0; transform: translateY(24px) scale(0.98); visibility: hidden; transition: opacity 0.45s ease, transform 0.6s ease, visibility 0s linear 0.6s; }
+  .pv-story-scene .ed-scene-photo { height: 100%; aspect-ratio: auto; margin: 0; }
+  .pv-story-scene-head, .pv-story-scene .ed-story-cap { display: none; }
+  .pv-story[data-step="0"] .pv-story-scene[data-i="0"],
+  .pv-story[data-step="1"] .pv-story-scene[data-i="1"],
+  .pv-story[data-step="2"] .pv-story-scene[data-i="2"],
+  .pv-story[data-step="3"] .pv-story-scene[data-i="3"] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+}
+
+/* ══ Ronda 7 — indicadores que ya no son botones (las demos cambian solas) ══ */
+.r7-ind { cursor: default; }
+.r7-ind-group .r7-ind[data-on], .r7-ind[data-on] { border-color: var(--pv-brand, #4f46e5); color: var(--pv-brand-ink, #3730a3); background: var(--pv-brand-wash, #eef2ff); }
+.r5-seg .r7-ind { display: inline-flex; align-items: center; padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8rem; }
+.r5-seg .r7-ind[data-on] { background: #fff; box-shadow: 0 1px 4px rgb(15 23 42 / 0.12); }

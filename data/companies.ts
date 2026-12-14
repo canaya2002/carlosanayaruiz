@@ -185,7 +185,7 @@ const companiesData: Localized<Company[]> = {
       kind: 'empleo',
       country: 'MEX',
       role: 'Software Development Engineer II',
-      seoTitle: 'SDE II — empresa tecnológica multinacional',
+      seoTitle: 'SDE II en tecnológica multinacional',
       startDate: '2023-11',
       endDate: '2025-04',
       city: 'Ciudad de México',
@@ -438,7 +438,7 @@ const companiesData: Localized<Company[]> = {
     {
       slug: 'empresa-tecnologica-multinacional',
       name: 'Multinational technology company',
-      seoTitle: 'SDE II — multinational technology company',
+      seoTitle: 'SDE II at a multinational tech company',
       kind: 'empleo',
       country: 'MEX',
       city: 'Mexico City',

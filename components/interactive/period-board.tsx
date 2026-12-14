@@ -1,8 +1,9 @@
 'use client'
 
-import { useId, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { DemoFrame } from './frame'
 import { useSeen } from './use-seen'
+import { useAutoPlay } from './use-auto'
 
 /**
  * Tablero de ejemplo: selector de periodo, barras que se dibujan al entrar en
@@ -153,6 +154,21 @@ export function PeriodBoard({ preset = 'sales', en, compact = false }: { preset?
   const [active, setActive] = useState<number | null>(null)
   const shown = active ?? n - 1
   const [ref, seen] = useSeen<HTMLDivElement>()
+  const autoRef = useRef<HTMLDivElement>(null)
+  const tick = useRef(0)
+  // r7: el tablero recorre solo los puntos y cambia de periodo.
+  useAutoPlay(autoRef, () => {
+    tick.current += 1
+    if (tick.current % 5 === 0) {
+      setPeriodId((cur) => {
+        const k = p.periods.findIndex((item) => item.id === cur)
+        return p.periods[(k + 1) % p.periods.length]!.id
+      })
+      setActive(null)
+      return
+    }
+    setActive((cur) => ((cur ?? n - 1) + 1) % n)
+  }, 1700)
   const uid = useId()
   const labels = period.labels[lang]
 
@@ -178,21 +194,22 @@ export function PeriodBoard({ preset = 'sales', en, compact = false }: { preset?
     <DemoFrame
       en={en}
       compact={compact}
+      frameRef={autoRef}
       title={en ? p.title.en : p.title.es}
       tools={
-        <div className="r5-seg" role="group" aria-label={en ? 'Period' : 'Periodo'}>
+        <div className="r5-seg r7-ind-group" aria-label={en ? 'Period' : 'Periodo'}>
           {p.periods.map((item) => (
-            <button
+            <span
               key={item.id}
-              type="button"
-              aria-pressed={item.id === periodId}
+              className="r7-ind"
+              data-on={item.id === periodId ? '' : undefined}
               onClick={() => {
                 setPeriodId(item.id)
                 setActive(null)
               }}
             >
               {item.short[lang]}
-            </button>
+            </span>
           ))}
         </div>
       }

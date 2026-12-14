@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useAutoPlay } from './use-auto'
 import { DemoFrame } from './frame'
 import { reducedMotion } from './use-seen'
 
@@ -82,6 +83,16 @@ export function AuditSim({ preset = 'seo', en, compact = false }: { preset?: Aud
   const [target, setTarget] = useState<string | null>(null)
   const [done, setDone] = useState(0)
   const timer = useRef<number | undefined>(undefined)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const exIdx = useRef(0)
+  const startRef = useRef<(v: string) => void>(() => {})
+  // r7: la revisión corre sola y va pasando por los ejemplos.
+  useAutoPlay(frameRef, () => {
+    const ex = p.examples[exIdx.current % p.examples.length]!
+    exIdx.current += 1
+    setInput(ex)
+    startRef.current(ex)
+  }, 5200)
 
   useEffect(() => () => window.clearInterval(timer.current), [])
 
@@ -111,6 +122,10 @@ export function AuditSim({ preset = 'seo', en, compact = false }: { preset?: Aud
     }, 260)
   }
 
+  useEffect(() => {
+    startRef.current = start
+  })
+
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
     start(input)
@@ -125,7 +140,7 @@ export function AuditSim({ preset = 'seo', en, compact = false }: { preset?: Aud
   const fixFirst = finished ? checks.filter((_, i) => result[i] === 'fail').map((c) => c.k[lang]) : []
 
   return (
-    <DemoFrame en={en} compact={compact} title={p.title[lang]}>
+    <DemoFrame en={en} compact={compact} title={p.title[lang]} frameRef={frameRef}>
       <form className="r5-audit-form" onSubmit={onSubmit}>
         <label htmlFor={`${uid}-u`} className="r5-label">
           {p.field[lang]}
@@ -140,24 +155,20 @@ export function AuditSim({ preset = 'seo', en, compact = false }: { preset?: Aud
             autoComplete="off"
             spellCheck={false}
           />
-          <button type="submit" className="r5-btn r5-btn-ink">
-            {en ? 'Review' : 'Revisar'}
-          </button>
         </div>
         <div className="r5-examples" role="group" aria-label={en ? 'Examples' : 'Ejemplos'}>
           {p.examples.map((ex) => (
-            <button
+            <span
               key={ex}
-              type="button"
-              className="r5-chip"
-              aria-pressed={target === ex}
+              className="r5-chip r7-ind"
+              data-on={target === ex ? '' : undefined}
               onClick={() => {
                 setInput(ex)
                 start(ex)
               }}
             >
               {ex}
-            </button>
+            </span>
           ))}
         </div>
         <p className="r5-fine">

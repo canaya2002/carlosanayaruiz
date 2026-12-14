@@ -273,11 +273,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'cv',
     title: en
       ? 'CV — founder of the software consultancy'
-      : 'CV — fundador de la consultora de software',
+      : 'CV del fundador de la consultora de software',
     /* 202 caracteres antes: Google recorta en ~160. */
     description: en
       ? 'CV of Carlos Anaya Ruiz: Tec de Monterrey engineering graduate; SDE II at a multinational tech company; IT roles at a shipping line and a US law firm.'
-      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey; SDE II en una tecnológica multinacional; TI en una naviera y en un despacho en EE. UU.',
+      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey, PMP y Scrum Master; SDE II en una tecnológica multinacional y TI en una naviera.',
   })
 }
 

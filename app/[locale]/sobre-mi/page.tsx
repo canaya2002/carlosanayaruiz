@@ -71,11 +71,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // La plantilla "| Carlos Anaya Ruiz" ya carga el nombre, así que el título
     // en sí no lo repite.
     title: en
-      ? 'Founder — software consultancy, Mexico City'
-      : 'Fundador — consultora de software, CDMX',
+      ? 'Founder, software consultancy'
+      : 'Fundador de la consultora de software',
     description: en
       ? 'Founder of the software consultancy; leads every project. Engineering graduate of Tecnológico de Monterrey. Former SDE II at a multinational tech company.'
-      : 'Fundador de la consultora; dirige cada proyecto. Egresado de Ingeniería del Tec de Monterrey. Ex SDE II en una tecnológica multinacional y TI en una naviera.',
+      : 'Fundador de la consultora; dirige cada proyecto. Egresado del Tec de Monterrey, PMP y Scrum Master. Ex SDE II en una tecnológica multinacional.',
   })
 }
 
