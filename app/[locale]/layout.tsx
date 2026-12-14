@@ -262,6 +262,19 @@ export default async function LocaleLayout({
       className={FONT_VARS}
     >
       <head>
+        {/* SIN JS. La portada hidrata cada bloque bajo el pliegue en su propio
+            Suspense (`HydrateNear`), y como sus hijos llegan del payload RSC,
+            el HTML servido los manda en streaming: `<div hidden id="S:n">` al
+            final del body, que un script `$RC` mueve a su sitio. Sin JS ese
+            script no corre y el contenido se quedaba oculto. Aquí se muestra
+            igual, en su orden: el body pasa a columna, el envoltorio se
+            disuelve y el pie va después de los bloques. Con JS no aplica.
+            La regla va en `@layer theme` porque el `[hidden]` del preflight de
+            Tailwind es `!important` dentro de una capa, y un `!important` en
+            capa le gana a uno sin capa: solo una capa ANTERIOR lo vence. */}
+        <noscript>
+          <style>{`body{display:flex;flex-direction:column}.vibe-root{display:contents}.vibe-root>footer{order:2}@layer theme{body>div[hidden][id^="S:"]{display:block!important;order:1}}`}</style>
+        </noscript>
         {/* Person + ProfessionalService + WebSite. Los hechos de la entidad
             viven aquí para que cada URL los lleve. */}
         <script

@@ -365,7 +365,7 @@ const KNOWS_LANGUAGE: JsonLdNode[] = [
  * their @ids from here would dangle on every other URL.
  */
 function offerCatalog(locale: Locale): JsonLdNode {
-  const items = getServices(locale).flatMap((service) => {
+  const items = getServices(locale).flatMap((service): JsonLdNode[] => {
     if (!isServiceRouteKey(service.route)) return []
     const route = service.route
     const floor =
@@ -376,25 +376,26 @@ function offerCatalog(locale: Locale): JsonLdNode {
           : route === 'desarrolloWeb'
             ? 45000
             : undefined
+    const offered = {
+      '@type': 'Service',
+      name: service.title,
+      url: routeUrl(route, locale),
+      provider: { '@id': ID.business },
+    }
+    /* Sin precio publicado no hay Offer: una oferta sin precio es una
+       propiedad vacía para Google. El servicio va directo al catálogo. */
+    if (!floor) return [offered]
     return [
       {
         '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: service.title,
-          url: routeUrl(route, locale),
+        itemOffered: offered,
+        priceCurrency: 'MXN',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: String(floor),
+          priceCurrency: 'MXN',
+          valueAddedTaxIncluded: false,
         },
-        ...(floor
-          ? {
-              priceCurrency: 'MXN',
-              priceSpecification: {
-                '@type': 'PriceSpecification',
-                minPrice: String(floor),
-                priceCurrency: 'MXN',
-                valueAddedTaxIncluded: false,
-              },
-            }
-          : {}),
       } satisfies JsonLdNode,
     ]
   })

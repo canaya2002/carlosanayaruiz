@@ -14,6 +14,7 @@ import type { Locale } from '@/data/types'
 import { CASE_GROUPS, sectorBySlug, sectorPath } from '@/data/case-register'
 import { ProjectSheet, SectorLink } from '@/components/sections/project-sheet'
 import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
+import { BlogStrip } from '@/components/sections/blog-strip'
 
 const GROUP_VISUAL: Record<string, VisualKind> = {
   web: 'portal',
@@ -23,6 +24,13 @@ const GROUP_VISUAL: Record<string, VisualKind> = {
   integrations: 'systems',
   dashboards: 'kpi-ops',
 }
+
+/** El giro enlaza a los artículos del mismo tema: casos → blog → servicio. */
+const GROUP_BLOG = {
+  '/desarrollo-web': 'desarrolloWeb',
+  '/automatizacion-ia': 'automatizacionIa',
+  '/dashboards': 'dashboards',
+} as const
 
 interface Props {
   params: Promise<{ locale: string; giro: string }>
@@ -182,6 +190,12 @@ export default async function SectorCasesPage({ params }: Props) {
           ))}
         </ul>
       </nav>
+      <BlogStrip
+        route={GROUP_BLOG[group.service]}
+        locale={lc}
+        eyebrow={en ? 'from the record' : 'del registro'}
+        title={en ? 'Written about this' : 'Escrito sobre esto'}
+      />
     </div>
   )
 }

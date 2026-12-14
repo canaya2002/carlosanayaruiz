@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : 'Sobre mí — Desarrollador freelance, CDMX',
     description: en
       ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity). Freelance developer working remotely with clients anywhere. Former SDE II and Wan Hai Lines.'
-      : 'Egresado de Ingeniería del Tecnológico de Monterrey (Ciberseguridad). Desarrollador freelance, trabajo remoto con clientes de cualquier país. Ex SDE II y Wan Hai Lines.',
+      : 'Ingeniero del Tecnológico de Monterrey (Ciberseguridad). Desarrollador freelance, en remoto con clientes de cualquier país. Ex SDE II y Wan Hai Lines.',
   })
 }
 
