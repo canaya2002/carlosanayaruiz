@@ -85,10 +85,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: locale as Locale,
     route: 'services',
     title: en
-      ? 'Portals, dashboards and automations'
+      ? 'Portals, dashboards and automation'
       : 'Portales, tableros y automatizaciones',
     description: en
-      ? 'Portals, dashboards, and automations for businesses in any country. The first version is free. Scope and starting price, in writing.'
+      ? 'Client portals, dashboards, automation with AI, and technical SEO for businesses anywhere. See a first version of your process free before any quote.'
       : 'Portales, tableros y automatizaciones para empresas de cualquier país. La primera versión, sin costo. Alcance y precio, por escrito.',
   })
 }

@@ -128,8 +128,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: locale as Locale,
     route: 'proyectos',
     title: en
-      ? 'Projects and companies I have worked at'
-      : 'Proyectos y empresas donde he trabajado',
+      ? 'Software projects and client work'
+      : 'Proyectos y casos de software a medida',
     // Los cinco nombres son los que de verdad están en data/companies.ts. Si se
     // agrega un cliente, esta línea se queda corta, pero nunca se vuelve falsa.
     description: en

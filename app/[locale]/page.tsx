@@ -392,19 +392,19 @@ function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
       */}
       <div className="ed-print ed-print-a" aria-hidden="true">
         <span className="ed-print-img">
-          <Photo k="hero-almacen" en={en} decorative sizes="(min-width: 1100px) 15rem, (min-width: 760px) 12rem, 38vw" />
+          <Photo k="hero-almacen" en={en} sizes="(min-width: 1100px) 15rem, (min-width: 760px) 12rem, 38vw" />
         </span>
         <span className="ed-print-cap">{en ? 'Inventory' : 'Inventario'}</span>
       </div>
       <div className="ed-print ed-print-b" aria-hidden="true">
         <span className="ed-print-img">
-          <Photo k="hero-laptop" en={en} decorative sizes="(min-width: 1100px) 17rem, (min-width: 760px) 13rem, 42vw" />
+          <Photo k="hero-laptop" en={en} sizes="(min-width: 1100px) 17rem, (min-width: 760px) 13rem, 42vw" />
         </span>
         <span className="ed-print-cap">{en ? 'Dashboards' : 'Tableros'}</span>
       </div>
       <div className="ed-print ed-print-c" aria-hidden="true">
         <span className="ed-print-img">
-          <Photo k="hero-equipo" en={en} decorative sizes="(min-width: 1100px) 12rem, 30vw" />
+          <Photo k="hero-equipo" en={en} sizes="(min-width: 1100px) 12rem, 30vw" />
         </span>
         <span className="ed-print-cap">{en ? 'Teams' : 'Equipos'}</span>
       </div>

@@ -95,6 +95,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     n: 3,
     slug: "chatgpt-vs-claude-vs-gemini-empresas",
+    seoTitle: "ChatGPT vs Claude vs Gemini: comparativa para empresas",
     title: "ChatGPT vs Claude vs Gemini: cuál conviene a tu negocio",
     description: "Comparativa honesta entre ChatGPT, Claude y Gemini para uso empresarial: precio, contexto, privacidad, código y en qué gana cada uno.",
     category: "Inteligencia Artificial",
@@ -199,7 +200,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     n: 9,
     slug: "chatbot-con-inteligencia-artificial-que-vende",
-    seoTitle: "Chatbot con IA que vende: arquitectura, prompts y costo",
+    seoTitle: "Chatbot de ventas con IA: cómo vender más, prompts y costo",
     title: "Chatbots con IA: cómo construir uno que realmente venda",
     description: "Cómo construir un chatbot con IA que califica leads y cierra ventas: arquitectura, prompts, métricas y costo. Te armo una versión inicial sin costo.",
     category: "Inteligencia Artificial",
@@ -217,6 +218,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     n: 10,
     slug: "errores-al-implementar-ia-empresa",
+    seoTitle: "10 errores al implementar IA en tu empresa y cómo evitarlos",
     title: "10 errores al implementar IA en empresa (y cómo evitarlos)",
     description: "Los 10 errores que hacen fracasar proyectos de IA en empresas, con el síntoma temprano de cada uno y cómo corregirlo antes de quemar presupuesto.",
     category: "Inteligencia Artificial",
@@ -251,6 +253,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     n: 12,
     slug: "que-es-phishing-como-protegerte",
+    seoTitle: "Qué es el phishing: 8 señales para detectarlo y protegerte",
     title: "Qué es el phishing (y el bancario): 8 señales para protegerte",
     description: "Qué es el phishing, definición rápida, cómo detectar el phishing bancario con 8 señales y qué hacer en los primeros 15 minutos si ya diste clic.",
     category: "Ciberseguridad",
@@ -319,7 +322,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     n: 16,
     slug: "ingenieria-social-tecnicas-ciberseguridad",
-    seoTitle: "Ingeniería social: las 10 técnicas más usadas",
+    seoTitle: "Ingeniería social: 10 técnicas y cómo proteger a tu empresa",
     title: "Ingeniería social: las 10 técnicas más usadas contra empresas",
     description: "Las 10 técnicas de ingeniería social más usadas contra empresas, cómo se ven en la práctica y el control que corta cada una.",
     category: "Ciberseguridad",
@@ -439,8 +442,9 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     n: 23,
     slug: "nextjs-app-router-guia-completa",
+    seoTitle: "Next.js App Router: guía completa con ejemplos (2026)",
     title: "Next.js App Router: guía completa",
-    description: "Guía completa del App Router de Next.js: layouts, streaming, caching, server actions y cuándo el Pages Router sigue siendo mejor idea.",
+    description: "Aprende el App Router de Next.js paso a paso: layouts, Server Components, streaming, caché, server actions y cuándo conviene el Pages Router.",
     category: "Desarrollo",
     cluster: "Desarrollo full-stack moderno",
     keyword: "next.js app router",

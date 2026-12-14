@@ -189,7 +189,7 @@ function CardBody({ card, labels, en }: { card: WorkCard; labels: WorkLabels; en
         <Photo
           k={photoFor(card.id, card.type, card.hint)}
           en={en}
-          decorative
+          decorative={false}
           quality={60}
           sizes="(min-width: 1100px) 400px, (min-width: 720px) 48vw, 94vw"
         />

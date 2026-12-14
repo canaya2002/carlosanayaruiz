@@ -134,7 +134,7 @@ export function WorkStage({
         <Photo
           k={photoFor(id, type, hint)}
           en={en}
-          decorative
+          decorative={false}
           priority
           sizes="(min-width: 80rem) 54rem, (min-width: 40rem) calc(100vw - 6.5rem), calc(100vw - 2.5rem)"
         />
