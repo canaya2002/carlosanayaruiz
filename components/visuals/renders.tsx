@@ -29,6 +29,18 @@ export function InkArt({
         className="ink-art-img"
       />
       <span className="ink-scrim" />
+      {/* Ronda 6: el fondo 3D de las bandas oscuras de la producción anterior
+          a la ronda 5, con su haz de luz. La foto de la ronda 5 sigue debajo. */}
+      <Image
+        src="/3d/ink-band-3d.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        quality={70}
+        className="ink-art-img r6-ink-3d"
+      />
+      <span className="ink-scrim r6-ink-scrim" />
+      <span className="ink-beam" />
     </div>
   )
 }

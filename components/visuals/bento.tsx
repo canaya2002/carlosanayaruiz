@@ -61,17 +61,17 @@ const TILES = {
   es: [
     { title: 'Primera versión', body: 'Sin costo. La puedes abrir antes de pagar.', kind: 'bars', size: 'tall' },
     { title: 'Portal', body: 'El expediente, en una pantalla.', kind: 'people', size: '' },
-    { title: 'Menos de 24 h', body: 'Ciudad de México.', kind: 'week', size: '' },
+    { title: 'Menos de 24 h', body: 'Para responderte.', kind: 'week', size: '' },
     { title: 'Automatización', body: 'De un evento a una acción.', kind: 'flow', size: 'wide' },
-    { title: 'CDMX', body: 'Español e inglés.', kind: 'pin', size: '' },
+    { title: 'ES / EN', body: 'Español e inglés, estés donde estés.', kind: 'pin', size: '' },
     { title: 'En el registro', body: 'Tec de Monterrey, PMP, Scrum Master.', kind: 'badges', size: '' },
   ],
   en: [
     { title: 'First version', body: 'No cost. You can open it before you pay.', kind: 'bars', size: 'tall' },
     { title: 'Portal', body: 'The file, on one screen.', kind: 'people', size: '' },
-    { title: 'Within 24 h', body: 'Mexico City.', kind: 'week', size: '' },
+    { title: 'Within 24 h', body: 'To get back to you.', kind: 'week', size: '' },
     { title: 'Automation', body: 'From an event to an action.', kind: 'flow', size: 'wide' },
-    { title: 'CDMX', body: 'Spanish and English.', kind: 'pin', size: '' },
+    { title: 'ES / EN', body: 'Spanish and English, wherever you are.', kind: 'pin', size: '' },
     { title: 'On the record', body: 'Tec de Monterrey, PMP, Scrum Master.', kind: 'badges', size: '' },
   ],
 }

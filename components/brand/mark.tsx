@@ -1,3 +1,4 @@
+import Image from 'next/image'
 /**
  * LA FIRMA — «Carlos Anaya Ruiz · consultora de software».
  *
@@ -18,6 +19,22 @@ export function Wordmark({ en }: { en: boolean }) {
       <span className="firm-descriptor">
         {en ? 'Software consultancy' : 'Consultora de software'}
       </span>
+    </span>
+  )
+}
+
+/** Retrato circular junto al nombre, como en la producción anterior a la ronda 5. */
+export function Mark() {
+  return (
+    <span className="logo-mark" aria-hidden="true">
+      <Image
+        src="/carlos-anaya-ruiz.jpg"
+        alt=""
+        width={128}
+        height={128}
+        sizes="40px"
+        className="logo-photo"
+      />
     </span>
   )
 }

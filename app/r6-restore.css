@@ -12,3 +12,63 @@
 }
 .r6-svc-grid .r6-svc-aside { min-width: 0; }
 .r6-svc-grid .r5-svc-photo { margin: 0; }
+
+/* ══ Ronda 6b — vuelve la riqueza visual del sitio en producción antes de
+   la ronda 5 (7e9137b): inclinación de tarjetas con brillo y borde cónico,
+   haz de luz de las bandas oscuras y botones de color con brillo. La hoja
+   editorial los apagaba con !important. Se reactiva sin quitar nada. ══ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fx-tilt, .fx-tilt[data-tilting] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) !important; }
+  .fx-tilt[data-tilting] {
+    box-shadow:
+      0 1px 2px rgb(22 20 15 / 0.06),
+      0 30px 60px -24px rgb(27 49 140 / 0.38),
+      0 12px 24px -12px rgb(27 49 140 / 0.18) !important;
+  }
+  .fx-sheen, .fx-ring { display: block !important; }
+}
+.ink-beam { display: block !important; }
+
+/* Botones principales: el azul de la producción anterior, con brillo al pasar. */
+.btn-primary:not(.pv-calc-cta),
+a.btn-primary:not(.pv-calc-cta),
+header.site-header .btn-primary.btn-compact {
+  border-radius: 999px !important;
+  background: #2340b5 !important;
+  background-image: linear-gradient(120deg, #2b4cc9, #2340b5 55%, #1b318c) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 24px -14px rgb(35 64 181 / 0.7) !important;
+}
+.btn-primary:not(.pv-calc-cta)::after { display: block !important; }
+.btn-primary:not(.pv-calc-cta):hover { background: #1b318c !important; background-image: linear-gradient(120deg, #2340b5, #1b318c) !important; }
+
+/* Avatar junto al nombre en la cabecera. */
+.brand-lockup { display: inline-flex; align-items: center; gap: 0.6rem; }
+.brand-lockup .logo-mark {
+  width: 2.4rem; height: 2.4rem;
+  background: conic-gradient(from 140deg, #2340b5, #38bdf8, #fff, #2340b5) !important;
+}
+@media (max-width: 22.5rem) { .brand-lockup .logo-mark { width: 2rem; height: 2rem; } }
+
+/* Mosaico interactivo (bento) con tarjetas que se inclinan. */
+.r6-bento-wrap { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+
+/* Bandas oscuras: fondo 3D morado + haz de luz de la producción anterior. */
+.ink-art > .ink-art-img:not(.r6-ink-3d) { visibility: hidden; }
+.ink-art > .ink-scrim:not(.r6-ink-scrim) { display: none; }
+.ink-art > .r6-ink-3d { z-index: 1; object-position: 78% center !important; }
+.ink-art > .r6-ink-scrim {
+  z-index: 2;
+  background: linear-gradient(90deg, #0b0b14 0 34%, rgb(11 11 20 / 0.72) 52%, transparent 74%) !important;
+}
+.ink-art > .ink-beam { z-index: 3; }
+@media (max-width: 47.99rem) {
+  .ink-art > .r6-ink-3d { object-position: 70% 20% !important; }
+  .ink-art > .r6-ink-scrim {
+    background: linear-gradient(180deg, rgb(11 11 20 / 0.25) 0%, rgb(11 11 20 / 0.55) 40%, rgb(11 11 20 / 0.86) 62%, rgb(11 11 20 / 0.94) 100%) !important;
+  }
+}
+/* Botones magnéticos: la hoja editorial anulaba el desplazamiento hacia el cursor. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn-primary, [data-magnetic] { transition: translate 0.25s var(--ed-ease, ease), background 0.2s ease; }
+}

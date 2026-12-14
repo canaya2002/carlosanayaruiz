@@ -15,6 +15,7 @@ import { Story } from '@/components/home/story'
 import { TrackRecord } from '@/components/home/track-record'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
+import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
@@ -151,6 +152,9 @@ export default async function HomePage({ params }: Props) {
       </HydrateNear>
 
 
+
+      {/* Ronda 6: el mosaico interactivo de la producción anterior a la ronda 5. */}
+      <BentoGrid en={en} />
 
       <HydrateNear target='.ink-band'>
         <section className="ink-band">
