@@ -388,20 +388,10 @@ export default async function ServicesHubPage({ params }: Props) {
 
             <div className="offer-grid swipe-row mt-12">
               {services.map((service, i) => (
-                <details
-                  key={service.id}
-                  name="hub-sintoma"
-                  className="band group"
-                >
-                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink marker:hidden">
+                <article key={service.id} className="band group r7-symptom" data-i={i}>
+                  <h3 className="flex items-baseline justify-between gap-6 text-ink r7-symptom-q">
                     <span>{SYMPTOM[service.id][locale]}</span>
-                    <span
-                      aria-hidden="true"
-                      className="stamp shrink-0 transition-transform duration-150 group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
+                  </h3>
 
                   <div className="mt-4">
                     <p className="stamp">ch {channelId(i)}</p>
@@ -421,7 +411,7 @@ export default async function ServicesHubPage({ params }: Props) {
                       </Link>
                     </p>
                   </div>
-                </details>
+                </article>
               ))}
             </div>
 
