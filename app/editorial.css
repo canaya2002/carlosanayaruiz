@@ -948,3 +948,32 @@ article .cover img {
 /* La franja «Contacto + Agenda» repetía, en una banda blanca, el mismo CTA que
    la banda de cierre con foto pone justo debajo en todas las rutas. */
 .pre-footer-cta { display: none !important; }
+
+/* ═══ Sección de texto + foto al margen (servicios, landings) ═══════════ */
+.ed-split-photo { display: grid; gap: 0.5rem; max-width: 40rem; margin: 2.5rem 0 0; }
+.ed-split-photo .ed-photo-frame { aspect-ratio: 3 / 2; border-radius: 0.375rem; background: var(--ed-ink-2); }
+.ed-split-photo figcaption {
+  color: var(--ed-muted);
+  font-family: var(--ed-serif);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+@media (min-width: 1100px) {
+  .ed-split {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch) minmax(15rem, 27rem);
+    column-gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+  .ed-split-photo { position: sticky; top: 6.5rem; margin: 4.25rem 0 0; }
+  .ed-split-photo .ed-photo-frame { aspect-ratio: 4 / 5; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ed-card-photo {
+      animation: ed-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}

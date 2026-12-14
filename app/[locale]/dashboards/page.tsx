@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SectionPhoto } from '@/components/visuals/section-photo'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -227,31 +228,35 @@ export default async function DashboardsPage({ params }: Props) {
           </section>
 
           {/* ═══ CONTEXTO ════════════════════════════════════════ */}
-          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">{en ? 'Context' : 'Contexto'}</p>
-            <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
-              {t('whyTitle')}
-            </h2>
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10 ed-split">
+            <div className="min-w-0">
+              <p className="stamp">{en ? 'Context' : 'Contexto'}</p>
+              <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
+                {t('whyTitle')}
+              </h2>
 
-            <div className="mt-10 max-w-[62ch] space-y-6">
-              <p className="text-ink-muted">
-                {en
-                  ? 'Your business already generates data: sales, user behaviour, operations metrics, campaign performance. The problem is almost never a shortage of data — it is that nobody agrees on which number to look at. Four people open four reports and walk into the meeting with four figures for the same question.'
-                  : 'Tu negocio ya genera datos: ventas, comportamiento de usuarios, métricas de operación, rendimiento de campañas. El problema casi nunca es la falta de datos — es que nadie coincide en qué número mirar. Cuatro personas abren cuatro reportes distintos y llegan a la reunión con cuatro cifras para la misma pregunta.'}
-              </p>
-              <p className="text-ink-muted">
-                {en
-                  ? 'In the independent practice I automate audits, reports, and live dashboards on Search Console, GA4, and DataForSEO. The chart is not the hard part: the hard part is agreeing on the definition of each metric and wiring it to the right source so nobody has to refresh it by hand.'
-                  : 'En la práctica independiente automatizo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO. La gráfica no es la parte difícil: la parte difícil es acordar la definición de cada métrica y conectarla a la fuente correcta para que nadie tenga que actualizarla a mano.'}
-              </p>
-              {/* La única frase en serif de la sección: es la tesis, y está en
-                  primera persona. El resto del cuerpo va en la de palo. */}
-              <p className="font-human text-lead text-ink">
-                {en
-                  ? 'So I start from the decisions, not from the visualizations. We name the metrics decisions actually get made on, write down their formula, check where the data comes from and how often it refreshes — and only then do I design the screen. An honest dashboard shows few things, shows them well, and reads on a phone at eight on a Monday morning.'
-                  : 'Por eso empiezo por las decisiones y no por las visualizaciones. Definimos las métricas que de verdad se usan para decidir, escribimos su fórmula, revisamos de dónde salen los datos y cada cuánto se actualizan — y sólo entonces diseño la pantalla. Un dashboard honesto muestra pocas cosas, las muestra bien y se lee en el teléfono un lunes a las ocho de la mañana.'}
-              </p>
+              <div className="mt-10 max-w-[62ch] space-y-6">
+                <p className="text-ink-muted">
+                  {en
+                    ? 'Your business already generates data: sales, user behaviour, operations metrics, campaign performance. The problem is almost never a shortage of data — it is that nobody agrees on which number to look at. Four people open four reports and walk into the meeting with four figures for the same question.'
+                    : 'Tu negocio ya genera datos: ventas, comportamiento de usuarios, métricas de operación, rendimiento de campañas. El problema casi nunca es la falta de datos — es que nadie coincide en qué número mirar. Cuatro personas abren cuatro reportes distintos y llegan a la reunión con cuatro cifras para la misma pregunta.'}
+                </p>
+                <p className="text-ink-muted">
+                  {en
+                    ? 'In the independent practice I automate audits, reports, and live dashboards on Search Console, GA4, and DataForSEO. The chart is not the hard part: the hard part is agreeing on the definition of each metric and wiring it to the right source so nobody has to refresh it by hand.'
+                    : 'En la práctica independiente automatizo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO. La gráfica no es la parte difícil: la parte difícil es acordar la definición de cada métrica y conectarla a la fuente correcta para que nadie tenga que actualizarla a mano.'}
+                </p>
+                {/* La única frase en serif de la sección: es la tesis, y está en
+                    primera persona. El resto del cuerpo va en la de palo. */}
+                <p className="font-human text-lead text-ink">
+                  {en
+                    ? 'So I start from the decisions, not from the visualizations. We name the metrics decisions actually get made on, write down their formula, check where the data comes from and how often it refreshes — and only then do I design the screen. An honest dashboard shows few things, shows them well, and reads on a phone at eight on a Monday morning.'
+                    : 'Por eso empiezo por las decisiones y no por las visualizaciones. Definimos las métricas que de verdad se usan para decidir, escribimos su fórmula, revisamos de dónde salen los datos y cada cuánto se actualizan — y sólo entonces diseño la pantalla. Un dashboard honesto muestra pocas cosas, las muestra bien y se lee en el teléfono un lunes a las ocho de la mañana.'}
+                </p>
+              </div>
+          
             </div>
+            <SectionPhoto k="show-tablero" en={en} />
           </section>
 
           {/* ═══ ALCANCE ═════════════════════════════════════════

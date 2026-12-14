@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SectionPhoto } from '@/components/visuals/section-photo'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
@@ -271,29 +272,33 @@ export default async function DesarrolloWebPage({ params }: Props) {
               El único bloque de la página escrito en primera persona, y por
               eso el único en serif. Es ~3% del tipo del sitio; gastarlo en
               otra parte lo devaluaría. */}
-          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">{en ? 'context' : 'contexto'}</p>
-            <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
-              {t('whyTitle')}
-            </h2>
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10 ed-split">
+            <div className="min-w-0">
+              <p className="stamp">{en ? 'context' : 'contexto'}</p>
+              <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
+                {t('whyTitle')}
+              </h2>
 
-            <div className="reveal mt-10 max-w-[58ch] space-y-6 font-human text-ink-muted">
-              <p>
-                {en
-                  ? 'Every web project I build starts with the same question: what does Google need to see, and what does the user need to do? The answer shapes everything — rendering strategy, data fetching, URL structure, component architecture.'
-                  : 'Cada proyecto web que construyo empieza con la misma pregunta: ¿qué necesita ver Google, y qué necesita hacer el usuario? La respuesta define todo — estrategia de renderizado, data fetching, estructura de URLs, arquitectura de componentes.'}
-              </p>
-              <p>
-                {en
-                  ? 'I use Next.js because it lets me choose SSR, SSG or ISR per page — the right rendering strategy for each kind of content. Combined with Firebase for the database, authentication and serverless functions, it is the stack that gives the most value per engineering hour instead of the most lines of code.'
-                  : 'Uso Next.js porque me deja elegir SSR, SSG o ISR por página — la estrategia de renderizado correcta para cada tipo de contenido. Combinado con Firebase para base de datos, autenticación y funciones serverless, es el stack que da más valor por hora de ingeniería, no más líneas de código.'}
-              </p>
-              <p>
-                {en
-                  ? 'The part almost nobody quotes for is the migration: mapping the old URLs, deciding what earns a 301 and what is allowed to die, and revalidating structured data once the new site is live. If your site already has traffic, that work is the difference between a launch and a drop in positions that takes months to recover.'
-                  : 'La parte que casi nadie cotiza es la migración: mapear las URLs viejas, decidir qué se redirige con 301 y qué se deja morir, y revalidar los datos estructurados una vez que el sitio nuevo está en producción. Si tu sitio ya tiene tráfico, ese trabajo es la diferencia entre un lanzamiento y una caída de posiciones que tarda meses en recuperarse.'}
-              </p>
+              <div className="reveal mt-10 max-w-[58ch] space-y-6 font-human text-ink-muted">
+                <p>
+                  {en
+                    ? 'Every web project I build starts with the same question: what does Google need to see, and what does the user need to do? The answer shapes everything — rendering strategy, data fetching, URL structure, component architecture.'
+                    : 'Cada proyecto web que construyo empieza con la misma pregunta: ¿qué necesita ver Google, y qué necesita hacer el usuario? La respuesta define todo — estrategia de renderizado, data fetching, estructura de URLs, arquitectura de componentes.'}
+                </p>
+                <p>
+                  {en
+                    ? 'I use Next.js because it lets me choose SSR, SSG or ISR per page — the right rendering strategy for each kind of content. Combined with Firebase for the database, authentication and serverless functions, it is the stack that gives the most value per engineering hour instead of the most lines of code.'
+                    : 'Uso Next.js porque me deja elegir SSR, SSG o ISR por página — la estrategia de renderizado correcta para cada tipo de contenido. Combinado con Firebase para base de datos, autenticación y funciones serverless, es el stack que da más valor por hora de ingeniería, no más líneas de código.'}
+                </p>
+                <p>
+                  {en
+                    ? 'The part almost nobody quotes for is the migration: mapping the old URLs, deciding what earns a 301 and what is allowed to die, and revalidating structured data once the new site is live. If your site already has traffic, that work is the difference between a launch and a drop in positions that takes months to recover.'
+                    : 'La parte que casi nadie cotiza es la migración: mapear las URLs viejas, decidir qué se redirige con 301 y qué se deja morir, y revalidar los datos estructurados una vez que el sitio nuevo está en producción. Si tu sitio ya tiene tráfico, ese trabajo es la diferencia entre un lanzamiento y una caída de posiciones que tarda meses en recuperarse.'}
+                </p>
+              </div>
+          
             </div>
+            <SectionPhoto k="hero-laptop" en={en} />
           </section>
 
           {/* ═══ QUÉ CONSTRUYO ═══════════════════════════════════

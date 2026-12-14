@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SectionPhoto } from '@/components/visuals/section-photo'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
@@ -225,34 +226,38 @@ export default async function AiAutomationPage({ params }: Props) {
               La única zona serif de la página. Cuatro párrafos en primera
               persona: es el operador argumentando, no el catálogo
               describiéndose. */}
-          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">{en ? 'context' : 'contexto'}</p>
-            <h2 className="mt-5 max-w-[18ch] text-d1 text-ink">
-              {t('whyTitle')}
-            </h2>
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10 ed-split">
+            <div className="min-w-0">
+              <p className="stamp">{en ? 'context' : 'contexto'}</p>
+              <h2 className="mt-5 max-w-[18ch] text-d1 text-ink">
+                {t('whyTitle')}
+              </h2>
 
-            <div className="reveal mt-10 max-w-[58ch] space-y-6 font-human text-ink-muted">
-              <p>
-                {en
-                  ? "AI automation isn't about adding a chatbot for the sake of it. It's about identifying which processes in your business consume the most human time, and engineering solutions that handle them reliably, securely and at scale."
-                  : 'La automatización con IA no se trata de poner un chatbot por ponerlo. Se trata de identificar qué procesos de tu negocio consumen más tiempo humano e ingeniar soluciones que los manejen de forma confiable, segura y a escala.'}
-              </p>
-              <p>
-                {en
-                  ? 'I build chatbots that hold context and memory, automated workflows that process documents, and API integrations that connect your existing systems to an LLM — always with security as a design principle rather than a later add-on.'
-                  : 'Construyo chatbots que entienden contexto y memoria, flujos automatizados que procesan documentos e integraciones de APIs que conectan tus sistemas existentes con un LLM — siempre con la seguridad como principio de diseño, no como un agregado posterior.'}
-              </p>
-              <p>
-                {en
-                  ? 'Before any code is written I put two things in writing: which information never reaches the model, and the exact point at which a conversation is handed to a person. An LLM gets things wrong, and a system with no plan for that case is not finished.'
-                  : 'Antes de escribir una línea de código dejo dos cosas por escrito: qué información nunca sale hacia el modelo y en qué punto exacto la conversación pasa a una persona. Un LLM se equivoca, y un sistema que no tiene previsto ese caso no está terminado.'}
-              </p>
-              <p>
-                {en
-                  ? 'Cost is designed, not discovered on the invoice: caching for what repeats, a model chosen to match the difficulty of the task, and a dashboard where you can read what each conversation actually cost.'
-                  : 'El costo se diseña, no se descubre en la factura: caché para lo que se repite, un modelo elegido según la dificultad de la tarea y un panel donde puedes leer cuánto costó realmente cada conversación.'}
-              </p>
+              <div className="reveal mt-10 max-w-[58ch] space-y-6 font-human text-ink-muted">
+                <p>
+                  {en
+                    ? "AI automation isn't about adding a chatbot for the sake of it. It's about identifying which processes in your business consume the most human time, and engineering solutions that handle them reliably, securely and at scale."
+                    : 'La automatización con IA no se trata de poner un chatbot por ponerlo. Se trata de identificar qué procesos de tu negocio consumen más tiempo humano e ingeniar soluciones que los manejen de forma confiable, segura y a escala.'}
+                </p>
+                <p>
+                  {en
+                    ? 'I build chatbots that hold context and memory, automated workflows that process documents, and API integrations that connect your existing systems to an LLM — always with security as a design principle rather than a later add-on.'
+                    : 'Construyo chatbots que entienden contexto y memoria, flujos automatizados que procesan documentos e integraciones de APIs que conectan tus sistemas existentes con un LLM — siempre con la seguridad como principio de diseño, no como un agregado posterior.'}
+                </p>
+                <p>
+                  {en
+                    ? 'Before any code is written I put two things in writing: which information never reaches the model, and the exact point at which a conversation is handed to a person. An LLM gets things wrong, and a system with no plan for that case is not finished.'
+                    : 'Antes de escribir una línea de código dejo dos cosas por escrito: qué información nunca sale hacia el modelo y en qué punto exacto la conversación pasa a una persona. Un LLM se equivoca, y un sistema que no tiene previsto ese caso no está terminado.'}
+                </p>
+                <p>
+                  {en
+                    ? 'Cost is designed, not discovered on the invoice: caching for what repeats, a model chosen to match the difficulty of the task, and a dashboard where you can read what each conversation actually cost.'
+                    : 'El costo se diseña, no se descubre en la factura: caché para lo que se repite, un modelo elegido según la dificultad de la tarea y un panel donde puedes leer cuánto costó realmente cada conversación.'}
+                </p>
+              </div>
+          
             </div>
+            <SectionPhoto k="story-flujo" en={en} />
           </section>
 
           {/* ═══ ALCANCE ═════════════════════════════════════════ */}

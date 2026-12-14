@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SectionPhoto } from '@/components/visuals/section-photo'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -231,31 +232,35 @@ export default async function SeoTecnicoPage({ params }: Props) {
           </section>
 
           {/* ═══ EL PROBLEMA ═════════════════════════════════════ */}
-          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">{en ? 'the problem' : 'el problema'}</p>
-            <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
-              {t('whyTitle')}
-            </h2>
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10 ed-split">
+            <div className="min-w-0">
+              <p className="stamp">{en ? 'the problem' : 'el problema'}</p>
+              <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
+                {t('whyTitle')}
+              </h2>
 
-            <div className="reveal mt-10 max-w-[64ch] space-y-6 text-ink-muted">
-              <p>
-                {en
-                  ? 'A beautiful site that Google cannot crawl, understand, or index is invisible. Technical SEO is the engineering layer that makes a search engine — and now a language model — see your content the way a person does: fast, structured, and unambiguous.'
-                  : 'Un sitio bonito que Google no puede rastrear, entender ni indexar es invisible. El SEO técnico es la capa de ingeniería que hace que un buscador —y hoy también un modelo de lenguaje— vea tu contenido como lo ve una persona: rápido, estructurado y sin ambigüedad.'}
-              </p>
-              <p>
-                {en
-                  ? 'I have seen migrations drop a site’s organic traffic because nobody mapped the old URLs before shipping. I have audited platforms where half a template was blocked in robots.txt for months and nobody noticed, because the site looked perfect in a browser. These are engineering defects, so I look for them the way an engineer would: in the repository, in the response headers, and in the HTML that is actually served — not against a generic checklist.'
-                  : 'He visto migraciones tirar el tráfico orgánico de un sitio porque nadie mapeó las URLs viejas antes de desplegar. He auditado plataformas donde media plantilla llevaba meses bloqueada en robots.txt y nadie lo había notado, porque el sitio se veía perfecto desde el navegador. Son defectos de ingeniería, así que los busco como ingeniero: en el repositorio, en los encabezados de respuesta y en el HTML que de verdad se sirve — no contra un checklist genérico.'}
-              </p>
-              {/* Única frase de la página en la voz humana: es la que admite
-                  que a veces la respuesta correcta es no vender nada. */}
-              <p className="font-human text-lead">
-                {en
-                  ? 'It is also why this work does not always end in an audit. If the diagnosis points at content or at authority rather than at the stack, I say so on the first call. That is cheaper for both of us than a deliverable that was never going to move anything.'
-                  : 'También es la razón por la que este trabajo no siempre termina en una auditoría. Si el diagnóstico apunta a contenido o a autoridad y no al stack, lo digo en la primera llamada. Sale más barato para los dos que un entregable que nunca iba a mover nada.'}
-              </p>
+              <div className="reveal mt-10 max-w-[64ch] space-y-6 text-ink-muted">
+                <p>
+                  {en
+                    ? 'A beautiful site that Google cannot crawl, understand, or index is invisible. Technical SEO is the engineering layer that makes a search engine — and now a language model — see your content the way a person does: fast, structured, and unambiguous.'
+                    : 'Un sitio bonito que Google no puede rastrear, entender ni indexar es invisible. El SEO técnico es la capa de ingeniería que hace que un buscador —y hoy también un modelo de lenguaje— vea tu contenido como lo ve una persona: rápido, estructurado y sin ambigüedad.'}
+                </p>
+                <p>
+                  {en
+                    ? 'I have seen migrations drop a site’s organic traffic because nobody mapped the old URLs before shipping. I have audited platforms where half a template was blocked in robots.txt for months and nobody noticed, because the site looked perfect in a browser. These are engineering defects, so I look for them the way an engineer would: in the repository, in the response headers, and in the HTML that is actually served — not against a generic checklist.'
+                    : 'He visto migraciones tirar el tráfico orgánico de un sitio porque nadie mapeó las URLs viejas antes de desplegar. He auditado plataformas donde media plantilla llevaba meses bloqueada en robots.txt y nadie lo había notado, porque el sitio se veía perfecto desde el navegador. Son defectos de ingeniería, así que los busco como ingeniero: en el repositorio, en los encabezados de respuesta y en el HTML que de verdad se sirve — no contra un checklist genérico.'}
+                </p>
+                {/* Única frase de la página en la voz humana: es la que admite
+                    que a veces la respuesta correcta es no vender nada. */}
+                <p className="font-human text-lead">
+                  {en
+                    ? 'It is also why this work does not always end in an audit. If the diagnosis points at content or at authority rather than at the stack, I say so on the first call. That is cheaper for both of us than a deliverable that was never going to move anything.'
+                    : 'También es la razón por la que este trabajo no siempre termina en una auditoría. Si el diagnóstico apunta a contenido o a autoridad y no al stack, lo digo en la primera llamada. Sale más barato para los dos que un entregable que nunca iba a mover nada.'}
+                </p>
+              </div>
+          
             </div>
+            <SectionPhoto k="show-seo" en={en} />
           </section>
 
           {/* ═══ ALCANCE ═════════════════════════════════════════

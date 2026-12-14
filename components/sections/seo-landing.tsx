@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { SectionPhoto } from '@/components/visuals/section-photo'
+import type { PhotoKey } from '@/data/photos'
 import path from 'node:path'
 import type { Metadata } from 'next'
 import NextLink from 'next/link'
@@ -42,6 +44,8 @@ export interface LandingConfig {
   blogTitle: string
   waMessage: string
   crumb: string
+  /** Fotos de ambiente para las primeras secciones de texto, en orden. */
+  photos: PhotoKey[]
 }
 
 export const LANDINGS: Record<LandingSlug, LandingConfig> = {
@@ -54,6 +58,7 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     blogTitle: 'Escrito sobre automatización',
     waMessage: 'Hola Carlos, vengo de tu página de desarrollador Python. Mi proceso es ',
     crumb: 'Desarrollador Python freelance',
+    photos: ['show-flujo', 'caso-facturas', 'hero-equipo'],
   },
   'portal-de-clientes': {
     slug: 'portal-de-clientes',
@@ -64,6 +69,7 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     blogTitle: 'Escrito sobre desarrollo web',
     waMessage: 'Hola Carlos, vengo de tu página de portal de clientes. Mis clientes hoy preguntan por ',
     crumb: 'Portal de clientes',
+    photos: ['show-portal', 'caso-envios', 'caso-whatsapp'],
   },
   'integraciones-api-erp': {
     slug: 'integraciones-api-erp',
@@ -74,6 +80,7 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     blogTitle: 'Escrito sobre automatización e integraciones',
     waMessage: 'Hola Carlos, vengo de tu página de integraciones. Los sistemas que no se hablan son ',
     crumb: 'Integraciones de sistemas',
+    photos: ['caso-erp', 'caso-pagos', 'hero-almacen'],
   },
 }
 
@@ -240,16 +247,23 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
             </div>
           </section>
 
-          {main.map((s) => {
+          {main.map((s, i) => {
             const faqSection = FAQ_RE.test(s.heading)
+            const photo = faqSection ? undefined : cfg.photos[i]
             return (
-              <section key={s.heading} className="border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10">
-                <p className="stamp">{faqSection ? 'FAQ' : cfg.crumb.toLowerCase()}</p>
-                <h2 className="mt-5 max-w-[22ch] text-d1 text-ink">{s.heading}</h2>
-                <div
-                  className={'article landing-body mt-10 max-w-[68ch]' + (faqSection ? ' landing-faq' : '')}
-                  dangerouslySetInnerHTML={{ __html: s.out.html }}
-                />
+              <section
+                key={s.heading}
+                className={'border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10' + (photo ? ' ed-split' : '')}
+              >
+                <div className="min-w-0">
+                  <p className="stamp">{faqSection ? 'FAQ' : cfg.crumb.toLowerCase()}</p>
+                  <h2 className="mt-5 max-w-[22ch] text-d1 text-ink">{s.heading}</h2>
+                  <div
+                    className={'article landing-body mt-10 max-w-[68ch]' + (faqSection ? ' landing-faq' : '')}
+                    dangerouslySetInnerHTML={{ __html: s.out.html }}
+                  />
+                </div>
+                {photo ? <SectionPhoto k={photo} en={false} /> : null}
               </section>
             )
           })}
