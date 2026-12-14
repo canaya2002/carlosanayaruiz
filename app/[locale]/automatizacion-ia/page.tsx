@@ -596,7 +596,7 @@ export default async function AiAutomationPage({ params }: Props) {
                 {t('ctaSecondary')} →
               </Link>
               <a
-                className="link-stylus font-mono text-sm"
+                className="link-stylus inline-block py-1 font-mono text-sm"
                 href={`mailto:${NAP.email}`}
               >
                 {NAP.email}
