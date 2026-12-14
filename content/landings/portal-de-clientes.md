@@ -1,9 +1,9 @@
 ---
-title: "Portal de clientes a la medida en CDMX"
-seoTitle: "Portal de clientes a la medida en CDMX | Carlos Anaya"
-description: "Portales de clientes a la medida en CDMX: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
+title: "Portal de clientes a la medida, desde CDMX"
+seoTitle: "Portal de clientes a la medida | Carlos Anaya, CDMX"
+description: "Portales de clientes a la medida, desde CDMX para cualquier país: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
 ---
-Un portal de clientes es el lugar donde tu cliente entra por sí mismo a ver el estado de su pedido, su expediente, sus facturas o su cotización, sin llamarte ni escribirte para preguntarlo. Yo diseño y desarrollo **portales web a la medida para empresas en México y el extranjero**: con acceso por roles, conectados a los sistemas que ya usas y con una **versión inicial sin costo, armada con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
+Un portal de clientes es el lugar donde tu cliente entra por sí mismo a ver el estado de su pedido, su expediente, sus facturas o su cotización, sin llamarte ni escribirte para preguntarlo. Yo diseño y desarrollo **portales web a la medida para empresas de cualquier país**: con acceso por roles, conectados a los sistemas que ya usas y con una **versión inicial sin costo, armada con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
 
 
 > **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
@@ -78,7 +78,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Casos relacionados
 
-Trabajos hechos como desarrollador externo para empresas en México y el extranjero. No publico nombres por confidencialidad; el resultado de cada ficha es estimado.
+Trabajos hechos como desarrollador externo para empresas de cualquier país. No publico nombres por confidencialidad; el resultado de cada ficha es estimado.
 
 - **Retail B2B (2026):** el cliente de mayoreo pedía por teléfono y el catálogo no estaba en un portal.
 - **Software de recursos humanos (2024):** expedientes digitales y autorizaciones por nivel, en lugar de formatos y correos.

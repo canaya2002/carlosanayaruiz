@@ -29,7 +29,7 @@ export default async function Image({ params }: Params) {
   const copy = getReviewCopy(locale as Locale)
   return renderOgCard({
     locale: locale as Locale,
-    eyebrow: en ? 'Google Maps · Mexico' : 'Google Maps · México',
+    eyebrow: en ? 'Google Maps · any country' : 'Google Maps · cualquier país',
     title: copy.h1,
     subtitle: copy.subtitle,
     facts: en

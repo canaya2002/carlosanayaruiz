@@ -1,9 +1,9 @@
 ---
-title: "Desarrollador Python freelance en México"
-seoTitle: "Desarrollador Python freelance en México | CDMX"
-description: "Desarrollador Python freelance en CDMX: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
+title: "Desarrollador Python freelance"
+seoTitle: "Desarrollador Python freelance | Carlos Anaya, CDMX"
+description: "Desarrollador Python freelance desde CDMX, para cualquier país: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
 ---
-Soy Carlos Anaya Ruiz, desarrollador de software freelance en Ciudad de México. Python es el lenguaje con el que más he trabajado, y lo uso para lo que más le piden las empresas: APIs, automatizaciones, integraciones entre sistemas, procesamiento de datos e IA aplicada. Trabajo en remoto con equipos de todo México y **te armo una versión inicial sin costo con tu propio proceso; si te gusta y te funciona, seguimos con un precio cerrado**.
+Soy Carlos Anaya Ruiz, desarrollador de software freelance en Ciudad de México. Python es el lenguaje con el que más he trabajado, y lo uso para lo que más le piden las empresas: APIs, automatizaciones, integraciones entre sistemas, procesamiento de datos e IA aplicada. Trabajo en remoto con equipos de cualquier país y **te armo una versión inicial sin costo con tu propio proceso; si te gusta y te funciona, seguimos con un precio cerrado**.
 
 
 > **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
@@ -68,7 +68,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Trabajos relacionados
 
-Proyectos que hice como desarrollador externo para empresas en México y el extranjero. Por confidencialidad no publico sus nombres y el resultado de cada ficha es estimado.
+Proyectos que hice como desarrollador externo para empresas de cualquier país. Por confidencialidad no publico sus nombres y el resultado de cada ficha es estimado.
 
 - **Facturación electrónica** (Python, FastAPI, PostgreSQL): emisión y seguimiento de CFDI con validación y un lugar claro para el error. Ver [casos de automatización](/es/casos/automatizacion).
 - **Clasificación de documentos con IA** (Python, LLM, OCR) para una aseguradora digital. Ver [casos de IA aplicada](/es/casos/ia-aplicada).
@@ -82,7 +82,7 @@ Para ver el resto: [servicios](/es/servicios) y [sobre mí](/es/sobre-mi).
 No. Python es mi lenguaje más fuerte y lo uso para backends, automatización, datos e IA. Cuando el proyecto necesita una pantalla, uso Next.js y TypeScript. Lo importante es que el sistema resuelva tu proceso.
 
 **¿Trabajas en remoto o necesitas ir a mi oficina?**
-Trabajo en remoto desde Ciudad de México, en horario de México (GMT-6), y atiendo empresas de todo el país. Las reuniones son por videollamada.
+Trabajo en remoto desde Ciudad de México (GMT-6) con empresas de cualquier país. Las reuniones son por videollamada.
 
 **¿Cuánto tarda un proyecto?**
 La primera versión se entrega en cinco días hábiles. Lo que sigue depende del alcance escrito; te doy el plazo antes de empezar, no después.

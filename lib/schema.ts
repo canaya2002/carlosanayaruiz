@@ -1067,8 +1067,8 @@ export function generateContactPageGraph(
           : 'Contactar a Carlos Anaya Ruiz — portales y automatización',
       description:
         locale === 'en'
-          ? 'Contact Carlos Anaya Ruiz about a portal, a dashboard, or an automation for a business, in Mexico or abroad. Form, email, or a 15-minute booking.'
-          : 'Contacta a Carlos Anaya Ruiz por un portal, un tablero o una automatización para una empresa, en México o el extranjero. Formulario, correo o agenda de 15 minutos.',
+          ? 'Contact Carlos Anaya Ruiz about a portal, a dashboard, or an automation for a business in any country. Form, email, or a 15-minute booking.'
+          : 'Contacta a Carlos Anaya Ruiz por un portal, un tablero o una automatización para una empresa de cualquier país. Formulario, correo o agenda de 15 minutos.',
       mainEntityId: ID.business,
       hasBreadcrumb: true,
       ...dates,
@@ -1182,9 +1182,8 @@ export function generateLegalPageGraph(
  * sin vigencia en el grafo seguiría ofreciendo la revisión después de que
  * la página dejó de recibir solicitudes.
  *
- * `areaServed` es solo México, y no el `areaServed()` compartido: la página
- * dice «negocios con local o zona de servicio en México», y el grafo no
- * puede ofrecer más que eso.
+ * `areaServed` es el compartido: la página dice «negocios con local o zona
+ * de servicio, en cualquier país», y el grafo no puede ofrecer menos.
  */
 export function generateRevisionFichaGraph(
   locale: Locale,
@@ -1216,10 +1215,7 @@ export function generateRevisionFichaGraph(
           : 'Revisión de ficha de Google Business Profile',
       url: pageUrl,
       provider: { '@id': ID.business },
-      areaServed: {
-        '@type': 'Country',
-        name: locale === 'en' ? 'Mexico' : 'México',
-      },
+      areaServed: areaServed(locale),
       availableLanguage: AVAILABLE_LANGUAGES,
       offers: {
         '@type': 'Offer',

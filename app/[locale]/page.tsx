@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Custom software developer for businesses | Carlos Anaya Ruiz'
       : 'Desarrollador de software a la medida | Carlos Anaya Ruiz',
     description: en
-      ? 'Custom software for businesses in Mexico and abroad: portals, dashboards, automation, integrations, and AI. Free first version in 5 business days.'
-      : 'Software a medida para empresas en México y el extranjero: portales, tableros, automatización, integraciones e IA. Primera versión sin costo en 5 días hábiles.',
+      ? 'Custom software for businesses in any country: portals, dashboards, automation, integrations, and AI. Free first version in 5 business days.'
+      : 'Software a medida para empresas de cualquier país: portales, tableros, automatización, integraciones e IA. Primera versión sin costo en 5 días hábiles.',
   })
 }
 
@@ -195,8 +195,8 @@ export default async function HomePage({ params }: Props) {
             <h2 id="perfil-title" className="pv-h2">Carlos Anaya Ruiz</h2>
             <p className="pv-lead">
               {en
-                ? 'Freelance software developer. Based in Mexico City, working remotely with companies in Mexico and abroad. I build the first version myself, on your real process.'
-                : 'Desarrollador de software freelance. Desde Ciudad de México, trabajo en remoto con empresas en México y el extranjero. La primera versión la construyo yo, sobre tu proceso real.'}
+                ? 'Freelance software developer. Based in Mexico City, working remotely with companies in any country. I build the first version myself, on your real process.'
+                : 'Desarrollador de software freelance. Desde Ciudad de México, trabajo en remoto con empresas de cualquier país. La primera versión la construyo yo, sobre tu proceso real.'}
             </p>
             <ul className="ed-facts">
               <li>PMP</li>

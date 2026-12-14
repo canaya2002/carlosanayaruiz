@@ -1,9 +1,9 @@
 ---
-title: "Integración de sistemas, APIs y ERP en México"
-seoTitle: "Integración de sistemas, APIs y ERP en México"
+title: "Integración de sistemas, APIs y ERP"
+seoTitle: "Integración de sistemas, APIs y ERP | Carlos Anaya"
 description: "Integración de ERP, CRM, facturación y pagos por API. Te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado."
 ---
-Si tu equipo copia datos de un sistema a otro, cada día, a mano, tienes un problema de integración. Yo conecto **ERP, CRM, facturación, pagos, logística y herramientas internas** por API y webhook para que el dato se capture una sola vez y llegue donde tiene que llegar. Desarrollo desde Ciudad de México para empresas en todo el país, y **te armo una versión inicial sin costo con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
+Si tu equipo copia datos de un sistema a otro, cada día, a mano, tienes un problema de integración. Yo conecto **ERP, CRM, facturación, pagos, logística y herramientas internas** por API y webhook para que el dato se capture una sola vez y llegue donde tiene que llegar. Desarrollo desde Ciudad de México para empresas de cualquier país, y **te armo una versión inicial sin costo con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
 
 
 > **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
@@ -70,7 +70,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Casos relacionados
 
-Trabajos como desarrollador externo para empresas en México y el extranjero, sin nombres por confidencialidad; el resultado de cada ficha es estimado.
+Trabajos como desarrollador externo para empresas de cualquier país, sin nombres por confidencialidad; el resultado de cada ficha es estimado.
 
 - **Fintech de pagos (2025):** recepción de webhooks, estados del pago y conciliación. Ver [casos de integraciones](/es/casos/integraciones).
 - **Logística de envíos (2025):** solicitudes y estados por webhook con aviso de cambio. Ver [casos de automatización](/es/casos/automatizacion).

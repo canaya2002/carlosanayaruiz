@@ -67,8 +67,8 @@ export function CasesPreview({ en }: { en: boolean }) {
         <h2 id="casos-title">{en ? 'Cases by industry' : 'Casos por giro'}</h2>
         <p>
           {en
-            ? 'Projects I did as an outside developer for company teams in Mexico and abroad. I do not publish their names.'
-            : 'Proyectos que hice como desarrollador externo para equipos de empresas en México y el extranjero. Por confidencialidad no publico sus nombres.'}
+            ? 'Projects I did as an outside developer for company teams in any country. I do not publish their names.'
+            : 'Proyectos que hice como desarrollador externo para equipos de empresas en cualquier país. Por confidencialidad no publico sus nombres.'}
         </p>
         <p className="proof-line">
           <strong>

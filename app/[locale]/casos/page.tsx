@@ -93,8 +93,8 @@ export default async function CasesPage({ params }: Props) {
         route: 'casos',
         name: en ? 'Cases by industry' : 'Casos por giro',
         description: en
-          ? 'Projects done as an outside developer for company teams in Mexico and abroad. Client names are not published.'
-          : 'Proyectos hechos como desarrollador externo para equipos de empresas en México y el extranjero. No se publican nombres de cliente.',
+          ? 'Projects done as an outside developer for company teams in any country. Client names are not published.'
+          : 'Proyectos hechos como desarrollador externo para equipos de empresas en cualquier país. No se publican nombres de cliente.',
         type: 'CollectionPage',
         hasBreadcrumb: true,
         mainEntityId: listId,
@@ -130,8 +130,8 @@ export default async function CasesPage({ params }: Props) {
         <h1>{en ? 'Cases by industry' : 'Casos por giro'}</h1>
         <p className="saas-lead">
           {en
-            ? 'Projects I did as an outside developer for company teams in Mexico and abroad: custom software, web portals, process automation, dashboards, integrations, and AI for businesses. I do not publish their names. Each outcome is estimated.'
-            : 'Proyectos que hice como desarrollador externo para equipos de empresas en México y el extranjero: desarrollo de software a medida, portales web, automatización de procesos, tableros, integraciones e IA para empresas. Por confidencialidad no publico sus nombres. El resultado de cada ficha es estimado.'}
+            ? 'Projects I did as an outside developer for company teams in any country: custom software, web portals, process automation, dashboards, integrations, and AI for businesses. I do not publish their names. Each outcome is estimated.'
+            : 'Proyectos que hice como desarrollador externo para equipos de empresas en cualquier país: desarrollo de software a medida, portales web, automatización de procesos, tableros, integraciones e IA para empresas. Por confidencialidad no publico sus nombres. El resultado de cada ficha es estimado.'}
         </p>
       </section>
 

@@ -105,12 +105,12 @@ export async function Footer() {
     { href: '/aliados', label: en ? 'Partners' : 'Aliados' },
   ]
 
-  /* Sin ciudad ni coordenadas, a propósito (2026-10-30): el servicio es en
-     línea para todo el país. El único domicilio del sitio vive dentro del
-     aviso de privacidad, que es donde la LFPDPPP lo pide. */
+  /* Sin coordenadas, a propósito: el servicio es en línea para clientes en
+     cualquier país; CDMX es solo dónde está él. El único domicilio del sitio
+     vive dentro del aviso de privacidad, que es donde la LFPDPPP lo pide. */
   const cityLine = en
-    ? `Remote · ${NAP.countryNameEn}`
-    : `En línea · ${NAP.countryName}`
+    ? 'Based in Mexico City · clients anywhere'
+    : 'Desde CDMX · clientes en cualquier país'
 
   /**
    * Un enlace del pie es una FILA, no una píldora: alto táctil de 40 px y la

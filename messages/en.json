@@ -36,7 +36,7 @@
   },
   "hero": {
     "eyebrow": "Freelance developer · Mexico City",
-    "lead": "I'm Carlos Anaya Ruiz. Custom software, client portals, and automation for small and mid-size businesses, in Mexico and abroad. I build the first version at no cost and with no commitment.",
+    "lead": "I'm Carlos Anaya Ruiz. Custom software, client portals, and automation for small and mid-size businesses in any country. I build the first version at no cost and with no commitment.",
     "ctaPrimary": "Book a call",
     "ctaTertiary": "See my background",
     "locationNote": "GMT-6. Remote work.",
@@ -202,7 +202,7 @@
   "about": {
     "title": "About",
     "subtitle": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty).",
-    "lead": "I build custom software, portals, and automations for small and mid-size businesses, in Mexico and abroad, and I build the first version at no cost and with no commitment.",
+    "lead": "I build custom software, portals, and automations for small and mid-size businesses in any country, and I build the first version at no cost and with no commitment.",
     "summary": "Professional summary",
     "experience": "Experience",
     "education": "Education",

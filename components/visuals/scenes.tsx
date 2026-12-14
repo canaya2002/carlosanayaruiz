@@ -1515,16 +1515,19 @@ const HERO_PHOTO: Partial<Record<VisualKind, PhotoKey>> = {
   matters: 'ind-servicios',
 }
 
+/**
+ * Cabecera de las páginas internas: la FOTO real es la protagonista.
+ * Sin maqueta de interfaz montada encima — el dueño la rechazó («parece IA»).
+ * `kind` sigue eligiendo la foto del tema de cada página.
+ */
 export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {
   const photo = HERO_PHOTO[kind] ?? 'hero-equipo'
   return (
-    <div className="hero-visual ed-hv">
-      <span className="ed-hv-photo" aria-hidden="true">
-        <Photo k={photo} en={en} decorative priority sizes="(min-width: 1024px) 34rem, 92vw" />
+    <figure className="hero-visual ed-hv">
+      <span className="ed-hv-photo">
+        <Photo k={photo} en={en} priority sizes="(min-width: 1024px) 34rem, 92vw" />
       </span>
-      <div className="ed-hv-mock">
-        <Visual kind={kind} en={en} />
-      </div>
-    </div>
+      <figcaption className="ed-hv-cap">{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+    </figure>
   )
 }

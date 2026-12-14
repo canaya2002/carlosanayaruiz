@@ -89,8 +89,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     },
     h1: { es: 'Portales web a medida', en: 'Custom web portals' },
     intro: {
-      es: 'Desarrollo de software a medida para equipos en México y el extranjero: portales web con roles, tableros y el flujo que el equipo ya opera. No publico el nombre de la empresa. El resultado de cada ficha es estimado.',
-      en: 'Custom software for teams in Mexico and abroad: web portals with roles, dashboards, and the flow the team already runs. I do not publish the company name. Each outcome is estimated.',
+      es: 'Desarrollo de software a medida para equipos de cualquier país: portales web con roles, tableros y el flujo que el equipo ya opera. No publico el nombre de la empresa. El resultado de cada ficha es estimado.',
+      en: 'Custom software for teams in any country: web portals with roles, dashboards, and the flow the team already runs. I do not publish the company name. Each outcome is estimated.',
     },
     projects: [
       job(1, 2024, ['Consultoría TI', 'IT consulting'],
@@ -161,8 +161,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     },
     h1: { es: 'Automatización de procesos', en: 'Process automation' },
     intro: {
-      es: 'Automatización de procesos que hoy se hacen a mano: el flujo queda escrito, conectado y con manejo de error. Trabajo como desarrollador externo para equipos en México y el extranjero. No hay nombre de empresa en estas fichas.',
-      en: 'Automation of processes that are done by hand today: the flow is written down, connected, and able to handle errors. I work as an outside developer for teams in Mexico and abroad. These records do not name a company.',
+      es: 'Automatización de procesos que hoy se hacen a mano: el flujo queda escrito, conectado y con manejo de error. Trabajo como desarrollador externo para equipos de cualquier país. No hay nombre de empresa en estas fichas.',
+      en: 'Automation of processes that are done by hand today: the flow is written down, connected, and able to handle errors. I work as an outside developer for teams in any country. These records do not name a company.',
     },
     projects: [
       job(10, 2024, ['Facturación electrónica', 'Electronic invoicing'],

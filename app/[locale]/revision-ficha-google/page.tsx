@@ -124,7 +124,7 @@ export default async function RevisionFichaPage({ params }: Props) {
             <div className="ledger">
               <div className="min-w-0">
                 <p className="stamp">
-                  {en ? 'google maps · mexico' : 'google maps · méxico'}
+                  {en ? 'google maps · any country' : 'google maps · cualquier país'}
                 </p>
 
                 <h1 className="mt-6 max-w-[18ch] text-hero text-ink">

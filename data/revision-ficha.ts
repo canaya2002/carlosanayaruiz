@@ -151,7 +151,7 @@ const ES: ReviewCopy = {
     },
     {
       question: '¿Qué negocios pueden pedirla?',
-      answer: 'Negocios con local o zona de servicio en México.',
+      answer: 'Negocios con local o zona de servicio, en cualquier país.',
     },
   ],
   closed:
@@ -258,7 +258,7 @@ const EN: ReviewCopy = {
     },
     {
       question: 'Which businesses can request it?',
-      answer: 'Businesses with a location or service area in Mexico.',
+      answer: 'Businesses with a location or service area, in any country.',
     },
   ],
   closed:
