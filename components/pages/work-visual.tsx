@@ -113,7 +113,7 @@ export const DEMO_TYPE: Record<DemoMock, WorkType> = {
 /**
  * La cabecera visual de una ficha: la foto de ambiente a buen tamaño con la
  * mini-interfaz encima. Rotulada siempre: «Ejemplo ilustrativo» en un demo,
- * «Foto ilustrativa» en lo demás.
+ * «Interfaz de ejemplo» en lo demás.
  */
 export function WorkStage({
   id,
@@ -134,7 +134,7 @@ export function WorkStage({
         <Photo
           k={photoFor(id, type, hint)}
           en={en}
-          decorative
+          decorative={false}
           priority
           sizes="(min-width: 80rem) 54rem, (min-width: 40rem) calc(100vw - 6.5rem), calc(100vw - 2.5rem)"
         />
@@ -144,8 +144,8 @@ export function WorkStage({
               ? 'Illustrative example'
               : 'Ejemplo ilustrativo'
             : en
-              ? 'Illustrative photo'
-              : 'Foto ilustrativa'}
+              ? 'Example interface'
+              : 'Interfaz de ejemplo'}
         </span>
       </span>
     </figure>

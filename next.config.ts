@@ -390,6 +390,22 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Ronda 7: la landing de Python deja «freelance» en la URL. 301 permanente.
+      {
+        source: '/es/desarrollador-python-freelance',
+        destination: '/es/desarrollador-python',
+        statusCode: 301,
+      },
+      {
+        source: '/en/desarrollador-python-freelance',
+        destination: '/es/desarrollador-python',
+        statusCode: 301,
+      },
+      {
+        source: '/desarrollador-python-freelance',
+        destination: '/es/desarrollador-python',
+        statusCode: 301,
+      },
       // La ficha indexada con el nombre del despacho. El slug vigente no lo
       // lleva. 308, y Next conserva la query (utm, gclid) en el Location.
       {

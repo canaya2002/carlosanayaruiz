@@ -19,6 +19,7 @@ import {
 import { generateBlogIndexGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
 import { BlogFinder } from '@/components/pages/blog-finder'
+import { HeroStrip } from '@/components/visuals/hero-strip'
 import { Tilt } from '@/components/pages/tilt'
 
 /**
@@ -154,8 +155,8 @@ export default async function BlogIndexPage({ params }: Props) {
 
                 <p className="mt-8 max-w-[62ch] text-ink-muted">
                   {locale === 'en'
-                    ? 'One hundred articles are written and scheduled. The titles and summaries stay in Spanish, because that is the language they were written in.'
-                    : 'Cien artículos escritos y programados. Cada uno compite por una sola búsqueda y ninguno repite la de otro; las guías principales son el hub de su clúster.'}
+                    ? `${BLOG_POSTS.length} articles are written and scheduled; ${posts.length} are published so far. The titles and summaries stay in Spanish, because that is the language they were written in.`
+                    : `${BLOG_POSTS.length} artículos escritos y programados; ${posts.length} ya publicados. Cada uno compite por una sola búsqueda y ninguno repite la de otro; las guías principales son el hub de su clúster.`}
                 </p>
               </div>
 
@@ -175,8 +176,8 @@ export default async function BlogIndexPage({ params }: Props) {
                   </span>
                   <span className="margin-val">
                     {locale === 'en'
-                      ? 'the full series is written.'
-                      : 'la serie completa está escrita.'}
+                      ? `of ${BLOG_POSTS.length} written and scheduled.`
+                      : `de ${BLOG_POSTS.length} escritos y programados.`}
                   </span>
                 </div>
 
@@ -247,6 +248,8 @@ export default async function BlogIndexPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <HeroStrip en={locale === 'en'} photos={['hero-laptop', 'show-tablero', 'perfil-escritorio']} caption={['Guías prácticas sobre portales, tableros, automatización e IA aplicada.', 'Practical guides on portals, dashboards, automation and applied AI.']} />
 
           {/* ═══ LA REVISIÓN GRATIS ══════════════════════════════
               Antes del primer clúster y, si hay más de dos, otra vez

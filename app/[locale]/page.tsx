@@ -15,10 +15,12 @@ import { Story } from '@/components/home/story'
 import { TrackRecord } from '@/components/home/track-record'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
+import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
+import { HeroCoat } from '@/components/home/hero-coat'
 import { DemoLab } from '@/components/interactive/demo-lab'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -109,7 +111,7 @@ export default async function HomePage({ params }: Props) {
           <HeroStats en={en} />
         </div>
 
-        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} en={en} />
+        <HeroCoat alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} en={en} />
       </section>
       </div>
 
@@ -152,6 +154,9 @@ export default async function HomePage({ params }: Props) {
 
 
 
+      {/* Ronda 6: el mosaico interactivo de la producción anterior a la ronda 5. */}
+      <BentoGrid en={en} />
+
       <HydrateNear target='.ink-band'>
         <section className="ink-band">
           <InkArt />
@@ -178,10 +183,10 @@ export default async function HomePage({ params }: Props) {
         <section className="pv-section pv-profile" aria-labelledby="perfil-title">
           <figure className="pv-profile-photo">
             <Image
-              src={SEO_IMAGES.studioProfile}
-              alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
-              width={SEO_IMAGES.studioProfileWidth}
-              height={SEO_IMAGES.studioProfileHeight}
+              src="/carlos-anaya-ruiz-retrato-fondo-negro-1024.webp"
+              alt={SEO_IMAGES.hdAlt[en ? 'en' : 'es']}
+              width={SEO_IMAGES.hdBlackWidth}
+              height={SEO_IMAGES.hdBlackHeight}
               sizes="(min-width: 900px) 400px, min(400px, 86vw)"
               unoptimized
               loading="lazy"
@@ -310,100 +315,3 @@ export default async function HomePage({ params }: Props) {
   )
 }
 
-/**
- * El retrato de estudio ES la imagen del héroe. Dos encuadres del mismo
- * archivo fuente: en el teléfono, rostro y hombros (851×710); desde 760 px,
- * el cuerpo (851×1417) recortado a 4:5 desde arriba, así que la cara nunca
- * se corta. Los dos se precargan con su `media`, porque en cada ancho la foto
- * es el candidato a LCP.
- *
- * Van como el ARCHIVO ORIGINAL a densidad 1, no por `/_next/image` con
- * `srcset`. Next genera candidatos de `deviceSizes` sin tope (1080w, 1200w…)
- * para una fuente de 851 px que no amplía, así que rotula 851 px como 1080w:
- * WebKit a 2× los elige y divide por la densidad que el descriptor declara
- * (`naturalWidth` 340, foto blanda). Con descriptores honestos tampoco
- * cuadra: a 2× cualquier candidato `w` reporta el ancho de la ranura, no el
- * del archivo. El encuadre más ancho que se pinta son 432 px CSS = 864 a 2×,
- * o sea el archivo entero, y los dos pesan 40 y 30 KB. Ya van como
- * inmutables en `next.config.ts`.
- */
-function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
-  return (
-    <figure className="hero-studio ed-comp">
-      {/*
-        LCP móvil: el recorte en AVIF a 640 px (8.6 KB) para el teléfono
-        típico y a 851 px para 3×. El WebP queda como respaldo.
-      */}
-      <link
-        rel="preload"
-        as="image"
-        imageSrcSet={SEO_IMAGES.studioFaceAvif}
-        imageSizes="calc(100vw - 2rem)"
-        type="image/avif"
-        media="(max-width: 759px)"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href={SEO_IMAGES.studioAvif}
-        type="image/avif"
-        media="(min-width: 760px)"
-        fetchPriority="high"
-      />
-      <picture>
-        <source
-          media="(max-width: 759px)"
-          srcSet={SEO_IMAGES.studioFaceAvif}
-          sizes="calc(100vw - 2rem)"
-          type="image/avif"
-          width={SEO_IMAGES.studioFaceWidth}
-          height={SEO_IMAGES.studioFaceHeight}
-        />
-        <source
-          media="(max-width: 759px)"
-          srcSet={SEO_IMAGES.studioFace}
-          type="image/webp"
-          width={SEO_IMAGES.studioFaceWidth}
-          height={SEO_IMAGES.studioFaceHeight}
-        />
-        <source media="(min-width: 760px)" srcSet={SEO_IMAGES.studioAvif} type="image/avif" />
-        <img
-          src={SEO_IMAGES.studio}
-          width={SEO_IMAGES.studioWidth}
-          height={SEO_IMAGES.studioHeight}
-          alt={alt}
-          className="hero-studio-img"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-        />
-      </picture>
-      {/*
-        Tres impresiones de ambiente —almacén, tablero, equipo— alrededor del
-        retrato: dónde se usa lo que construyo. Son fotos de stock con
-        licencia (public/photos/CREDITS.md), no clientes, y por eso el rótulo
-        dice el TIPO de lugar y nada más. Decorativas: el contenido del héroe
-        es el h1 y el retrato. Nunca tapan la cara: van en los cantos.
-      */}
-      <div className="ed-print ed-print-a" aria-hidden="true">
-        <span className="ed-print-img">
-          <Photo k="hero-almacen" en={en} decorative sizes="(min-width: 1100px) 15rem, (min-width: 760px) 12rem, 38vw" />
-        </span>
-        <span className="ed-print-cap">{en ? 'Inventory' : 'Inventario'}</span>
-      </div>
-      <div className="ed-print ed-print-b" aria-hidden="true">
-        <span className="ed-print-img">
-          <Photo k="hero-laptop" en={en} decorative sizes="(min-width: 1100px) 17rem, (min-width: 760px) 13rem, 42vw" />
-        </span>
-        <span className="ed-print-cap">{en ? 'Dashboards' : 'Tableros'}</span>
-      </div>
-      <div className="ed-print ed-print-c" aria-hidden="true">
-        <span className="ed-print-img">
-          <Photo k="hero-equipo" en={en} decorative sizes="(min-width: 1100px) 12rem, 30vw" />
-        </span>
-        <span className="ed-print-cap">{en ? 'Teams' : 'Equipos'}</span>
-      </div>
-    </figure>
-  )
-}

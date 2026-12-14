@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 
 /**
  * El marco de toda demo: una hoja con su rótulo y la etiqueta «Ejemplo
@@ -15,6 +15,7 @@ export function DemoFrame({
   tools,
   className = '',
   compact = false,
+  frameRef,
 }: {
   title: string
   en: boolean
@@ -23,9 +24,11 @@ export function DemoFrame({
   tools?: ReactNode
   className?: string
   compact?: boolean
+  /** r7: referencia para que la demo cambie sola al entrar en vista. */
+  frameRef?: Ref<HTMLDivElement>
 }) {
   return (
-    <div className={`r5-demo ${compact ? 'r5-demo-compact' : ''} ${className}`} data-tilt="soft">
+    <div ref={frameRef} className={`r5-demo ${compact ? 'r5-demo-compact' : ''} ${className}`} data-tilt="soft">
       <div className="r5-demo-bar">
         <p className="r5-demo-title">
           <span className="r5-demo-tag">{en ? 'Illustrative example' : 'Ejemplo ilustrativo'}</span>

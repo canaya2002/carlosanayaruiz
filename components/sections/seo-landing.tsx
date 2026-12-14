@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { AgendaCta } from '@/components/agenda-cta'
 import { SectionPhoto } from '@/components/visuals/section-photo'
 import type { PhotoKey } from '@/data/photos'
 import path from 'node:path'
@@ -81,7 +82,7 @@ export interface LandingConfig {
 export const LANDINGS: Record<LandingSlug, LandingConfig> = {
   'desarrollador-python-freelance': {
     slug: 'desarrollador-python-freelance',
-    stamp: 'Python · a la medida · CDMX',
+    stamp: 'Python · a la medida · remoto',
     serviceType: 'Desarrollo de software en Python',
     visual: 'python-run',
     blogRoute: 'automatizacionIa',
@@ -143,7 +144,13 @@ function loadLanding(slug: LandingSlug): LandingDoc {
   return { title: fm.title!, seoTitle: fm.seoTitle!, description: fm.description!, intro, sections }
 }
 
-const urlOf = (slug: LandingSlug) => SITE_CONFIG.url + '/es/' + slug
+/** Ruta pública. Ronda 7: /es/desarrollador-python-freelance pasó a /es/desarrollador-python (301). */
+export const LANDING_PATH: Record<LandingSlug, string> = {
+  'desarrollador-python-freelance': 'desarrollador-python',
+  'portal-de-clientes': 'portal-de-clientes',
+  'integraciones-api-erp': 'integraciones-api-erp',
+}
+const urlOf = (slug: LandingSlug) => SITE_CONFIG.url + '/es/' + LANDING_PATH[slug]
 
 export function landingMetadata(slug: LandingSlug): Metadata {
   const doc = loadLanding(slug)
@@ -171,7 +178,7 @@ const FAQ_RE = /^preguntas frecuentes$/i
 const SOURCES_RE = /^fuentes$/i
 
 export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Locale }) {
-  if (locale !== 'es') permanentRedirect('/es/' + slug)
+  if (locale !== 'es') permanentRedirect('/es/' + LANDING_PATH[slug])
   const cfg = LANDINGS[slug]
   const doc = loadLanding(slug)
   const url = urlOf(slug)
@@ -263,10 +270,10 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                 <p className="mt-8 font-mono text-sm tabular-nums text-ink"><Count value={40} /> proyectos · <Count value={25} /> empresas · USD <Count value={150} />K* ahorro anual estimado</p>
                 <p className="mt-2 max-w-[56ch] text-xs text-ink-subtle">*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.</p>
                 <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-                  <NextLink className="btn-primary" href="/es/agenda">
+                  <AgendaCta className="btn-primary" location="landing-hero">
                     Quiero mi primera versión sin costo
                     <span className="btn-arrow" aria-hidden="true">→</span>
-                  </NextLink>
+                  </AgendaCta>
                   <WhatsAppCta placement="landing-hero" />
                   <NextLink className="link-stylus" href="/es/precios">Precios publicados →</NextLink>
                 </p>
@@ -336,7 +343,7 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
 }
 
 const LINKS: { href: string; label: string; note: string; slug?: LandingSlug }[] = [
-  { href: '/es/desarrollador-python-freelance', slug: 'desarrollador-python-freelance', label: 'Desarrollador Python', note: 'APIs, automatizaciones, datos e IA aplicada en Python.' },
+  { href: '/es/desarrollador-python', slug: 'desarrollador-python-freelance', label: 'Desarrollador Python', note: 'APIs, automatizaciones, datos e IA aplicada en Python.' },
   { href: '/es/portal-de-clientes', slug: 'portal-de-clientes', label: 'Portal de clientes a la medida', note: 'Pedidos, documentos y estados que tu cliente consulta solo.' },
   { href: '/es/integraciones-api-erp', slug: 'integraciones-api-erp', label: 'Integraciones de sistemas, APIs y ERP', note: 'ERP, CRM, facturación y pagos hablando entre sí.' },
   { href: '/es/blog/automatizar-facturacion-cfdi-4-0', label: 'Automatizar la facturación CFDI 4.0', note: 'Validación, timbrado con PAC y cancelación.' },

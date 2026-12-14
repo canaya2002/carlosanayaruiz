@@ -257,6 +257,22 @@ export const SEO_IMAGES = {
   studioProfile: '/carlos-anaya-ruiz-estudio-perfil.webp',
   studioProfileWidth: 851,
   studioProfileHeight: 1064,
+  /* Ronda 7: retratos HD de Carlos (1024x1536 fondo negro, 1111x1415 sin fondo), en AVIF/WebP por ancho. */
+  hdBlackAvif: '/carlos-anaya-ruiz-retrato-fondo-negro-400.avif 400w, /carlos-anaya-ruiz-retrato-fondo-negro-640.avif 640w, /carlos-anaya-ruiz-retrato-fondo-negro-851.avif 851w, /carlos-anaya-ruiz-retrato-fondo-negro-1024.avif 1024w',
+  hdBlackWebp: '/carlos-anaya-ruiz-retrato-fondo-negro-400.webp 400w, /carlos-anaya-ruiz-retrato-fondo-negro-640.webp 640w, /carlos-anaya-ruiz-retrato-fondo-negro-851.webp 851w, /carlos-anaya-ruiz-retrato-fondo-negro-1024.webp 1024w',
+  hdBlack: '/carlos-anaya-ruiz-retrato-fondo-negro-1024.webp',
+  hdBlackWidth: 1024,
+  hdBlackHeight: 1536,
+  hdCutAvif: '/carlos-anaya-ruiz-retrato-sin-fondo-400.avif 400w, /carlos-anaya-ruiz-retrato-sin-fondo-640.avif 640w, /carlos-anaya-ruiz-retrato-sin-fondo-851.avif 851w, /carlos-anaya-ruiz-retrato-sin-fondo-1111.avif 1111w',
+  hdCutWebp: '/carlos-anaya-ruiz-retrato-sin-fondo-400.webp 400w, /carlos-anaya-ruiz-retrato-sin-fondo-640.webp 640w, /carlos-anaya-ruiz-retrato-sin-fondo-851.webp 851w, /carlos-anaya-ruiz-retrato-sin-fondo-1111.webp 1111w',
+  hdCut: '/carlos-anaya-ruiz-retrato-sin-fondo-851.webp',
+  hdCutWidth: 1111,
+  hdCutHeight: 1415,
+  hdAvatar: '/carlos-anaya-ruiz-avatar-384.webp',
+  hdAlt: {
+    es: 'Carlos Anaya Ruiz, consultor de software',
+    en: 'Carlos Anaya Ruiz, software consultant',
+  } as Record<Locale, string>,
   studioAlt: {
     es: 'Carlos Anaya Ruiz, fundador de la consultora de software, en un retrato de estudio con abrigo gris y cuello de tortuga negro',
     en: 'Carlos Anaya Ruiz, founder of the software consultancy, in a studio portrait wearing a grey overcoat and a black turtleneck',

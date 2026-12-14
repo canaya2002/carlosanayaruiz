@@ -75,7 +75,7 @@ header.site-header .btn-primary.btn-compact {
   background-image: none !important;
   color: var(--ed-paper) !important;
   box-shadow: none !important;
-  translate: none !important;
+  /* r6: translate none quitado para que vuelva el botón magnético */
   transform: none !important;
   letter-spacing: -0.005em;
 }

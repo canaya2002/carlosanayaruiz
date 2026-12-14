@@ -137,7 +137,7 @@ const companiesData: Localized<Company[]> = {
         'Automatización, IA y SEO técnico para pymes. Desde 2024; desde dic 2026, de tiempo completo.',
       seoTitle: 'Consultora — automatización, IA y SEO',
       seoDescription:
-        'Consultora de software desde CDMX, con clientes en cualquier país: automatización, IA y SEO técnico para pymes. La primera versión, sin costo, en 5 días hábiles.',
+        'Consultora de software con clientes en cualquier país: automatización, IA y SEO técnico para pymes. La primera versión, sin costo, en 5 días hábiles.',
       detail: [
         'Desde 2024 la consultora trabaja —y desde diciembre de 2026 de tiempo completo— en automatización, IA y SEO técnico para pymes. Carlos dirige personalmente cada proyecto.',
         'Trabajo posicionamiento orgánico para pymes —legal, e-commerce, salud, tecnología y servicios— y automatizo auditorías sobre Search Console y GA4.',
@@ -162,7 +162,7 @@ const companiesData: Localized<Company[]> = {
         'Infraestructura digital de la firma y automatización legal con IA. Software Developer de junio a octubre de 2025; manager hasta diciembre de 2026.',
       seoTitle: 'Despacho de inmigración — manager',
       seoDescription:
-        'Software Development Manager en un despacho de inmigración en EE. UU.: automatización legal con IA, portal interno, PACER y el sitio de la firma en Next.js.',
+        'Software Development Manager en un despacho de inmigración en EE. UU.: automatización legal con IA, portal interno, PACER y el sitio de la firma.' ,
       detail: [
         'Dirigí la infraestructura digital de la firma de inmigración (oficinas en varios estados de EE. UU.): sitio, sistemas internos, nube, datos, SEO e IA. Los proyectos se gestionaron con Scrum. Entré como Software Developer en junio de 2025 y pasé a Software Development Manager en octubre, en menos de cuatro meses. El puesto cerró en diciembre de 2026.',
         'Automatización de flujos, optimización de infraestructura y eliminación de procesos redundantes en la operación de la firma.',
@@ -185,7 +185,7 @@ const companiesData: Localized<Company[]> = {
       kind: 'empleo',
       country: 'MEX',
       role: 'Software Development Engineer II',
-      seoTitle: 'SDE II — empresa tecnológica multinacional',
+      seoTitle: 'SDE II en tecnológica multinacional',
       startDate: '2023-11',
       endDate: '2025-04',
       city: 'Ciudad de México',
@@ -438,7 +438,7 @@ const companiesData: Localized<Company[]> = {
     {
       slug: 'empresa-tecnologica-multinacional',
       name: 'Multinational technology company',
-      seoTitle: 'SDE II — multinational technology company',
+      seoTitle: 'SDE II at a multinational tech company',
       kind: 'empleo',
       country: 'MEX',
       city: 'Mexico City',

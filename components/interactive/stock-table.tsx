@@ -1,6 +1,7 @@
 'use client'
 
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { useAutoPlay } from './use-auto'
 import { DemoFrame } from './frame'
 
 /**
@@ -55,12 +56,30 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
   const lang = en ? 'en' : 'es'
   const [stock, setStock] = useState(() => p.items.map((item) => item.stock))
   const [query, setQuery] = useState('')
-  const [onlyLow, setOnlyLow] = useState(false)
+  const [onlyLow] = useState(false)
   const [flash, setFlash] = useState<number | null>(null)
   const [note, setNote] = useState('')
   const [orders, setOrders] = useState(0)
   const scanIdx = useRef(0)
   const uid = useId()
+  const frameRef = useRef<HTMLDivElement>(null)
+  const stepRef = useRef(0)
+  const latest = useRef({ scanNext: () => {}, reorder: () => {}, lowCount: 0 })
+  // r7: el inventario se mueve solo: salidas escaneadas, alerta de reorden y orden de compra.
+  useAutoPlay(frameRef, () => {
+    const L = latest.current
+    stepRef.current += 1
+    if (stepRef.current % 9 === 0) {
+      if (L.lowCount) L.reorder()
+      else setStock(p.items.map((item) => item.stock))
+      return
+    }
+    if (L.lowCount >= 3) {
+      L.reorder()
+      return
+    }
+    L.scanNext()
+  }, 1900)
 
   const low = (i: number) => stock[i]! <= p.items[i]!.min
   const lowCount = p.items.filter((_, i) => low(i)).length
@@ -106,6 +125,10 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
     setFlash(null)
   }
 
+  useEffect(() => {
+    latest.current = { scanNext, reorder, lowCount }
+  })
+
   const q = query.trim().toLowerCase()
   const rows = p.items
     .map((item, i) => ({ item, i }))
@@ -117,12 +140,7 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
       en={en}
       compact={compact}
       title={p.title[lang]}
-      tools={
-        <button type="button" className="r5-btn r5-btn-ink" onClick={scanNext}>
-          <span aria-hidden="true">⌁ </span>
-          {en ? 'Scan' : 'Escanear'}
-        </button>
-      }
+      frameRef={frameRef}
     >
       <div className="r5-stock-bar">
         <label className="r5-search" htmlFor={`${uid}-q`}>
@@ -136,9 +154,9 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
             autoComplete="off"
           />
         </label>
-        <button type="button" className="r5-chip" aria-pressed={onlyLow} onClick={() => setOnlyLow((v) => !v)}>
+        <span className="r5-chip r7-ind" data-on={lowCount ? '' : undefined}>
           {en ? 'To reorder' : 'Por reordenar'} <span className="r5-mono">{lowCount}</span>
-        </button>
+        </span>
       </div>
 
       <div className="r5-alert" data-on={lowCount ? '' : undefined}>
@@ -151,9 +169,11 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
               ? 'Everything is above its minimum.'
               : 'Todo está arriba de su mínimo.'}
         </p>
-        <button type="button" className="r5-btn" onClick={reorder} disabled={!lowCount}>
-          {en ? 'Create purchase order' : 'Generar orden de compra'}
-        </button>
+        {orders ? (
+          <span className="r5-pill r7-ind" data-status="ok">
+            {en ? (orders + ' purchase order' + (orders === 1 ? '' : 's')) : (orders + ' orden' + (orders === 1 ? '' : 'es') + ' de compra')}
+          </span>
+        ) : null}
       </div>
 
       <table className="r5-table">
@@ -165,9 +185,6 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
               {en ? 'Stock' : 'Existencias'}
             </th>
             <th scope="col">{en ? 'Status' : 'Estado'}</th>
-            <th scope="col">
-              <span className="r5-sr">{en ? 'Action' : 'Acción'}</span>
-            </th>
           </tr>
         </thead>
         <tbody>
@@ -206,24 +223,13 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
                           : 'En orden'}
                   </span>
                 </td>
-                <td className="r5-act">
-                  <button
-                    type="button"
-                    className="r5-icon-btn"
-                    onClick={() => scan(i)}
-                  >
-                    −1
-                    <span className="sr-only">
-                      {en ? ` · scan one out: ${item.name.en}` : ` · escanear una salida: ${item.name.es}`}
-                    </span>
-                  </button>
-                </td>
+
               </tr>
             )
           })}
           {visible.length === 0 ? (
             <tr>
-              <td colSpan={4} className="r5-empty">
+              <td colSpan={3} className="r5-empty">
                 {en ? 'No product matches.' : 'Ningún producto coincide.'}
               </td>
             </tr>
@@ -231,7 +237,7 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
         </tbody>
       </table>
       <p className="r5-reading" aria-live="polite">
-        {note || (en ? 'Press “Scan” or −1 on a row to record an outgoing unit.' : 'Pulsa «Escanear» o −1 en una fila para registrar una salida.')}
+        {note || (en ? 'Outgoing units are scanned automatically; below the minimum, a purchase order is created.' : 'Las salidas se escanean solas; bajo el mínimo, se genera la orden de compra.')}
       </p>
     </DemoFrame>
   )

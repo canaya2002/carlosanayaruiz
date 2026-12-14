@@ -215,36 +215,33 @@ test('english blog index is a real page', async ({ page }) => {
   await expect(page.locator('body')).toContainText('These articles are written in Spanish.')
 })
 
-test('showcase carousel follows its tabs and loops past the last slide', async ({ page }) => {
+test('showcase carousel autoplays and loops past the last slide without control buttons', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/es')
   const carousel = page.locator('.pv-carousel')
   await carousel.scrollIntoViewIfNeeded()
+  await page.mouse.move(4, 4)
+  // r7: sin botones de pausa, flechas ni pestañas; el carrusel avanza solo.
+  await expect(carousel.locator('button')).toHaveCount(0)
   const current = carousel.locator('.pv-slide[data-current] h3')
-  await carousel.getByRole('tab', { name: 'Tablero de operación' }).click()
-  await expect(current).toHaveText('Tablero de operación')
-  // Dos vueltas completas hacia adelante: la última debe volver a la primera.
-  const next = carousel.getByRole('button', { name: 'Siguiente' })
+  const first = (await current.textContent()) || ''
+  await expect(current).not.toHaveText(first, { timeout: 15000 })
+  // Dos vueltas completas hacia adelante con las flechas del teclado: la última vuelve a la primera.
+  const order = ['Tablero de operación', 'Automatización', 'SEO técnico', 'Portal de clientes']
+  const start = order.indexOf((await current.textContent()) || '')
   const seen: string[] = []
   for (let i = 0; i < 8; i++) {
-    await next.click()
+    await carousel.press('ArrowRight')
     await page.waitForTimeout(750)
     seen.push((await current.textContent()) || '')
   }
-  expect(seen).toEqual([
-    'Automatización',
-    'SEO técnico',
-    'Portal de clientes',
-    'Tablero de operación',
-    'Automatización',
-    'SEO técnico',
-    'Portal de clientes',
-    'Tablero de operación',
-  ])
+  expect(seen).toEqual([...Array(8)].map((_, i) => order[(start + 1 + i) % 4]))
   // Y hacia atrás desde la primera.
-  await carousel.getByRole('tab', { name: 'Portal de clientes' }).click()
-  await page.waitForTimeout(750)
-  await carousel.getByRole('button', { name: 'Anterior' }).click()
+  while (((await current.textContent()) || '') !== 'Portal de clientes') {
+    await carousel.press('ArrowRight')
+    await page.waitForTimeout(750)
+  }
+  await carousel.press('ArrowLeft')
   await page.waitForTimeout(750)
   await expect(current).toHaveText('SEO técnico')
   await expect(carousel.locator('.pv-slide[data-current]')).toBeInViewport()
@@ -381,13 +378,19 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
 
 test('home keeps the studio portrait as the hero image and a scroll story', async ({ page }) => {
   await page.goto('/es')
-  const portrait = page.locator('img.hero-studio-img')
+  const portrait = page.locator('img.v8-hero-cut')
   await expect(portrait).toBeVisible()
   // Sharp: the browser never paints it wider than the file it downloaded.
-  const fit = await portrait.evaluate((img: HTMLImageElement) => ({
-    natural: img.naturalWidth,
-    drawn: img.getBoundingClientRect().width * window.devicePixelRatio,
-  }))
+  // r7: con srcset de descriptores w, naturalWidth viene corregido por densidad
+  // (da el ancho de `sizes`, no el del archivo). Se mide el archivo real.
+  const fit = await portrait.evaluate(async (img: HTMLImageElement) => {
+    let natural = img.naturalWidth
+    try {
+      const blob = await fetch(img.currentSrc || img.src).then((r) => r.blob())
+      natural = (await createImageBitmap(blob)).width
+    } catch {}
+    return { natural, drawn: img.getBoundingClientRect().width * window.devicePixelRatio }
+  })
   // Playwright's Linux WebKit advertises image/avif but cannot decode it
   // (every AVIF, next/image included, loads with naturalWidth 0). Real Safari
   // decodes AVIF since 16, so the sharpness check only runs where it can.
@@ -403,10 +406,12 @@ test('home keeps the studio portrait as the hero image and a scroll story', asyn
   // Nothing floats over the face.
   await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
   await expect(page.locator('.pv-story')).toBeVisible()
-  // Ronda 4: fotografía real en vez de tarjetas de UI y bento.
-  await expect(page.locator('.hero-screen .ed-print img')).toHaveCount(3)
+  // Ronda 8: sin fotos de stock; tres interfaces en código flotan junto al retrato del abrigo.
+  await expect(page.locator('.hero-screen .ed-print img')).toHaveCount(0)
+  await expect(page.locator('.hero-screen .v8-fc')).toHaveCount(3)
   await expect(page.locator('.hero-screen .deck-card')).toHaveCount(0)
-  await expect(page.locator('.bento')).toHaveCount(0)
+  await expect(page.locator('.bento')).toHaveCount(1)
+  await expect(page.locator('.bento .bento-tile')).toHaveCount(6)
 })
 
 test('inner pages close with an ink band', async ({ page }) => {

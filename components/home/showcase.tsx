@@ -2,14 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link } from '@/i18n/navigation'
-import { Photo } from '@/components/visuals/photo'
-import type { PhotoKey } from '@/data/photos'
+import { Visual, type VisualKind } from '@/components/visuals/scenes'
 
 type Href = '/seo-tecnico' | '/desarrollo-web' | '/automatizacion-ia' | '/dashboards'
 
 interface Slide {
   id: string
-  photo: PhotoKey
+  kind: VisualKind
   href: Href
   title: { es: string; en: string }
   note: { es: string; en: string }
@@ -19,7 +18,7 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     id: 'portal',
-    photo: 'show-portal',
+    kind: 'portal-orders',
     href: '/desarrollo-web',
     title: { es: 'Portal de clientes', en: 'Client portal' },
     note: {
@@ -33,7 +32,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'board',
-    photo: 'show-tablero',
+    kind: 'kpi-ops',
     href: '/dashboards',
     title: { es: 'Tablero de operación', en: 'Operations dashboard' },
     note: {
@@ -47,7 +46,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'flow',
-    photo: 'show-flujo',
+    kind: 'pipeline-invoices',
     href: '/automatizacion-ia',
     title: { es: 'Automatización', en: 'Automation' },
     note: {
@@ -61,7 +60,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'seo',
-    photo: 'show-seo',
+    kind: 'vitals',
     href: '/seo-tecnico',
     title: { es: 'SEO técnico', en: 'Technical SEO' },
     note: {
@@ -254,6 +253,7 @@ export function Showcase({ en }: { en: boolean }) {
       id="trabajo"
       aria-labelledby="showcase-title"
       aria-roledescription={en ? 'carousel' : 'carrusel'}
+      tabIndex={0}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -269,37 +269,7 @@ export function Showcase({ en }: { en: boolean }) {
             {en ? 'Four kinds of work, one way of delivering.' : 'Cuatro tipos de trabajo, una sola forma de entregar.'}
           </h2>
         </div>
-        <div className="pv-carousel-controls">
-          <button
-            type="button"
-            className="pv-icon-btn pv-play"
-            aria-pressed={stopped}
-            aria-label={en ? 'Pause carousel' : 'Pausar carrusel'}
-            onClick={() => setStopped((value) => !value)}
-          >
-            <svg className="pv-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-              <circle cx="22" cy="22" r="20" className="pv-ring-track" />
-              <circle
-                key={`${pos}-${paused}-${stopped}`}
-                cx="22"
-                cy="22"
-                r="20"
-                pathLength={1}
-                className="pv-ring-run"
-                data-run={!paused && !stopped && visible && !reduce ? '1' : undefined}
-              />
-            </svg>
-            <svg className="pv-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path d={stopped ? 'M8 5.5v13l10.5-6.5z' : 'M8.5 6v12M15.5 6v12'} />
-            </svg>
-          </button>
-          <button type="button" className="pv-icon-btn" onClick={prev} aria-label={en ? 'Previous slide' : 'Anterior'}>
-            <Chevron dir="left" />
-          </button>
-          <button type="button" className="pv-icon-btn" onClick={next} aria-label={en ? 'Next slide' : 'Siguiente'}>
-            <Chevron dir="right" />
-          </button>
-        </div>
+        {/* r7: sin botones de pausa ni flechas; el carrusel avanza solo. */}
       </header>
 
       <div
@@ -359,50 +329,33 @@ export function Showcase({ en }: { en: boolean }) {
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-                <figure className="pv-slide-visual ed-slide-photo">
-                  <span className="ed-photo-frame">
-                    <Photo
-                      k={slide.photo}
-                      en={en}
-                      sizes="(min-width: 1100px) 620px, (min-width: 1024px) 55vw, 92vw"
-                    />
-                  </span>
-                  <figcaption>{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
-                </figure>
+                <div className="pv-slide-visual">
+                  <div className="app-ui vis-host">
+                    <Visual kind={slide.kind} en={en} />
+                  </div>
+                </div>
               </div>
             )
           })}
         </div>
       </div>
 
-      <div className="pv-dots" role="tablist" aria-label={en ? 'Choose a slide' : 'Elegir diapositiva'}>
+      <div className="pv-dots" aria-hidden="true">
         {SLIDES.map((slide, index) => (
-          <button
+          <span
             key={slide.id}
-            type="button"
-            role="tab"
-            aria-selected={active === index}
-            aria-label={slide.title[lang]}
             className="pv-dot"
+            data-active={active === index ? '1' : undefined}
             data-run={active === index && !paused && visible && !reduce ? '1' : undefined}
-            onClick={() => go(index + 1)}
           >
             <span className="pv-dot-label">{slide.title[lang]}</span>
             <span className="pv-dot-bar" aria-hidden="true">
               <i key={`${pos}-${paused}`} />
             </span>
-          </button>
+          </span>
         ))}
       </div>
     </section>
-  )
-}
-
-function Chevron({ dir }: { dir: 'left' | 'right' }) {
-  return (
-    <svg className="pv-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-      <path d={dir === 'left' ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6'} />
-    </svg>
   )
 }
 

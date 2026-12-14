@@ -1,6 +1,7 @@
 ---
 n: 12
 title: "Qué es el phishing (y el bancario): 8 señales para protegerte"
+seoTitle: "Qué es el phishing: 8 señales para detectarlo y protegerte"
 slug: "que-es-phishing-como-protegerte"
 description: "Qué es el phishing, definición rápida, cómo detectar el phishing bancario con 8 señales y qué hacer en los primeros 15 minutos si ya diste clic."
 category: "Ciberseguridad"

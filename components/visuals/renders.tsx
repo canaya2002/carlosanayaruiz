@@ -1,34 +1,25 @@
 import Image from 'next/image'
-import { PHOTOS, type PhotoKey } from '@/data/photos'
+import type { PhotoKey } from '@/data/photos'
 
 const FLOW = '/3d/flow-3d.jpg'
 
 /**
- * Fondo de las bandas oscuras: una FOTO real (manos al teclado de noche,
- * Pexels — ver public/photos/CREDITS.md), no un render. Decorativa; el velo
- * de `.ink-scrim` sostiene el contraste AA del texto blanco encima.
+ * Fondo de las bandas oscuras (ronda 8): sin fotos. Malla de luz azul-morada
+ * que respira, rejilla en perspectiva que avanza y un haz de luz: todo CSS,
+ * nítido a cualquier tamaño y sin bytes de imagen. `photo` se ignora (la API
+ * se conserva para no tocar a quien la llama).
  */
-export function InkArt({
-  photo = 'perfil-escritorio',
-  sizes = '(min-width: 1280px) 1200px, 100vw',
-}: {
-  photo?: PhotoKey
-  sizes?: string
-}) {
-  const p = PHOTOS[photo]
+export function InkArt(_props: { photo?: PhotoKey; sizes?: string } = {}) {
+  void _props
   return (
-    <div className="ink-art" aria-hidden="true">
-      <Image
-        src={p.src}
-        alt=""
-        fill
-        sizes={sizes}
-        quality={75}
-        placeholder="blur"
-        blurDataURL={p.blur}
-        className="ink-art-img"
-      />
-      <span className="ink-scrim" />
+    <div className="ink-art v8-ink" aria-hidden="true">
+      <span className="v8-ink-mesh">
+        <i />
+        <i />
+        <i />
+      </span>
+      <span className="v8-ink-grid" />
+      <span className="ink-beam" />
     </div>
   )
 }

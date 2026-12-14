@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { clsx } from 'clsx'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitcher } from '@/components/language-switcher'
-import { Wordmark } from '@/components/brand/mark'
+import { Mark, Wordmark } from '@/components/brand/mark'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import type { Pathname, StaticPathname } from '@/i18n/routing'
@@ -576,7 +576,10 @@ export function Header() {
                 px-5 del contenedor y dejaba la hamburguesa a 4px del borde
                 en vez de 20, que es peor porque ningun chequeo de desborde
                 lo ve. Con text-base el nombre mide 139 y sobran 9px. */}
-            <Wordmark en={en} />
+            <span className="brand-lockup">
+              <Mark />
+              <Wordmark en={en} />
+            </span>
           </Link>
 
           {/* ══ NAV DE ESCRITORIO ══════════════════════════════════

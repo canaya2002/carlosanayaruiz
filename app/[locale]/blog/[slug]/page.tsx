@@ -350,7 +350,8 @@ export default async function BlogPostPage({ params }: Props) {
                   <p className="mt-2 max-w-[58ch] text-sm text-ink-muted">
                     Egresado de Ingeniería del Tecnológico de Monterrey
                     (especialidad en Ciberseguridad). Fundador de Carlos Anaya
-                    Ruiz, consultora de software en Ciudad de México; dirige
+                    Ruiz, consultora de software en Ciudad de México con
+                    clientes de cualquier país; dirige
                     personalmente cada proyecto. Ex Software Development
                     Engineer II en una empresa tecnológica multinacional y ex
                     Gerente Nacional de TI en una naviera internacional.

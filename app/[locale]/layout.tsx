@@ -1,3 +1,4 @@
+import { Tilt } from '@/components/interactive/tilt'
 import type { Metadata, Viewport } from 'next'
 import { FONT_VARS } from '@/lib/fonts'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
@@ -21,7 +22,10 @@ import { ScrollToTop } from '@/components/layout/scroll-to-top'
 import { MotionRoot } from '@/components/motion/root'
 import { FxRoot } from '@/components/motion/fx-root'
 import { OffscreenPause } from '@/components/motion/offscreen-pause'
+import { FaqAutoOpen } from '@/components/motion/faq-auto'
 import { RouteFinish } from '@/components/visuals/route-finish'
+import { PageBento } from '@/components/visuals/bento'
+import { PageJourney } from '@/components/visuals/page-journey'
 import { VibeStage } from '@/components/vibe/stage'
 import { GoogleTags } from '@/components/analytics/google-tags'
 import { GA_ID, GTM_ID } from '@/lib/measure-ids'
@@ -314,11 +318,15 @@ export default async function LocaleLayout({
             <ScrollToTop />
             <main id="main-content" className="flex-1">
               {children}
+              <PageJourney />
+              <PageBento />
               <RouteFinish locale={locale as Locale} />
             </main>
             <MotionRoot />
             <FxRoot />
             <OffscreenPause />
+            <FaqAutoOpen />
+            <Tilt />
             <Footer />
           </div>
           <StickyAgenda

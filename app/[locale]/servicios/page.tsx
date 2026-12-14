@@ -1,3 +1,4 @@
+import { SectionScene } from '@/components/visuals/section-scene'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -22,7 +23,6 @@ import { AgendaCta } from '@/components/agenda-cta'
 import { WORK_PHASES } from '@/data/practice'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HydrateNear } from '@/components/motion/hydrate-near'
-import { Tabs } from '@/components/interactive/tabs'
 import { Tilt } from '@/components/interactive/tilt'
 import { Demo, type DemoKind } from '@/components/interactive/demo'
 import { Photo } from '@/components/visuals/photo'
@@ -86,10 +86,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: locale as Locale,
     route: 'services',
     title: en
-      ? 'Portals, dashboards and automations'
+      ? 'Portals, dashboards and automation'
       : 'Portales, tableros y automatizaciones',
     description: en
-      ? 'Portals, dashboards, and automations for businesses in any country. The first version is free. Scope and starting price, in writing.'
+      ? 'Client portals, dashboards, automation with AI, and technical SEO for businesses anywhere. See a first version of your process free before any quote.'
       : 'Portales, tableros y automatizaciones para empresas de cualquier país. La primera versión, sin costo. Alcance y precio, por escrito.',
   })
 }
@@ -298,6 +298,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 ? `channels a–${channelId(services.length - 1)} · parallel`
                 : `canales a–${channelId(services.length - 1)} · paralelos`}
             </p>
+            <SectionScene kind="portal-orders" en={en} />
             <h2 className="mt-5 max-w-[18ch] text-d1">{ts('title')}</h2>
             <p className="mt-6 max-w-[52ch] text-lead">{ts('subtitle')}</p>
 
@@ -380,6 +381,7 @@ export default async function ServicesHubPage({ params }: Props) {
             <p className="stamp">
               {en ? 'where to start' : 'por dónde empezar'}
             </p>
+            <SectionScene kind="kpi-ops" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {en ? 'Which one do you need?' : '¿Cuál necesitas?'}
             </h2>
@@ -389,20 +391,10 @@ export default async function ServicesHubPage({ params }: Props) {
 
             <div className="offer-grid swipe-row mt-12">
               {services.map((service, i) => (
-                <details
-                  key={service.id}
-                  name="hub-sintoma"
-                  className="band group"
-                >
-                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink marker:hidden">
+                <article key={service.id} className="band group r7-symptom" data-i={i}>
+                  <h3 className="flex items-baseline justify-between gap-6 text-ink r7-symptom-q">
                     <span>{SYMPTOM[service.id][locale]}</span>
-                    <span
-                      aria-hidden="true"
-                      className="stamp shrink-0 transition-transform duration-150 group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
+                  </h3>
 
                   <div className="mt-4">
                     <p className="stamp">ch {channelId(i)}</p>
@@ -422,7 +414,7 @@ export default async function ServicesHubPage({ params }: Props) {
                       </Link>
                     </p>
                   </div>
-                </details>
+                </article>
               ))}
             </div>
 
@@ -450,28 +442,18 @@ export default async function ServicesHubPage({ params }: Props) {
                 : 'Todos, uno al lado del otro'}
             </h2>
 
+            {/* Ronda 6: vuelve la rejilla de la ronda 4 (los cuatro servicios
+                lado a lado; en móvil, carril deslizable). Cada servicio
+                conserva la foto, los datos y la mini demo de la ronda 5. */}
             <HydrateNear target="#servicios-pestanas">
-            <div id="servicios-pestanas" className="mt-14">
-            <Tabs
-              label={en ? 'Services' : 'Servicios'}
-              tabs={services.map((service, i) => ({
-                id: service.id,
-                label: (
-                  <>
-                    <span className="r5-tab-kicker">ch {channelId(i)}</span>
-                    {service.title}
-                  </>
-                ),
-              }))}
-            >
+            <div id="servicios-pestanas" className="offer-grid swipe-row r6-svc-grid mt-14">
               {services.map((service, i) => {
                 const href = servicePath(service, locale) as StaticPathname
                 const extra = SERVICE_EXTRA[service.id]
                 const price = extra.price ? priceById(extra.price) : null
 
                 return (
-                  <div key={service.id} className="r5-svc">
-                  <article id={service.id} className="min-w-0">
+                  <article key={service.id} id={service.id} className="band r6-svc">
                     <p className="stamp">ch {channelId(i)}</p>
 
                     <h3 className="mt-3 text-d2 text-ink">
@@ -574,13 +556,12 @@ export default async function ServicesHubPage({ params }: Props) {
                         {ts('viewService')}: {service.title} →
                       </Link>
                     </p>
-                  </article>
-                  <aside className="grid min-w-0 content-start gap-8" aria-label={en ? `${service.title}: at a glance` : `${service.title}: de un vistazo`}>
+                  <div className="r6-svc-aside grid min-w-0 content-start gap-8" role="group" aria-label={en ? `${service.title}: at a glance` : `${service.title}: de un vistazo`}>
                     <figure className="r5-svc-photo">
                       <span className="ed-photo-frame r5-tilt">
                         <Photo k={extra.photo} en={en} sizes="(min-width: 1100px) 34vw, 92vw" />
                       </span>
-                      <figcaption>{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+                      <figcaption>{en ? 'Example interface' : 'Interfaz de ejemplo'}</figcaption>
                     </figure>
                     <dl className="r5-svc-facts">
                       <div>
@@ -613,11 +594,10 @@ export default async function ServicesHubPage({ params }: Props) {
                       </div>
                     </dl>
                     <Demo kind={extra.demo} en={en} compact />
-                  </aside>
                   </div>
+                  </article>
                 )
               })}
-            </Tabs>
             <Tilt />
             </div>
             </HydrateNear>
@@ -633,6 +613,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 cuatro páginas de servicio, donde encabeza CINCO fases
                 distintas. Tres versiones del proceso convivían en esta URL
                 y la siguiente. */}
+            <SectionScene kind="lighthouse" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {en ? 'How I work' : 'Cómo trabajo'}
             </h2>
@@ -668,6 +649,7 @@ export default async function ServicesHubPage({ params }: Props) {
 
           {/* ═══ CIERRE ══════════════════════════════════════════ */}
           <section className="border-t border-hairline px-(--gutter) pb-28 pt-16 sm:px-10">
+            <SectionScene kind="quote" en={en} />
             <h2 className="max-w-[20ch] text-d1 text-ink">
               {en
                 ? 'Not sure which one applies? Describe the problem.'

@@ -1,4 +1,5 @@
 import { Photo } from '@/components/visuals/photo'
+import { HeroStrip } from '@/components/visuals/hero-strip'
 import type { PhotoKey } from '@/data/photos'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
@@ -233,6 +234,8 @@ export default async function BooksPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <HeroStrip en={en} photos={['show-seo', 'hero-equipo', 'show-flujo']} caption={['Recursos para decidir qué construir primero.', 'Resources to decide what to build first.']} />
 
           {/* ═══ LA CINTA ════════════════════════════════════════ */}
           <section

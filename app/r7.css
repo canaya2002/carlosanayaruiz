@@ -1,0 +1,366 @@
+/* ══ Ronda 7 — tipografía del «antes» (7e9137b): sans bold, acento azul-violeta,
+   botón píldora con degradado. Sin la itálica serif editorial. ══ */
+:root { --r7-grad: linear-gradient(100deg, #2563eb 0%, #4f46e5 45%, #7c3aed 100%); }
+
+/* Titulares: la sans bold del antes. */
+h1, h2, h3, .pv-h2, .pv-story-words { font-family: var(--font-archivo), 'Inter', system-ui, sans-serif; }
+h1 { font-weight: 800; letter-spacing: -0.035em; }
+h2, .pv-h2 { font-weight: 750; letter-spacing: -0.03em; }
+.home-hero h1.hero-offer { font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+
+/* La frase-promesa: sans bold con degradado azul→violeta, como el antes. */
+.ed-voice,
+.home-hero h1.hero-offer .ed-voice,
+.statement em {
+  font-family: var(--font-archivo), 'Inter', system-ui, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em;
+  background-image: var(--r7-grad) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #4f46e5 !important;
+}
+.home-hero h1.hero-offer .ed-voice { padding-bottom: 0.06em; }
+
+/* Pies de foto, números de paso, índices: sans, sin serif. */
+.ed-print-cap, .ed-slide-photo figcaption, .vis-cap, .ed-hv-cap,
+.ed-split-photo figcaption, .ed-story-cap, .ed-story-credit, .ed-404-photo figcaption,
+.r5-demo-tag, .r5-svc-photo figcaption, .pv-slide-index,
+.saas-steps > li > span:first-child, .pv-story-lines li,
+.saas-cta.ed-cta-photo .saas-cta-line {
+  font-family: var(--font-archivo), 'Inter', system-ui, sans-serif !important;
+}
+.pv-story-lines li { font-style: normal; font-weight: 500; }
+
+/* Botón principal: píldora con degradado azul→violeta del antes. */
+.btn-primary:not(.pv-calc-cta),
+a.btn-primary:not(.pv-calc-cta),
+header.site-header .btn-primary.btn-compact {
+  border-radius: 999px !important;
+  background: #5b4bf0 !important;
+  background-image: linear-gradient(100deg, #4f46e5 0%, #6d4df2 55%, #7c3aed 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 26px -14px rgb(99 70 230 / 0.75) !important;
+}
+.btn-primary:not(.pv-calc-cta):hover { background-image: linear-gradient(100deg, #4338ca, #6d28d9) !important; }
+
+/* Cifras del héroe en degradado, como el antes. */
+.hero-stats strong, .hero-stats-block strong, .hero-stats .hero-stat-value {
+  background-image: var(--r7-grad);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+/* Cifras con degradado (.grad), apagadas por la hoja editorial. */
+.grad, .grad-text {
+  background: var(--r7-grad) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: #4f46e5 !important;
+}
+
+/* ══ Ronda 7 — la secuencia fijada de la portada también en móvil y tableta,
+   como en el antes (7e9137b): al bajar, la escena cambia sola. ══ */
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+  .pv-story { height: 340vh; }
+  .pv-story-pin {
+    position: sticky; top: 0;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    gap: 1rem; align-content: start;
+    height: 100vh; height: 100dvh;
+    padding: 4.75rem 1rem 5.5rem;
+    overflow: hidden; isolation: isolate;
+    background: var(--ed-night, #0f0e0c); color: var(--ed-paper, #f4f1eb);
+  }
+  .ed-story-bg { position: absolute; z-index: -1; inset: 0; display: block; }
+  .ed-story-bg-i { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s var(--ed-ease, ease); }
+  .ed-story-bg-i img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 2.6s var(--ed-ease, ease); }
+  .pv-story[data-step="0"] .ed-story-bg-i[data-i="0"],
+  .pv-story[data-step="1"] .ed-story-bg-i[data-i="1"],
+  .pv-story[data-step="2"] .ed-story-bg-i[data-i="2"],
+  .pv-story[data-step="3"] .ed-story-bg-i[data-i="3"] { opacity: 1; }
+  .pv-story[data-step="0"] .ed-story-bg-i[data-i="0"] img,
+  .pv-story[data-step="1"] .ed-story-bg-i[data-i="1"] img,
+  .pv-story[data-step="2"] .ed-story-bg-i[data-i="2"] img,
+  .pv-story[data-step="3"] .ed-story-bg-i[data-i="3"] img { transform: scale(1); }
+  .ed-story-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 14 12 / 0.88) 0%, rgb(15 14 12 / 0.62) 45%, rgb(15 14 12 / 0.35) 100%); }
+  .pv-story-copy { margin: 0; color: #f4f1eb; }
+  .pv-story-copy .pv-eyebrow { color: #cfc7b9; }
+  .pv-story-words { display: flex; flex-wrap: wrap; gap: 0 0.4em; font-size: clamp(1.9rem, 1rem + 4vw, 3rem); }
+  .pv-story-words span { color: rgb(244 241 235 / 0.38) !important; transition: color 0.45s ease; }
+  .pv-story[data-step="0"] .pv-story-words [data-i="0"],
+  .pv-story[data-step="1"] .pv-story-words [data-i="1"],
+  .pv-story[data-step="2"] .pv-story-words [data-i="2"],
+  .pv-story[data-step="3"] .pv-story-words [data-i="3"] { color: #fff !important; }
+  .pv-story-progress { display: block; height: 3px; max-width: 22rem; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / 0.2); margin-top: 0.75rem; }
+  .pv-story-progress span { display: block; height: 100%; background: linear-gradient(90deg, #4f46e5, #7c3aed) !important; transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .pv-story-lines { display: grid; margin: 0.6rem 0 0; padding: 0; list-style: none; min-height: 1.6em; }
+  .pv-story-lines li { grid-area: 1 / 1; color: #e6e0d4; font-size: 1.05rem; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s ease; }
+  .pv-story[data-step="0"] .pv-story-lines [data-i="0"],
+  .pv-story[data-step="1"] .pv-story-lines [data-i="1"],
+  .pv-story[data-step="2"] .pv-story-lines [data-i="2"],
+  .pv-story[data-step="3"] .pv-story-lines [data-i="3"] { opacity: 1; transform: none; }
+  .pv-story-stage { position: relative; display: grid; padding: 0; min-height: 0; }
+  .pv-story-scene { grid-area: 1 / 1; min-width: 0; min-height: 0; opacity: 0; transform: translateY(24px) scale(0.98); visibility: hidden; transition: opacity 0.45s ease, transform 0.6s ease, visibility 0s linear 0.6s; }
+  .pv-story-scene .ed-scene-photo { height: 100%; aspect-ratio: auto; margin: 0; }
+  .pv-story-scene-head, .pv-story-scene .ed-story-cap { display: none; }
+  .pv-story[data-step="0"] .pv-story-scene[data-i="0"],
+  .pv-story[data-step="1"] .pv-story-scene[data-i="1"],
+  .pv-story[data-step="2"] .pv-story-scene[data-i="2"],
+  .pv-story[data-step="3"] .pv-story-scene[data-i="3"] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+}
+
+/* ══ Ronda 7 — indicadores que ya no son botones (las demos cambian solas) ══ */
+.r7-ind { cursor: default; }
+.r7-ind-group .r7-ind[data-on], .r7-ind[data-on] { border-color: var(--pv-brand, #4f46e5); color: var(--pv-brand-ink, #3730a3); background: var(--pv-brand-wash, #eef2ff); }
+.r5-seg .r7-ind { display: inline-flex; align-items: center; padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8rem; }
+.r5-seg .r7-ind[data-on] { background: #fff; box-shadow: 0 1px 4px rgb(15 23 42 / 0.12); }
+
+/* ══ Ronda 7 — servicios: «¿Cuál necesitas?» ya no se despliega con botón; cada respuesta se revela sola al bajar ══ */
+.r7-symptom { position: relative; }
+.r7-symptom-q { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
+.r7-symptom::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--r7-grad, linear-gradient(180deg, #2563eb, #7c3aed)); transform-origin: top; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .r7-symptom::before { animation: r7-grow linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+    .r7-symptom > div { animation: r7-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .r7-symptom > div { animation: r7-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  }
+}
+@keyframes r7-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes r7-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* ══ Ronda 7 — preguntas frecuentes: <details> que se abre solo al entrar en pantalla; sin «+» de desplegar ══ */
+main details.r7-faq > summary { cursor: default; }
+main details.r7-faq > summary > span[aria-hidden="true"] { display: none; }
+main details.r7-faq > summary::after, main details.r7-faq > summary::before { display: none !important; }
+main details.r7-faq > summary { list-style: none; }
+@media (prefers-reduced-motion: no-preference) {
+  main details.r7-faq[open] > :not(summary) { animation: r7-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+.offer-grid > .r7-symptom { padding-left: 1.1rem !important; }
+.offer-grid > .r7-symptom::before { display: block !important; left: 0; }
+@media (max-width: 760px) {
+  .offer-grid.swipe-row:has(> .r7-symptom) { display: grid; overflow: visible; scroll-snap-type: none; }
+  .offer-grid.swipe-row > .r7-symptom { flex: none; }
+}
+
+/* ══ Ronda 7 — retrato HD de Carlos sin fondo en el héroe, sobre un degradado azul-morado ══ */
+.home-hero .hero-studio-img.r7-hero-cut {
+  aspect-ratio: 1111 / 1415 !important;
+  object-fit: contain !important;
+  object-position: 50% 100% !important;
+  background:
+    radial-gradient(120% 80% at 50% 12%, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 55%),
+    linear-gradient(160deg, #dbe7ff 0%, #c7d2fe 38%, #ddd6fe 70%, #ede9fe 100%) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 30px 60px -36px rgb(79 70 229 / 0.55) !important;
+  padding-top: 4%;
+}
+/* Móvil: el retrato conserva la proporción apaisada del antes, para que el titular siga en la primera pantalla. */
+@media (max-width: 759.98px) {
+  .home-hero .hero-studio-img.r7-hero-cut {
+    aspect-ratio: 3 / 2 !important;
+    object-fit: cover !important;
+    object-position: 50% 0% !important;
+    padding-top: 2%;
+  }
+}
+@media (max-width: 759.98px) {
+  .home-hero .hero-studio .ed-print { display: none !important; }
+  .home-hero .hero-studio { margin-bottom: 0.75rem !important; }
+}
+
+/* ══ Ronda 7 — sección compartida «Cómo funciona» en todas las páginas internas: fijada, cambia sola al bajar ══ */
+.r7-journey { position: relative; background: linear-gradient(180deg, #f7f6f2 0%, #eef1fb 100%); }
+.r7-journey-pin { padding: clamp(3rem, 6vw, 5rem) var(--gutter, 1.25rem); }
+.r7-journey-inner { width: min(1200px, 100%); margin-inline: auto; }
+.r7-journey-head .pv-h2 { max-width: 22ch; }
+.r7-journey-bar { height: 4px; border-radius: 4px; background: rgb(79 70 229 / 0.14); overflow: hidden; margin-top: 1.25rem; }
+.r7-journey-bar i { display: block; height: 100%; background: var(--r7-grad, linear-gradient(90deg, #2563eb, #7c3aed)); transform-origin: left; transform: scaleX(1); }
+.r7-journey-stage { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.r7-journey-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.r7-journey-step { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1rem 1.1rem; border-radius: 1rem; background: rgb(255 255 255 / 0.7); border: 1px solid rgb(79 70 229 / 0.12); }
+.r7-journey-num { font-weight: 800; font-size: 1.4rem; background: var(--r7-grad, linear-gradient(100deg, #2563eb, #7c3aed)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.r7-journey-day { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4f46e5; font-weight: 700; margin: 0; }
+.r7-journey-step h3 { margin: 0.15rem 0 0.3rem; font-size: 1.2rem; font-weight: 750; }
+.r7-journey-step p { margin: 0; }
+.r7-journey-photos { display: none; }
+.r7-journey-photo { position: relative; display: block; overflow: hidden; border-radius: 1.25rem; aspect-ratio: 4 / 3; box-shadow: 0 30px 60px -36px rgb(30 27 75 / 0.55); }
+.r7-journey-photo img { object-fit: cover; }
+@media (min-width: 900px) { .r7-journey-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 3rem; } .r7-journey-photos { display: grid; } .r7-journey-photo { grid-area: 1 / 1; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .r7-journey { height: 320vh; view-timeline-name: --r7j; view-timeline-axis: block; }
+    .r7-journey-pin { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; align-items: center; padding-block: 4.5rem 1.5rem; overflow: hidden; }
+    .r7-journey-bar i { transform: scaleX(0); animation: r7j-bar linear both; animation-timeline: --r7j; animation-range: contain 0% contain 100%; }
+    .r7-journey-photos { display: grid; }
+    .r7-journey-photo { grid-area: 1 / 1; opacity: 0; animation: linear both; animation-timeline: --r7j; }
+    .r7-journey-photo[data-k='0'] { animation-name: r7j-p0; }
+    .r7-journey-photo[data-k='1'] { animation-name: r7j-p1; }
+    .r7-journey-photo[data-k='2'] { animation-name: r7j-p2; }
+    .r7-journey-photo[data-k='3'] { animation-name: r7j-p3; }
+    .r7-journey-steps { gap: 0.5rem; }
+    .r7-journey-step { animation: linear both; animation-timeline: --r7j; }
+    .r7-journey-step[data-k='0'] { animation-name: r7j-s0; }
+    .r7-journey-step[data-k='1'] { animation-name: r7j-s1; }
+    .r7-journey-step[data-k='2'] { animation-name: r7j-s2; }
+    .r7-journey-step[data-k='3'] { animation-name: r7j-s3; }
+    @media (max-width: 899px) {
+      .r7-journey-stage { grid-template-columns: 1fr; }
+      .r7-journey-photos { order: -1; }
+      .r7-journey-photo { aspect-ratio: 16 / 10; max-height: 34dvh; width: 100%; }
+      .r7-journey-steps { position: relative; }
+      .r7-journey-step { padding: 0.7rem 0.9rem; }
+      .r7-journey-step p:last-child { font-size: 0.9rem; }
+    }
+  }
+}
+@keyframes r7j-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes r7j-p0 { 0%, 22% { opacity: 1; transform: scale(1); } 27%, 100% { opacity: 0; transform: scale(1.04); } }
+@keyframes r7j-p1 { 0%, 22% { opacity: 0; transform: scale(1.04); } 27%, 47% { opacity: 1; transform: scale(1); } 52%, 100% { opacity: 0; transform: scale(1.04); } }
+@keyframes r7j-p2 { 0%, 47% { opacity: 0; transform: scale(1.04); } 52%, 72% { opacity: 1; transform: scale(1); } 77%, 100% { opacity: 0; transform: scale(1.04); } }
+@keyframes r7j-p3 { 0%, 72% { opacity: 0; transform: scale(1.04); } 77%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes r7j-s0 { 0%, 22% { opacity: 1; transform: none; } 27%, 100% { opacity: 0.38; transform: translateX(0); } }
+@keyframes r7j-s1 { 0%, 22% { opacity: 0.38; } 27%, 47% { opacity: 1; } 52%, 100% { opacity: 0.38; } }
+@keyframes r7j-s2 { 0%, 47% { opacity: 0.38; } 52%, 72% { opacity: 1; } 77%, 100% { opacity: 0.38; } }
+@keyframes r7j-s3 { 0%, 72% { opacity: 0.38; } 77%, 100% { opacity: 1; } }
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .r7-journey-pin { padding-block: 4.6rem 5.6rem; }
+    .r7-journey-head .pv-h2 { font-size: clamp(1.35rem, 6vw, 1.8rem); line-height: 1.1; }
+    .r7-journey-head .pv-eyebrow { margin-bottom: 0.3rem; }
+    .r7-journey-bar { margin-top: 0.7rem; }
+    .r7-journey-stage { margin-top: 0.9rem; gap: 0.8rem; }
+    .r7-journey-photo { max-height: 27dvh; }
+    .r7-journey-steps { gap: 0.35rem; }
+    .r7-journey-step { padding: 0.5rem 0.8rem; }
+    .r7-journey-step h3 { font-size: 1.02rem; }
+    .r7-journey-step p:last-child { font-size: 0.84rem; line-height: 1.3; }
+    .r7-journey-num { font-size: 1.15rem; }
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .r7-journey-steps { position: relative; display: block; min-height: 7.2rem; }
+    .r7-journey-step { position: absolute; inset: 0 0 auto 0; align-content: start; }
+    .r7-journey-photo { max-height: 32dvh; }
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .r7-journey-step[data-k='0'] { animation-name: r7j-m0; }
+    .r7-journey-step[data-k='1'] { animation-name: r7j-m1; }
+    .r7-journey-step[data-k='2'] { animation-name: r7j-m2; }
+    .r7-journey-step[data-k='3'] { animation-name: r7j-m3; }
+  }
+}
+@keyframes r7j-m0 { 0%, 22% { opacity: 1; visibility: visible; } 25%, 100% { opacity: 0; visibility: hidden; } }
+@keyframes r7j-m1 { 0%, 24% { opacity: 0; visibility: hidden; } 27%, 47% { opacity: 1; visibility: visible; } 50%, 100% { opacity: 0; visibility: hidden; } }
+@keyframes r7j-m2 { 0%, 49% { opacity: 0; visibility: hidden; } 52%, 72% { opacity: 1; visibility: visible; } 75%, 100% { opacity: 0; visibility: hidden; } }
+@keyframes r7j-m3 { 0%, 74% { opacity: 0; visibility: hidden; } 77%, 100% { opacity: 1; visibility: visible; } }
+
+/* Ronda 7 — barra fija móvil: oculta mientras el hero sigue en pantalla (no tapa los chips del hero). */
+@media (max-width: 47.99rem) {
+  .sticky-agenda[data-past-hero='0'] { transform: translateY(110%); visibility: hidden; pointer-events: none; }
+  .sticky-agenda { transition: transform 0.35s ease, visibility 0s linear 0s; }
+  .sticky-agenda[data-past-hero='0'] { transition: transform 0.35s ease, visibility 0s linear 0.35s; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-agenda { transition: none !important; } }
+
+/* ══ Ronda 7 — héroes de páginas internas con degradado y movimiento; franja de fotos en blog, recursos y contacto ══ */
+main .hero-in,
+main .agenda-wrap {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 70% at 88% 8%, rgb(124 58 237 / 0.13), transparent 70%),
+    radial-gradient(55% 60% at 4% 92%, rgb(37 99 235 / 0.11), transparent 70%),
+    linear-gradient(180deg, rgb(247 246 242 / 0) 60%, rgb(238 241 251 / 0.9) 100%) !important;
+}
+main .hero-in::before,
+main .agenda-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: min(560px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 120deg, rgb(37 99 235 / 0.16), rgb(124 58 237 / 0.2), rgb(37 99 235 / 0.05), rgb(124 58 237 / 0.16));
+  filter: blur(60px);
+  z-index: -1;
+  pointer-events: none;
+}
+main .hero-in h1,
+main .agenda-copy h1 { letter-spacing: -0.03em; }
+main .hero-in .stamp,
+main .agenda-copy .stamp { color: #4f46e5; }
+
+.r7-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: clamp(0.6rem, 1.4vw, 1.25rem);
+  align-items: end;
+  width: min(1200px, calc(100% - 2 * var(--gutter, 1.25rem)));
+  margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: 0.5rem;
+}
+.r7-strip-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 30px 60px -34px rgb(30 27 75 / 0.55);
+  background: #e8e6df;
+}
+.r7-strip-item img { object-fit: cover; }
+.r7-strip-item[data-k='0'] { aspect-ratio: 16 / 10; }
+.r7-strip-item[data-k='1'] { transform: translateY(-1.5rem); }
+.r7-strip-item[data-k='2'] { transform: translateY(0.75rem); }
+.r7-strip-cap {
+  grid-column: 1 / -1;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #4b4a55;
+}
+.r7-strip-cap::before { content: ''; display: inline-block; width: 2.2rem; height: 2px; margin: 0 0.6rem 0.25rem 0; background: linear-gradient(90deg, #2563eb, #7c3aed); }
+@media (max-width: 699px) {
+  .r7-strip { grid-template-columns: 1.3fr 1fr; }
+  .r7-strip-item[data-k='2'] { display: none; }
+  .r7-strip-item[data-k='1'] { transform: translateY(-0.8rem); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .hero-in::before,
+    main .agenda-wrap::before { animation: r7-orb 18s ease-in-out infinite alternate; }
+    .r7-strip-item { animation: linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .r7-strip-item[data-k='0'] { animation-name: r7-strip-a; }
+    .r7-strip-item[data-k='1'] { animation-name: r7-strip-b; }
+    .r7-strip-item[data-k='2'] { animation-name: r7-strip-c; }
+    main .hero-in h1, main .agenda-copy h1 { animation: r7-hero-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes r7-orb { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-12%, 14%, 0) scale(1.18); } }
+@keyframes r7-strip-a { from { transform: translateY(3rem) scale(0.96); clip-path: inset(12% 0 0 0 round 1.1rem); } to { transform: none; clip-path: inset(0 0 0 0 round 1.1rem); } }
+@keyframes r7-strip-b { from { transform: translateY(5rem) scale(0.96); } to { transform: translateY(-1.5rem); } }
+@keyframes r7-strip-c { from { transform: translateY(6.5rem) scale(0.96); } to { transform: translateY(0.75rem); } }
+@keyframes r7-hero-rise { from { opacity: 0.001; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+@media (max-width: 699px) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .r7-strip-item[data-k='1'] { animation-name: r7-strip-bm; }
+    }
+  }
+}
+@keyframes r7-strip-bm { from { transform: translateY(4rem) scale(0.96); } to { transform: translateY(-0.8rem); } }
+
+/* Ronda 7 — el halo de degradado del hero no debe ensanchar la página en móvil. */
+main .hero-in,
+main .agenda-wrap { overflow: clip; }
+.pv-carousel:focus-visible { outline: 2px solid #4f46e5; outline-offset: 4px; }
+.pv-carousel:focus:not(:focus-visible) { outline: none; }

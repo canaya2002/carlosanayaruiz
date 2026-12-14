@@ -423,11 +423,11 @@ function generatePersonImageSchema(locale: Locale): JsonLdNode {
   return {
     '@type': 'ImageObject',
     '@id': ID.personImage,
-    url: `${BASE_URL}${SEO_IMAGES.studio}`,
-    contentUrl: `${BASE_URL}${SEO_IMAGES.studio}`,
-    width: SEO_IMAGES.studioWidth,
-    height: SEO_IMAGES.studioHeight,
-    caption: SEO_IMAGES.studioAlt[locale],
+    url: `${BASE_URL}${SEO_IMAGES.hdBlack}`,
+    contentUrl: `${BASE_URL}${SEO_IMAGES.hdBlack}`,
+    width: SEO_IMAGES.hdBlackWidth,
+    height: SEO_IMAGES.hdBlackHeight,
+    caption: SEO_IMAGES.hdAlt[locale],
     inLanguage: langTag(locale),
   }
 }

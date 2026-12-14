@@ -144,7 +144,7 @@ export function generateBlogIndexGraph(posts: readonly BlogPost[]): SchemaGraph 
         author: { '@id': AUTHOR_ID },
         publisher: { '@id': AUTHOR_ID },
         ...(SEO_IMAGES.avatar
-          ? { image: `${SITE_CONFIG.url}${SEO_IMAGES.avatar}` }
+          ? { image: `${SITE_CONFIG.url}${SEO_IMAGES.hdBlack}` }
           : {}),
         blogPost: posts.slice(0, 30).map((post) => ({
           '@type': 'BlogPosting',

@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { SOCIAL_LINKS } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
+import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/schema'
 import type { Locale } from '@/data/types'
 import { HeroVisual } from '@/components/visuals/scenes'
 import { CalBooking } from '@/components/analytics/cal-booking'
@@ -50,7 +51,23 @@ export default async function AgendaPage({ params }: Props) {
         'Si vale la pena seguir, con un alcance cerrado.',
       ]
 
+  const agendaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      generateWebPageSchema({ locale, route: 'agenda', name: en ? 'Book a call' : 'Agenda una llamada', hasBreadcrumb: true }),
+      generateBreadcrumbSchema(
+        [
+          { name: en ? 'Home' : 'Inicio', route: 'home' },
+          { name: en ? 'Book 15 minutes' : 'Agenda 15 minutos', route: 'agenda' },
+        ],
+        locale
+      ),
+    ],
+  }
+
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(agendaGraph) }} />
     <section className="agenda-wrap">
       <div className="agenda-page hero-in hero-split">
         <div className="agenda-copy">
@@ -79,5 +96,6 @@ export default async function AgendaPage({ params }: Props) {
         />
       </div>
     </section>
+    </>
   )
 }
