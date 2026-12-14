@@ -118,7 +118,7 @@
   color: #14132b;
   font-size: 0.75rem;
   line-height: 1.3;
-  animation: r8-in 0.9s var(--r8-ease) both, r8-float 7s ease-in-out infinite;
+  animation: r8-in 0.9s var(--r8-ease) backwards, r8-float 7s ease-in-out infinite;
 }
 .v8-fc-inv { left: -16%; top: 14%; animation-delay: 0.25s, 0s; }
 .v8-fc-board { right: -14%; top: 44%; width: 14.5rem; animation-delay: 0.45s, -2.3s; }
@@ -323,7 +323,7 @@ section:has(> .v8-sec-scene)::after { content: ''; display: table; clear: both; 
     .v8-sec-scene .vis-win { animation: r8-sway linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   }
 }
-@keyframes r8-reveal { from { transform: translateY(48px) scale(0.96); } to { transform: none; } }
+@keyframes r8-reveal { from { translate: 0 48px; scale: 0.96; } to { translate: 0 0; scale: 1; } }
 @keyframes r8-sway { from { transform: perspective(1000px) rotateY(-10deg) rotateX(6deg); } 50% { transform: none; } to { transform: perspective(1000px) rotateY(8deg) rotateX(-4deg); } }
 @media (prefers-reduced-motion: reduce) { .v8-sec-orb { animation: none; } }
 section:has(> .v8-sec-scene) { overflow-x: clip; }
