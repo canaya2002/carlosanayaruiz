@@ -24,6 +24,7 @@ import { OffscreenPause } from '@/components/motion/offscreen-pause'
 import { FaqAutoOpen } from '@/components/motion/faq-auto'
 import { RouteFinish } from '@/components/visuals/route-finish'
 import { PageBento } from '@/components/visuals/bento'
+import { PageJourney } from '@/components/visuals/page-journey'
 import { VibeStage } from '@/components/vibe/stage'
 import { GoogleTags } from '@/components/analytics/google-tags'
 import { GA_ID, GTM_ID } from '@/lib/measure-ids'
@@ -316,6 +317,7 @@ export default async function LocaleLayout({
             <ScrollToTop />
             <main id="main-content" className="flex-1">
               {children}
+              <PageJourney />
               <PageBento />
               <RouteFinish locale={locale as Locale} />
             </main>
