@@ -328,3 +328,5 @@ section:has(> .v8-sec-scene)::after { content: ''; display: table; clear: both; 
 @media (prefers-reduced-motion: reduce) { .v8-sec-orb { animation: none; } }
 section:has(> .v8-sec-scene) { overflow-x: clip; }
 .v8-sec-orb { inset: -10% 0; }
+.hero-visual.v8-hv { overflow-x: clip; overflow-y: visible; }
+.v8-hv-orb-b { right: 0; }
