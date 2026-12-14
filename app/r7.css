@@ -261,3 +261,11 @@ main details.r7-faq > summary { list-style: none; }
 @keyframes r7j-m1 { 0%, 24% { opacity: 0; visibility: hidden; } 27%, 47% { opacity: 1; visibility: visible; } 50%, 100% { opacity: 0; visibility: hidden; } }
 @keyframes r7j-m2 { 0%, 49% { opacity: 0; visibility: hidden; } 52%, 72% { opacity: 1; visibility: visible; } 75%, 100% { opacity: 0; visibility: hidden; } }
 @keyframes r7j-m3 { 0%, 74% { opacity: 0; visibility: hidden; } 77%, 100% { opacity: 1; visibility: visible; } }
+
+/* Ronda 7 — barra fija móvil: oculta mientras el hero sigue en pantalla (no tapa los chips del hero). */
+@media (max-width: 47.99rem) {
+  .sticky-agenda[data-past-hero='0'] { transform: translateY(110%); visibility: hidden; pointer-events: none; }
+  .sticky-agenda { transition: transform 0.35s ease, visibility 0s linear 0s; }
+  .sticky-agenda[data-past-hero='0'] { transition: transform 0.35s ease, visibility 0s linear 0.35s; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-agenda { transition: none !important; } }

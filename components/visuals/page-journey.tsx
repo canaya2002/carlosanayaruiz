@@ -40,6 +40,15 @@ const STEPS: { photo: PhotoKey; day: [string, string]; title: [string, string]; 
 export function PageJourney() {
   const path = usePathname() || '/'
   if (path === '/es' || path === '/en' || path === '/') return null
+  // Páginas que ya explican el proceso con su propia sección: una sola por página.
+  const OWN_PROCESS = [
+    '/servicios', '/services', '/dashboards', '/automatizacion-ia', '/ai-automation',
+    '/seo-tecnico', '/technical-seo', '/desarrollo-web', '/web-development',
+    '/desarrollador-python-freelance', '/integraciones-api-erp', '/portal-de-clientes',
+    '/blog/automatizar-facturacion-cfdi-4-0', '/blog/chatbot-whatsapp-empresas',
+  ]
+  const bare = path.replace(/^\/(es|en)(?=\/|$)/, '') || '/'
+  if (OWN_PROCESS.includes(bare)) return null
   const en = path.startsWith('/en')
   const i = en ? 1 : 0
   return (
