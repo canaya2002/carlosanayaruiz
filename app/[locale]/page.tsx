@@ -4,16 +4,22 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HeroStats } from '@/components/home/hero-stats'
+import { Photo } from '@/components/visuals/photo'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { Story } from '@/components/home/story'
+import { TrackRecord } from '@/components/home/track-record'
 import { CasesPreview } from '@/components/sections/cases-preview'
-import { HowIWork, IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
-import { FlowArt, InkArt } from '@/components/visuals/renders'
-import { BentoGrid } from '@/components/visuals/bento'
+import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
+import { InkArt } from '@/components/visuals/renders'
+import { FiveDays } from '@/components/home/five-days'
+import { StackMarquee } from '@/components/home/stack-marquee'
+import { HydrateNear } from '@/components/motion/hydrate-near'
+import { DemoLab } from '@/components/interactive/demo-lab'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
 import { SEO_IMAGES } from '@/lib/constants'
@@ -34,11 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Custom software developer in Mexico City | Carlos Anaya Ruiz'
-      : 'Desarrollador de software a la medida en CDMX | Carlos Anaya Ruiz',
+      ? 'Carlos Anaya Ruiz — custom software consultancy'
+      : 'Carlos Anaya Ruiz — consultora de software a la medida',
     description: en
-      ? 'Custom software in Mexico: web portals, dashboards, process automation, integrations, and AI for businesses. The first version is free.'
-      : 'Desarrollo de software a medida en México: portales web, tableros, automatización de procesos, integraciones e IA para empresas. La primera versión, sin costo.',
+      ? 'Custom software for businesses in any country: portals, dashboards, automation, integrations, and AI. Free first version in 5 business days.'
+      : 'Software a medida para empresas de cualquier país: portales, tableros, automatización, integraciones e IA. Primera versión sin costo en 5 días hábiles.',
   })
 }
 
@@ -59,34 +65,40 @@ export default async function HomePage({ params }: Props) {
           __html: JSON.stringify(generateHomeGraph(lc, faq)),
         }}
       />
-      <span className="saas-blob saas-blob-a" aria-hidden="true" />
-      <span className="saas-blob saas-blob-b" aria-hidden="true" />
 
       <div className="hero-screen">
       <section className="saas-hero home-hero">
         <div className="saas-hero-copy">
-          <p className="cred-pill">Ex Amazon · PMP · Scrum Master</p>
+          <p className="ed-kicker">
+            {en ? 'Software consultancy' : 'Consultora de software'}
+            <span aria-hidden="true"> · </span>PMP · Scrum Master
+          </p>
           <h1 className="hero-offer">
             {en ? (
               <>
-                Portals, dashboards, and automations for businesses in Mexico.{' '}
-                <span className="hero-swash">The first version, at no cost.</span>
+                Portals, dashboards, and automations for businesses.{' '}
+                <em className="ed-voice">The first version, at no cost.</em>
               </>
             ) : (
               <>
-                Portales, tableros y automatizaciones para empresas en México.{' '}
-                <span className="hero-swash">La primera versión, sin costo.</span>
+                Portales, tableros y automatizaciones para empresas.{' '}
+                <em className="ed-voice">La primera versión, sin costo.</em>
               </>
             )}
           </h1>
           <p className="saas-lead">
             {en
-              ? 'No cost and no commitment. If it is useful, we continue on a closed scope.'
-              : 'Sin costo y sin compromiso. Si te sirve, seguimos con alcance cerrado.'}
+              ? 'Built on your real process in 5 business days, at no cost. A fixed price only if you like it. Carlos personally leads every project, with clients in any country.'
+              : 'Construida sobre tu proceso real en 5 días hábiles, sin costo. Precio cerrado solo si te gusta. Carlos dirige personalmente cada proyecto, con clientes de cualquier país.'}
           </p>
+          <ul className="pv-promise" aria-label={en ? 'How it works' : 'Cómo funciona'}>
+            <li>{en ? 'Free first version' : 'Primera versión sin costo'}</li>
+            <li>{en ? '5 business days' : '5 días hábiles'}</li>
+            <li>{en ? 'Closed price, only if you like it' : 'Precio cerrado solo si te gusta'}</li>
+          </ul>
           <div className="saas-actions">
             <AgendaCta className="btn-primary" location="hero">
-              {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+              {en ? 'Get your free first version' : 'Pide tu primera versión sin costo'}
               <span className="btn-arrow" aria-hidden="true">→</span>
             </AgendaCta>
             <WhatsAppCta placement="hero" />
@@ -97,213 +109,203 @@ export default async function HomePage({ params }: Props) {
           <HeroStats en={en} />
         </div>
 
-        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} />
+        <HeroStudio alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} en={en} />
       </section>
       </div>
 
-      <SavingsCalculator en={en} />
 
-      <div className="stack-marquee" aria-hidden="true">
-        <ul>
-          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n', 'OpenAI'].map(
-            (name) => (
-              <li key={name}>{name}</li>
-            )
-          )}
-          {['Next.js', 'React', 'TypeScript', 'Python', 'Supabase', 'Vercel', 'PostgreSQL', 'n8n', 'OpenAI'].map(
-            (name) => (
-              <li key={`${name}-2`}>{name}</li>
-            )
-          )}
-        </ul>
-      </div>
+      <StackMarquee />
 
-      <Story en={en} />
+      {/*
+        Todo lo que está bajo el pliegue se hidrata al acercarse (o al tocarlo),
+        cada bloque en su propio límite: el HTML servido es idéntico, pero la
+        carga ya no recorre ~1 600 nodos que nadie está viendo. Ver
+        `components/motion/hydrate-near.tsx`. El selector es la raíz del bloque.
+      */}
+      <HydrateNear target=".pv-story">
+        <Story en={en} />
+      </HydrateNear>
 
-      <IndustryStrip en={en} />
+      <HydrateNear target="#trabajo">
+        <Showcase en={en} />
+      </HydrateNear>
 
-      <CasesPreview en={en} />
+      <HydrateNear target="#laboratorio">
+        <DemoLab en={en} />
+      </HydrateNear>
 
-      <Specialties en={en} />
+      <HydrateNear target=".pv-calc">
+        <SavingsCalculator en={en} />
+      </HydrateNear>
 
-      <HowIWork en={en} />
+      <HydrateNear target='[aria-labelledby="industrias-title"]'>
+        <IndustryStrip en={en} />
+      </HydrateNear>
 
-      <BentoGrid en={en} />
+      <HydrateNear target=".cases-preview">
+        <CasesPreview en={en} />
+      </HydrateNear>
 
-      <section className="saas-section experience-strip" id="resultados" aria-labelledby="resultados-title">
-        <h2 id="resultados-title">{en ? 'Experience' : 'Experiencia'}</h2>
-        <ol className="stat-row">
-          <li>
-            <strong>5+</strong>
-            <span>{en ? 'more than 5 years' : 'más de 5 años'}</span>
-          </li>
-          <li>
-            <strong>3</strong>
-            <span>Amazon · IBM · Wan Hai Lines</span>
-          </li>
-          <li>
-            <strong>2</strong>
-            <span>PMP · Scrum Master</span>
-          </li>
-        </ol>
-        <ul className="wordmarks" aria-hidden="true">
-          {['Amazon', 'IBM', 'Wan Hai Lines', 'PMP', 'Scrum Master'].map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      </section>
+      <HydrateNear target='[aria-labelledby="especialidades-title"]'>
+        <Specialties en={en} photo />
+      </HydrateNear>
 
-      <Showcase en={en} />
 
-      <section className="ink-band">
-        <InkArt />
-        <div className="page-ink-copy">
-          <h2>
-            {en
-              ? 'A first version you can open.'
-              : 'Una primera versión que se puede abrir.'}
-          </h2>
-          <p>
-            {en
-              ? 'No cost and no commitment. If it is useful, the next step is a closed scope in writing.'
-              : 'Sin costo y sin compromiso. Si sirve, lo que sigue es un alcance cerrado, por escrito.'}
-          </p>
-          <AgendaCta className="btn-primary" location="band">
-            {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-            <span className="btn-arrow" aria-hidden="true">→</span>
-          </AgendaCta>
-        </div>
-      </section>
 
-      <section className="saas-section profile-block">
-        <Image
-          src={SEO_IMAGES.studio}
-          alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
-          width={SEO_IMAGES.studioWidth}
-          height={SEO_IMAGES.studioHeight}
-          sizes="(min-width: 800px) 480px, 80vw"
-          className="profile-photo"
-        />
-        <div>
-          <p className="profile-live">
-            <i />
-            {en ? 'Replies within 24 h' : 'Responde en menos de 24 h'}
-          </p>
-          <h2>Carlos Anaya Ruiz</h2>
-          <p>{en ? 'Freelance developer · Mexico City' : 'Desarrollador freelance · Ciudad de México'}</p>
-          <ul>
-            <li>PMP</li>
-            <li>Scrum Master</li>
-            <li>{en ? 'Spanish' : 'Español'}</li>
-            <li>English</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="saas-section reveal" aria-labelledby="como">
-        <div className="how-head">
-          <h2 id="como">{en ? 'How it works' : 'Cómo funciona'}</h2>
-          <FlowArt />
-        </div>
-        <ol className="saas-steps">
-          <li>
-            <span>01</span>
-            <div className="step-ui step-call" aria-hidden="true">
-              <b>CA</b>
-              <b>15</b>
-              <i />
-            </div>
-            <h3>{en ? 'The call' : 'La llamada'}</h3>
+      <HydrateNear target='.ink-band'>
+        <section className="ink-band">
+          <InkArt />
+          <div className="page-ink-copy">
+            <h2>
+              {en
+                ? 'A first version you can open.'
+                : 'Una primera versión que se puede abrir.'}
+            </h2>
             <p>
               {en
-                ? 'You tell me the portal, the tool, or the process. We write down what the first version includes.'
-                : 'Me cuentas el portal, la herramienta o el proceso. Dejamos por escrito qué entra en la primera versión.'}
+                ? 'At no cost, in 5 business days, built on your real process. A closed price only if you like it.'
+                : 'Sin costo, en 5 días hábiles y construida sobre tu proceso real. Precio cerrado solo si te gusta.'}
             </p>
-          </li>
-          <li>
-            <span>02</span>
-            <div className="step-ui step-build" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <h3>{en ? 'The first version' : 'La primera versión'}</h3>
-            <p>
-              {en
-                ? 'I build it. There is no cost. You can open it before anyone pays.'
-                : 'La construyo yo. No tiene costo. La puedes abrir antes de que nadie pague.'}
-            </p>
-          </li>
-          <li>
-            <span>03</span>
-            <div className="step-ui step-scope" aria-hidden="true">
-              <i />
-              <em />
-            </div>
-            <h3>{en ? 'If it is useful' : 'Si te sirve'}</h3>
-            <p>
-              {en
-                ? 'We continue on a closed scope, with a fixed price in writing.'
-                : 'Seguimos con alcance cerrado y precio fijo, por escrito.'}
-            </p>
-          </li>
-        </ol>
-        <p className="saas-note">
-          {en
-            ? 'Not included: the full system or ongoing maintenance. That, if we continue, is the closed scope.'
-            : 'No incluye el sistema completo ni el mantenimiento. Eso, si seguimos, va en el alcance cerrado.'}
-        </p>
-      </section>
-
-      <section className="saas-section reveal" aria-labelledby="trayectoria">
-        <h2 id="trayectoria">{en ? 'Track record' : 'Trayectoria'}</h2>
-        <ol className="saas-timeline">
-          {experiences.map((item) => (
-            <li key={item.id}>
-              <strong>{item.company}</strong>
-              <span>{item.position}</span>
-              <time>
-                {item.yearOnly ? item.startDate.slice(0, 4) : item.startDate}
-                {' – '}
-                {item.endDate
-                  ? item.yearOnly
-                    ? item.endDate.slice(0, 4)
-                    : item.endDate
-                  : en
-                    ? 'now'
-                    : 'hoy'}
-              </time>
-            </li>
-          ))}
-        </ol>
-        <p className="saas-note">PMP · Scrum Master</p>
-      </section>
-
-      <section className="saas-section reveal" aria-labelledby="faq">
-        <h2 id="faq">{en ? 'Questions' : 'Preguntas'}</h2>
-        <div className="saas-faq">
-          {faq.map((item) => (
-            <details key={item.question}>
-              <summary>{item.question}</summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-        <div className="saas-cta">
-          <p className="saas-cta-line">
-            {en
-              ? 'The first version, at no cost.'
-              : 'La primera versión, sin costo.'}
-          </p>
-          <div className="wa-row">
-            <AgendaCta className="btn-primary" location="close">
+            <AgendaCta className="btn-primary" location="band">
               {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
               <span className="btn-arrow" aria-hidden="true">→</span>
             </AgendaCta>
-            <WhatsAppCta placement="close" variant="ink" />
           </div>
-        </div>
-      </section>
+        </section>
+      </HydrateNear>
+
+      <HydrateNear target='.pv-profile'>
+        <section className="pv-section pv-profile" aria-labelledby="perfil-title">
+          <figure className="pv-profile-photo">
+            <Image
+              src={SEO_IMAGES.studioProfile}
+              alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']}
+              width={SEO_IMAGES.studioProfileWidth}
+              height={SEO_IMAGES.studioProfileHeight}
+              sizes="(min-width: 900px) 400px, min(400px, 86vw)"
+              unoptimized
+              loading="lazy"
+            />
+            <span className="ed-print ed-print-profile" aria-hidden="true">
+              <span className="ed-print-img">
+                <Photo k="perfil-escritorio" en={en} decorative sizes="(min-width: 900px) 13rem, 40vw" />
+              </span>
+            </span>
+          </figure>
+          <div className="pv-profile-copy">
+            <p className="pv-badge pv-badge-live">
+              <i aria-hidden="true" />
+              {en ? 'Replies within 24 h' : 'Responde en menos de 24 h'}
+            </p>
+            <h2 id="perfil-title" className="pv-h2">Carlos Anaya Ruiz</h2>
+            <p className="pv-lead">
+              {en
+                ? 'Founder of the consultancy. Based in Mexico City, working remotely with companies in any country. He personally leads every project, starting with the first version, built on your real process.'
+                : 'Fundador de la consultora. Desde Ciudad de México, en remoto con empresas de cualquier país. Dirige personalmente cada proyecto, empezando por la primera versión, construida sobre tu proceso real.'}
+            </p>
+            <ul className="ed-facts">
+              <li>PMP</li>
+              <li>Scrum Master</li>
+              <li>{en ? 'Spanish · English' : 'Español · inglés'}</li>
+              <li>{en ? 'Remote, any time zone' : 'Remoto, cualquier zona horaria'}</li>
+            </ul>
+            <Link className="pv-link-arrow" href="/sobre-mi">
+              {en ? 'More about me' : 'Más sobre mí'}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+      </HydrateNear>
+
+      <HydrateNear target='[aria-labelledby="como"]'>
+        <section className="saas-section reveal" aria-labelledby="como">
+          <div className="how-head">
+            <h2 id="como">{en ? 'How it works' : 'Cómo funciona'}</h2>
+          </div>
+          <FiveDays en={en} />
+          <ol className="saas-steps">
+            <li>
+              <span>01</span>
+              <div className="step-ui step-call" aria-hidden="true">
+                <b>CA</b>
+                <b>15</b>
+                <i />
+              </div>
+              <h3>{en ? 'The call' : 'La llamada'}</h3>
+              <p>
+                {en
+                  ? 'You tell me the portal, the tool, or the process. We write down what the first version includes.'
+                  : 'Me cuentas el portal, la herramienta o el proceso. Dejamos por escrito qué entra en la primera versión.'}
+              </p>
+            </li>
+            <li>
+              <span>02</span>
+              <div className="step-ui step-build" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+              <h3>{en ? 'The first version' : 'La primera versión'}</h3>
+              <p>
+                {en
+                  ? 'I build it. There is no cost. You can open it before anyone pays.'
+                  : 'La construyo yo. No tiene costo. La puedes abrir antes de que nadie pague.'}
+              </p>
+            </li>
+            <li>
+              <span>03</span>
+              <div className="step-ui step-scope" aria-hidden="true">
+                <i />
+                <em />
+              </div>
+              <h3>{en ? 'If it is useful' : 'Si te sirve'}</h3>
+              <p>
+                {en
+                  ? 'We continue on a closed scope, with a fixed price in writing.'
+                  : 'Seguimos con alcance cerrado y precio fijo, por escrito.'}
+              </p>
+            </li>
+          </ol>
+          <p className="saas-note">
+            {en
+              ? 'Not included: the full system or ongoing maintenance. That, if we continue, is the closed scope.'
+              : 'No incluye el sistema completo ni el mantenimiento. Eso, si seguimos, va en el alcance cerrado.'}
+          </p>
+        </section>
+      </HydrateNear>
+
+      <HydrateNear target=".pv-track">
+        <TrackRecord items={experiences} en={en} />
+      </HydrateNear>
+
+      <HydrateNear target='[aria-labelledby="faq"]'>
+        <section className="saas-section reveal" aria-labelledby="faq">
+          <h2 id="faq">{en ? 'Questions' : 'Preguntas'}</h2>
+          <div className="saas-faq">
+            {faq.map((item) => (
+              <details key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+          <div className="saas-cta ed-cta-photo">
+            <InkArt photo="cierre-escritorio" />
+            <p className="saas-cta-line">
+              {en
+                ? 'The first version, at no cost.'
+                : 'La primera versión, sin costo.'}
+            </p>
+            <div className="wa-row">
+              <AgendaCta className="btn-primary" location="close">
+                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                <span className="btn-arrow" aria-hidden="true">→</span>
+              </AgendaCta>
+              <WhatsAppCta placement="close" variant="ink" />
+            </div>
+          </div>
+        </section>
+      </HydrateNear>
     </div>
   )
 }
@@ -325,26 +327,39 @@ export default async function HomePage({ params }: Props) {
  * o sea el archivo entero, y los dos pesan 40 y 30 KB. Ya van como
  * inmutables en `next.config.ts`.
  */
-function HeroStudio({ alt }: { alt: string }) {
+function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
   return (
-    <figure className="hero-studio">
+    <figure className="hero-studio ed-comp">
+      {/*
+        LCP móvil: el recorte en AVIF a 640 px (8.6 KB) para el teléfono
+        típico y a 851 px para 3×. El WebP queda como respaldo.
+      */}
       <link
         rel="preload"
         as="image"
-        href={SEO_IMAGES.studioFace}
-        type="image/webp"
+        imageSrcSet={SEO_IMAGES.studioFaceAvif}
+        imageSizes="calc(100vw - 2rem)"
+        type="image/avif"
         media="(max-width: 759px)"
         fetchPriority="high"
       />
       <link
         rel="preload"
         as="image"
-        href={SEO_IMAGES.studio}
-        type="image/webp"
+        href={SEO_IMAGES.studioAvif}
+        type="image/avif"
         media="(min-width: 760px)"
         fetchPriority="high"
       />
       <picture>
+        <source
+          media="(max-width: 759px)"
+          srcSet={SEO_IMAGES.studioFaceAvif}
+          sizes="calc(100vw - 2rem)"
+          type="image/avif"
+          width={SEO_IMAGES.studioFaceWidth}
+          height={SEO_IMAGES.studioFaceHeight}
+        />
         <source
           media="(max-width: 759px)"
           srcSet={SEO_IMAGES.studioFace}
@@ -352,6 +367,7 @@ function HeroStudio({ alt }: { alt: string }) {
           width={SEO_IMAGES.studioFaceWidth}
           height={SEO_IMAGES.studioFaceHeight}
         />
+        <source media="(min-width: 760px)" srcSet={SEO_IMAGES.studioAvif} type="image/avif" />
         <img
           src={SEO_IMAGES.studio}
           width={SEO_IMAGES.studioWidth}
@@ -363,6 +379,31 @@ function HeroStudio({ alt }: { alt: string }) {
           fetchPriority="high"
         />
       </picture>
+      {/*
+        Tres impresiones de ambiente —almacén, tablero, equipo— alrededor del
+        retrato: dónde se usa lo que construyo. Son fotos de stock con
+        licencia (public/photos/CREDITS.md), no clientes, y por eso el rótulo
+        dice el TIPO de lugar y nada más. Decorativas: el contenido del héroe
+        es el h1 y el retrato. Nunca tapan la cara: van en los cantos.
+      */}
+      <div className="ed-print ed-print-a" aria-hidden="true">
+        <span className="ed-print-img">
+          <Photo k="hero-almacen" en={en} decorative sizes="(min-width: 1100px) 15rem, (min-width: 760px) 12rem, 38vw" />
+        </span>
+        <span className="ed-print-cap">{en ? 'Inventory' : 'Inventario'}</span>
+      </div>
+      <div className="ed-print ed-print-b" aria-hidden="true">
+        <span className="ed-print-img">
+          <Photo k="hero-laptop" en={en} decorative sizes="(min-width: 1100px) 17rem, (min-width: 760px) 13rem, 42vw" />
+        </span>
+        <span className="ed-print-cap">{en ? 'Dashboards' : 'Tableros'}</span>
+      </div>
+      <div className="ed-print ed-print-c" aria-hidden="true">
+        <span className="ed-print-img">
+          <Photo k="hero-equipo" en={en} decorative sizes="(min-width: 1100px) 12rem, 30vw" />
+        </span>
+        <span className="ed-print-cap">{en ? 'Teams' : 'Equipos'}</span>
+      </div>
     </figure>
   )
 }

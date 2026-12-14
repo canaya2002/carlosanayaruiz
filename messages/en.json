@@ -8,7 +8,7 @@
     "awards": "Awards",
     "certifications": "Certifications",
     "cv": "CV",
-    "about": "About",
+    "about": "Founder",
     "blog": "Blog",
     "books": "Resources",
     "contact": "Contact",
@@ -35,16 +35,16 @@
     "label": "Language"
   },
   "hero": {
-    "eyebrow": "Freelance developer · Mexico City",
-    "lead": "I'm Carlos Anaya Ruiz. Custom software, client portals, and automation for small and mid-size businesses in Mexico. I build the first version at no cost and with no commitment.",
+    "eyebrow": "Software consultancy · Mexico City",
+    "lead": "Carlos Anaya Ruiz is a software consultancy: custom software, client portals, and automation for small and mid-size businesses in any country. Carlos personally leads every project. The first version is built at no cost on your own process, in 5 business days; a fixed price only if you like it.",
     "ctaPrimary": "Book a call",
     "ctaTertiary": "See my background",
     "locationNote": "GMT-6. Remote work.",
-    "operatorLead": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Formerly a Software Development Engineer II at Amazon and National IT Manager at Wan Hai Lines.",
+    "operatorLead": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Formerly an SDE II at a multinational technology company and National IT Manager at an international shipping line.",
     "operatorNote": "At a US immigration law firm I led the digital infrastructure: legal AI automation, the internal portal, and the firm's site."
   },
   "trust": {
-    "companies": "Amazon · Wan Hai Lines · US immigration law firm",
+    "companies": "Multinational technology company · international shipping line · US immigration law firm",
     "companiesLabel": "Previously at",
     "engineerLabel": "Engineering graduate, Tecnológico de Monterrey",
     "metrics": {
@@ -141,8 +141,8 @@
   },
   "servicesHub": {
     "title": "Services",
-    "subtitle": "Portals, dashboards, and automations for businesses in Mexico.",
-    "lead": "The first version is free. The scope and the price to continue are written down before anyone starts. We begin with the portal, the dashboard, or the automation.",
+    "subtitle": "Portals, dashboards, and automations for businesses in any country.",
+    "lead": "The first version is free, built on your own process in 5 business days. If you like it, the price to continue is fixed in writing before we go on. We begin with the portal, the dashboard, or the automation.",
     "chooseHelp": "If you're not sure which one you need, describe the problem and I'll tell you. That conversation is free."
   },
   "servicePages": {
@@ -155,7 +155,7 @@
       "toolsTitle": "Tools I use",
       "faqTitle": "Frequently asked questions",
       "relatedTitle": "Related services",
-      "ctaMain": "Request an audit",
+      "ctaMain": "Get your free first version",
       "ctaSecondary": "Book a call",
       "ctaNote": "I reply in under 24 hours, Mexico time (GMT-6)."
     },
@@ -168,7 +168,7 @@
       "toolsTitle": "Stack",
       "faqTitle": "Frequently asked questions",
       "relatedTitle": "Related services",
-      "ctaMain": "Get a project quote",
+      "ctaMain": "Get your free first version",
       "ctaSecondary": "See how I work",
       "ctaNote": "You get scope, timeline, and price in writing before I write a line of code."
     },
@@ -181,12 +181,12 @@
       "toolsTitle": "Models and integrations",
       "faqTitle": "Frequently asked questions",
       "relatedTitle": "Related services",
-      "ctaMain": "Scope a process",
+      "ctaMain": "Get your free first version",
       "ctaSecondary": "Book a call",
       "ctaNote": "If the process shouldn't be automated, I'll say so on the first call."
     },
     "dashboards": {
-      "title": "Custom dashboards for businesses in Mexico",
+      "title": "Custom dashboards for businesses",
       "subtitle": "Screens wired to the data you already use, so the number does not depend on an export.",
       "whyTitle": "Why this matters",
       "whatTitle": "What I build",
@@ -194,15 +194,15 @@
       "toolsTitle": "Sources and libraries",
       "faqTitle": "Frequently asked questions",
       "relatedTitle": "Related services",
-      "ctaMain": "Get a dashboard quote",
+      "ctaMain": "Get your free first version",
       "ctaSecondary": "Book a call",
       "ctaNote": "We start by naming the five metrics decisions actually get made on."
     }
   },
   "about": {
-    "title": "About",
+    "title": "The founder",
     "subtitle": "Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty).",
-    "lead": "I build custom software, portals, and automations for small and mid-size businesses in Mexico, and I build the first version at no cost and with no commitment.",
+    "lead": "He founded Carlos Anaya Ruiz, a consultancy for custom software, portals, and automations for small and mid-size businesses in any country, and personally leads every project. The first version is built at no cost on your process, in 5 business days.",
     "summary": "Professional summary",
     "experience": "Experience",
     "education": "Education",
@@ -223,7 +223,7 @@
     "responseTime": "Reply in under 24 hours",
     "directEmail": "Direct email",
     "projectTypes": "Project types",
-    "projectTypesDesc": "Standalone audits of one to two weeks, builds of four to eight, and ongoing monthly work for teams that need an in-house SEO engineer.",
+    "projectTypesDesc": "Standalone audits of one to two weeks, builds of four to eight, and ongoing monthly work for teams that need in-house technical SEO.",
     "social": "Profiles and social",
     "connect": "Connect with me",
     "seeProjects": "See my projects"
@@ -299,7 +299,7 @@
     "lastUpdated": "Last updated"
   },
   "footer": {
-    "description": "Custom software, portals, and automation for small and mid-size businesses in Mexico. The first version is free, with no commitment. Remote from Mexico City.",
+    "description": "Software consultancy: custom software, portals, and automation for small businesses. Carlos leads every project. First version free in 5 business days. From Mexico City, clients anywhere.",
     "clientArea": "Already a client? Client area",
     "navigation": "Navigation",
     "blog": "Blog",
@@ -469,6 +469,6 @@
   "stack": {},
   "homeCta": {
     "title": "Tell me what needs building.",
-    "lead": "The first version has no cost and no commitment. Book the call and we write down what it includes."
+    "lead": "The first version has no cost: we build it on your process in 5 business days, and the price is fixed only if you like it. Book the call and we write down what it includes."
   }
 }

@@ -199,8 +199,12 @@ const IMMUTABLE_ASSETS = [
    */
   '/carlos-anaya-ruiz-bn.webp',
   '/carlos-anaya-ruiz-retrato.webp',
-  '/carlos-anaya-ruiz-estudio.webp',
-  '/carlos-anaya-ruiz-estudio-hombros.webp',
+  '/carlos-anaya-ruiz-estudio-hd.webp',
+  '/carlos-anaya-ruiz-estudio-perfil.webp',
+  '/carlos-anaya-ruiz-estudio-hombros-hd.webp',
+  '/carlos-anaya-ruiz-estudio-hombros-640.avif',
+  '/carlos-anaya-ruiz-estudio-hombros-851.avif',
+  '/carlos-anaya-ruiz-estudio-hd.avif',
   '/blog/:slug*',
   '/credenciales/:slug*',
 ]
@@ -358,6 +362,7 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ['image/avif', 'image/webp'],
+    qualities: [60, 75, 95],
     /**
      * Un año de caché en el navegador y en el CDN.
      *
@@ -407,6 +412,40 @@ const nextConfig: NextConfig = {
         destination: '/es/proyectos/despacho-inmigracion-eeuu',
         permanent: true,
       },
+      // Los empleadores ya no se nombran (ronda 5): cada ficha vieja consolida
+      // en su slug genérico, en UN salto y ya con el segmento de cada idioma
+      // (`/es/proyectos/…`, `/en/projects/…`), sin pasar por el middleware.
+      // Los `source` llevan el nombre a propósito: no se sirven en HTML.
+      // Blacknel ya no se presenta en el sitio (ronda 5): su ficha consolida
+      // en el listado de proyectos.
+      {
+        source: '/es/:seg(proyectos|projects)/blacknel',
+        destination: '/es/proyectos',
+        permanent: true,
+      },
+      {
+        source: '/en/:seg(proyectos|projects)/blacknel',
+        destination: '/en/projects',
+        permanent: true,
+      },
+      ...(
+        [
+          ['amazon', 'empresa-tecnologica-multinacional'],
+          ['wan-hai-lines', 'naviera-internacional'],
+          ['ibm', 'multinacional-tecnologia'],
+        ] as const
+      ).flatMap(([old, slug]) => [
+        {
+          source: `/es/:seg(proyectos|projects)/${old}`,
+          destination: `/es/proyectos/${slug}`,
+          permanent: true,
+        },
+        {
+          source: `/en/:seg(proyectos|projects)/${old}`,
+          destination: `/en/projects/${slug}`,
+          permanent: true,
+        },
+      ]),
       {
         source: '/:locale(es|en)/proyectos/master-loyalty-group',
         destination: '/:locale/proyectos',

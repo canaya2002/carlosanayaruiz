@@ -17,10 +17,13 @@ import type { Service } from '@/data/services'
 export function ScopeSheet({
   service,
   priceId,
+  withSupport = false,
   en,
 }: {
   service: Service
   priceId?: PriceId
+  /** Añade el soporte mensual publicado (`PRICES.support`) al alcance. */
+  withSupport?: boolean
   en: boolean
 }) {
   const locale = en ? 'en' : 'es'
@@ -30,6 +33,7 @@ export function ScopeSheet({
     .split(/,\s*/)
     .filter(Boolean)
   const price = priceId ? priceById(priceId) : null
+  const support = withSupport ? priceById('support') : null
   const notFor = service.notFor.slice(0, 2).map(firstClause)
 
   return (
@@ -72,6 +76,12 @@ export function ScopeSheet({
               {item}
             </li>
           ))}
+          {support ? (
+            <li>
+              <Tick />
+              {support[locale].name}: {priceLabel(support, locale)}
+            </li>
+          ) : null}
         </ul>
       </div>
 

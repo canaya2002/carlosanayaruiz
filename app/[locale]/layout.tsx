@@ -19,8 +19,9 @@ import { Analytics } from '@vercel/analytics/react'
 import { StickyAgenda } from '@/components/agenda-cta'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
 import { MotionRoot } from '@/components/motion/root'
+import { FxRoot } from '@/components/motion/fx-root'
+import { OffscreenPause } from '@/components/motion/offscreen-pause'
 import { RouteFinish } from '@/components/visuals/route-finish'
-import { PageBento } from '@/components/visuals/bento'
 import { VibeStage } from '@/components/vibe/stage'
 import { GoogleTags } from '@/components/analytics/google-tags'
 import { GA_ID, GTM_ID } from '@/lib/measure-ids'
@@ -261,6 +262,19 @@ export default async function LocaleLayout({
       className={FONT_VARS}
     >
       <head>
+        {/* SIN JS. La portada hidrata cada bloque bajo el pliegue en su propio
+            Suspense (`HydrateNear`), y como sus hijos llegan del payload RSC,
+            el HTML servido los manda en streaming: `<div hidden id="S:n">` al
+            final del body, que un script `$RC` mueve a su sitio. Sin JS ese
+            script no corre y el contenido se quedaba oculto. Aquí se muestra
+            igual, en su orden: el body pasa a columna, el envoltorio se
+            disuelve y el pie va después de los bloques. Con JS no aplica.
+            La regla va en `@layer theme` porque el `[hidden]` del preflight de
+            Tailwind es `!important` dentro de una capa, y un `!important` en
+            capa le gana a uno sin capa: solo una capa ANTERIOR lo vence. */}
+        <noscript>
+          <style>{`body{display:flex;flex-direction:column}.vibe-root{display:contents}.vibe-root>footer{order:2}@layer theme{body>div[hidden][id^="S:"]{display:block!important;order:1}}`}</style>
+        </noscript>
         {/* Person + ProfessionalService + WebSite. Los hechos de la entidad
             viven aquí para que cada URL los lleve. */}
         <script
@@ -300,10 +314,11 @@ export default async function LocaleLayout({
             <ScrollToTop />
             <main id="main-content" className="flex-1">
               {children}
-              <PageBento />
               <RouteFinish locale={locale as Locale} />
             </main>
             <MotionRoot />
+            <FxRoot />
+            <OffscreenPause />
             <Footer />
           </div>
           <StickyAgenda

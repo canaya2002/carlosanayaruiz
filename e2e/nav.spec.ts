@@ -29,7 +29,7 @@ test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
-const DESTINATIONS = ['Servicios', 'Trayectoria', 'Sobre mí', 'Recursos'] as const
+const DESTINATIONS = ['Servicios', 'Trayectoria', 'Fundador', 'Recursos'] as const
 
 async function assertLandsAtTop(page: Page, click: () => Promise<void>) {
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
@@ -142,7 +142,7 @@ test('menu agenda button stays on short screens', async ({ page }) => {
     if (height <= 667) {
       const cta = await page.locator('.menu-sheet-cta').boundingBox()
       expect(cta).not.toBeNull()
-      for (const name of ['Inicio', 'Servicios', 'Trayectoria', 'Sobre mí', 'Blog', 'Recursos', 'Contacto']) {
+      for (const name of ['Inicio', 'Servicios', 'Trayectoria', 'Fundador', 'Blog', 'Recursos', 'Contacto']) {
         const link = await page
           .locator('#header-mobile-menu')
           .getByRole('link', { name, exact: true })
@@ -215,13 +215,66 @@ test('english blog index is a real page', async ({ page }) => {
   await expect(page.locator('body')).toContainText('These articles are written in Spanish.')
 })
 
-test('showcase window follows the pressed service', async ({ page }) => {
+test('showcase carousel follows its tabs and loops past the last slide', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/es')
-  const button = page.locator('.showcase').getByRole('button', { name: 'Tablero' })
-  await button.scrollIntoViewIfNeeded()
-  await button.click()
-  await expect(page.locator('.showcase-window .app-ui')).toHaveAttribute('data-kind', 'board')
+  const carousel = page.locator('.pv-carousel')
+  await carousel.scrollIntoViewIfNeeded()
+  const current = carousel.locator('.pv-slide[data-current] h3')
+  await carousel.getByRole('tab', { name: 'Tablero de operación' }).click()
+  await expect(current).toHaveText('Tablero de operación')
+  // Dos vueltas completas hacia adelante: la última debe volver a la primera.
+  const next = carousel.getByRole('button', { name: 'Siguiente' })
+  const seen: string[] = []
+  for (let i = 0; i < 8; i++) {
+    await next.click()
+    await page.waitForTimeout(750)
+    seen.push((await current.textContent()) || '')
+  }
+  expect(seen).toEqual([
+    'Automatización',
+    'SEO técnico',
+    'Portal de clientes',
+    'Tablero de operación',
+    'Automatización',
+    'SEO técnico',
+    'Portal de clientes',
+    'Tablero de operación',
+  ])
+  // Y hacia atrás desde la primera.
+  await carousel.getByRole('tab', { name: 'Portal de clientes' }).click()
+  await page.waitForTimeout(750)
+  await carousel.getByRole('button', { name: 'Anterior' }).click()
+  await page.waitForTimeout(750)
+  await expect(current).toHaveText('SEO técnico')
+  await expect(carousel.locator('.pv-slide[data-current]')).toBeInViewport()
+})
+
+test('track record is visible without scrolling into it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/es#trayectoria')
+  await page.waitForTimeout(1500)
+  const opacities = await page
+    .locator('.pv-track-card')
+    .evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)))
+  expect(opacities.length).toBeGreaterThan(3)
+  for (const o of opacities.slice(0, 2)) expect(o).toBeGreaterThan(0.9)
+})
+
+test('deep link to #trayectoria keeps the section label below the fixed bar', async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/es#trayectoria')
+    await page.waitForTimeout(1500)
+    const { label, bar } = await page.evaluate(() => ({
+      label: document.querySelector('.pv-track .pv-eyebrow')!.getBoundingClientRect().top,
+      bar: document.querySelector('header')!.getBoundingClientRect().bottom,
+    }))
+    expect(label, `${width}px`).toBeGreaterThanOrEqual(bar)
+  }
 })
 
 test('nav and footer links resolve', async ({ page, request }) => {
@@ -247,6 +300,7 @@ test('cases pages list the register without client names', async ({ page }) => {
   await expect(page.locator('h1')).toHaveCount(1)
   await expect(page.locator('body')).toContainText('estimado')
   await expect(page.locator('body')).not.toContainText(/solis/i)
+  await expect(page.locator('body')).not.toContainText(/amazon|wan ?hai|\bibm\b/i)
   const sector = await page.goto('/es/casos/plataformas')
   expect(sector?.status()).toBeLessThan(400)
   await expect(page.locator('h1')).toHaveCount(1)
@@ -302,7 +356,7 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
           ? money.scrollWidth - money.clientWidth > 1 ||
             (moneyBox ? moneyBox.right > window.innerWidth + 1 : false)
           : true
-        const calc = document.querySelector('.calc-out strong')
+        const calc = document.querySelector('.pv-calc-big .pv-num')
         const calcCut = calc
           ? calc.getBoundingClientRect().height < 8 || calc.scrollHeight - calc.clientHeight > 2
           : true
@@ -327,18 +381,32 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
 
 test('home keeps the studio portrait as the hero image and a scroll story', async ({ page }) => {
   await page.goto('/es')
-  const portrait = page.locator('.hero-studio img')
+  const portrait = page.locator('img.hero-studio-img')
   await expect(portrait).toBeVisible()
   // Sharp: the browser never paints it wider than the file it downloaded.
   const fit = await portrait.evaluate((img: HTMLImageElement) => ({
     natural: img.naturalWidth,
     drawn: img.getBoundingClientRect().width * window.devicePixelRatio,
   }))
-  expect(fit.natural).toBeGreaterThanOrEqual(Math.min(fit.drawn, 851) - 1)
+  // Playwright's Linux WebKit advertises image/avif but cannot decode it
+  // (every AVIF, next/image included, loads with naturalWidth 0). Real Safari
+  // decodes AVIF since 16, so the sharpness check only runs where it can.
+  const avifDecodes = await page.evaluate(async () => {
+    const im = new Image()
+    im.src = '/carlos-anaya-ruiz-estudio-hombros-640.avif'
+    return im.decode().then(
+      () => true,
+      () => false
+    )
+  })
+  if (avifDecodes) expect(fit.natural).toBeGreaterThanOrEqual(Math.min(fit.drawn, 851) - 1)
   // Nothing floats over the face.
   await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
-  await expect(page.locator('.story')).toBeVisible()
-  await expect(page.locator('.bento')).toBeVisible()
+  await expect(page.locator('.pv-story')).toBeVisible()
+  // Ronda 4: fotografía real en vez de tarjetas de UI y bento.
+  await expect(page.locator('.hero-screen .ed-print img')).toHaveCount(3)
+  await expect(page.locator('.hero-screen .deck-card')).toHaveCount(0)
+  await expect(page.locator('.bento')).toHaveCount(0)
 })
 
 test('inner pages close with an ink band', async ({ page }) => {
@@ -346,4 +414,21 @@ test('inner pages close with an ink band', async ({ page }) => {
   await expect(page.locator('.route-finish')).toBeVisible()
   await page.goto('/es')
   await expect(page.locator('.route-finish')).toBeHidden()
+})
+
+test('former employers are never named, and old employer slugs redirect', async ({ page, request }) => {
+  for (const path of ['/es', '/en', '/es/proyectos', '/en/projects', '/es/sobre-mi', '/es/cv', '/en/cv']) {
+    await page.goto(path)
+    await expect(page.locator('body'), path).not.toContainText(/amazon|wan ?hai|\bibm\b|\bsol[ií]s\b|blacknel|freelancer?\b/i)
+  }
+  for (const [from, to] of [
+    ['/es/proyectos/wan-hai-lines', '/es/proyectos/naviera-internacional'],
+    ['/en/projects/ibm', '/en/projects/multinacional-tecnologia'],
+    ['/es/proyectos/amazon', '/es/proyectos/empresa-tecnologica-multinacional'],
+    ['/es/proyectos/blacknel', '/es/proyectos'],
+  ]) {
+    const response = await request.get(from, { maxRedirects: 0 })
+    expect(response.status(), from).toBe(308)
+    expect(response.headers()['location'], from).toContain(to)
+  }
 })

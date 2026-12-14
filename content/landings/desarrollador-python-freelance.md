@@ -1,12 +1,11 @@
 ---
-title: "Desarrollador Python freelance en México"
-seoTitle: "Desarrollador Python freelance en México | CDMX"
-description: "Desarrollador Python freelance en CDMX: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
+title: "Desarrollador Python para tu empresa"
+seoTitle: "Desarrollador Python para empresas | Carlos Anaya Ruiz"
+description: "Desarrollo en Python desde CDMX, para cualquier país: primera versión sin costo con tu proceso en 5 días hábiles; si te gusta, precio cerrado. Agenda 15 min."
 ---
-Soy Carlos Anaya Ruiz, desarrollador de software freelance en Ciudad de México. Python es el lenguaje con el que más he trabajado, y lo uso para lo que más le piden las empresas: APIs, automatizaciones, integraciones entre sistemas, procesamiento de datos e IA aplicada. Trabajo en remoto con equipos de todo México y **te armo una versión inicial sin costo con tu propio proceso; si te gusta y te funciona, seguimos con un precio cerrado**.
+Si buscas un desarrollador Python, aquí tienes algo mejor resuelto: Carlos Anaya Ruiz es una consultora de software en Ciudad de México, y cada proyecto lo dirige Carlos personalmente, de principio a fin. Python es el lenguaje con el que Carlos más ha trabajado, y lo usamos para lo que más le piden las empresas: APIs, automatizaciones, integraciones entre sistemas, procesamiento de datos e IA aplicada. Trabajamos en remoto con equipos de cualquier país.
 
-
-> **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
+> **Te armo una versión inicial sin costo con tu propio proceso, en 5 días hábiles.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 
 **[Agenda 15 minutos y cuéntame tu proceso →](/es/agenda)** La llamada no es de ventas ni de precios: es para reunir lo que necesito para armar tu versión inicial.
 
@@ -24,7 +23,7 @@ No vendo "horas de programador". Entrego un proceso funcionando. Estos son los t
 
 Python no es la respuesta a todo, pero para procesos de negocio tiene ventajas prácticas: **se lee fácil** (otra persona puede entender el código mañana), **tiene librerías para casi todo lo que no es pantalla** (bases de datos, XML y PDF, APIs, datos, modelos de lenguaje) y **se despliega en cualquier lado**. Cuando el proyecto necesita una interfaz web, combino Python en el servidor con Next.js y TypeScript en la pantalla. Eliges el resultado; yo escojo la tecnología según el problema.
 
-## Cuándo vale la pena contratar un desarrollador Python freelance
+## Cuándo vale la pena contratar desarrollo en Python
 
 Es buena idea si:
 
@@ -38,14 +37,14 @@ Es buena idea si:
 Mejor te lo digo ahora:
 
 - **Si buscas una app móvil nativa o un videojuego**, no es mi especialidad. Te conviene alguien enfocado en eso.
-- **Si necesitas un equipo grande** a tiempo completo durante un año, un freelance no es el formato correcto.
+- **Si necesitas un equipo grande** a tiempo completo durante un año, una consultora dirigida por su fundador no es el formato correcto.
 - **Si todavía no capturas los datos**, un tablero o una automatización no tiene de dónde alimentarse. Primero hay que instrumentar el proceso.
 - **Si quieres que un sistema dé el dictamen final** en un asunto legal, médico o financiero. Esas respuestas las firma una persona, y no construyo flujos que pretendan lo contrario.
 
 ## Cómo trabajo: primero lo ves, después decides
 
 1. **Llamada de 15 minutos (no es de ventas ni de precios).** Me cuentas tu proceso en una frase y me compartes lo que necesito para armar tu versión inicial: un ejemplo de los datos, quién lo usa y dónde se atora.
-2. **Te armo una versión inicial sin costo, con tu propio proceso.** Un proceso, cinco días hábiles, máximo dos a la vez. La abres y la pruebas con tus datos.
+2. **La construimos sobre tu proceso real.** Un proceso, cinco días hábiles, máximo dos a la vez. La abres y la pruebas con tus datos.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona,** te mando el alcance de la versión completa por escrito y un precio cerrado. Después, entregas incrementales con Scrum, pruebas, despliegue controlado y documentación.
 5. **Soporte** mensual para cambios pequeños cuando ya está en marcha.
@@ -57,8 +56,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 | Qué | Precio de entrada |
 |---|---|
-| Primera versión (un proceso, 5 días hábiles) | $0 MXN |
-| Arranque (un proceso a mano, 7 días hábiles, precio cerrado) | $6,500 MXN + IVA |
+| Primera versión sin costo, sobre tu propio proceso (5 días hábiles) | $0 MXN |
 | Automatización de un proceso | desde $15,000 MXN + IVA |
 | Tablero de indicadores | desde $25,000 MXN + IVA |
 | Portal de clientes o cotizador en línea | desde $45,000 MXN + IVA |
@@ -68,7 +66,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Trabajos relacionados
 
-Proyectos que hice como desarrollador externo para empresas en México. Por confidencialidad no publico sus nombres y el resultado de cada ficha es estimado.
+Proyectos hechos como desarrollo externo para empresas de cualquier país. Por confidencialidad no publicamos sus nombres y el resultado de cada ficha es estimado.
 
 - **Facturación electrónica** (Python, FastAPI, PostgreSQL): emisión y seguimiento de CFDI con validación y un lugar claro para el error. Ver [casos de automatización](/es/casos/automatizacion).
 - **Clasificación de documentos con IA** (Python, LLM, OCR) para una aseguradora digital. Ver [casos de IA aplicada](/es/casos/ia-aplicada).
@@ -82,7 +80,7 @@ Para ver el resto: [servicios](/es/servicios) y [sobre mí](/es/sobre-mi).
 No. Python es mi lenguaje más fuerte y lo uso para backends, automatización, datos e IA. Cuando el proyecto necesita una pantalla, uso Next.js y TypeScript. Lo importante es que el sistema resuelva tu proceso.
 
 **¿Trabajas en remoto o necesitas ir a mi oficina?**
-Trabajo en remoto desde Ciudad de México, en horario de México (GMT-6), y atiendo empresas de todo el país. Las reuniones son por videollamada.
+Trabajo en remoto desde Ciudad de México (GMT-6) con empresas de cualquier país. Las reuniones son por videollamada.
 
 **¿Cuánto tarda un proyecto?**
 La primera versión se entrega en cinco días hábiles. Lo que sigue depende del alcance escrito; te doy el plazo antes de empezar, no después.

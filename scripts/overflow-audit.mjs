@@ -174,6 +174,19 @@ const PROBE = `(() => {
     const r = el.getBoundingClientRect()
     if (r.width === 0 && r.height === 0) continue
     if (!llevaTexto(el)) continue
+    // Texto que no se pinta no puede estar «cortado»: una diapositiva fuera de
+    // cuadro va con visibility: hidden e inert. Ojo: solo visibility, no
+    // opacity — un texto a opacidad 0 atascado es otro defecto, no este.
+    if (getComputedStyle(el).visibility === 'hidden' || el.closest('[inert]')) continue
+    // Ni el patrón «visualmente oculto» (sr-only): ese texto existe para el
+    // lector de pantalla y su caja de 1 px lo recorta a propósito.
+    const oculto = (n) => {
+      const cs = getComputedStyle(n)
+      return cs.clip === 'rect(0px, 0px, 0px, 0px)' || cs.clipPath === 'inset(50%)'
+    }
+    let srOnly = false
+    for (let n = el, k = 0; n && k < 4; n = n.parentElement, k++) if (oculto(n)) { srOnly = true; break }
+    if (srOnly) continue
 
     let limite = vw
     let quien = 'viewport'

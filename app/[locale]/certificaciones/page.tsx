@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
+import { DocViewer } from '@/components/pages/doc-viewer'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
@@ -27,6 +28,7 @@ import {
 import { formatShortDate } from '@/lib/utils'
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { CountUp } from '@/components/pages/count-up'
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -405,7 +407,9 @@ export default async function CertificationsPage({ params }: Props) {
                   {stats.map((stat) => (
                     <div key={stat.label} className="margin-row">
                       <dt className="margin-key">{stat.label}</dt>
-                      <dd className="margin-read">{stat.value}</dd>
+                      <dd className="margin-read">
+                        <CountUp value={stat.value} />
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -556,10 +560,14 @@ export default async function CertificationsPage({ params }: Props) {
                 return (
                   <li key={course.id} className="max-w-[24rem]">
                     <a
-                      className="group block outline-none"
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      className="doc-open group block"
+                      href={course.image!}
+                      data-doc=""
+                      data-alt={course.alt[en ? 'en' : 'es']}
+                      data-caption={`${course.title} · ${course.platform}`}
+                      data-w={course.width}
+                      data-h={course.height}
+                      aria-label={`${en ? 'View document' : 'Ver documento'}: ${course.title}`}
                     >
                       <span className="credential">
                         <Image
@@ -568,52 +576,59 @@ export default async function CertificationsPage({ params }: Props) {
                           width={course.width!}
                           height={course.height!}
                           sizes="(min-width: 1280px) 24rem, (min-width: 640px) 44vw, 90vw"
-                          /* TODOS diferidos, sin excepción.
-                             El primero iba `eager`, y con eso Next emite además
-                             un `<link rel="preload" as="image">` en el `<head>`.
-                             Ese certificado NO está en la primera pantalla —vive
-                             a más de tres mil píxeles del `<h1>`— así que la
-                             precarga competía por ancho de banda contra el
-                             elemento que sí es candidato a LCP en esta ruta, que
-                             es el titular. Precargar lo que no se ve es
-                             exactamente la regresión que este sitio vende
-                             arreglar. */
-                          loading="lazy" 
+                          /* TODOS diferidos: ninguno está en la primera
+                             pantalla y una precarga competiría con el h1,
+                             que es el candidato a LCP de esta ruta. */
+                          loading="lazy"
                         />
                       </span>
-
-                      <p className="stamp mt-5 tabular-nums">
-                        {course.hours}
-                        {en ? ' h · ' : ' h · '}
-                        <time dateTime={course.date}>
-                          {formatShortDate(course.date.slice(0, 7), locale)}
-                        </time>
-                        {' · '}
-                        {course.platform}
-                      </p>
-
-                      <h3 className="mt-3 max-w-[36ch] text-d3 text-ink">
-                        {course.title}
-                      </h3>
-
-                      <p className="mt-2 text-sm text-ink-muted">
-                        {course.instructors}
-                      </p>
-
-                      <p className="link-stylus mt-4 inline-block text-sm">
-                        {en ? 'verify at Udemy' : 'verificar en Udemy'} →
-                      </p>
-
-                      {/* El folio, como texto. Difuminado en la imagen por la
-                          máscara, y aquí legible y copiable. */}
-                      <p className="stamp mt-3 break-all text-ink-subtle">
-                        {course.credentialId}
-                      </p>
+                      <span className="doc-open-hint" aria-hidden="true">
+                        {en ? 'View document' : 'Ver documento'}
+                      </span>
                     </a>
+
+                    <p className="stamp mt-5 tabular-nums">
+                      {course.hours}
+                      {en ? ' h · ' : ' h · '}
+                      <time dateTime={course.date}>
+                        {formatShortDate(course.date.slice(0, 7), locale)}
+                      </time>
+                      {' · '}
+                      {course.platform}
+                    </p>
+
+                    <h3 className="mt-3 max-w-[36ch] text-d3 text-ink">
+                      {course.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm text-ink-muted">
+                      {course.instructors}
+                    </p>
+
+                    <a
+                      className="link-stylus mt-4 inline-flex min-h-11 items-center text-sm"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {en ? 'verify at Udemy' : 'verificar en Udemy'} →
+                    </a>
+
+                    {/* El folio, como texto: legible y copiable. */}
+                    <p className="stamp mt-3 break-all text-ink-subtle">
+                      {course.credentialId}
+                    </p>
                   </li>
                 )
               })}
             </ul>
+            <DocViewer
+              labels={
+                en
+                  ? { close: 'Close', prev: 'Previous', next: 'Next', of: 'of' }
+                  : { close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', of: 'de' }
+              }
+            />
 
             {/* Los que no tienen documento a la mano van igual, como fila: el
                 curso existe y sus horas cuentan. Sin enlace de verificación,

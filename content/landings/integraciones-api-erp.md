@@ -1,12 +1,11 @@
 ---
-title: "Integración de sistemas, APIs y ERP en México"
-seoTitle: "Integración de sistemas, APIs y ERP en México"
+title: "Integración de sistemas, APIs y ERP"
+seoTitle: "Integración de sistemas, APIs y ERP | Carlos Anaya"
 description: "Integración de ERP, CRM, facturación y pagos por API. Te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado."
 ---
-Si tu equipo copia datos de un sistema a otro, cada día, a mano, tienes un problema de integración. Yo conecto **ERP, CRM, facturación, pagos, logística y herramientas internas** por API y webhook para que el dato se capture una sola vez y llegue donde tiene que llegar. Desarrollo desde Ciudad de México para empresas en todo el país, y **te armo una versión inicial sin costo con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
+Si tu equipo copia datos de un sistema a otro, cada día, a mano, tienes un problema de integración. Yo conecto **ERP, CRM, facturación, pagos, logística y herramientas internas** por API y webhook para que el dato se capture una sola vez y llegue donde tiene que llegar. Trabajamos desde Ciudad de México para empresas de cualquier país, y cada proyecto lo dirige Carlos personalmente.
 
-
-> **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
+> **Te armo una versión inicial sin costo con tu propio proceso, en 5 días hábiles.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 
 **[Agenda 15 minutos y cuéntame tu proceso →](/es/agenda)** La llamada no es de ventas ni de precios: es para reunir lo que necesito para armar tu versión inicial.
 
@@ -48,7 +47,7 @@ Un ejemplo hipotético: una empresa de logística con un sistema de pedidos y ot
 ## Cómo lo hago: primero lo ves, después decides
 
 1. **Llamada de 15 minutos (no es de ventas ni de precios).** Me dices qué sistemas no se hablan y me compartes lo necesario para armar tu versión inicial: qué dato se mueve, de dónde a dónde y cada cuánto.
-2. **Te armo una versión inicial sin costo con tu propio proceso.** Un flujo integrado, en cinco días hábiles, que pruebas con tus datos antes de pagar.
+2. **Construimos esa versión inicial sin costo sobre tu proceso.** Un flujo integrado, en cinco días hábiles, que pruebas con tus datos antes de pagar.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona,** te mando el alcance escrito (fuente de cada dato, reglas, qué pasa si falla) y un precio cerrado. La construcción incluye reintentos, registros, alertas y un lugar claro donde ver lo que falló.
 5. **Pruebas de integración, despliegue controlado y documentación,** más soporte mensual si lo quieres.
@@ -60,8 +59,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 | Qué | Precio de entrada |
 |---|---|
-| Primera versión (un proceso) | $0 MXN |
-| Arranque: mapa del proceso y el primer pedazo funcionando (7 días hábiles, precio cerrado) | $6,500 MXN + IVA |
+| Primera versión sin costo, sobre tu propio proceso (5 días hábiles) | $0 MXN |
 | Automatización de un proceso (un flujo conectado a lo que ya usas) | desde $15,000 MXN + IVA |
 | Portal o cotizador conectado a tus sistemas | desde $45,000 MXN + IVA |
 | Soporte mensual de lo que ya está en marcha | desde $2,500 MXN/mes + IVA |
@@ -70,14 +68,14 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Casos relacionados
 
-Trabajos como desarrollador externo para empresas en México, sin nombres por confidencialidad; el resultado de cada ficha es estimado.
+Trabajos como desarrollo externo para empresas de cualquier país, sin nombres por confidencialidad; el resultado de cada ficha es estimado.
 
 - **Fintech de pagos (2025):** recepción de webhooks, estados del pago y conciliación. Ver [casos de integraciones](/es/casos/integraciones).
 - **Logística de envíos (2025):** solicitudes y estados por webhook con aviso de cambio. Ver [casos de automatización](/es/casos/automatizacion).
 - **ERP para pymes (2024):** portal de inventarios y órdenes de compra conectado por APIs. Ver [casos de portales](/es/casos/plataformas).
 - **Gastos corporativos (2025):** conciliación de gastos contra comprobantes.
 
-Más páginas relacionadas: [servicios](/es/servicios), [automatización e IA](/es/automatizacion-ia) y [desarrollador Python freelance](/es/desarrollador-python-freelance).
+Más páginas relacionadas: [servicios](/es/servicios), [automatización e IA](/es/automatizacion-ia) y [desarrollo en Python](/es/desarrollador-python-freelance).
 
 ## Preguntas frecuentes
 

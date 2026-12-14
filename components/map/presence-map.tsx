@@ -186,7 +186,7 @@ export function PresenceMap({ locale }: { locale: Locale }) {
               ? 'Pins use the same Albers projection as the land. Solid pins are client cities. Amber pins are demos.'
               : 'Los pines usan la misma proyección de Albers que la tierra. Los sólidos son ciudades de clientes. Los ámbar son demos.'}
           </desc>
-          <rect width={REGION_MAP.width} height={REGION_MAP.height} fill="#eef2ff" />
+          <rect width={REGION_MAP.width} height={REGION_MAP.height} fill="#efebe3" />
           <g className="map-land us">
             {REGION_MAP.us.map((d, i) => (
               <path key={`us-${i}`} d={d} />

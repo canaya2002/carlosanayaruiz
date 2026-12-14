@@ -5,9 +5,9 @@ export type ExperienceId =
   | 'independiente'
   | 'inmigracion-manager'
   | 'inmigracion-dev'
-  | 'amazon-sde'
-  | 'wanhai-it'
-  | 'ibm-intern'
+  | 'multinacional-sde'
+  | 'naviera-it'
+  | 'multinacional-practicas'
 
 /** ISO 3166-1 alpha-2 for the countries in this record. */
 export type WorkCountry = 'MX' | 'US'
@@ -47,11 +47,11 @@ export type Experience = ExperienceRecord & EmploymentPeriod
  * Source of truth: the CV Carlos sent (December 2026).
  *
  * Not on that CV, and therefore not here: Master Loyalty Group, and the
- * Power BI / Product Owner bullets that used to sit under Amazon.
+ * Power BI / Product Owner bullets that used to sit under the SDE II role.
  * PMP and Scrum Master are credentials he confirmed; they are not rows here.
  * Those contradicted the SDE II line and are not in the CV.
  *
- * The freelance practice overlaps the immigration-firm and Amazon dates. The CV says
+ * The consultancy overlaps the immigration-firm and SDE II dates. The CV says
  * "2024 – Presente", so both are true at once and the timeline shows the
  * overlap instead of hiding it.
  */
@@ -59,8 +59,8 @@ const experienceData: Localized<Experience[]> = {
   es: [
     {
       id: 'independiente',
-      company: 'Independiente',
-      position: 'Desarrollador de software freelance',
+      company: 'Carlos Anaya Ruiz — consultora de software',
+      position: 'Fundador',
       location: 'Ciudad de México (remoto)',
       country: 'MX',
       startDate: '2024-01',
@@ -68,7 +68,7 @@ const experienceData: Localized<Experience[]> = {
       current: true,
       yearOnly: true,
       description:
-        'Automatización, IA y SEO técnico para pymes. En curso desde 2024, en paralelo con el empleo.',
+        'Automatización, IA y SEO técnico para pymes. Desde 2024; desde dic 2026, de tiempo completo.',
       highlights: [
         'Trabajo posicionamiento orgánico para pymes (legal, e-commerce, salud, tecnología y servicios) y automatizo auditorías sobre Search Console y GA4',
         'Automatizo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO',
@@ -127,8 +127,8 @@ const experienceData: Localized<Experience[]> = {
       highlights: [],
     },
     {
-      id: 'amazon-sde',
-      company: 'Amazon',
+      id: 'multinacional-sde',
+      company: 'Empresa tecnológica multinacional',
       position: 'Software Development Engineer II',
       location: 'Ciudad de México',
       country: 'MX',
@@ -143,8 +143,8 @@ const experienceData: Localized<Experience[]> = {
       technologies: ['Java', 'Python', 'AWS', 'TypeScript'],
     },
     {
-      id: 'wanhai-it',
-      company: 'Wan Hai Lines',
+      id: 'naviera-it',
+      company: 'Naviera internacional',
       position: 'Gerente Nacional de TI',
       location: 'Ciudad de México',
       country: 'MX',
@@ -158,9 +158,9 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'ibm-intern',
-      company: 'IBM',
-      position: 'Interno en TI',
+      id: 'multinacional-practicas',
+      company: 'Multinacional de tecnología y consultoría',
+      position: 'Prácticas profesionales en TI',
       location: 'Ciudad de México',
       country: 'MX',
       startDate: '2020-04',
@@ -174,8 +174,8 @@ const experienceData: Localized<Experience[]> = {
   en: [
     {
       id: 'independiente',
-      company: 'Independent',
-      position: 'Freelance software developer',
+      company: 'Carlos Anaya Ruiz — software consultancy',
+      position: 'Founder',
       location: 'Mexico City (remote)',
       country: 'MX',
       startDate: '2024-01',
@@ -183,7 +183,7 @@ const experienceData: Localized<Experience[]> = {
       current: true,
       yearOnly: true,
       description:
-        'Automation, AI, and technical SEO for small and mid-size businesses. Ongoing since 2024, alongside employment.',
+        'Automation, AI, and technical SEO for small and mid-size businesses. Since 2024; full-time since Dec 2026.',
       highlights: [
         'I work on organic search for small businesses (legal, e-commerce, health, technology, and services) and automate audits on Search Console and GA4',
         'I automate audits, reports, and live dashboards on Search Console, GA4, and DataForSEO',
@@ -242,8 +242,8 @@ const experienceData: Localized<Experience[]> = {
       highlights: [],
     },
     {
-      id: 'amazon-sde',
-      company: 'Amazon',
+      id: 'multinacional-sde',
+      company: 'Empresa tecnológica multinacional',
       position: 'Software Development Engineer II',
       location: 'Mexico City',
       country: 'MX',
@@ -258,8 +258,8 @@ const experienceData: Localized<Experience[]> = {
       technologies: ['Java', 'Python', 'AWS', 'TypeScript'],
     },
     {
-      id: 'wanhai-it',
-      company: 'Wan Hai Lines',
+      id: 'naviera-it',
+      company: 'International shipping line',
       position: 'National IT Manager',
       location: 'Mexico City',
       country: 'MX',
@@ -273,9 +273,9 @@ const experienceData: Localized<Experience[]> = {
       ],
     },
     {
-      id: 'ibm-intern',
-      company: 'IBM',
-      position: 'IT Intern',
+      id: 'multinacional-practicas',
+      company: 'Global technology and consulting company',
+      position: 'IT internship',
       location: 'Mexico City',
       country: 'MX',
       startDate: '2020-04',

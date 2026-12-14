@@ -108,31 +108,12 @@ export function startMotion(): () => void {
 
   document.querySelectorAll<HTMLElement>('.stat-row strong, .kpi-row b, .count-num').forEach(tick)
 
-  const line = document.querySelector<HTMLElement>('.saas-timeline, .role-line')
-  if (line) {
-    gsap.fromTo(
-      line,
-      { '--draw': 0 },
-      {
-        '--draw': 1,
-        ease: 'none',
-        scrollTrigger: { trigger: line, start: 'top 75%', end: 'bottom 60%', scrub: true },
-      }
-    )
-  }
-  gsap.utils.toArray<HTMLElement>('.saas-timeline li').forEach((card, i) => {
-    gsap.fromTo(
-      card,
-      { x: i % 2 === 0 ? -24 : 24, opacity: 0 },
-      {
-        x: 0,
-        opacity: 1,
-        duration: 0.6,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: card, start: 'top 88%', once: true },
-      }
-    )
-  })
+  /* La trayectoria NO se anima desde JS. Antes un `gsap.fromTo` ponía cada
+     tarjeta en opacity 0 y esperaba un ScrollTrigger `once` calculado antes de
+     que el héroe y la historia fijada asentaran su alto: con enlace directo, un
+     scroll rápido o Lenis, las tarjetas se quedaban invisibles y solo se veía
+     el título y la línea. El contenido ahora es visible por defecto; la
+     entrada vive en CSS (`.pv-track`) ligada a `view()`, que es determinista. */
 
   const marquee = document.querySelector<HTMLElement>('.stack-marquee ul')
   if (marquee && fine) {
@@ -142,7 +123,7 @@ export function startMotion(): () => void {
         velocity = 1 + Math.min(2.2, Math.abs(self.getVelocity()) / 1800)
       },
     })
-    gsap.to(marquee, {
+    const run = gsap.to(marquee, {
       xPercent: -50,
       ease: 'none',
       duration: 46,
@@ -155,48 +136,21 @@ export function startMotion(): () => void {
       },
     })
     marquee.style.animation = 'none'
+    /* El tween escribe `transform` en línea en cada frame: fuera de vista era
+       un recálculo de estilo por frame, para siempre, a miles de píxeles. */
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) run.resume()
+      else run.pause()
+    })
+    seen.observe(marquee)
+    cleanups.push(() => {
+      seen.disconnect()
+      run.kill()
+    })
   }
 
   if (fine) {
-    const cards = document.querySelectorAll<HTMLElement>(
-      '.saas-steps li, .stat-row li, .saas-timeline li, .entry, .tilt-card'
-    )
-    const onMove = (event: PointerEvent) => {
-      const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(
-        '.saas-steps li, .stat-row li, .saas-timeline li, .entry, .tilt-card'
-      )
-      cards.forEach((el) => {
-        if (el !== card) {
-          el.style.transform = ''
-          el.style.setProperty('--mx', '50%')
-          el.style.setProperty('--my', '50%')
-        }
-      })
-      if (!card) return
-      const rect = card.getBoundingClientRect()
-      const px = (event.clientX - rect.left) / rect.width
-      const py = (event.clientY - rect.top) / rect.height
-      card.style.setProperty('--mx', `${px * 100}%`)
-      card.style.setProperty('--my', `${py * 100}%`)
-      card.style.transform = `perspective(800px) rotateX(${(0.5 - py) * 5}deg) rotateY(${(px - 0.5) * 6}deg) translateY(-3px)`
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-    cleanups.push(() => window.removeEventListener('pointermove', onMove))
-
-    const onBtn = (event: PointerEvent) => {
-      const btn = (event.target as HTMLElement | null)?.closest<HTMLElement>('.btn-primary')
-      document.querySelectorAll<HTMLElement>('.btn-primary').forEach((el) => {
-        if (el !== btn) el.style.translate = ''
-      })
-      if (!btn) return
-      const rect = btn.getBoundingClientRect()
-      const x = (event.clientX - (rect.left + rect.width / 2)) / rect.width
-      const y = (event.clientY - (rect.top + rect.height / 2)) / rect.height
-      btn.style.translate = `${x * 6}px ${y * 4}px`
-    }
-    window.addEventListener('pointermove', onBtn, { passive: true })
-    cleanups.push(() => window.removeEventListener('pointermove', onBtn))
-
+    /* La inclinación de tarjetas y los botones magnéticos viven en FxRoot. */
     const sprite = document.createElement('span')
     sprite.className = 'cursor-sprite'
     sprite.setAttribute('aria-hidden', 'true')

@@ -36,8 +36,8 @@ export default async function AgendaPage({ params }: Props) {
   // booker is the /es/ prefix. `locale=` stays so the page still asks
   // for a language in the query. `timeFormat=24` is read when Cal supports it.
   const src = en
-    ? `${SOCIAL_LINKS.calendar}?embed=true&theme=dark&locale=en`
-    : `https://cal.com/es/carlos-r-kmbjhd/reunion-con-carlos?embed=true&theme=dark&locale=es&timeFormat=24`
+    ? `${SOCIAL_LINKS.calendar}?embed=true&theme=light&locale=en`
+    : `https://cal.com/es/carlos-r-kmbjhd/reunion-con-carlos?embed=true&theme=light&locale=es&timeFormat=24`
   const points = en
     ? [
         'What you want built, in one sentence.',

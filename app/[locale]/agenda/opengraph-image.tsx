@@ -9,7 +9,7 @@ const handlers = ogHandlers({
     "facts": [
       "15 minutos",
       "Sin costo",
-      "México"
+      "Cualquier país"
     ]
   },
   "en": {
@@ -20,7 +20,7 @@ const handlers = ogHandlers({
     "facts": [
       "15 minutes",
       "No cost",
-      "Mexico"
+      "Any country"
     ]
   }
 })

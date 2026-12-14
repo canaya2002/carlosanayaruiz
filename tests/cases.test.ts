@@ -5,7 +5,10 @@ import { CASE_GROUPS, CASE_PROJECTS } from '../data/case-register.ts'
 
 const casesSource = readFileSync(new URL('../data/cases.ts', import.meta.url), 'utf8')
 
-const BANNED = [/solis/i, /usd\s*\$?\s*10[,.]000/i, /10 empresas/i, /15 encargos/i]
+/** Empleadores que el sitio no nombra (decisión del dueño, ronda 5). */
+const EMPLOYERS = [/\bsol[ií]s\b/i, /amazon/i, /wan ?hai/i, /\bibm\b/i, /blacknel/i]
+
+const BANNED = [/solis/i, /amazon/i, /wan ?hai/i, /\bibm\b/i, /usd\s*\$?\s*10[,.]000/i, /10 empresas/i, /15 encargos/i]
 
 describe('case register', () => {
   it('has 40 projects and the owner-confirmed company count', () => {
@@ -40,5 +43,24 @@ describe('case register', () => {
       CASE_GROUPS.map((group) => group.projects.length),
       [9, 9, 8, 6, 5, 3]
     )
+  })
+})
+
+describe('employer names', () => {
+  it('never appear in the data, messages or schema that render the site', () => {
+    for (const file of [
+      '../data/companies.ts',
+      '../data/case-register.ts',
+      '../data/experience.ts',
+      '../data/personal.ts',
+      '../messages/es.json',
+      '../messages/en.json',
+      '../lib/schema.ts',
+      '../lib/constants.ts',
+      '../app/llms.txt/route.ts',
+    ]) {
+      const source = readFileSync(new URL(file, import.meta.url), 'utf8')
+      for (const pattern of EMPLOYERS) assert.doesNotMatch(source, pattern, file)
+    }
   })
 })

@@ -1,6 +1,15 @@
 import type { ReactNode } from 'react'
 import { InkArt } from '@/components/visuals/renders'
+import type { PhotoKey } from '@/data/photos'
 type UiKind = 'seo' | 'portal' | 'flow' | 'board'
+
+/** Cada banda interna con su propia foto: el cierre de la página ya usa la de noche. */
+const INK_PHOTO: Record<UiKind, PhotoKey> = {
+  seo: 'story-seo',
+  portal: 'caso-envios',
+  flow: 'caso-facturas',
+  board: 'practica-equipo',
+}
 
 export function PageInk({
   title,
@@ -17,7 +26,7 @@ export function PageInk({
 }) {
   return (
     <section className="page-ink" data-ui={kind} data-lang={en ? 'en' : 'es'}>
-      <InkArt />
+      <InkArt photo={INK_PHOTO[kind]} />
       <div className="page-ink-copy">
         <h2>{title}</h2>
         <p>{body}</p>

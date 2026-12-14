@@ -29,6 +29,7 @@ import {
 import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { ScrollSpy } from '@/components/pages/reading'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -271,12 +272,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale: locale as Locale,
     route: 'cv',
     title: en
-      ? 'CV — Freelance developer, Mexico City'
-      : 'CV — Desarrollador freelance, CDMX',
+      ? 'CV — founder of the software consultancy'
+      : 'CV — fundador de la consultora de software',
     /* 202 caracteres antes: Google recorta en ~160. */
     description: en
-      ? 'CV of Carlos Anaya Ruiz: engineering graduate of Tecnológico de Monterrey, ex Amazon SDE II, Wan Hai Lines, and a US immigration law firm.'
-      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey, ex Amazon SDE II, Wan Hai Lines y un despacho de inmigración en EE. UU.',
+      ? 'CV of Carlos Anaya Ruiz: Tec de Monterrey engineering graduate; SDE II at a multinational tech company; IT roles at a shipping line and a US law firm.'
+      : 'CV de Carlos Anaya Ruiz: egresado de Ingeniería del Tec de Monterrey; SDE II en una tecnológica multinacional; TI en una naviera y en un despacho en EE. UU.',
   })
 }
 
@@ -370,7 +371,7 @@ export default async function CvPage({ params }: Props) {
    * Un puesto se enlaza a su página de proyecto solo si esa empresa existe de
    * verdad en data/companies.ts. El cruce es por nombre porque es el único
    * campo que los dos archivos comparten: `experience.ts` usa ids propios
-   * ('amazon-sde') y `companies.ts` slugs de URL ('amazon'). Si algún día un
+   * ('multinacional-sde') y `companies.ts` slugs de URL. Si algún día un
    * nombre deja de coincidir, el puesto se queda sin enlace en lugar de
    * apuntar a un 404.
    */
@@ -651,6 +652,34 @@ export default async function CvPage({ params }: Props) {
                 {t('printedFrom')} {cvUrl}
               </p>
             </section>
+
+            {/* ═══ ÍNDICE DEL CV ══════════════════════════════════════
+                Una fila pegajosa con las siete secciones y la activa
+                marcada: el CV se recorre sin volver arriba. No se imprime. */}
+            <nav
+              id="cv-nav"
+              className="r5-cvnav r5-toc print:hidden"
+              aria-label={en ? 'CV sections' : 'Secciones del CV'}
+            >
+              <ScrollSpy nav="#cv-nav" />
+              <ul>
+                {(
+                  [
+                    ['resumen', t('summary')],
+                    ['experiencia', t('experience')],
+                    ['formacion', t('education')],
+                    ['certificaciones', t('certifications')],
+                    ['premios', t('awards')],
+                    ['stack', t('stack')],
+                    ['idiomas', t('languages')],
+                  ] as const
+                ).map(([id, label]) => (
+                  <li key={id}>
+                    <a href={`#${id}`}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             {/* ═══ RESUMEN ═══════════════════════════════════════════
                 La única placa de la página: la sección que la aguja limpió.

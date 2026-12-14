@@ -1,22 +1,34 @@
 import Image from 'next/image'
+import { PHOTOS, type PhotoKey } from '@/data/photos'
 
-const INK = '/3d/ink-band-3d.jpg'
 const FLOW = '/3d/flow-3d.jpg'
 
-export function InkArt() {
+/**
+ * Fondo de las bandas oscuras: una FOTO real (manos al teclado de noche,
+ * Pexels — ver public/photos/CREDITS.md), no un render. Decorativa; el velo
+ * de `.ink-scrim` sostiene el contraste AA del texto blanco encima.
+ */
+export function InkArt({
+  photo = 'perfil-escritorio',
+  sizes = '(min-width: 1280px) 1200px, 100vw',
+}: {
+  photo?: PhotoKey
+  sizes?: string
+}) {
+  const p = PHOTOS[photo]
   return (
     <div className="ink-art" aria-hidden="true">
       <Image
-        src={INK}
+        src={p.src}
         alt=""
-        width={1280}
-        height={720}
-        sizes="100vw"
-        quality={60}
+        fill
+        sizes={sizes}
+        quality={75}
+        placeholder="blur"
+        blurDataURL={p.blur}
         className="ink-art-img"
       />
       <span className="ink-scrim" />
-      <span className="ink-beam" />
     </div>
   )
 }
@@ -30,7 +42,7 @@ export function FlowArt({ sizes = '(min-width: 900px) 420px, 92vw' }: { sizes?: 
         width={1024}
         height={1024}
         sizes={sizes}
-        quality={60}
+        quality={75}
         className="flow-plate"
       />
       <svg className="flow-lines" viewBox="0 0 100 100" aria-hidden="true">

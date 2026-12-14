@@ -21,7 +21,7 @@
     "media:manifest": "node scripts/generate-media-manifest.mjs",
     "check:layout": "node scripts/layout-audit.mjs",
     "blog:data": "node scripts/generate-blog-data.mjs",
-    "blog:covers": "node scripts/blog-covers.mjs",
+    "blog:covers": "node scripts/blog-photo-covers.mjs",
     "check:blog": "node scripts/blog-check.mjs && node scripts/check-blog-dates.mjs",
     "check:blog-dates": "node scripts/check-blog-dates.mjs",
     "vercel:env": "node scripts/vercel-env.mjs",
@@ -44,6 +44,7 @@
     "next-intl": "^4.14.9",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.0.0"
   },
   "devDependencies": {

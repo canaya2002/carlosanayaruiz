@@ -1,12 +1,11 @@
 ---
-title: "Portal de clientes a la medida en CDMX"
-seoTitle: "Portal de clientes a la medida en CDMX | Carlos Anaya"
-description: "Portales de clientes a la medida en CDMX: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
+title: "Portal de clientes a la medida, desde CDMX"
+seoTitle: "Portal de clientes a la medida | Carlos Anaya, CDMX"
+description: "Portales de clientes a la medida, desde CDMX para cualquier país: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
 ---
-Un portal de clientes es el lugar donde tu cliente entra por sí mismo a ver el estado de su pedido, su expediente, sus facturas o su cotización, sin llamarte ni escribirte para preguntarlo. Yo diseño y desarrollo **portales web a la medida para empresas en México**: con acceso por roles, conectados a los sistemas que ya usas y con una **versión inicial sin costo, armada con tu propio proceso**: si te gusta y te funciona, seguimos con un precio cerrado.
+Un portal de clientes es el lugar donde tu cliente entra por sí mismo a ver el estado de su pedido, su expediente, sus facturas o su cotización, sin llamarte ni escribirte para preguntarlo. Diseñamos y desarrollamos **portales web a la medida para empresas de cualquier país**, con acceso seguro por cliente y conectados a los sistemas que ya usas. Cada proyecto lo dirige Carlos personalmente.
 
-
-> **Te armo una versión inicial sin costo con tu propio proceso.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
+> **Te armo una versión inicial sin costo con tu propio proceso, en 5 días hábiles.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 
 **[Agenda 15 minutos y cuéntame tu proceso →](/es/agenda)** La llamada no es de ventas ni de precios: es para reunir lo que necesito para armar tu versión inicial.
 
@@ -45,7 +44,7 @@ Un ejemplo hipotético: una distribuidora con tres personas capturando pedidos q
 
 Lo que construyo para un portal, y los entregables concretos que recibes:
 
-- **Acceso por rol**: cliente, operador, administrador.
+- **Acceso seguro por cliente**: cada cliente entra con su cuenta y ve solo lo suyo; roles de cliente, operador y administrador.
 - **Base de datos** (PostgreSQL) y reglas de negocio escritas con tu equipo.
 - **Pantallas responsivas** que funcionan bien en celular.
 - **Integraciones** con tu ERP, CRM, correo o servicios de pago, por API o webhook.
@@ -56,7 +55,7 @@ Trabajo con Next.js y TypeScript en la interfaz y, cuando el proceso lo pide, Py
 ## Cómo trabajamos: primero lo ves, después decides
 
 1. **Llamada de 15 minutos (no es de ventas ni de precios).** Me cuentas qué le preguntan tus clientes a tu equipo todos los días y me compartes lo necesario para armar tu versión inicial: un caso real, quién lo ve y qué sistemas toca.
-2. **Te armo una versión inicial sin costo con tu propio proceso.** Un proceso, cinco días hábiles: por ejemplo, la pantalla donde un cliente ve el estado de su expediente o pedido con tus datos de ejemplo. La abres y la pruebas.
+2. **Construimos esa versión inicial sin costo sobre tu proceso.** Un proceso, cinco días hábiles: por ejemplo, la pantalla donde un cliente ve el estado de su expediente o pedido con tus datos de ejemplo. La abres y la pruebas.
 3. **Tú decides.** Si no te funciona, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona,** te mando el alcance escrito (roles, sistemas, qué queda fuera) y un precio cerrado. La construcción es incremental, con pruebas y revisiones contigo.
 5. **Puesta en marcha y soporte:** despliegue, capacitación breve y soporte mensual para cambios pequeños.
@@ -67,8 +66,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 | Qué | Precio de entrada |
 |---|---|
-| Primera versión de un proceso | $0 MXN |
-| Arranque: un proceso que hoy haces a mano (7 días hábiles, precio cerrado) | $6,500 MXN + IVA |
+| Primera versión sin costo, sobre tu propio proceso (5 días hábiles) | $0 MXN |
 | Portal de clientes o cotizador en línea | desde $45,000 MXN + IVA |
 | Automatización de un proceso (por ejemplo, avisos y estados) | desde $15,000 MXN + IVA |
 | Tablero de indicadores dentro del portal | desde $25,000 MXN + IVA |
@@ -78,7 +76,7 @@ Primero va tu versión inicial sin costo. Estos precios son solo referencia, por
 
 ## Casos relacionados
 
-Trabajos hechos como desarrollador externo para empresas en México. No publico nombres por confidencialidad; el resultado de cada ficha es estimado.
+Trabajos hechos como desarrollo externo para empresas de cualquier país. No publicamos nombres por confidencialidad; el resultado de cada ficha es estimado.
 
 - **Retail B2B (2026):** el cliente de mayoreo pedía por teléfono y el catálogo no estaba en un portal.
 - **Software de recursos humanos (2024):** expedientes digitales y autorizaciones por nivel, en lugar de formatos y correos.

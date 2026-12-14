@@ -1,12 +1,15 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
+import { useLocale, useTranslations } from 'next-intl'
 import { clsx } from 'clsx'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LanguageSwitcher } from '@/components/language-switcher'
-import { Mark } from '@/components/brand/mark'
+import { Wordmark } from '@/components/brand/mark'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
 import type { Pathname, StaticPathname } from '@/i18n/routing'
 
 /**
@@ -173,7 +176,7 @@ const TRAJECTORY_HREFS: readonly Pathname[] = TRAJECTORY_ITEMS.map(
  * en uno de servidor no cuesta un byte al navegador.
  */
 const NAV_LINK_BASE =
-  'group press relative inline-flex h-11 items-center whitespace-nowrap px-1 text-sm transition-colors hover:text-ink'
+  'nav-pill group press relative inline-flex h-11 items-center whitespace-nowrap px-1 text-sm transition-colors hover:text-ink'
 
 /**
  * Con la gota. Los grupos con desplegable NO la usan aquí: ahí la gota va en
@@ -218,6 +221,8 @@ export function Header() {
 
   const menuPanelRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const en = useLocale() === 'en'
 
   const inServices =
     pathname === '/servicios' || SERVICE_HREFS.includes(pathname)
@@ -296,6 +301,82 @@ export function Header() {
       }) satisfies Record<GroupId, () => void>,
     []
   )
+
+  /* Cristal al hacer scroll: arriba del todo la barra flota sobre la página;
+     a partir de 8 px se condensa (fondo translúcido + desenfoque + regla).
+     Se escribe un atributo, no estado: no re-renderiza el header. */
+  useEffect(() => {
+    const node = headerRef.current
+    if (!node) return
+    let frame = 0
+    const sync = () => {
+      frame = 0
+      const on = window.scrollY > 8
+      if ((node.dataset.scrolled === '1') !== on) node.dataset.scrolled = on ? '1' : '0'
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(sync)
+    }
+    sync()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  /* Píldora deslizante: UNA sola forma que viaja al enlace bajo el puntero o
+     con foco, y vuelve a la página actual al salir. Solo `transform` y
+     `width` de un absoluto (no mueve a nadie). Sin JS, la píldora estática
+     de `aria-current` sigue en su sitio. */
+  useEffect(() => {
+    const nav = headerRef.current?.querySelector<HTMLElement>('.site-nav')
+    const glider = nav?.querySelector<HTMLElement>('.nav-glider')
+    if (!nav || !glider) return
+    const items = () =>
+      Array.from(nav.querySelectorAll<HTMLElement>(':scope > .nav-pill, :scope > .nav-group'))
+    const moveTo = (el: HTMLElement | null | undefined) => {
+      if (!el) {
+        glider.style.opacity = '0'
+        return
+      }
+      const navBox = nav.getBoundingClientRect()
+      const box = el.getBoundingClientRect()
+      glider.style.width = `${box.width}px`
+      glider.style.transform = `translate3d(${box.left - navBox.left}px, 0, 0)`
+      glider.style.opacity = '1'
+    }
+    const current = () =>
+      items().find((el) => el.getAttribute('aria-current') === 'page' || el.hasAttribute('data-active'))
+    const rest = () => moveTo(current())
+    const onOver = (event: Event) => {
+      const el = (event.target as HTMLElement | null)?.closest<HTMLElement>('.site-nav > .nav-pill, .site-nav > .nav-group')
+      if (el) moveTo(el)
+    }
+    const onOut = (event: FocusEvent | PointerEvent) => {
+      if (!nav.contains((event as FocusEvent).relatedTarget as Node | null)) rest()
+    }
+    nav.dataset.glide = '1'
+    const first = requestAnimationFrame(() => {
+      glider.style.transition = 'none'
+      rest()
+      requestAnimationFrame(() => glider.style.removeProperty('transition'))
+    })
+    nav.addEventListener('pointerover', onOver)
+    nav.addEventListener('focusin', onOver)
+    nav.addEventListener('pointerleave', rest)
+    nav.addEventListener('focusout', onOut)
+    window.addEventListener('resize', rest)
+    document.fonts?.ready.then(rest).catch(() => {})
+    return () => {
+      cancelAnimationFrame(first)
+      nav.removeEventListener('pointerover', onOver)
+      nav.removeEventListener('focusin', onOver)
+      nav.removeEventListener('pointerleave', rest)
+      nav.removeEventListener('focusout', onOut)
+      window.removeEventListener('resize', rest)
+    }
+  }, [pathname])
 
   const closeMenu = useCallback((returnFocus: boolean) => {
     setMenuOpen(false)
@@ -442,8 +523,12 @@ export function Header() {
          Y por eso mismo el cristal va DENTRO de `.sheet` y no aquí: el
          panel móvil también es hijo del header, así que un `inset: 0` a
          este nivel le pintaría vidrio encima. */
-      className="sticky top-0 z-50"
+      ref={headerRef}
+      className="site-header sticky top-0 z-50"
     >
+      {/* Progreso de lectura: una regla de 2 px ligada a `scroll(root)` en CSS.
+          Sin soporte de animaciones por scroll, no se pinta. */}
+      <span className="read-progress" aria-hidden="true" />
       {/* `.sheet` y no `mx-auto max-w-6xl`: el contenido de las páginas va a
           sangre desde el canto del riel, así que un nav centrado dejaba la
           marca cien píxeles a la derecha del titular y las dos rejillas no
@@ -481,13 +566,9 @@ export function Header() {
               del sitio usa para «esto está vivo». */}
           <Link
             href="/"
-            className="group press inline-flex h-11 items-center gap-2.5 text-ink"
+            className="group press inline-flex min-h-11 items-center text-ink"
           >
-            {/* Punto quieto, no `.live`: el latido vive UNA sola vez por
-                página, en el héroe, junto a la medición que de verdad está
-                corriendo. Dos latidos costaban el doble de presupuesto y
-                competían entre sí por la atención. */}
-            <Mark />
+            {/* La firma, sin avatar (ronda 5): ver components/brand/mark.tsx. */}
             {/* `text-base` en el ancho mas estrecho y `text-xl` desde sm.
                 A 360px la fila tiene 320px utiles y con text-lg pedia 336:
                 el nombre medía 157px y el grupo de controles 119, mas 12 de
@@ -495,9 +576,7 @@ export function Header() {
                 px-5 del contenedor y dejaba la hamburguesa a 4px del borde
                 en vez de 20, que es peor porque ningun chequeo de desborde
                 lo ve. Con text-base el nombre mide 139 y sobran 9px. */}
-            <span className="whitespace-nowrap font-display text-base font-bold tracking-tight transition-colors group-hover:text-brand-strong sm:text-xl">
-              Carlos Anaya Ruiz
-            </span>
+            <Wordmark en={en} />
           </Link>
 
           {/* ══ NAV DE ESCRITORIO ══════════════════════════════════
@@ -516,9 +595,10 @@ export function Header() {
               // una fila de 960 → 154px de desborde en todas las páginas.
               // El nav pide ~1139px de contenido, así que no cabe en lg (1024)
               // aunque los dos no chocaran; el primer ancho donde entra es xl.
-              'hidden items-center gap-7 xl:flex'
+              'site-nav hidden items-center gap-7 xl:flex'
             )}
           >
+            <span className="nav-glider" aria-hidden="true" />
             <Link
               href="/"
               aria-current={isCurrent('/') ? 'page' : undefined}
@@ -755,6 +835,15 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <div className="menu-promo">
+            <p>
+              <strong>{en ? 'Free first version' : 'Primera versión sin costo'}</strong>{' '}
+              {en
+                ? 'in 5 business days, built on your real process. Closed price only if you like it.'
+                : 'en 5 días hábiles, sobre tu proceso real. Precio cerrado solo si te gusta.'}
+            </p>
+            <WhatsAppCta placement="menu" />
+          </div>
         </nav>
         {/* Pinned to the sheet, not the page. On a 360×640 phone the link
             list is taller than the viewport; the list scrolls and this
@@ -802,6 +891,7 @@ function NavDropdown({
   /** Sufijo del nombre accesible del chevron, ya traducido. */
   submenuLabel: string
 }) {
+  const megaEn = useLocale() === 'en'
   const wrapRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -936,7 +1026,8 @@ function NavDropdown({
       /* La gota envuelve etiqueta + chevron: un solo control, una sola
          gota. Sustituye al lavado de fondo `bg-brand-wash/70`, que era una
          cápsula heredada del sistema anterior. */
-      className="drop group/nav relative flex items-center"
+      data-active={group.active ? '' : undefined}
+      className="drop nav-group group/nav relative flex items-center"
       onBlur={handleBlur}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -1048,7 +1139,7 @@ function NavDropdown({
            aparte. */
         className={clsx(
           'drop-unroll drop-panel absolute left-0 top-full z-10 origin-top py-1',
-          group.width
+          group.id === 'services' ? 'mega-panel' : group.width
         )}
       >
         <ul className="relative">
@@ -1068,18 +1159,30 @@ function NavDropdown({
                     reportó. Las páginas de trayectoria siguen SIN letra: no
                     son canales ni una secuencia, y este proyecto prohíbe
                     numerar lo que no lo es. */}
-                {item.ch ? (
+                {MEGA[item.href] ? (
+                  <>
+                    <span className="mega-icon" aria-hidden="true">
+                      <MegaIcon href={item.href} />
+                    </span>
+                    <span className="mega-text">
+                      <span className="mega-label">{item.label}</span>
+                      <span className="mega-desc">{MEGA[item.href]![megaEn ? 'en' : 'es']}</span>
+                    </span>
+                  </>
+                ) : item.ch ? (
                   <span className="nav-ch" aria-hidden="true">
                     {item.ch}
                   </span>
                 ) : (
                   <span className="drop-tick" aria-hidden="true" />
                 )}
-                {item.label}
+                {MEGA[item.href] ? null : item.label}
               </Link>
             </li>
           ))}
         </ul>
+
+        {group.id === 'services' ? <MegaPreview en={megaEn} /> : null}
 
         {group.all && (
           <Link
@@ -1120,7 +1223,7 @@ function NavUnderline({
     <span
       aria-hidden="true"
       className={clsx(
-        'pointer-events-none absolute inset-x-1 bottom-2 h-px origin-left bg-paper transition-transform duration-300',
+        'nav-underline pointer-events-none absolute inset-x-1 bottom-2 h-px origin-left bg-paper transition-transform duration-300',
         active ? 'scale-x-100' : 'scale-x-0',
         className
       )}
@@ -1159,5 +1262,62 @@ function MobileLink({
         <span aria-hidden="true" className="h-px w-6 shrink-0 bg-ash" />
       )}
     </Link>
+  )
+}
+
+
+/* ═══ MEGA-MENÚ DE SERVICIOS ═══════════════════════════════════════
+   Icono de trazo + una línea de qué resuelve, y una vista previa que cambia
+   con la fila bajo el puntero o con foco (`:has()` en CSS, sin estado). */
+const MEGA: Partial<Record<string, { es: string; en: string }>> = {
+  '/desarrollo-web': { es: 'Portales y sistemas a la medida', en: 'Portals and custom systems' },
+  '/dashboards': { es: 'Las cifras del negocio en una pantalla', en: 'Your numbers on one screen' },
+  '/automatizacion-ia': { es: 'Flujos e IA con aprobación humana', en: 'Workflows and AI, human-approved' },
+  '/seo-tecnico': { es: 'Que Google encuentre lo que vendes', en: 'So Google finds what you sell' },
+  '/precios': { es: 'Alcance cerrado y precio fijo, por escrito', en: 'Closed scope, fixed price, in writing' },
+}
+
+function MegaIcon({ href }: { href: string }) {
+  const d: Record<string, string> = {
+    '/desarrollo-web': 'M4 5h16v11H4zM8 20h8M12 16v4M8 9h5M8 12h8',
+    '/dashboards': 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+    '/automatizacion-ia': 'M5 6a2 2 0 1 0 0 .01M19 18a2 2 0 1 0 0 .01M7 6h6a4 4 0 0 1 4 4v6M12 3l1.2 2.4L16 6l-2.8.6L12 9l-1.2-2.4L8 6l2.8-.6z',
+    '/precios': 'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',
+    '/seo-tecnico': 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M7.5 12l2-2.5 2 1.5 2-3',
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+      <path d={d[href] ?? ''} />
+    </svg>
+  )
+}
+
+/**
+ * Vista previa del desplegable de Servicios: una FOTO real por servicio
+ * (Pexels, ver public/photos/CREDITS.md), cruzada por `:has()` según la fila
+ * bajo el puntero o con foco. Perezosas: el panel está oculto hasta abrirse,
+ * así que no pesan en la carga.
+ */
+const MEGA_SHOTS: { photo: PhotoKey; es: string; en: string }[] = [
+  { photo: 'story-portal', es: 'Portal de clientes', en: 'Client portal' },
+  { photo: 'story-tablero', es: 'Tablero', en: 'Dashboard' },
+  { photo: 'story-flujo', es: 'Automatización', en: 'Automation' },
+  { photo: 'story-seo', es: 'SEO', en: 'SEO' },
+]
+
+function MegaPreview({ en }: { en: boolean }) {
+  return (
+    <div className="mega-preview" aria-hidden="true">
+      {MEGA_SHOTS.map((shot, i) => (
+        <div key={shot.photo} className={`mega-shot mega-shot-${i}`}>
+          <Photo k={shot.photo} en={en} decorative sizes="216px" />
+          <b>{en ? shot.en : shot.es}</b>
+        </div>
+      ))}
+      <p className="mega-cap">
+        <span>{en ? 'Free first version' : 'Primera versión sin costo'}</span>
+        <span>{en ? '5 business days' : '5 días hábiles'}</span>
+      </p>
+    </div>
   )
 }

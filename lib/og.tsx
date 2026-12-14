@@ -84,24 +84,13 @@ export interface OgCardProps {
   portraitSrc?: string
 }
 
-/** Monograma CA. Mismo dibujo que public/icon.svg. Satori no pinta SVG. */
-function Mark({ size = 56, src }: { size?: number; src: string }) {
-  return (
-    // Satori pinta un <img> con el recorte circular ya generado.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt=""
-      width={size}
-      height={size}
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size / 2,
-        objectFit: 'cover',
-      }}
-    />
-  )
+/**
+ * La firma, no un avatar: «Carlos Anaya Ruiz — consultora de software».
+ * Antes iba la foto en un círculo junto al nombre, que es la gramática de un
+ * perfil de freelancer. Una consultora firma con su nombre y su descriptor.
+ */
+function firmDescriptor(locale: Locale) {
+  return locale === 'en' ? 'Software consultancy' : 'Consultora de software'
 }
 
 export async function renderOgCard({
@@ -113,8 +102,6 @@ export async function renderOgCard({
   portraitSrc,
 }: OgCardProps) {
   const fonts = await loadFonts()
-  const photo = await readFile(path.join(process.cwd(), 'public/icon-192.png'))
-  const photoSrc = `data:image/png;base64,${photo.toString('base64')}`
 
   const titleSize = portraitSrc
     ? title.length > 60
@@ -194,26 +181,42 @@ export async function renderOgCard({
               justifyContent: 'space-between',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-              <Mark size={54} src={photoSrc} />
+            <div
+              style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}
+            >
               <div
                 style={{
                   display: 'flex',
-                  fontFamily: 'Jakarta',
-                  fontSize: 27,
-                  fontWeight: 600,
+                  fontFamily: 'Sora',
+                  fontSize: 29,
+                  fontWeight: 700,
                   color: C.ink,
-                  letterSpacing: '-0.015em',
+                  letterSpacing: '-0.02em',
                 }}
               >
                 Carlos Anaya Ruiz
               </div>
+              <div
+                style={{
+                  display: 'flex',
+                  fontSize: 19,
+                  color: C.inkMuted,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {firmDescriptor(locale)}
+              </div>
             </div>
-            <div
-              style={{ display: 'flex', fontSize: 19, color: C.inkMuted }}
-            >
-              {SITE_CONFIG.displayHost}
-            </div>
+            {/* Con retrato la columna no da para la firma y el dominio: la
+                firma gana. */}
+            {portraitSrc ? null : (
+              <div
+                style={{ display: 'flex', fontSize: 19, color: C.inkMuted }}
+              >
+                {SITE_CONFIG.displayHost}
+              </div>
+            )}
           </div>
 
           {/* Titular */}
@@ -326,7 +329,7 @@ export async function renderOgCard({
                   color: C.inkMuted,
                 }}
               >
-                {locale === 'en' ? 'Remote · Mexico' : 'En línea · México'}
+                {locale === 'en' ? 'Remote · Any country' : 'En línea · Cualquier país'}
               </div>
             )}
           </div>

@@ -1,3 +1,4 @@
+import { ReadProgress, ScrollSpy } from '@/components/pages/reading'
 import type { Metadata } from 'next'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
@@ -214,6 +215,8 @@ export default async function BlogPostPage({ params }: Props) {
               El h1 queda FUERA de cualquier entrada escalonada: es el
               candidato a LCP de esta página y retrasar su pintado es la
               regresión que este sitio vende arreglar. */}
+          <ReadProgress target=".article" label="Progreso de lectura" />
+          {secciones.length > 1 ? <ScrollSpy nav="#indice-articulo" /> : null}
           <article className="hero-in px-(--gutter) pt-16 pb-20 sm:px-10">
             <div className="ledger">
               <div className="min-w-0">
@@ -252,8 +255,13 @@ export default async function BlogPostPage({ params }: Props) {
                          arriba) y vuelve a la columna después. Con `100vw`
                          a secas pedía la variante del ancho de la pantalla
                          entera. `sizes` no lee variables de CSS: si cambia
-                         el token, esta cifra cambia con él. */
-                      sizes="(min-width: 80rem) 54rem, (min-width: 64rem) calc(100vw - 8.5rem), (min-width: 40rem) calc(100vw - 6rem), calc(100vw - 3rem)"
+                         el token, esta cifra cambia con él. Medido con
+                         getBoundingClientRect de 320 a 1920: 100vw − 40 px
+                         por debajo de 40rem y 100vw − 104 hasta 80rem. Si
+                         `sizes` se queda por DEBAJO del ancho real, el
+                         navegador elige una variante menor y la portada se
+                         ve suave en retina. */
+                      sizes="(min-width: 80rem) 54rem, (min-width: 40rem) calc(100vw - 6.5rem), calc(100vw - 2.5rem)"
                       priority
                       fetchPriority="high"
                     />
@@ -273,7 +281,7 @@ export default async function BlogPostPage({ params }: Props) {
                     y la agenda van en todos, también cuando el clúster no
                     tiene página de servicio. */}
                 <div className="mt-16 border-t border-hairline pt-6">
-                  <p className="stamp">para una empresa en México</p>
+                  <p className="stamp">para tu empresa</p>
                   <p className="mt-2 max-w-[44ch] text-d3 text-ink">
                     Portales, tableros y automatizaciones. La primera versión, sin costo.
                   </p>
@@ -341,18 +349,20 @@ export default async function BlogPostPage({ params }: Props) {
                       visible. */}
                   <p className="mt-2 max-w-[58ch] text-sm text-ink-muted">
                     Egresado de Ingeniería del Tecnológico de Monterrey
-                    (especialidad en Ciberseguridad). Desarrollador de software
-                    freelance en Ciudad de México. Ex Software Development
-                    Engineer II en Amazon y ex Gerente Nacional de TI en Wan
-                    Hai Lines. Software a la medida, portales y automatización
-                    para pymes; la primera versión, sin costo ni compromiso.
+                    (especialidad en Ciberseguridad). Fundador de Carlos Anaya
+                    Ruiz, consultora de software en Ciudad de México; dirige
+                    personalmente cada proyecto. Ex Software Development
+                    Engineer II en una empresa tecnológica multinacional y ex
+                    Gerente Nacional de TI en una naviera internacional.
+                    Software a la medida, portales y automatización para pymes;
+                    la primera versión, sin costo, en 5 días hábiles.
                   </p>
                   <p className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
                     <Link className="link-stylus" href="/contacto">
                       Trabajemos juntos →
                     </Link>
                     <Link className="link-stylus" href="/sobre-mi">
-                      Sobre mí →
+                      El fundador →
                     </Link>
                   </p>
                 </div>
@@ -385,7 +395,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
 
                 {secciones.length > 1 ? (
-                  <nav className="margin-row" aria-label="Contenido">
+                  <nav id="indice-articulo" className="margin-row" aria-label="Contenido">
                     <span className="margin-key">contenido</span>
                     <div className="toc mt-3">
                       {secciones.map((h) => (

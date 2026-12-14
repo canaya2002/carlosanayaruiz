@@ -1,0 +1,69 @@
+/* Ronda 5 — r5-brand. Se importa después de editorial.css. */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LA FIRMA — «Carlos Anaya Ruiz · consultora de software»
+
+   Wordmark tipográfico, sin avatar ni icono. Nombre en el display
+   (Bricolage, tracking cerrado) y, debajo, el descriptor en versalitas de
+   cuerpo con tracking abierto y en grafito: la gramática de un despacho que
+   firma con el nombre de su fundador.
+
+   El descriptor va apilado para no añadir ANCHO a la fila del nav (en xl ya
+   va justa) y se oculta por debajo de 40rem, donde el nombre solo ya llena
+   lo que hay. Grafito sobre papel: 6.6:1.
+   ═══════════════════════════════════════════════════════════════════════ */
+.firm-mark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.firm-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  color: var(--ed-ink);
+  transition: color 160ms var(--ed-ease);
+}
+
+.firm-descriptor {
+  display: none;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}
+
+a:hover > .firm-mark .firm-name,
+a:focus-visible > .firm-mark .firm-name {
+  color: var(--ed-accent);
+}
+
+@media (min-width: 40rem) {
+  .firm-name { font-size: 1.25rem; }
+  .firm-descriptor { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .firm-name { transition: none; }
+}
+
+/* El pie: la misma firma a escala de colofón. */
+.firm-colophon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.firm-colophon .firm-colophon-descriptor {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}

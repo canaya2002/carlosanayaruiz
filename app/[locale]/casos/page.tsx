@@ -19,6 +19,8 @@ import {
   FEATURED_CASES,
 } from '@/data/cases'
 import { CaseCard } from '@/components/sections/cases-preview'
+import { HeroVisual } from '@/components/visuals/scenes'
+import { AgendaCta } from '@/components/agenda-cta'
 import { SectorLink } from '@/components/sections/project-sheet'
 import { projectAnchor } from '@/data/case-register'
 import { SITE_CONFIG } from '@/lib/constants'
@@ -31,10 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
-  const title = en ? 'Custom software cases in Mexico' : 'Casos de software a medida'
+  const title = en ? 'Custom software cases' : 'Casos de software a medida'
   const description = en
-    ? 'Custom software in Mexico: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
-    : 'Software a medida en México: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.'
+    ? 'Custom software: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
+    : 'Software a medida: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.'
   const canonical = routeUrl('casos', locale as Locale)
   const meta = generatePageMetadata({
     locale: locale as Locale,
@@ -93,8 +95,8 @@ export default async function CasesPage({ params }: Props) {
         route: 'casos',
         name: en ? 'Cases by industry' : 'Casos por giro',
         description: en
-          ? 'Projects done as an outside developer for company teams in Mexico. Client names are not published.'
-          : 'Proyectos hechos como desarrollador externo para equipos de empresas en México. No se publican nombres de cliente.',
+          ? 'Projects built as outside development for company teams in any country. Client names are not published.'
+          : 'Proyectos hechos como desarrollo externo para equipos de empresas en cualquier país. No se publican nombres de cliente.',
         type: 'CollectionPage',
         hasBreadcrumb: true,
         mainEntityId: listId,
@@ -117,7 +119,7 @@ export default async function CasesPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
       />
-      <section className="saas-section case-hero">
+      <section className="saas-section case-hero has-visual">
         <p className="proof-line">
           <strong>
             {CASE_PROJECTS.length} {en ? 'projects' : 'proyectos'}
@@ -130,9 +132,29 @@ export default async function CasesPage({ params }: Props) {
         <h1>{en ? 'Cases by industry' : 'Casos por giro'}</h1>
         <p className="saas-lead">
           {en
-            ? 'Projects I did as an outside developer for company teams in Mexico: custom software, web portals, process automation, dashboards, integrations, and AI for businesses. I do not publish their names. Each outcome is estimated.'
-            : 'Proyectos que hice como desarrollador externo para equipos de empresas en México: desarrollo de software a medida, portales web, automatización de procesos, tableros, integraciones e IA para empresas. Por confidencialidad no publico sus nombres. El resultado de cada ficha es estimado.'}
+            ? 'Projects built as outside development for company teams in any country: custom software, web portals, process automation, dashboards, integrations, and AI for businesses. We do not publish their names. Each outcome is estimated.'
+            : 'Proyectos hechos como desarrollo externo para equipos de empresas en cualquier país: desarrollo de software a medida, portales web, automatización de procesos, tableros, integraciones e IA para empresas. Por confidencialidad no publicamos sus nombres. El resultado de cada ficha es estimado.'}
         </p>
+        <div className="saas-actions">
+          <AgendaCta className="btn-primary" location="cases-hero">
+            {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+            <span className="btn-arrow" aria-hidden="true">→</span>
+          </AgendaCta>
+        </div>
+        {/* Índice de giros: salta a cada grupo con su recuento. */}
+        <nav className="r5-jump" aria-label={en ? 'Jump to an industry' : 'Ir a un giro'}>
+          <a href="#featured-title">
+            {en ? 'In detail' : 'En detalle'} <span>{FEATURED_CASES.length}</span>
+          </a>
+          {CASE_GROUPS.map((group) => (
+            <a key={group.id} href={`#group-${group.id}`}>
+              {en ? group.title.en : group.title.es} <span>{group.projects.length}</span>
+            </a>
+          ))}
+        </nav>
+        <div className="case-hero-visual">
+          <HeroVisual kind="kpi-ops" en={en} />
+        </div>
       </section>
 
       <section className="saas-section" aria-labelledby="featured-title">

@@ -17,6 +17,18 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    {
+      name: 'webkit',
+      use: {
+        ...devices['Desktop Safari'],
+        // En Linux, si hay un bus de sesión D-Bus, GIO elige el resolvedor
+        // de proxy de GNOME; sin el esquema `org.gnome.system.proxy`
+        // instalado, el proceso de red de WebKit aborta y TODA navegación
+        // falla con «WebKit encountered an internal error» — también contra
+        // un servidor estático. No es el sitio: era la causa de los 13
+        // fallos de WebKit. `dummy` = conexión directa. Inocuo en macOS.
+        launchOptions: { env: { ...process.env, GIO_USE_PROXY_RESOLVER: 'dummy' } },
+      },
+    },
   ],
 })

@@ -105,12 +105,12 @@ export async function Footer() {
     { href: '/aliados', label: en ? 'Partners' : 'Aliados' },
   ]
 
-  /* Sin ciudad ni coordenadas, a propósito (2026-10-30): el servicio es en
-     línea para todo el país. El único domicilio del sitio vive dentro del
-     aviso de privacidad, que es donde la LFPDPPP lo pide. */
+  /* Sin coordenadas, a propósito: el servicio es en línea para clientes en
+     cualquier país; CDMX es solo dónde está él. El único domicilio del sitio
+     vive dentro del aviso de privacidad, que es donde la LFPDPPP lo pide. */
   const cityLine = en
-    ? `Remote · ${NAP.countryNameEn}`
-    : `En línea · ${NAP.countryName}`
+    ? 'Based in Mexico City · clients anywhere'
+    : 'Desde CDMX · clientes en cualquier país'
 
   /**
    * Un enlace del pie es una FILA, no una píldora: alto táctil de 40 px y la
@@ -132,8 +132,13 @@ export async function Footer() {
             de verdad está en curso: el tiempo de respuesta, con el
             punto que late. Es la misma pareja que abre la portada. */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
-          <Link href="/" className="press font-display text-d2 text-ink">
-            {NAP.name}
+          <Link href="/" className="press firm-colophon text-ink">
+            <span className="font-display text-d2">{NAP.name}</span>
+            <span className="firm-colophon-descriptor">
+              {en
+                ? 'Software consultancy · Carlos personally leads every project'
+                : 'Consultora de software · Carlos dirige personalmente cada proyecto'}
+            </span>
           </Link>
           <p className="stamp flex items-center gap-2.5">
             <span className="live" aria-hidden="true" />

@@ -2,23 +2,23 @@ import { ogHandlers } from '@/lib/og-route'
 
 const handlers = ogHandlers({
   "es": {
-    "eyebrow": "Clínicas · México",
+    "eyebrow": "Clínicas · Remoto",
     "title": "Software para clínicas",
     "subtitle": "La primera versión, sin costo. Precios publicados.",
-    "alt": "Software para clínicas en México — Carlos Anaya Ruiz",
+    "alt": "Software para clínicas — Carlos Anaya Ruiz",
     "facts": [
-      "México",
+      "Cualquier país",
       "Primera versión sin costo",
       "Proyecto demo"
     ]
   },
   "en": {
-    "eyebrow": "Clinics · Mexico",
+    "eyebrow": "Clinics · Remote",
     "title": "Software for clinics",
     "subtitle": "The first version is free. Prices are published.",
-    "alt": "Software for clinics in Mexico — Carlos Anaya Ruiz",
+    "alt": "Software for clinics — Carlos Anaya Ruiz",
     "facts": [
-      "Mexico",
+      "Any country",
       "First version free",
       "Demo project"
     ]

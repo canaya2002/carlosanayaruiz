@@ -14,7 +14,7 @@ import {
   type CountryCode,
 } from '@/data/companies'
 import { getDemoMock, getDemoSlugs, getDemos } from '@/data/demos'
-import { ProductMock, toneFor } from '@/components/visuals/product-mock'
+import { DEMO_TYPE, WorkStage } from '@/components/pages/work-visual'
 import { routing } from '@/i18n/routing'
 import { NAP, ROUTES, SITE_CONFIG, getSiteConfig } from '@/lib/constants'
 import { generateBreadcrumbSchema, type JsonLdNode } from '@/lib/schema'
@@ -59,7 +59,7 @@ export function generateStaticParams() {
    direcciones no se honra.
    ══════════════════════════════════════════════════════════════════════ */
 
-/** `/proyectos/amazon` en español, `/projects/amazon` en inglés. */
+/** `/proyectos/<empresa>` en español, `/projects/<empresa>` en inglés. */
 function projectPath(locale: Locale, slug: string): string {
   return `${ROUTES.proyectos[locale]}/${slug}`
 }
@@ -384,15 +384,13 @@ export default async function ProjectPage({ params }: Props) {
                   {company.name}
                 </h1>
 
-                {company.kind === 'demo' ? (
-                  <ProductMock
-                    variant={getDemoMock(company.slug)}
-                    tone={toneFor(company.slug)}
-                    locale={en ? 'en' : 'es'}
-                    size="hero"
-                    title={company.name}
-                  />
-                ) : null}
+                <WorkStage
+                  id={company.slug}
+                  type={company.kind === 'demo' ? DEMO_TYPE[getDemoMock(company.slug)] : 'portal'}
+                  hint={`${company.slug} ${company.name} ${company.role}`}
+                  en={en}
+                  demo={company.kind === 'demo'}
+                />
 
                 <p className="mt-10 max-w-[46ch] font-human text-lead text-ink-muted">
                   {company.summary}
@@ -576,10 +574,10 @@ export default async function ProjectPage({ params }: Props) {
               ⚠ Antes las tres posiciones se dibujaban siempre, y el comentario
               que había aquí lo defendía: «un hueco que dice la ruta exacta donde
               va el archivo es contenido útil». En la práctica no era eso. Los
-              cinco `shots` están vacíos, así que en /proyectos/amazon —y en las
+              cinco `shots` están vacíos, así que en /proyectos/<empresa> —y en las
               otras cuatro— se leía el aviso honesto de que no hay capturas y
-              justo debajo tres renglones numerados: «Captura 1 de Amazon»,
-              «Captura 2 de Amazon», «Captura 3 de Amazon», sin imagen. Verificado
+              justo debajo tres renglones numerados: «Captura 1 de <empresa>»,
+              «Captura 2 de <empresa>», «Captura 3 de <empresa>», sin imagen. Verificado
               en producción. Eso no se lee como una instrucción: se lee como una
               galería rota, en la página de la empresa más reconocible del
               currículum.
@@ -738,7 +736,7 @@ export default async function ProjectPage({ params }: Props) {
                 {t('ctaButton')} →
               </Link>
               <a
-                className="link-stylus font-mono text-sm"
+                className="link-stylus inline-block py-1 font-mono text-sm"
                 href={`mailto:${NAP.email}`}
               >
                 {NAP.email}

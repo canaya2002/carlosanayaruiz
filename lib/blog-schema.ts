@@ -152,6 +152,10 @@ export function generateBlogIndexGraph(posts: readonly BlogPost[]): SchemaGraph 
           headline: post.title,
           url: postUrl(post),
           datePublished: post.publishedAt,
+          author: { '@id': AUTHOR_ID },
+          image: post.cover
+            ? `${SITE_CONFIG.url}${post.cover}`
+            : BLOG_OG_FALLBACK.url,
         })),
       },
       generateBreadcrumbSchema(

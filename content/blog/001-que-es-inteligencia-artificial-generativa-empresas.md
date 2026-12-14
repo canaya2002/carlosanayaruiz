@@ -13,7 +13,7 @@ tags: ["inteligencia artificial generativa","ia para empresas","transformación 
 
 **La inteligencia artificial generativa es un tipo de IA que crea contenido nuevo —texto, código, imágenes, audio, video— a partir de patrones aprendidos en grandes volúmenes de datos.** A diferencia de la IA tradicional, que clasifica o predice sobre opciones existentes, la generativa produce algo que no estaba ahí antes.
 
-Esa diferencia parece semántica. No lo es. Es la razón por la que en dos años pasó de curiosidad de laboratorio a línea presupuestal en empresas que nunca habían contratado a un ingeniero de datos.
+Esa diferencia parece semántica. No lo es. Es la razón por la que en dos años pasó de curiosidad de laboratorio a línea presupuestal en empresas que nunca habían contratado a un especialista en datos.
 
 Llevo tiempo implementando estos sistemas en producción —en despachos jurídicos con miles de expedientes, en plataformas SaaS, en operaciones de marketing con veinte ubicaciones físicas— y la brecha entre lo que se promete y lo que funciona sigue siendo enorme. Este artículo es lo que sí funciona.
 

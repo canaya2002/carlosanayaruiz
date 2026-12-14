@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { PRICES, priceLabel, type PriceId } from '@/data/offers'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 
 /**
  * «Fragmentos de producto» — un recorte del software que vende cada página.
@@ -309,8 +311,8 @@ function Kpi({ en, ops }: { en: boolean; ops?: boolean }) {
         <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id={ops ? 'vg-ops' : 'vg-sales'} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#4f46e5" stopOpacity="0.22" />
-              <stop offset="1" stopColor="#4f46e5" stopOpacity="0" />
+              <stop offset="0" stopColor="#2340b5" stopOpacity="0.22" />
+              <stop offset="1" stopColor="#2340b5" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[22, 55, 88].map((y) => (
@@ -1477,10 +1479,55 @@ export function Visual({ kind, en, compact }: { kind: VisualKind; en: boolean; c
 }
 
 /** Hero wrapper: the column the page layout reserves for its visual. */
+/**
+ * Foto real por tipo de página (Pexels, ver public/photos/CREDITS.md): la
+ * maqueta ilustrativa se monta ENCIMA de una fotografía, no flota sola. La
+ * foto es ambiente —el tipo de lugar donde se usa el software—, nunca el
+ * cliente. Es el elemento más grande del héroe, así que va con `priority`.
+ */
+const HERO_PHOTO: Partial<Record<VisualKind, PhotoKey>> = {
+  'client-portal': 'story-portal',
+  chat: 'caso-whatsapp',
+  systems: 'hero-laptop',
+  'systems-cloud': 'cierre-escritorio',
+  'portal-orders': 'story-portal',
+  portal: 'story-portal',
+  kpi: 'story-tablero',
+  'kpi-ops': 'story-tablero',
+  vitals: 'story-seo',
+  lighthouse: 'story-seo',
+  listing: 'show-seo',
+  pipeline: 'show-flujo',
+  'pipeline-invoices': 'show-flujo',
+  modules: 'hero-equipo',
+  'python-run': 'hero-laptop',
+  'erp-map': 'caso-erp',
+  calendar: 'cierre-escritorio',
+  inbox: 'caso-whatsapp',
+  quote: 'caso-facturas',
+  industries: 'practica-equipo',
+  whitelabel: 'hero-laptop',
+  site: 'ind-construccion',
+  orders: 'ind-distribuidores',
+  shipments: 'ind-logistica',
+  line: 'ind-manufactura',
+  agenda: 'ind-salud',
+  matters: 'ind-servicios',
+}
+
+/**
+ * Cabecera de las páginas internas: la FOTO real es la protagonista.
+ * Sin maqueta de interfaz montada encima — el dueño la rechazó («parece IA»).
+ * `kind` sigue eligiendo la foto del tema de cada página.
+ */
 export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {
+  const photo = HERO_PHOTO[kind] ?? 'hero-equipo'
   return (
-    <div className="hero-visual">
-      <Visual kind={kind} en={en} />
-    </div>
+    <figure className="hero-visual ed-hv">
+      <span className="ed-hv-photo">
+        <Photo k={photo} en={en} priority sizes="(min-width: 1024px) 34rem, 92vw" />
+      </span>
+      <figcaption className="ed-hv-cap">{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+    </figure>
   )
 }

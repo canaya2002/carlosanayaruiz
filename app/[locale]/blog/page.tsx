@@ -18,6 +18,8 @@ import {
 } from '@/lib/blog'
 import { generateBlogIndexGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
+import { BlogFinder } from '@/components/pages/blog-finder'
+import { Tilt } from '@/components/pages/tilt'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -253,6 +255,25 @@ export default async function BlogIndexPage({ params }: Props) {
               ninguno, la sección «todavía nada» va sola. */}
           {posts.length > 0 ? <ReviewCta id="revision-cta-1" /> : null}
 
+          {posts.length > 0 ? (
+            <section
+              className="bf-section px-(--gutter) pb-6 pt-12 sm:px-10"
+              aria-label={locale === 'en' ? 'Find an article' : 'Encontrar un artículo'}
+            >
+              <Tilt />
+              <BlogFinder
+                en={locale === 'en'}
+                list="#blog-list"
+                total={posts.length}
+                clusters={conContenido.map((cluster) => ({
+                  name: cluster,
+                  id: cluster.replace(/\s+/g, '-'),
+                  count: posts.filter((p) => p.cluster === cluster).length,
+                }))}
+              />
+            </section>
+          ) : null}
+
           {/* ═══ LAS ENTRADAS, POR CLÚSTER ═══════════════════════
               Agrupadas por clúster y no en una sola lista cronológica: el
               índice maestro es una arquitectura de topic clusters, y
@@ -272,13 +293,15 @@ export default async function BlogIndexPage({ params }: Props) {
               </p>
             </section>
           ) : (
-            conContenido.map((cluster, i) => {
+            <div id="blog-list">
+            {conContenido.map((cluster, i) => {
               const delCluster = posts.filter((p) => p.cluster === cluster)
               return (
                 <Fragment key={cluster}>
                   <section
                     className="border-t border-hairline px-(--gutter) pb-20 pt-11 sm:px-10"
                     aria-labelledby={`c-${cluster.replace(/\s+/g, '-')}`}
+                    data-cluster-section=""
                   >
                     <p className="stamp">
                       {delCluster.length}{' '}
@@ -308,6 +331,9 @@ export default async function BlogIndexPage({ params }: Props) {
                           locale="es"
                           hrefLang="es"
                           className="entry group"
+                          data-post=""
+                          data-tilt=""
+                          data-cluster={cluster.replace(/\s+/g, '-')}
                         >
                           {post.cover ? (
                             <span className="cover cover-thumb">
@@ -316,7 +342,7 @@ export default async function BlogIndexPage({ params }: Props) {
                                 alt={post.coverAlt ?? post.title}
                                 width={1600}
                                 height={900}
-                                sizes="(min-width: 40rem) 15rem, 100vw"
+                                sizes="(min-width: 75rem) 24rem, (min-width: 45rem) 46vw, calc(100vw - 3.25rem)"
                               />
                             </span>
                           ) : (
@@ -367,11 +393,14 @@ export default async function BlogIndexPage({ params }: Props) {
                     </div>
                   </section>
                   {i === 1 && conContenido.length > 2 ? (
-                    <ReviewCta id="revision-cta-2" />
+                    <div data-between="">
+                      <ReviewCta id="revision-cta-2" />
+                    </div>
                   ) : null}
                 </Fragment>
               )
-            })
+            })}
+            </div>
           )}
         </div>
       </div>

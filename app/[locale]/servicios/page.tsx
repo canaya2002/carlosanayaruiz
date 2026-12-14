@@ -21,6 +21,25 @@ import { PriceLine } from '@/components/sections/catalog-pages'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WORK_PHASES } from '@/data/practice'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { HydrateNear } from '@/components/motion/hydrate-near'
+import { Tabs } from '@/components/interactive/tabs'
+import { Tilt } from '@/components/interactive/tilt'
+import { Demo, type DemoKind } from '@/components/interactive/demo'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
+import { priceById, priceLabel, type PriceId } from '@/data/offers'
+
+/**
+ * Lo que cada pestaña de servicio suma a su ficha (ronda 5): la foto, el
+ * precio de entrada si lo hay en `data/offers.ts` y la mini demo. SEO técnico
+ * no tiene precio de entrada publicado, así que no se inventa uno.
+ */
+const SERVICE_EXTRA: Record<ServiceId, { photo: PhotoKey; price?: PriceId; demo: DemoKind }> = {
+  'seo-tecnico': { photo: 'show-seo', demo: 'audit:seo' },
+  'nextjs-firebase': { photo: 'show-portal', price: 'portal', demo: 'stock:warehouse' },
+  'ai-automation': { photo: 'show-flujo', price: 'automation', demo: 'flow:invoice' },
+  dashboards: { photo: 'show-tablero', price: 'dashboard', demo: 'board:sales' },
+}
 
 interface Props {
   params: Promise<{ locale: string }>
@@ -70,8 +89,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Portals, dashboards and automations'
       : 'Portales, tableros y automatizaciones',
     description: en
-      ? 'Portals, dashboards, and automations for businesses in Mexico. The first version is free. Scope and starting price, in writing.'
-      : 'Portales, tableros y automatizaciones para empresas en México. La primera versión, sin costo. Alcance y precio, por escrito.',
+      ? 'Portals, dashboards, and automations for businesses in any country. The first version is free. Scope and starting price, in writing.'
+      : 'Portales, tableros y automatizaciones para empresas de cualquier país. La primera versión, sin costo. Alcance y precio, por escrito.',
   })
 }
 
@@ -431,12 +450,28 @@ export default async function ServicesHubPage({ params }: Props) {
                 : 'Todos, uno al lado del otro'}
             </h2>
 
-            <div className="offer-grid swipe-row mt-14">
+            <HydrateNear target="#servicios-pestanas">
+            <div id="servicios-pestanas" className="mt-14">
+            <Tabs
+              label={en ? 'Services' : 'Servicios'}
+              tabs={services.map((service, i) => ({
+                id: service.id,
+                label: (
+                  <>
+                    <span className="r5-tab-kicker">ch {channelId(i)}</span>
+                    {service.title}
+                  </>
+                ),
+              }))}
+            >
               {services.map((service, i) => {
                 const href = servicePath(service, locale) as StaticPathname
+                const extra = SERVICE_EXTRA[service.id]
+                const price = extra.price ? priceById(extra.price) : null
 
                 return (
-                  <article key={service.id} id={service.id} className="band">
+                  <div key={service.id} className="r5-svc">
+                  <article id={service.id} className="min-w-0">
                     <p className="stamp">ch {channelId(i)}</p>
 
                     <h3 className="mt-3 text-d2 text-ink">
@@ -540,9 +575,52 @@ export default async function ServicesHubPage({ params }: Props) {
                       </Link>
                     </p>
                   </article>
+                  <aside className="grid min-w-0 content-start gap-8" aria-label={en ? `${service.title}: at a glance` : `${service.title}: de un vistazo`}>
+                    <figure className="r5-svc-photo">
+                      <span className="ed-photo-frame r5-tilt">
+                        <Photo k={extra.photo} en={en} sizes="(min-width: 1100px) 34vw, 92vw" />
+                      </span>
+                      <figcaption>{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+                    </figure>
+                    <dl className="r5-svc-facts">
+                      <div>
+                        <dt>{en ? 'First version' : 'Primera versión'}</dt>
+                        <dd>
+                          <span className="r5-price">$0 MXN</span>
+                          <span className="block text-sm text-ink-muted">
+                            {en ? 'On your own process, in 5 business days.' : 'Sobre tu propio proceso, en 5 días hábiles.'}
+                          </span>
+                        </dd>
+                      </div>
+                      {price ? (
+                        <div>
+                          <dt>{en ? 'If we continue, from' : 'Si seguimos, desde'}</dt>
+                          <dd>
+                            <span className="r5-price">{priceLabel(price, locale)}</span>
+                            <span className="block text-sm text-ink-muted">{en ? price.en.name : price.es.name}</span>
+                          </dd>
+                        </div>
+                      ) : null}
+                      <div>
+                        <dt>{en ? 'What is included' : 'Qué incluye'}</dt>
+                        <dd>
+                          <ul>
+                            {service.includes.slice(0, 4).map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      </div>
+                    </dl>
+                    <Demo kind={extra.demo} en={en} compact />
+                  </aside>
+                  </div>
                 )
               })}
+            </Tabs>
+            <Tilt />
             </div>
+            </HydrateNear>
           </section>
 
           {/* ═══ CÓMO TRABAJO ════════════════════════════════════

@@ -92,7 +92,7 @@ const booksData: Localized<Book[]> = {
       title: 'SEO Técnico con Next.js: Guía Completa',
       subtitle: 'Domina la indexación, el rendimiento y los datos estructurados',
       description: 'Una guía práctica y profunda sobre cómo implementar SEO técnico de alto nivel en aplicaciones Next.js. Cubre desde la configuración de metadatos y sitemaps hasta Schema JSON-LD avanzado, Core Web Vitals, internacionalización con hreflang y estrategias de renderizado (SSR/ISR/SSG) para máxima visibilidad en buscadores.',
-      audience: 'Desarrolladores web, ingenieros frontend y consultores SEO que quieren dominar la intersección entre ingeniería de rendimiento y posicionamiento orgánico.',
+      audience: 'Desarrolladores web y frontend, y consultores SEO que quieren dominar la intersección entre ingeniería de rendimiento y posicionamiento orgánico.',
       tags: ['SEO Técnico', 'Next.js', 'Schema.org', 'Core Web Vitals', 'Rendimiento Web'],
     },
   ],

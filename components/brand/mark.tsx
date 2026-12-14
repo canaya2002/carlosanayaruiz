@@ -1,18 +1,23 @@
-import Image from 'next/image'
-
-/** Retrato circular. El archivo de origen es 800 px, y `sizes` pide el
- *  recorte que el navegador necesita (40 CSS px, 2× y 3×). */
-export function Mark() {
+/**
+ * LA FIRMA — «Carlos Anaya Ruiz · consultora de software».
+ *
+ * Wordmark tipográfico, sin avatar. La foto en un círculo junto al nombre es
+ * la gramática de un perfil de freelancer; una consultora firma con su nombre
+ * y su descriptor, como un despacho que lleva el nombre de su fundador.
+ *
+ * El descriptor va DEBAJO del nombre y no al lado: no añade ancho a la fila
+ * del nav (que en xl ya va justa) y cabe en los 44 px de alto del enlace.
+ * Por debajo de `sm` se oculta: a 390 px el nombre ya ocupa lo que hay.
+ * Es texto real (no `aria-hidden`): el nombre accesible del enlace dice la
+ * firma completa.
+ */
+export function Wordmark({ en }: { en: boolean }) {
   return (
-    <span className="logo-mark">
-      <Image
-        src="/carlos-anaya-ruiz.jpg"
-        alt=""
-        width={128}
-        height={128}
-        sizes="40px"
-        className="logo-photo"
-      />
+    <span className="firm-mark">
+      <span className="firm-name">Carlos Anaya Ruiz</span>
+      <span className="firm-descriptor">
+        {en ? 'Software consultancy' : 'Consultora de software'}
+      </span>
     </span>
   )
 }

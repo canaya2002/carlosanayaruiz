@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation'
 import { INDUSTRY_STRIP, SPECIALTIES, WORK_PHASES } from '@/data/practice'
 import type { StaticPathname } from '@/i18n/routing'
+import { Photo } from '@/components/visuals/photo'
 
 export function IndustryStrip({ en }: { en: boolean }) {
   return (
@@ -21,10 +22,18 @@ export function IndustryStrip({ en }: { en: boolean }) {
   )
 }
 
-export function Specialties({ en }: { en: boolean }) {
+export function Specialties({ en, photo = false }: { en: boolean; photo?: boolean }) {
   return (
-    <section className="saas-section" aria-labelledby="especialidades-title">
+    <section className={`saas-section${photo ? ' ed-specialties' : ''}`} aria-labelledby="especialidades-title">
       <h2 id="especialidades-title">{en ? 'Specialties' : 'Especialidades'}</h2>
+      {photo ? (
+        <figure className="ed-spec-photo">
+          <span className="ed-photo-frame">
+            <Photo k="practica-equipo" en={en} sizes="(min-width: 1100px) 460px, 92vw" />
+          </span>
+          <figcaption className="vis-cap">{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+        </figure>
+      ) : null}
       <ol className="specialty-list">
         {SPECIALTIES.map((item) => {
           const copy = en ? item.en : item.es

@@ -28,7 +28,99 @@ function esc(s: string): string {
     .replace(/"/g, '&quot;')
 }
 
-function page(locale: Locale): string {
+/**
+ * «¿Buscabas…?» calculado EN EL SERVIDOR con la ruta pedida: similitud de
+ * bigramas (Dice) contra los slugs de las secciones, en los DOS idiomas
+ * (alguien que escribe /es/contact busca /es/contacto) pero enlazando
+ * siempre al idioma de la URL. Sin JS y sin índice que mantener.
+ */
+const LABELS: Partial<Record<keyof typeof ROUTES, [string, string]>> = {
+  services: ['Servicios', 'Services'],
+  seoTecnico: ['SEO técnico', 'Technical SEO'],
+  desarrolloWeb: ['Desarrollo web', 'Web development'],
+  automatizacionIa: ['Automatización con IA', 'AI automation'],
+  dashboards: ['Dashboards', 'Dashboards'],
+  sobreMi: ['Fundador', 'Founder'],
+  contacto: ['Contacto', 'Contact'],
+  agenda: ['Agenda 15 minutos', 'Book 15 minutes'],
+  libros: ['Recursos', 'Resources'],
+  casos: ['Casos', 'Cases'],
+  proyectos: ['Proyectos', 'Projects'],
+  premios: ['Premios', 'Awards'],
+  certificaciones: ['Certificaciones', 'Certifications'],
+  cv: ['CV', 'CV'],
+  blog: ['Blog', 'Blog'],
+  precios: ['Precios', 'Pricing'],
+  industrias: ['Industrias', 'Industries'],
+  distribuidores: ['Distribuidores', 'Distributors'],
+  construccion: ['Construcción', 'Construction'],
+  manufactura: ['Manufactura', 'Manufacturing'],
+  logistica: ['Logística', 'Logistics'],
+  serviciosProfesionales: ['Servicios profesionales', 'Professional services'],
+  salud: ['Salud', 'Healthcare'],
+  privacidad: ['Aviso de privacidad', 'Privacy notice'],
+  terminos: ['Términos', 'Terms'],
+}
+
+function bigrams(s: string): string[] {
+  const t = ` ${s} `
+  const out: string[] = []
+  for (let i = 0; i < t.length - 1; i++) out.push(t.slice(i, i + 2))
+  return out
+}
+
+function dice(a: string, b: string): number {
+  if (!a || !b) return 0
+  const A = bigrams(a)
+  const B = bigrams(b)
+  const pool = new Map<string, number>()
+  for (const g of B) pool.set(g, (pool.get(g) ?? 0) + 1)
+  let hit = 0
+  for (const g of A) {
+    const n = pool.get(g) ?? 0
+    if (n > 0) {
+      hit++
+      pool.set(g, n - 1)
+    }
+  }
+  return (2 * hit) / (A.length + B.length)
+}
+
+function clean(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+function suggest(rest: string[], locale: Locale): { href: string; label: string }[] {
+  const asked = clean(rest.join(' ').slice(0, 120))
+  if (!asked) return []
+  const scored: { key: keyof typeof ROUTES; score: number }[] = []
+  for (const key of Object.keys(LABELS) as (keyof typeof ROUTES)[]) {
+    const r = ROUTES[key]
+    const label = LABELS[key]!
+    const score = Math.max(
+      dice(asked, clean(r.es)),
+      dice(asked, clean(r.en)),
+      dice(asked, clean(label[0])),
+      dice(asked, clean(label[1]))
+    )
+    scored.push({ key, score })
+  }
+  return scored
+    .filter((x) => x.score >= 0.34)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ key }) => ({
+      href: `/${locale}${ROUTES[key][locale]}`,
+      label: LABELS[key]![locale === 'en' ? 1 : 0],
+    }))
+}
+
+function page(locale: Locale, rest: string[] = []): string {
   const en = locale === 'en'
   const copy = en ? messagesEn.notFound : messagesEs.notFound
   const nav = en ? messagesEn.nav : messagesEs.nav
@@ -55,60 +147,174 @@ function page(locale: Locale): string {
       ? `<a href="${esc(contact)}">${esc(nav.contact)}</a>`
       : `<a href="${esc(blog)}">${esc(nav.blog)}</a>`
 
+  const agenda = `/${locale}${ROUTES.agenda[locale]}`
+  const cases = `/${locale}${ROUTES.casos[locale]}`
+  const about = `/${locale}${ROUTES.sobreMi[locale]}`
+  const wa = 'https://wa.me/525569201203'
+  const agendaLabel = en ? 'Book 15 minutes' : 'Agenda 15 minutos'
+  const other = en ? '/es' : '/en'
+  const otherLang = en ? 'es' : 'en'
+  const otherLabel = en ? 'ES' : 'EN'
+  const otherName = en ? 'Español' : 'English'
+  const links = [
+    [services, nav.services],
+    [cases, en ? 'Cases' : 'Casos'],
+    [about, en ? 'About' : 'Sobre mí'],
+    [blog, nav.blog],
+    [contact, nav.contact],
+  ]
+    .map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`)
+    .join('\n')
+  const voice = en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'
+  const guesses = suggest(rest, locale)
+  const guessHtml = guesses.length
+    ? `<section class="guess" aria-labelledby="guess-t">
+<h2 id="guess-t">${en ? 'Were you looking for…' : '¿Buscabas…?'}</h2>
+<ul>${guesses
+        .map((g) => `<li><a href="${esc(g.href)}">${esc(g.label)} <span aria-hidden="true">→</span></a></li>`)
+        .join('')}</ul>
+</section>`
+    : ''
+  const svc: [keyof typeof ROUTES, string, string][] = [
+    ['desarrolloWeb', 'Portales y sistemas a la medida', 'Portals and custom systems'],
+    ['automatizacionIa', 'Flujos, integraciones e IA', 'Workflows, integrations and AI'],
+    ['dashboards', 'Las cifras del negocio en una pantalla', 'Business figures on one screen'],
+    ['seoTecnico', 'Que Google encuentre lo que vendes', 'Get found on Google'],
+  ]
+  const servicesHtml = `<section class="svc" aria-labelledby="svc-t">
+<h2 id="svc-t">${en ? 'Or go straight to a service' : 'O ve directo a un servicio'}</h2>
+<ul>${svc
+    .map(
+      ([key, es, enLabel]) =>
+        `<li><a href="/${locale}${ROUTES[key][locale]}"><strong>${esc(LABELS[key]![en ? 1 : 0])}</strong><span>${esc(en ? enLabel : es)}</span><i aria-hidden="true">→</i></a></li>`
+    )
+    .join('')}</ul>
+</section>`
+  const photo = (w: number) => `/_next/image?url=%2Fphotos%2Fcierre-escritorio.jpg&w=${w}&q=75`
+
   return `<!DOCTYPE html>
 <html lang="${locale}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f4f1eb" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(copy.lead)}" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
 <style>
-  body{margin:0;background:#f6f5f2;color:#0b0b14;font-family:system-ui,sans-serif}
-  a{color:#0b0b14}
-  header,footer{padding:1.1rem 1.4rem}
-  header a{font-weight:700;text-decoration:none}
-  main{display:grid;gap:1.5rem;max-width:68rem;margin:0 auto;padding:2.5rem 1.4rem 4rem}
-  @media(min-width:800px){main{grid-template-columns:1.1fr .9fr;align-items:center}}
-  h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:.98;letter-spacing:-.04em;margin:.4rem 0 0}
-  p{max-width:38rem;line-height:1.5;color:#3f3d48}
-  .actions a{display:inline-block;margin:.4rem 1rem .4rem 0;padding:.7rem 1rem;border-radius:999px;background:#4f46e5;color:#fff;text-decoration:none;font-weight:650}
-  .actions a.ghost{background:#fff;color:#0b0b14;border:1px solid #e7e5e0}
-  nav{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem}
-  .win{overflow:hidden;border:1px solid #e7e5e0;border-radius:1rem;background:#fff;box-shadow:0 18px 40px rgb(11 11 20 / .08)}
-  .win header{display:flex;gap:.35rem;padding:.7rem .8rem;border-bottom:1px solid #eeeae4}
-  .win i{width:.45rem;height:.45rem;border-radius:99px;background:#ddd8d0}
-  .bars{display:flex;align-items:end;gap:.4rem;height:8rem;padding:1rem}
-  .bars b{flex:1;border-radius:.3rem .3rem .1rem .1rem;background:linear-gradient(#7c3aed,#4f46e5)}
-  footer{border-top:1px solid #e7e5e0}
+  :root{--paper:#f4f1eb;--ink:#16140f;--muted:#5a554c;--line:#ddd6ca;--accent:#2340b5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .bar{position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem clamp(1rem,4vw,2.5rem);border-bottom:1px solid var(--line);min-height:4rem}
+  .brand{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+  .wide{display:flex;align-items:center;gap:.4rem 1.25rem;font-size:.92rem;white-space:nowrap}
+  .wide a:not(.btn){text-decoration:none;color:var(--muted)}
+  .wide a:not(.btn):hover{color:var(--ink)}
+  .compact{display:none;align-items:center;gap:.25rem}
+  .lang{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-decoration:none;color:var(--muted)}
+  .menu summary{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0 .9rem;border:1px solid var(--line);border-radius:.375rem;cursor:pointer;list-style:none;font-size:.9rem;font-weight:600}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .bars{position:relative;width:1.1rem;height:1px;background:currentColor}
+  .bars::before,.bars::after{content:"";position:absolute;left:0;width:100%;height:1px;background:currentColor}
+  .bars::before{top:-5px}.bars::after{top:5px}
+  .menu[open] .bars{background:transparent}
+  .menu[open] .bars::before{top:0;transform:rotate(45deg)}
+  .menu[open] .bars::after{top:0;transform:rotate(-45deg)}
+  .sheet{position:absolute;left:0;right:0;top:100%;z-index:10;display:grid;padding:.5rem clamp(1rem,4vw,2.5rem) 1.25rem;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -24px rgb(22 20 15 / .45)}
+  .sheet > a:not(.btn){display:flex;align-items:center;min-height:3rem;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+  .promo{margin:1rem 0;display:grid;gap:.75rem}
+  .promo p{margin:0;color:var(--muted);line-height:1.5}
+  .promo strong{color:var(--ink)}
+  .sheet .btn{justify-content:center}
+  @media(max-width:899.98px){.wide{display:none}.compact{display:flex}}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.7rem 1.1rem;border-radius:.375rem;background:var(--ink);color:var(--paper)!important;text-decoration:none;font-weight:600;border:1px solid var(--ink)}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--ink);background:transparent}
+  main{display:grid;gap:2.5rem;max-width:76rem;margin:0 auto;padding:clamp(2.5rem,7vw,6rem) clamp(1rem,4vw,2.5rem) 5rem}
+  @media(min-width:860px){main{grid-template-columns:1.05fr .95fr;align-items:center}}
+  .kicker{display:flex;align-items:center;gap:.6rem;margin:0;color:var(--muted);font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .kicker::before{content:"";width:1.75rem;height:1px;background:currentColor}
+  h1{font-size:clamp(2.6rem,1.4rem + 5vw,5.2rem);line-height:.95;letter-spacing:-.05em;font-weight:700;margin:1.1rem 0 0;max-width:12ch}
+  .voice{margin:.6rem 0 0;font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(1.8rem,1.1rem + 2.6vw,3rem);line-height:1;letter-spacing:-.02em;color:var(--accent)}
+  .lead{max-width:38rem;margin:1.5rem 0 0;font-size:1.1rem;line-height:1.55;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 0}
+  .more{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:2rem 0 0;padding:1.1rem 0 0;border-top:1px solid var(--line);font-size:.95rem}
+  .more a{text-underline-offset:.25em}
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.375rem;background:#2e2a23}
+  figcaption{margin-top:.6rem;font-family:'Instrument Serif',Georgia,serif;font-style:italic;color:var(--muted);font-size:.95rem}
+  .guess,.svc{grid-column:1/-1}
+  .guess{padding:1.25rem 1.25rem 1rem;border-left:3px solid var(--accent);background:#ece7dd;border-radius:.25rem}
+  .guess h2,.svc h2{margin:0;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .guess ul{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:.6rem 0 0;padding:0;list-style:none}
+  .guess a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font-size:1.25rem;font-weight:650;letter-spacing:-.02em;text-underline-offset:.25em}
+  .svc ul{display:grid;gap:0;margin:.9rem 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  @media(min-width:700px){.svc ul{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+  .svc a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.15rem 1rem;min-height:4.5rem;padding:.9rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .svc strong{font-size:1.15rem;letter-spacing:-.02em}
+  .svc span{grid-column:1;color:var(--muted);font-size:.95rem}
+  .svc i{grid-row:1/3;grid-column:2;font-style:normal;transition:transform .25s}
+  .svc a:hover strong{text-decoration:underline;text-underline-offset:.25em}
+  .svc a:hover i{transform:translateX(4px)}
+  @media(prefers-reduced-motion:reduce){.svc i{transition:none}}
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding:1.4rem clamp(1rem,4vw,2.5rem);border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
-<header>
-<a href="${esc(home)}">Carlos Anaya Ruiz</a>
+<header class="bar">
+<a class="brand" href="${esc(home)}">Carlos Anaya Ruiz</a>
+<nav class="wide" aria-label="${en ? 'Main' : 'Principal'}">
+${links}
+<a href="${esc(other)}" hreflang="${otherLang}" lang="${otherLang}">${otherLabel}</a>
+<a class="btn" href="${esc(agenda)}">${agendaLabel} <span aria-hidden="true">→</span></a>
+</nav>
+<div class="compact">
+<a class="lang" href="${esc(other)}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${otherLabel} · ${otherName}">${otherLabel}</a>
+<details class="menu">
+<summary aria-label="${en ? 'Menu' : 'Menú'}"><span class="bars" aria-hidden="true"></span><span class="menu-label">${en ? 'Menu' : 'Menú'}</span></summary>
+<nav class="sheet" aria-label="${en ? 'Main' : 'Principal'}">
+${links}
+<div class="promo">
+<p><strong>${en ? 'Free first version' : 'Primera versión sin costo'}</strong> ${en ? 'in 5 business days, built on your real process. Closed price only if you like it.' : 'en 5 días hábiles, sobre tu proceso real. Precio cerrado solo si te gusta.'}</p>
+<a class="btn ghost" href="${wa}" rel="noopener">WhatsApp <span aria-hidden="true">→</span></a>
+</div>
+<a class="btn" href="${esc(agenda)}">${agendaLabel} <span aria-hidden="true">→</span></a>
+</nav>
+</details>
+</div>
 </header>
 <main id="main-content">
 <div>
-<p>${esc(copy.title)}</p>
+<p class="kicker">${esc(copy.title)}</p>
 <h1>${esc(copy.heading)}</h1>
-<p>${esc(copy.lead)}</p>
+<p class="voice">${esc(voice)}</p>
+<p class="lead">${esc(copy.lead)}</p>
 <p class="actions">
-<a href="${esc(primaryHref)}">${esc(primaryLabel)}</a>
-<a class="ghost" href="${esc(secondaryHref)}">${esc(secondaryLabel)}</a>
+<a class="btn" href="${esc(primaryHref)}">${esc(primaryLabel)} <span aria-hidden="true">→</span></a>
+<a class="btn ghost" href="${esc(secondaryHref)}">${esc(secondaryLabel)}</a>
+<a class="btn ghost" href="${wa}" rel="noopener">WhatsApp</a>
 </p>
-<nav aria-label="${en ? 'Other pages' : 'Otras páginas'}">
+<nav class="more" aria-label="${en ? 'Other pages' : 'Otras páginas'}">
 <a href="${esc(services)}">${esc(nav.services)}</a>
 ${extra}
 <a href="mailto:${esc(NAP.email)}">${en ? 'report the broken link' : 'reportar el enlace roto'}</a>
 </nav>
 </div>
-<div class="win" aria-hidden="true">
-<header><i></i><i></i><i></i></header>
-<div class="bars"><b style="height:42%"></b><b style="height:68%"></b><b style="height:50%"></b><b style="height:86%"></b><b style="height:74%"></b></div>
-</div>
+<figure>
+<img src="${photo(1080)}" srcset="${photo(640)} 640w, ${photo(1080)} 1080w" sizes="(min-width: 860px) 36rem, 92vw" width="1080" height="720" alt="" decoding="async" />
+<figcaption>${en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+</figure>
+${guessHtml}
+${servicesHtml}
 </main>
 <footer>
 <a href="${esc(home)}">Carlos Anaya Ruiz</a>
+<span>${en ? 'Software consultancy' : 'Consultora de software'}</span>
 </footer>
 </body>
 </html>
@@ -116,9 +322,9 @@ ${extra}
 }
 
 async function respond(ctx: Ctx) {
-  const { locale } = await ctx.params
+  const { locale, rest } = await ctx.params
   const lang: Locale = locale === 'en' ? 'en' : 'es'
-  return new NextResponse(page(lang), {
+  return new NextResponse(page(lang, rest ?? []), {
     status: 404,
     headers: {
       'content-type': 'text/html; charset=utf-8',

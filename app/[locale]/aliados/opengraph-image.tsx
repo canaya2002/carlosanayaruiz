@@ -9,7 +9,7 @@ const handlers = ogHandlers({
     "facts": [
       "Agencias",
       "Marca blanca",
-      "México"
+      "Cualquier país"
     ]
   },
   "en": {
@@ -20,7 +20,7 @@ const handlers = ogHandlers({
     "facts": [
       "Agencies",
       "White-label",
-      "Mexico"
+      "Any country"
     ]
   }
 })

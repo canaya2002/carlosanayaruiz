@@ -20,8 +20,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType: OG_CONTENT_TYPE,
       alt:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — freelance software developer in Mexico City'
-          : 'Carlos Anaya Ruiz — desarrollador de software freelance en Ciudad de México',
+          ? 'Carlos Anaya Ruiz — founder of the software consultancy, Mexico City'
+          : 'Carlos Anaya Ruiz — fundador de la consultora de software, Ciudad de México',
     },
   ]
 }
@@ -32,17 +32,17 @@ export default async function Image({ params }: Params) {
   const en = locale === 'en'
   return renderOgCard({
     locale: locale as Locale,
-    eyebrow: en ? 'About' : 'Sobre mí',
+    eyebrow: en ? 'The founder' : 'El fundador',
     // Not the page h1 (which is the name): the card has to say why the
     // profile is worth opening.
     title: en
-      ? 'The first version, at no cost and with no commitment'
-      : 'La primera versión, sin costo y sin compromiso',
+      ? 'Carlos personally leads every project'
+      : 'Cada proyecto lo dirige Carlos personalmente',
     subtitle: en
-      ? 'Engineering graduate of Tecnológico de Monterrey. Ex Amazon SDE II, Wan Hai Lines, and a US immigration law firm.'
-      : 'Egresado de Ingeniería del Tecnológico de Monterrey. Ex Amazon SDE II, Wan Hai Lines y un despacho de inmigración en EE. UU.',
+      ? 'Tecnológico de Monterrey engineering graduate. Former SDE II at a multinational tech company; IT at a shipping line and a US law firm.'
+      : 'Egresado de Ingeniería del Tec de Monterrey. Ex SDE II en una tecnológica multinacional; TI en una naviera y un despacho en EE. UU.',
     facts: en
-      ? ['Tecnológico de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92']
-      : ['Tec de Monterrey', 'Ex Amazon SDE II', 'TOEFL iBT 92'],
+      ? ['Tecnológico de Monterrey', 'PMP · Scrum Master', 'TOEFL iBT 92']
+      : ['Tec de Monterrey', 'PMP · Scrum Master', 'TOEFL iBT 92'],
   })
 }

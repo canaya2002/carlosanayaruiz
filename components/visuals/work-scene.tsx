@@ -4,7 +4,7 @@ const SCENES = {
   search: ['Rastreo', 'Schema', 'Velocidad'],
   flow: ['Entrada', 'Regla', 'Salida'],
   board: ['Pregunta', 'Serie', 'Lectura'],
-  about: ['Amazon', 'IBM', 'Wan Hai', 'Freelance'],
+  about: ['Multinacional', 'Naviera', 'SDE II', 'Consultora'],
   book: ['Borrador', 'Temas', 'Lectura libre'],
 } as const
 
@@ -23,7 +23,7 @@ export function WorkScene({
           search: ['Crawl', 'Schema', 'Speed'],
           flow: ['Input', 'Rule', 'Output'],
           board: ['Question', 'Series', 'Reading'],
-          about: ['Amazon', 'IBM', 'Wan Hai', 'Freelance'],
+          about: ['Multinational', 'Shipping line', 'SDE II', 'Consultancy'],
           book: ['Draft', 'Topics', 'Free to read'],
         }[kind]
       : SCENES[kind]

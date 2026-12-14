@@ -1,3 +1,5 @@
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -66,6 +68,7 @@ export default async function BooksPage({ params }: Props) {
     title: string
     desc: string
     href: StaticPathname
+    photo: PhotoKey
   }[] = [
     {
       slug: 'seo-tecnico',
@@ -75,6 +78,7 @@ export default async function BooksPage({ params }: Props) {
         ? 'How I work an audit: indexation, rendering, Core Web Vitals, structured data.'
         : 'Cómo trabajo una auditoría: indexación, renderizado, Core Web Vitals, datos estructurados.',
       href: '/seo-tecnico',
+      photo: 'story-seo',
     },
     {
       slug: 'servicios',
@@ -84,15 +88,17 @@ export default async function BooksPage({ params }: Props) {
         ? 'Technical SEO, web development, AI automation, and dashboards.'
         : 'SEO técnico, desarrollo web, automatización con IA y dashboards.',
       href: '/servicios',
+      photo: 'practica-equipo',
     },
     {
       slug: 'sobre-mi',
       kind: en ? 'Background' : 'Trayectoria',
       title: en ? 'Background' : 'Trayectoria',
       desc: en
-        ? 'Engineering graduate of Tecnológico de Monterrey, Amazon, Wan Hai Lines, and a US immigration law firm.'
-        : 'Egresado de Ingeniería del Tec de Monterrey, Amazon, Wan Hai Lines y un despacho de inmigración en EE. UU.',
+        ? 'Engineering graduate of Tecnológico de Monterrey; a multinational tech company, a shipping line, and a US immigration law firm.'
+        : 'Egresado de Ingeniería del Tec de Monterrey; una tecnológica multinacional, una naviera y un despacho de inmigración en EE. UU.',
       href: '/sobre-mi',
+      photo: 'perfil-escritorio',
     },
     {
       slug: 'proyectos',
@@ -102,6 +108,7 @@ export default async function BooksPage({ params }: Props) {
         ? 'A map and a card per project, each with the role, the dates and the stack.'
         : 'Mapa y ficha de cada proyecto, con el rol, el periodo y el stack.',
       href: '/proyectos',
+      photo: 'hero-equipo',
     },
     {
       slug: 'certificaciones',
@@ -111,6 +118,7 @@ export default async function BooksPage({ params }: Props) {
         ? 'What is actually certified — TOEFL iBT included — and what each one covers. PMP and Scrum Master are listed; the Udemy PMP course is exam prep, separate from the credential.'
         : 'Lo que está certificado de verdad, TOEFL iBT incluido, y qué cubre cada una. Constan PMP y Scrum Master; el curso de Udemy es preparación, aparte de la credencial.',
       href: '/certificaciones',
+      photo: 'caso-educacion',
     },
     {
       slug: 'cv',
@@ -120,6 +128,7 @@ export default async function BooksPage({ params }: Props) {
         ? 'The whole track record on one page: roles, education, certifications, and stack.'
         : 'La trayectoria completa en una página: puestos, formación, certificaciones y stack.',
       href: '/cv',
+      photo: 'caso-firma',
     },
   ]
 
@@ -387,7 +396,15 @@ export default async function BooksPage({ params }: Props) {
             <ul className="cover-grid mt-12">
               {resources.map((resource) => (
                 <li key={resource.slug}>
-                  <Link href={resource.href} className="channel group">
+                  <Link href={resource.href} className="channel group ed-card">
+                    <span className="ed-card-photo" aria-hidden="true">
+                      <Photo
+                        k={resource.photo}
+                        en={en}
+                        decorative
+                        sizes="(min-width: 800px) 30vw, 92vw"
+                      />
+                    </span>
                     <span className="channel-id">{resource.kind}</span>
                     <span>
                       <span className="text-d3">{resource.title}</span>

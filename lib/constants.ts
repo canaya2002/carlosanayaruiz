@@ -3,7 +3,7 @@ import { Locale } from '@/data/types'
 export const SITE_CONFIG = {
   name: 'Carlos Anaya Ruiz',
   /** Legal/trading name used for the practice, distinct from the person. */
-  businessName: 'Carlos Anaya Ruiz — Software a la medida para pymes',
+  businessName: 'Carlos Anaya Ruiz — consultora de software',
   /**
    * ⚠ HOST CANÓNICO. Tiene que ser el host que REALMENTE sirve 200.
    *
@@ -191,8 +191,8 @@ export const SEO_IMAGES = {
   avatarHeight: 800,
   /** Alt text per locale — describes the person and the role, no stuffing. */
   avatarAlt: {
-    es: 'Carlos Anaya Ruiz, desarrollador de software freelance en Ciudad de México',
-    en: 'Carlos Anaya Ruiz, freelance software developer in Mexico City',
+    es: 'Carlos Anaya Ruiz, fundador de la consultora de software, en Ciudad de México',
+    en: 'Carlos Anaya Ruiz, founder of the software consultancy, in Mexico City',
   } as Record<Locale, string>,
   /**
    * El retrato de medio cuerpo. Es un RECORTE con canal alfa —fondo
@@ -242,16 +242,24 @@ export const SEO_IMAGES = {
    * azul a violeta. La fuente JPG vive en assets/portraits; esto es el
    * WebP que sirve next/image (y que vuelve a codificar a AVIF).
    */
-  studio: '/carlos-anaya-ruiz-estudio.webp',
+  studio: '/carlos-anaya-ruiz-estudio-hd.webp',
   studioWidth: 851,
   studioHeight: 1417,
   /** Recorte de rostro y hombros para el móvil y los encuadres chicos. */
-  studioFace: '/carlos-anaya-ruiz-estudio-hombros.webp',
+  studioFace: '/carlos-anaya-ruiz-estudio-hombros-hd.webp',
   studioFaceWidth: 851,
   studioFaceHeight: 710,
+  /** AVIF del mismo recorte (8.6 y 15.5 KB contra 45 KB del WebP): es el LCP móvil. */
+  studioFaceAvif: '/carlos-anaya-ruiz-estudio-hombros-640.avif 640w, /carlos-anaya-ruiz-estudio-hombros-851.avif 851w',
+  /** AVIF del retrato completo (30 KB contra 90 KB). */
+  studioAvif: '/carlos-anaya-ruiz-estudio-hd.avif',
+  /** Recorte 4:5 para la ficha «Sobre mí». Fuente máx. 851 px de ancho: pintar a ≤ 26rem para 2×. */
+  studioProfile: '/carlos-anaya-ruiz-estudio-perfil.webp',
+  studioProfileWidth: 851,
+  studioProfileHeight: 1064,
   studioAlt: {
-    es: 'Carlos Anaya Ruiz, desarrollador de software, en un retrato de estudio con abrigo gris y cuello de tortuga negro',
-    en: 'Carlos Anaya Ruiz, software developer, in a studio portrait wearing a grey overcoat and a black turtleneck',
+    es: 'Carlos Anaya Ruiz, fundador de la consultora de software, en un retrato de estudio con abrigo gris y cuello de tortuga negro',
+    en: 'Carlos Anaya Ruiz, founder of the software consultancy, in a studio portrait wearing a grey overcoat and a black turtleneck',
   } as Record<Locale, string>,
   appleTouchIcon: '/apple-touch-icon.png',
   icon192: '/icon-192.png',
@@ -336,17 +344,15 @@ export function getSiteConfig(locale: Locale) {
     { title: string; description: string; ogLocale: string }
   > = {
     es: {
-      title:
-        'Carlos Anaya Ruiz — Desarrollo de software a la medida para pymes',
+      title: 'Carlos Anaya Ruiz — consultora de software',
       description:
-        'Desarrollador freelance en CDMX. Software a la medida, portales de clientes y automatización para pymes en México. La primera versión, sin costo ni compromiso. Ex Amazon (SDE II).',
+        'Consultora de software desde CDMX, clientes en cualquier país: software a la medida, portales y automatización. Primera versión sin costo en 5 días.',
       ogLocale: 'es_MX',
     },
     en: {
-      title:
-        'Carlos Anaya Ruiz — Custom software for businesses in Mexico',
+      title: 'Carlos Anaya Ruiz — software consultancy',
       description:
-        'Freelance developer in Mexico City. Custom software, client portals, and automation for small and mid-size businesses. The first version is free, with no commitment. Ex Amazon (SDE II).',
+        'Software consultancy in Mexico City, clients anywhere: custom software, client portals, and automation. First version free, in 5 business days.',
       ogLocale: 'en_US',
     },
   }

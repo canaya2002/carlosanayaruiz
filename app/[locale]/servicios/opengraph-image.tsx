@@ -37,8 +37,8 @@ export default async function Image({ params }: Params) {
       ? 'Portals, dashboards and automations'
       : 'Portales, tableros y automatizaciones',
     subtitle: en
-      ? 'For businesses in Mexico. The first version is free.'
-      : 'Para empresas en México. La primera versión, sin costo.',
+      ? 'For businesses in any country. The first version is free.'
+      : 'Para empresas de cualquier país. La primera versión, sin costo.',
     facts: en
       ? ['Portals', 'Dashboards', 'Automations']
       : ['Portales', 'Tableros', 'Automatizaciones'],

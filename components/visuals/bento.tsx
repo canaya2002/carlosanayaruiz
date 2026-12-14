@@ -64,7 +64,7 @@ const TILES = {
     { title: 'Menos de 24 h', body: 'Ciudad de México.', kind: 'week', size: '' },
     { title: 'Automatización', body: 'De un evento a una acción.', kind: 'flow', size: 'wide' },
     { title: 'CDMX', body: 'Español e inglés.', kind: 'pin', size: '' },
-    { title: 'En el registro', body: 'Amazon, IBM, Wan Hai Lines.', kind: 'badges', size: '' },
+    { title: 'En el registro', body: 'Tec de Monterrey, PMP, Scrum Master.', kind: 'badges', size: '' },
   ],
   en: [
     { title: 'First version', body: 'No cost. You can open it before you pay.', kind: 'bars', size: 'tall' },
@@ -72,7 +72,7 @@ const TILES = {
     { title: 'Within 24 h', body: 'Mexico City.', kind: 'week', size: '' },
     { title: 'Automation', body: 'From an event to an action.', kind: 'flow', size: 'wide' },
     { title: 'CDMX', body: 'Spanish and English.', kind: 'pin', size: '' },
-    { title: 'On the record', body: 'Amazon, IBM, Wan Hai Lines.', kind: 'badges', size: '' },
+    { title: 'On the record', body: 'Tec de Monterrey, PMP, Scrum Master.', kind: 'badges', size: '' },
   ],
 }
 
