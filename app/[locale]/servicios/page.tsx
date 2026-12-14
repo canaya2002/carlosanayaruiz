@@ -1,3 +1,4 @@
+import { SectionScene } from '@/components/visuals/section-scene'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -297,6 +298,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 ? `channels a–${channelId(services.length - 1)} · parallel`
                 : `canales a–${channelId(services.length - 1)} · paralelos`}
             </p>
+            <SectionScene kind="portal-orders" en={en} />
             <h2 className="mt-5 max-w-[18ch] text-d1">{ts('title')}</h2>
             <p className="mt-6 max-w-[52ch] text-lead">{ts('subtitle')}</p>
 
@@ -379,6 +381,7 @@ export default async function ServicesHubPage({ params }: Props) {
             <p className="stamp">
               {en ? 'where to start' : 'por dónde empezar'}
             </p>
+            <SectionScene kind="kpi-ops" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {en ? 'Which one do you need?' : '¿Cuál necesitas?'}
             </h2>
@@ -433,6 +436,7 @@ export default async function ServicesHubPage({ params }: Props) {
             <p className="stamp">
               {en ? 'what each one covers' : 'qué incluye cada uno'}
             </p>
+            <SectionScene kind="pipeline-invoices" en={en} />
             <h2 className="mt-5 max-w-[18ch] text-d1 text-ink">
               {en
                 ? 'All of them, side by side'
@@ -610,6 +614,7 @@ export default async function ServicesHubPage({ params }: Props) {
                 cuatro páginas de servicio, donde encabeza CINCO fases
                 distintas. Tres versiones del proceso convivían en esta URL
                 y la siguiente. */}
+            <SectionScene kind="lighthouse" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {en ? 'How I work' : 'Cómo trabajo'}
             </h2>
@@ -645,6 +650,7 @@ export default async function ServicesHubPage({ params }: Props) {
 
           {/* ═══ CIERRE ══════════════════════════════════════════ */}
           <section className="border-t border-hairline px-(--gutter) pb-28 pt-16 sm:px-10">
+            <SectionScene kind="quote" en={en} />
             <h2 className="max-w-[20ch] text-d1 text-ink">
               {en
                 ? 'Not sure which one applies? Describe the problem.'

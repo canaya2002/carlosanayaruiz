@@ -284,3 +284,47 @@ li[data-tone='low'] .v8-bar i { background: linear-gradient(90deg, #f59e0b, #f97
   .pv-story .pv-story-scene-head { display: none; }
 }
 
+
+/* ══ Ronda 8 — pasada 2 ══ */
+.cover, .cover-thumb, #blog-list .entry .cover-thumb, .wg-media, .pv-slide, .pv-track-card, .r5-demo, details.r7-faq, .pv-seg,
+.pv-calc-card, .pv-calc-chart, .step-ui, .savings-example, .lead-card, .glass-form, .region-map-frame, .map-inset-frame, .ed-photo-frame {
+  border-radius: 24px !important;
+}
+.cover-thumb img, .wg-media img { border-radius: inherit; }
+details.r7-faq { overflow: hidden; }
+.pv-track-card, details.r7-faq, .r5-demo { box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 40px -28px rgb(30 27 75 / 0.35); }
+.page-ink, .ink-band, .route-finish.page-ink, .saas-cta {
+  border-radius: clamp(24px, 3vw, 40px) !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+.page-ink, .ink-band, .route-finish.page-ink { margin-inline: clamp(0.5rem, 2vw, 1.75rem) !important; }
+.saas-cta .saas-cta-line, .saas-cta.ed-cta-photo .saas-cta-line {
+  font-family: var(--font-archivo), 'Inter', system-ui, sans-serif !important;
+  font-style: normal !important; font-weight: 800 !important; letter-spacing: -0.035em !important;
+  background-image: linear-gradient(100deg, #93c5fd 0%, #a5b4fc 45%, #d8b4fe 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: #c7d2fe !important;
+}
+@media (max-width: 759px) { .v8-live { display: none !important; } }
+section:has(> .v8-sec-scene)::after { content: ''; display: table; clear: both; }
+.v8-sec-scene { position: relative; width: min(100%, 22rem); margin: 0 0 1.75rem; isolation: isolate; }
+.v8-sec-scene .vis { max-width: none; }
+.v8-sec-scene .vis-win { border-radius: 22px; }
+.v8-sec-orb { position: absolute; inset: -12% -8%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(129 140 248 / 0.35), transparent); filter: blur(20px); animation: r8-drift 14s ease-in-out infinite; }
+@media (min-width: 1100px) { .v8-sec-scene { float: right; width: min(26rem, 32vw); margin: 0.5rem 0 2rem 3rem; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .v8-sec-scene, .pv-track-card, details.r7-faq, .cover-thumb, .wg-media, .step-ui {
+      animation: r8-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .v8-sec-scene .vis-win { animation: r8-sway linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes r8-reveal { from { transform: translateY(48px) scale(0.96); } to { transform: none; } }
+@keyframes r8-sway { from { transform: perspective(1000px) rotateY(-10deg) rotateX(6deg); } 50% { transform: none; } to { transform: perspective(1000px) rotateY(8deg) rotateX(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .v8-sec-orb { animation: none; } }
+section:has(> .v8-sec-scene) { overflow-x: clip; }
+.v8-sec-orb { inset: -10% 0; }

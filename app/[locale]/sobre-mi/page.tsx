@@ -1,3 +1,4 @@
+import { SectionScene } from '@/components/visuals/section-scene'
 import type { Metadata } from 'next'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
@@ -362,6 +363,7 @@ export default async function AboutPage({ params }: Props) {
               dentro de `.plate` ya trae su propia tinta medida. */}
           <section id="resumen" className="plate px-(--gutter) py-20 sm:px-10">
             <p className="stamp">{en ? 'profile' : 'perfil'}</p>
+            <SectionScene kind="kpi" en={en} />
             <h2 className="mt-5 max-w-[18ch] text-d1">{t('summary')}</h2>
 
             <p className="statement">
@@ -413,6 +415,7 @@ export default async function AboutPage({ params }: Props) {
             className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10"
           >
             <p className="stamp">{en ? 'track record' : 'trayectoria'}</p>
+            <SectionScene kind="pipeline" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('experience')}
             </h2>
@@ -492,6 +495,7 @@ export default async function AboutPage({ params }: Props) {
             <p className="stamp">
               {en ? 'credentials · verifiable' : 'credenciales · verificables'}
             </p>
+            <SectionScene kind="calendar" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('education')}
             </h2>
@@ -522,6 +526,7 @@ export default async function AboutPage({ params }: Props) {
             </ol>
 
             <div className="mt-16">
+              <SectionScene kind="python-run" en={en} />
               <h2 className="max-w-[16ch] text-d1 text-ink">{t('certs')}</h2>
               <p className="mt-5 max-w-[56ch] text-lead text-ink-muted">
                 {t('credentialsNote')}
@@ -587,6 +592,7 @@ export default async function AboutPage({ params }: Props) {
                 ? `stack · ${stack.length} tools · ${skillCategories.length} groups`
                 : `stack · ${stack.length} herramientas · ${skillCategories.length} grupos`}
             </p>
+            <SectionScene kind="systems-cloud" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('skills')}
             </h2>
@@ -653,6 +659,7 @@ export default async function AboutPage({ params }: Props) {
             <p className="stamp">
               {en ? 'languages · cefr' : 'idiomas · mcer'}
             </p>
+            <SectionScene kind="modules" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('languages')}
             </h2>
@@ -690,6 +697,7 @@ export default async function AboutPage({ params }: Props) {
             <p className="stamp">
               {en ? 'selected work' : 'trabajo destacado'}
             </p>
+            <SectionScene kind="client-portal" en={en} />
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('awards')}
             </h2>
