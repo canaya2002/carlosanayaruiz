@@ -10,6 +10,7 @@ import './r5-pages.css'
 import './r6-restore.css'
 import './r7.css'
 import './r8.css'
+import './r9.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return children

@@ -1,4 +1,5 @@
 'use client'
+import { AcmeMark, AvStack, Av } from '@/components/acme/acme'
 
 import { useState } from 'react'
 
@@ -35,7 +36,7 @@ function Spark({ values, tone = 'brand' }: { values: number[]; tone?: 'brand' | 
 }
 
 function Caption({ lang }: { lang: Lang }) {
-  return <p className="pv-illustrative">{lang === 'en' ? 'Illustrative example' : 'Ejemplo ilustrativo'}</p>
+  return <p className="pv-illustrative">{lang === 'en' ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</p>
 }
 
 function Chrome({ title, badge }: { title: string; badge?: string }) {
@@ -46,7 +47,9 @@ function Chrome({ title, badge }: { title: string; badge?: string }) {
         <i />
         <i />
       </span>
+      <AcmeMark size={18} className="r9-bar-mark" />
       <strong>{title}</strong>
+      <AvStack ids={['ana', 'mei', 'marco']} more={3} size={20} className="r9-bar-team" />
       {badge ? <em className="pv-pill pv-pill-good">{badge}</em> : null}
     </div>
   )
@@ -352,9 +355,9 @@ export function PortalMock({ lang }: { lang: Lang }) {
           <Chrome title={en ? 'Client portal' : 'Portal de clientes'} />
           <div className="pv-portal">
             <div className="pv-portal-head">
-              <span className="pv-avatar" aria-hidden="true">DN</span>
+              <span className="pv-avatar r9-pv-logo" aria-hidden="true"><AcmeMark size={34} /></span>
               <div>
-                <strong>{en ? 'Hi, North Distribution' : 'Hola, Distribuidora Norte'}</strong>
+                <strong>{en ? 'Hi, Acme Industrial' : 'Hola, Acme Industrial'}</strong>
                 <span>{en ? '4 active orders · 2 new documents' : '4 pedidos activos · 2 documentos nuevos'}</span>
               </div>
             </div>
@@ -384,10 +387,10 @@ export function PortalMock({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="pv-float pv-float-toast" aria-hidden="true">
-          <span className="pv-toast-icon">✓</span>
+          <Av id="sofia" size={30} className="r9-pv-toast-av" />
           <div>
             <strong>{en ? 'Order #4821 shipped' : 'Pedido #4821 enviado'}</strong>
-            <span>{en ? 'Client notified by email' : 'Cliente avisado por correo'}</span>
+            <span>{en ? 'Sofía notified Acme by email' : 'Sofía avisó a Acme por correo'}</span>
           </div>
         </div>
       </div>
