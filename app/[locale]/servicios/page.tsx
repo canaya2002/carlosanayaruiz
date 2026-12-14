@@ -22,7 +22,6 @@ import { AgendaCta } from '@/components/agenda-cta'
 import { WORK_PHASES } from '@/data/practice'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HydrateNear } from '@/components/motion/hydrate-near'
-import { Tabs } from '@/components/interactive/tabs'
 import { Tilt } from '@/components/interactive/tilt'
 import { Demo, type DemoKind } from '@/components/interactive/demo'
 import { Photo } from '@/components/visuals/photo'
@@ -450,28 +449,18 @@ export default async function ServicesHubPage({ params }: Props) {
                 : 'Todos, uno al lado del otro'}
             </h2>
 
+            {/* Ronda 6: vuelve la rejilla de la ronda 4 (los cuatro servicios
+                lado a lado; en móvil, carril deslizable). Cada servicio
+                conserva la foto, los datos y la mini demo de la ronda 5. */}
             <HydrateNear target="#servicios-pestanas">
-            <div id="servicios-pestanas" className="mt-14">
-            <Tabs
-              label={en ? 'Services' : 'Servicios'}
-              tabs={services.map((service, i) => ({
-                id: service.id,
-                label: (
-                  <>
-                    <span className="r5-tab-kicker">ch {channelId(i)}</span>
-                    {service.title}
-                  </>
-                ),
-              }))}
-            >
+            <div id="servicios-pestanas" className="offer-grid swipe-row r6-svc-grid mt-14">
               {services.map((service, i) => {
                 const href = servicePath(service, locale) as StaticPathname
                 const extra = SERVICE_EXTRA[service.id]
                 const price = extra.price ? priceById(extra.price) : null
 
                 return (
-                  <div key={service.id} className="r5-svc">
-                  <article id={service.id} className="min-w-0">
+                  <article key={service.id} id={service.id} className="band r6-svc">
                     <p className="stamp">ch {channelId(i)}</p>
 
                     <h3 className="mt-3 text-d2 text-ink">
@@ -574,8 +563,7 @@ export default async function ServicesHubPage({ params }: Props) {
                         {ts('viewService')}: {service.title} →
                       </Link>
                     </p>
-                  </article>
-                  <aside className="grid min-w-0 content-start gap-8" aria-label={en ? `${service.title}: at a glance` : `${service.title}: de un vistazo`}>
+                  <div className="r6-svc-aside grid min-w-0 content-start gap-8" role="group" aria-label={en ? `${service.title}: at a glance` : `${service.title}: de un vistazo`}>
                     <figure className="r5-svc-photo">
                       <span className="ed-photo-frame r5-tilt">
                         <Photo k={extra.photo} en={en} sizes="(min-width: 1100px) 34vw, 92vw" />
@@ -613,11 +601,10 @@ export default async function ServicesHubPage({ params }: Props) {
                       </div>
                     </dl>
                     <Demo kind={extra.demo} en={en} compact />
-                  </aside>
                   </div>
+                  </article>
                 )
               })}
-            </Tabs>
             <Tilt />
             </div>
             </HydrateNear>

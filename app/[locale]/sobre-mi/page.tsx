@@ -20,9 +20,7 @@ import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { PageInk } from '@/components/visuals/page-ink'
-import { RoleTimeline } from '@/components/pages/role-timeline'
 import { CountUp } from '@/components/pages/count-up'
-import { HydrateNear } from '@/components/motion/hydrate-near'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -419,28 +417,63 @@ export default async function AboutPage({ params }: Props) {
               {t('experience')}
             </h2>
 
-            <div className="mt-12">
-              <HydrateNear target=".rt">
-                <RoleTimeline
-                  label={en ? 'Track record' : 'Trayectoria'}
-                  prev={en ? 'Previous role' : 'Puesto anterior'}
-                  next={en ? 'Next role' : 'Puesto siguiente'}
-                  roles={experiences.map((exp) => ({
-                    id: exp.id,
-                    year: exp.startDate.slice(0, 4),
-                    period: `${formatShortDate(exp.startDate, locale, exp.yearOnly)} – ${
-                      exp.endDate ? formatShortDate(exp.endDate, locale) : tc('present')
-                    }`,
-                    location: exp.location,
-                    position: exp.position,
-                    company: exp.company,
-                    description: exp.description,
-                    highlights: exp.highlights,
-                    technologies: exp.technologies ?? [],
-                  }))}
-                />
-              </HydrateNear>
-            </div>
+            {/* Ronda 6: vuelve la línea de trayectoria completa de la ronda 4
+                (todos los puestos visibles, con la línea que crece al desplazar). */}
+            <ol className="role-line mt-12">
+              {experiences.map((exp) => (
+                <li key={exp.id} className="band">
+                  <p className="stamp tabular-nums">
+                    <time
+                      dateTime={
+                        exp.yearOnly ? exp.startDate.slice(0, 4) : exp.startDate
+                      }
+                    >
+                      {formatShortDate(exp.startDate, locale, exp.yearOnly)}
+                    </time>
+                    {' – '}
+                    {exp.endDate ? (
+                      <time dateTime={exp.endDate}>
+                        {formatShortDate(exp.endDate, locale)}
+                      </time>
+                    ) : (
+                      <span>{tc('present')}</span>
+                    )}
+                    {' · '}
+                    {exp.location}
+                  </p>
+
+                  <h3 className="mt-4 text-d3 text-ink">{exp.position}</h3>
+                  <p className="mt-1 text-ink">{exp.company}</p>
+                  <p className="mt-4 max-w-[62ch] text-ink-muted">
+                    {exp.description}
+                  </p>
+
+                  {exp.highlights.length > 0 ? (
+                    <ul className="chip-row">
+                      {exp.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="grid grid-cols-[1.25rem_minmax(0,1fr)] text-ink-muted"
+                        >
+                          <span aria-hidden="true" className="font-mono">
+                            –
+                          </span>
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+
+                  {/* El stack del puesto es un renglón de índice impreso, no
+                      una fila de cápsulas. */}
+                  {exp.technologies && exp.technologies.length > 0 ? (
+                    <p className="stamp mt-5 max-w-[68ch] leading-[2]">
+                      {exp.technologies.join(' · ')}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
 
             <p className="mt-10">
               <Link className="link-stylus" href="/cv">

@@ -7,6 +7,7 @@ import './editorial.css'
 import './r5-brand.css'
 import './r5-interactive.css'
 import './r5-pages.css'
+import './r6-restore.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return children

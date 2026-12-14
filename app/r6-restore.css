@@ -1,0 +1,14 @@
+/* Ronda 6 — restaura la riqueza visual de la ronda 4 sin quitar lo añadido en la ronda 5. */
+
+/* /servicios: «Todos, uno al lado del otro» vuelve a la rejilla de la ronda 4
+   (dos columnas en escritorio, carril deslizable en móvil). Cada servicio
+   conserva la foto, los datos y la mini demo de la ronda 5, apilados debajo. */
+.r6-svc-grid > article.r6-svc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2rem;
+  min-width: 0;
+}
+.r6-svc-grid .r6-svc-aside { min-width: 0; }
+.r6-svc-grid .r5-svc-photo { margin: 0; }
