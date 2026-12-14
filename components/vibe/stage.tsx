@@ -1,7 +1,6 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useLayoutEffect } from 'react'
 
 const RULES: [RegExp, string][] = [
   [/\/(servicios|services|seo-tecnico|technical-seo|desarrollo-web|web-development|automatizacion-ia|ai-automation|dashboards)(\/|$)/, 'services'],
@@ -14,17 +13,21 @@ const RULES: [RegExp, string][] = [
 ]
 
 /**
- * The attribute stays so the palette selectors keep matching.
+ * The palette selectors read `data-vibe-id` from this node through the
+ * sibling combinator (`.vibe-canvas[data-vibe-id] ~ .vibe-root …`).
+ *
+ * It used to be mirrored onto `<html data-vibe>` in a layout effect, with
+ * `html:has([data-vibe-id])` as the pre-hydration fallback. Both were costly:
+ * `:has()` on the root is re-evaluated on DOM mutations anywhere in the
+ * document, and flipping an attribute on `<html>` during hydration forced a
+ * full-document style recalc right after first paint.
+ *
  * The full-viewport shader is not mounted: it was the violet field
  * behind every section, and it ran a paint loop on the home page.
  */
 export function VibeStage() {
   const path = usePathname() || '/'
   const vibe = RULES.find(([re]) => re.test(path))?.[1] ?? 'home'
-
-  useLayoutEffect(() => {
-    document.documentElement.dataset.vibe = vibe
-  }, [vibe])
 
   return <div className="vibe-canvas" data-vibe-id={vibe} hidden />
 }

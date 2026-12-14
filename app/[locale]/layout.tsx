@@ -20,6 +20,7 @@ import { StickyAgenda } from '@/components/agenda-cta'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
 import { MotionRoot } from '@/components/motion/root'
 import { FxRoot } from '@/components/motion/fx-root'
+import { OffscreenPause } from '@/components/motion/offscreen-pause'
 import { RouteFinish } from '@/components/visuals/route-finish'
 import { PageBento } from '@/components/visuals/bento'
 import { VibeStage } from '@/components/vibe/stage'
@@ -306,6 +307,7 @@ export default async function LocaleLayout({
             </main>
             <MotionRoot />
             <FxRoot />
+            <OffscreenPause />
             <Footer />
           </div>
           <StickyAgenda

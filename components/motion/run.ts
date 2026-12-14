@@ -123,7 +123,7 @@ export function startMotion(): () => void {
         velocity = 1 + Math.min(2.2, Math.abs(self.getVelocity()) / 1800)
       },
     })
-    gsap.to(marquee, {
+    const run = gsap.to(marquee, {
       xPercent: -50,
       ease: 'none',
       duration: 46,
@@ -136,6 +136,17 @@ export function startMotion(): () => void {
       },
     })
     marquee.style.animation = 'none'
+    /* El tween escribe `transform` en línea en cada frame: fuera de vista era
+       un recálculo de estilo por frame, para siempre, a miles de píxeles. */
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) run.resume()
+      else run.pause()
+    })
+    seen.observe(marquee)
+    cleanups.push(() => {
+      seen.disconnect()
+      run.kill()
+    })
   }
 
   if (fine) {

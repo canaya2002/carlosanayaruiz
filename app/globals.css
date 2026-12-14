@@ -6173,22 +6173,7 @@ h1.hero-offer {
   --vibe-c: #eef2ff;
 }
 /* v7: one palette on every page. Layout changes. Hue does not. */
-html:is(
-  [data-vibe="services"],
-  [data-vibe="path"],
-  [data-vibe="about"],
-  [data-vibe="blog"],
-  [data-vibe="resources"],
-  [data-vibe="contact"],
-  [data-vibe="legal"],
-  :has([data-vibe-id="services"]),
-  :has([data-vibe-id="path"]),
-  :has([data-vibe-id="about"]),
-  :has([data-vibe-id="blog"]),
-  :has([data-vibe-id="resources"]),
-  :has([data-vibe-id="contact"]),
-  :has([data-vibe-id="legal"])
-) {
+:where(.vibe-canvas:is([data-vibe-id="services"], [data-vibe-id="path"], [data-vibe-id="about"], [data-vibe-id="blog"], [data-vibe-id="resources"], [data-vibe-id="contact"], [data-vibe-id="legal"])) ~ :is(div, aside)[class] {
   --vibe-a: #4f46e5;
   --vibe-b: #6d28d9;
   --vibe-c: #f6f5f2;
@@ -6211,7 +6196,7 @@ html:is(
   pointer-events: none;
   background: linear-gradient(to bottom, transparent 0%, transparent 28%, #fafafa 62%, #fafafa 100%);
 }
-html:is([data-vibe="home"], :has([data-vibe-id="home"])) .vibe-wash {
+:where(.vibe-canvas[data-vibe-id="home"]) ~ :is(div, aside)[class] .vibe-wash {
   background: linear-gradient(to bottom, transparent 0%, transparent 62%, #fafafa 96%);
 }
 .vibe-root::after {
@@ -6260,36 +6245,36 @@ html:is([data-vibe="home"], :has([data-vibe-id="home"])) .vibe-wash {
   pointer-events: none;
   opacity: 0.55;
 }
-html:is([data-vibe="services"], :has([data-vibe-id="services"])) .hero-in::after {
+:where(.vibe-canvas[data-vibe-id="services"]) ~ :is(div, aside)[class] .hero-in::after {
   background: repeating-linear-gradient(115deg, transparent 0 18px, color-mix(in srgb, var(--vibe-a) 18%, transparent) 18px 19px);
   mask-image: linear-gradient(#000, transparent 80%);
 }
-html:is([data-vibe="path"], :has([data-vibe-id="path"])) .hero-in::after {
+:where(.vibe-canvas[data-vibe-id="path"]) ~ :is(div, aside)[class] .hero-in::after {
   background: linear-gradient(115deg, transparent 40%, color-mix(in srgb, var(--vibe-b) 55%, transparent) 40.4%, transparent 41%);
 }
-html:is([data-vibe="about"], :has([data-vibe-id="about"])) .hero-in::after {
+:where(.vibe-canvas[data-vibe-id="about"]) ~ :is(div, aside)[class] .hero-in::after {
   background-image: radial-gradient(rgb(190 18 60 / 0.18) 0.6px, transparent 0.6px);
   background-size: 7px 7px;
   mask-image: radial-gradient(circle at 80% 20%, #000, transparent 70%);
 }
-html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in::after {
+:where(.vibe-canvas[data-vibe-id="blog"]) ~ :is(div, aside)[class] .hero-in::after {
   background-image: radial-gradient(rgb(68 64 60 / 0.2) 0.5px, transparent 0.5px);
   background-size: 5px 5px;
   opacity: 0.35;
 }
-html:is([data-vibe="resources"], :has([data-vibe-id="resources"])) .hero-in::after {
+:where(.vibe-canvas[data-vibe-id="resources"]) ~ :is(div, aside)[class] .hero-in::after {
   background:
     linear-gradient(color-mix(in srgb, var(--vibe-a) 20%, transparent) 1px, transparent 1px),
     linear-gradient(90deg, color-mix(in srgb, var(--vibe-a) 20%, transparent) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: linear-gradient(#000, transparent 85%);
 }
-html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in {
+:where(.vibe-canvas[data-vibe-id="contact"]) ~ :is(div, aside)[class] .hero-in {
   background: radial-gradient(520px 240px at 80% 0%, #4338ca, transparent 60%), #0b1020;
   color: #f8fafc;
 }
-html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in :is(h1, h2, h3, p, li, span, a, dt, dd, small) { color: #eef2ff; }
-html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in .btn-primary { color: #fff; background: #4f46e5; }
+:where(.vibe-canvas[data-vibe-id="contact"]) ~ :is(div, aside)[class] .hero-in :is(h1, h2, h3, p, li, span, a, dt, dd, small) { color: #eef2ff; }
+:where(.vibe-canvas[data-vibe-id="contact"]) ~ :is(div, aside)[class] .hero-in .btn-primary { color: #fff; background: #4f46e5; }
 .saas-card {
   position: relative;
   border: 1.5px solid transparent;
@@ -6321,7 +6306,7 @@ html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in .btn-pri
 @property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @media (prefers-reduced-motion: no-preference) {
   .saas-card { animation: vibe-border 9s linear infinite; }
-  html:not(:is([data-vibe="contact"], :has([data-vibe-id="contact"]))) .hero-in h1 {
+  :where(.vibe-canvas:not([data-vibe-id="contact"])) ~ :is(div, aside)[class] .hero-in h1 {
     background-image: linear-gradient(100deg, #0b1220 30%, var(--vibe-a) 48%, #0b1220 66%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
@@ -6354,7 +6339,7 @@ html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in .btn-pri
   line-height: 1.16;
   overflow: visible;
 }
-html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
+:where(.vibe-canvas[data-vibe-id="blog"]) ~ :is(div, aside)[class] .hero-in h1 {
   line-height: 1.22;
   padding-bottom: 0.12em;
   overflow: visible;
@@ -6364,7 +6349,7 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
   animation: none;
 }
 @media (max-width: 800px) {
-  html:is([data-vibe="services"], :has([data-vibe-id="services"])) .hero-in {
+  :where(.vibe-canvas[data-vibe-id="services"]) ~ :is(div, aside)[class] .hero-in {
     background:
       radial-gradient(circle at 86% 18%, #06b6d4 0 7px, transparent 8px),
       radial-gradient(circle at 68% 34%, #0f766e 0 6px, transparent 7px),
@@ -6374,7 +6359,7 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
       radial-gradient(520px 240px at 100% 0%, rgb(6 182 212 / 0.45), transparent 60%),
       #ecfeff;
   }
-  html:is([data-vibe="path"], :has([data-vibe-id="path"])) .hero-in {
+  :where(.vibe-canvas[data-vibe-id="path"]) ~ :is(div, aside)[class] .hero-in {
     background:
       linear-gradient(#f59e0b, #f59e0b) right 1.4rem top 1.2rem / 3px calc(100% - 2.4rem) no-repeat,
       radial-gradient(circle at calc(100% - 1.25rem) 1.5rem, #fff 0 4px, #f59e0b 5px 8px, transparent 9px),
@@ -6383,12 +6368,12 @@ html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1 {
       radial-gradient(420px 220px at 100% 20%, rgb(245 158 11 / 0.45), transparent 62%),
       #fff7ed;
   }
-  html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in {
+  :where(.vibe-canvas[data-vibe-id="blog"]) ~ :is(div, aside)[class] .hero-in {
     background-color: #faf7f2;
     background-image: radial-gradient(rgb(68 64 60 / 0.16) 0.5px, transparent 0.6px);
     background-size: 4px 4px;
   }
-  html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in::before {
+  :where(.vibe-canvas[data-vibe-id="blog"]) ~ :is(div, aside)[class] .hero-in::before {
     content: "";
     position: absolute;
     z-index: 0;
@@ -6701,8 +6686,8 @@ h1.hero-offer {
 }
 .hero-in::after { opacity: 0; }
 .hero-in h1,
-html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) .hero-in h1,
-html:not(:is([data-vibe="contact"], :has([data-vibe-id="contact"]))) .hero-in h1 {
+:where(.vibe-canvas[data-vibe-id="blog"]) ~ :is(div, aside)[class] .hero-in h1,
+:where(.vibe-canvas:not([data-vibe-id="contact"])) ~ :is(div, aside)[class] .hero-in h1 {
   background: none;
   color: #0b0b14;
   -webkit-text-fill-color: #0b0b14;
@@ -6711,11 +6696,11 @@ html:not(:is([data-vibe="contact"], :has([data-vibe-id="contact"]))) .hero-in h1
   font-weight: 740;
   line-height: 1.02;
 }
-html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in {
+:where(.vibe-canvas[data-vibe-id="contact"]) ~ :is(div, aside)[class] .hero-in {
   background: #f6f5f2;
   color: #0b0b14;
 }
-html:is([data-vibe="contact"], :has([data-vibe-id="contact"])) .hero-in :is(h1, h2, h3, p, li, span, a, dt, dd, small) {
+:where(.vibe-canvas[data-vibe-id="contact"]) ~ :is(div, aside)[class] .hero-in :is(h1, h2, h3, p, li, span, a, dt, dd, small) {
   color: #0b0b14;
 }
 .portrait-frame {
@@ -7783,22 +7768,7 @@ main:has(.saas-page) .route-finish { display: none; }
 }
 
 /* ══ v8.1. One palette, heroes with a real window, lighter dial. ══ */
-html:is(
-  [data-vibe="services"],
-  [data-vibe="path"],
-  [data-vibe="about"],
-  [data-vibe="blog"],
-  [data-vibe="resources"],
-  [data-vibe="contact"],
-  [data-vibe="legal"],
-  :has([data-vibe-id="services"]),
-  :has([data-vibe-id="path"]),
-  :has([data-vibe-id="about"]),
-  :has([data-vibe-id="blog"]),
-  :has([data-vibe-id="resources"]),
-  :has([data-vibe-id="contact"]),
-  :has([data-vibe-id="legal"])
-) .hero-in {
+:where(.vibe-canvas:is([data-vibe-id="services"], [data-vibe-id="path"], [data-vibe-id="about"], [data-vibe-id="blog"], [data-vibe-id="resources"], [data-vibe-id="contact"], [data-vibe-id="legal"])) ~ :is(div, aside)[class] .hero-in {
   background: #f6f5f2;
   background-image: none;
   color: #0b0b14;
@@ -9469,7 +9439,7 @@ main section h2.text-d1 {
 
 
 /* El trazo decorativo de la cabecera del blog sobraba en el artículo: se leía como un icono suelto arriba a la derecha. */
-html:is([data-vibe="blog"], :has([data-vibe-id="blog"])) article.hero-in::before { content: none; }
+:where(.vibe-canvas[data-vibe-id="blog"]) ~ :is(div, aside)[class] article.hero-in::before { content: none; }
 
 /* ── WHATSAPP (vista previa) ──────────────────────────────────
    Secundario junto a «Agenda 15 minutos»: el mismo cuerpo que

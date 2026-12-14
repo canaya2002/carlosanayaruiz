@@ -25,12 +25,22 @@ async function gtagCount(page: Page, name: string) {
 test.beforeEach(async ({ page, browserName }) => {
   if (browserName !== 'webkit') return
   await page.route('**/*', async (route) => {
-    if (route.request().resourceType() !== 'document') return route.continue()
-    const response = await route.fetch()
-    const headers = { ...response.headers() }
-    const csp = headers['content-security-policy']
-    if (csp) headers['content-security-policy'] = csp.replace(/;?\s*upgrade-insecure-requests/, '')
-    await route.fulfill({ response, headers })
+    const request = route.request()
+    // Solo el documento propio: el iframe de Cal.com en /agenda también es un
+    // `document`, y si la prueba termina mientras se descarga, `route.fetch`
+    // revienta con «Target page… has been closed» (intermitente, 2 de 6).
+    if (request.resourceType() !== 'document' || !request.url().startsWith('http://127.0.0.1')) {
+      return route.continue().catch(() => {})
+    }
+    try {
+      const response = await route.fetch()
+      const headers = { ...response.headers() }
+      const csp = headers['content-security-policy']
+      if (csp) headers['content-security-policy'] = csp.replace(/;?\s*upgrade-insecure-requests/, '')
+      await route.fulfill({ response, headers })
+    } catch {
+      // La página se cerró a media descarga: ya no hay nada que servir.
+    }
   })
 })
 

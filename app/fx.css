@@ -832,3 +832,32 @@ header.site-header .drop-panel.mega-panel {
 @keyframes bar-grow { from { transform: scaleY(0.15); } to { transform: scaleY(1); } }
 @keyframes flow-dot { to { transform: translateX(260%); } }
 @keyframes pin-ring { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ═══ Portada: lo que está bajo el pliegue no se calcula al cargar (dic-13) ═══
+   Medido con CPU 4×: el primer estilo+layout de /es costaba ~780 ms y ~600
+   eran secciones bajo el pliegue (el carrusel solo, ~200). Aquí se saltan
+   hasta que se acercan al viewport. Los bucles infinitos de esas secciones
+   se pausan fuera de vista (`OffscreenPause`), que es lo que hacía caro
+   `content-visibility` cuando se probó la primera vez. */
+.saas-page > :is(section, div):not(.hero-screen, .stack-marquee) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+/* La historia apilada (móvil, o escritorio con movimiento reducido) son
+   cuatro maquetas completas una debajo de otra, y arranca justo en el
+   pliegue: era el 70% de lo que se pintaba al cargar. Desde la segunda
+   escena se calculan al acercarse. Fijada en escritorio no aplica: ahí las
+   cuatro comparten celda y la contención recortaría el giro 3D. */
+@media not ((min-width: 1100px) and (prefers-reduced-motion: no-preference)) {
+  .pv-story-scene + .pv-story-scene {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+  }
+}
+/* El brillo de `.btn-primary` corre en bucle y, sin capa propia, Chrome lo
+   resolvía en el hilo principal: un recálculo de estilo por frame mientras la
+   barra fija de agenda está en pantalla (o sea, siempre en el teléfono).
+   Medido a 390 en reposo: 331 → 17 recálculos en 5.5 s. Puntual: ~6 botones. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary::after { will-change: transform; }
+}
