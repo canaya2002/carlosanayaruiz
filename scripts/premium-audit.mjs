@@ -23,7 +23,7 @@ const OUT = positional[1] || '/workspace/claude-redesign/shots/premium-v3'
 const SHOTS = path.join(OUT, 'audit')
 const VIEWPORTS = [
   { w: 1440, h: 900, dpr: 2 },
-  { w: 1280, h: 800, dpr: 1 },
+  { w: 1024, h: 768, dpr: 1 },
   { w: 768, h: 1024, dpr: 1 },
   { w: 390, h: 844, dpr: 2 },
   { w: 360, h: 740, dpr: 1 },

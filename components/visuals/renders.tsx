@@ -23,7 +23,7 @@ export function InkArt({
         alt=""
         fill
         sizes={sizes}
-        quality={60}
+        quality={75}
         placeholder="blur"
         blurDataURL={p.blur}
         className="ink-art-img"
@@ -42,7 +42,7 @@ export function FlowArt({ sizes = '(min-width: 900px) 420px, 92vw' }: { sizes?: 
         width={1024}
         height={1024}
         sizes={sizes}
-        quality={60}
+        quality={75}
         className="flow-plate"
       />
       <svg className="flow-lines" viewBox="0 0 100 100" aria-hidden="true">

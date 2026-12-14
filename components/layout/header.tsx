@@ -1,6 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Photo } from '@/components/visuals/photo'
+import type { PhotoKey } from '@/data/photos'
 import { useLocale, useTranslations } from 'next-intl'
 import { clsx } from 'clsx'
 import { Link, usePathname } from '@/i18n/navigation'
@@ -1296,25 +1298,28 @@ function MegaIcon({ href }: { href: string }) {
   )
 }
 
+/**
+ * Vista previa del desplegable de Servicios: una FOTO real por servicio
+ * (Pexels, ver public/photos/CREDITS.md), cruzada por `:has()` según la fila
+ * bajo el puntero o con foco. Perezosas: el panel está oculto hasta abrirse,
+ * así que no pesan en la carga.
+ */
+const MEGA_SHOTS: { photo: PhotoKey; es: string; en: string }[] = [
+  { photo: 'story-portal', es: 'Portal de clientes', en: 'Client portal' },
+  { photo: 'story-tablero', es: 'Tablero', en: 'Dashboard' },
+  { photo: 'story-flujo', es: 'Automatización', en: 'Automation' },
+  { photo: 'story-seo', es: 'SEO', en: 'SEO' },
+]
+
 function MegaPreview({ en }: { en: boolean }) {
   return (
     <div className="mega-preview" aria-hidden="true">
-      <div className="mega-shot mega-shot-0">
-        <b>{en ? 'Client portal' : 'Portal de clientes'}</b>
-        <i /><i /><i />
-      </div>
-      <div className="mega-shot mega-shot-1">
-        <b>{en ? 'Dashboard' : 'Tablero'}</b>
-        <span className="mega-bars"><i /><i /><i /><i /><i /></span>
-      </div>
-      <div className="mega-shot mega-shot-2">
-        <b>{en ? 'Automation' : 'Automatización'}</b>
-        <span className="mega-flow"><i /><s /><i /><s /><i /></span>
-      </div>
-      <div className="mega-shot mega-shot-3">
-        <b>SEO</b>
-        <span className="mega-rings"><i>98</i><i>100</i><i>100</i></span>
-      </div>
+      {MEGA_SHOTS.map((shot, i) => (
+        <div key={shot.photo} className={`mega-shot mega-shot-${i}`}>
+          <Photo k={shot.photo} en={en} decorative sizes="216px" />
+          <b>{en ? shot.en : shot.es}</b>
+        </div>
+      ))}
       <p className="mega-cap">
         <span>{en ? 'Free first version' : 'Primera versión sin costo'}</span>
         <span>{en ? '5 business days' : '5 días hábiles'}</span>

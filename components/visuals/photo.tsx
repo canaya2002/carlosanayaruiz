@@ -18,7 +18,7 @@ export function Photo({
   fill = true,
   priority = false,
   decorative = false,
-  quality = 60,
+  quality = 75,
 }: {
   k: PhotoKey
   en: boolean
