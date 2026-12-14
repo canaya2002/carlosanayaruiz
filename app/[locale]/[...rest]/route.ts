@@ -59,6 +59,20 @@ function page(locale: Locale): string {
   const cases = `/${locale}${ROUTES.casos[locale]}`
   const about = `/${locale}${ROUTES.sobreMi[locale]}`
   const wa = 'https://wa.me/525569201203'
+  const agendaLabel = en ? 'Book 15 minutes' : 'Agenda 15 minutos'
+  const other = en ? '/es' : '/en'
+  const otherLang = en ? 'es' : 'en'
+  const otherLabel = en ? 'ES' : 'EN'
+  const otherName = en ? 'Español' : 'English'
+  const links = [
+    [services, nav.services],
+    [cases, en ? 'Cases' : 'Casos'],
+    [about, en ? 'About' : 'Sobre mí'],
+    [blog, nav.blog],
+    [contact, nav.contact],
+  ]
+    .map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`)
+    .join('\n')
   const voice = en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'
   const photo = (w: number) => `/_next/image?url=%2Fphotos%2Fcierre-escritorio.jpg&w=${w}&q=75`
 
@@ -78,11 +92,29 @@ function page(locale: Locale): string {
   body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding:1rem clamp(1rem,4vw,2.5rem);border-bottom:1px solid var(--line)}
-  .brand{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:1.05rem}
-  .bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.25rem;font-size:.92rem}
-  .bar nav a{text-decoration:none;color:var(--muted)}
-  .bar nav a:hover{color:var(--ink)}
+  .bar{position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem clamp(1rem,4vw,2.5rem);border-bottom:1px solid var(--line);min-height:4rem}
+  .brand{font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+  .wide{display:flex;align-items:center;gap:.4rem 1.25rem;font-size:.92rem;white-space:nowrap}
+  .wide a:not(.btn){text-decoration:none;color:var(--muted)}
+  .wide a:not(.btn):hover{color:var(--ink)}
+  .compact{display:none;align-items:center;gap:.25rem}
+  .lang{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-decoration:none;color:var(--muted)}
+  .menu summary{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0 .9rem;border:1px solid var(--line);border-radius:.375rem;cursor:pointer;list-style:none;font-size:.9rem;font-weight:600}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .bars{position:relative;width:1.1rem;height:1px;background:currentColor}
+  .bars::before,.bars::after{content:"";position:absolute;left:0;width:100%;height:1px;background:currentColor}
+  .bars::before{top:-5px}.bars::after{top:5px}
+  .menu[open] .bars{background:transparent}
+  .menu[open] .bars::before{top:0;transform:rotate(45deg)}
+  .menu[open] .bars::after{top:0;transform:rotate(-45deg)}
+  .sheet{position:absolute;left:0;right:0;top:100%;z-index:10;display:grid;padding:.5rem clamp(1rem,4vw,2.5rem) 1.25rem;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -24px rgb(22 20 15 / .45)}
+  .sheet > a:not(.btn){display:flex;align-items:center;min-height:3rem;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+  .promo{margin:1rem 0;display:grid;gap:.75rem}
+  .promo p{margin:0;color:var(--muted);line-height:1.5}
+  .promo strong{color:var(--ink)}
+  .sheet .btn{justify-content:center}
+  @media(max-width:899.98px){.wide{display:none}.compact{display:flex}}
   .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.7rem 1.1rem;border-radius:.375rem;background:var(--ink);color:var(--paper)!important;text-decoration:none;font-weight:600;border:1px solid var(--ink)}
   .btn:hover{background:var(--accent);border-color:var(--accent)}
   .btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--line)}
@@ -106,14 +138,25 @@ function page(locale: Locale): string {
 <body>
 <header class="bar">
 <a class="brand" href="${esc(home)}">Carlos Anaya Ruiz</a>
-<nav aria-label="${en ? 'Main' : 'Principal'}">
-<a href="${esc(services)}">${esc(nav.services)}</a>
-<a href="${esc(cases)}">${en ? 'Cases' : 'Casos'}</a>
-<a href="${esc(about)}">${en ? 'About' : 'Sobre mí'}</a>
-<a href="${esc(blog)}">${esc(nav.blog)}</a>
-<a href="${esc(contact)}">${esc(nav.contact)}</a>
-<a class="btn" href="${esc(agenda)}">${en ? 'Book 15 minutes' : 'Agenda 15 minutos'} <span aria-hidden="true">→</span></a>
+<nav class="wide" aria-label="${en ? 'Main' : 'Principal'}">
+${links}
+<a href="${esc(other)}" hreflang="${otherLang}" lang="${otherLang}">${otherLabel}</a>
+<a class="btn" href="${esc(agenda)}">${agendaLabel} <span aria-hidden="true">→</span></a>
 </nav>
+<div class="compact">
+<a class="lang" href="${esc(other)}" hreflang="${otherLang}" lang="${otherLang}" aria-label="${otherName}">${otherLabel}</a>
+<details class="menu">
+<summary aria-label="${en ? 'Menu' : 'Menú'}"><span class="bars" aria-hidden="true"></span><span class="menu-label">${en ? 'Menu' : 'Menú'}</span></summary>
+<nav class="sheet" aria-label="${en ? 'Main' : 'Principal'}">
+${links}
+<div class="promo">
+<p><strong>${en ? 'Free first version' : 'Primera versión sin costo'}</strong> ${en ? 'in 5 business days, built on your real process. Closed price only if you like it.' : 'en 5 días hábiles, sobre tu proceso real. Precio cerrado solo si te gusta.'}</p>
+<a class="btn ghost" href="${wa}" rel="noopener">WhatsApp <span aria-hidden="true">→</span></a>
+</div>
+<a class="btn" href="${esc(agenda)}">${agendaLabel} <span aria-hidden="true">→</span></a>
+</nav>
+</details>
+</div>
 </header>
 <main id="main-content">
 <div>

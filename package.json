@@ -21,7 +21,7 @@
     "media:manifest": "node scripts/generate-media-manifest.mjs",
     "check:layout": "node scripts/layout-audit.mjs",
     "blog:data": "node scripts/generate-blog-data.mjs",
-    "blog:covers": "node scripts/blog-covers.mjs",
+    "blog:covers": "node scripts/blog-photo-covers.mjs",
     "check:blog": "node scripts/blog-check.mjs && node scripts/check-blog-dates.mjs",
     "check:blog-dates": "node scripts/check-blog-dates.mjs",
     "vercel:env": "node scripts/vercel-env.mjs",

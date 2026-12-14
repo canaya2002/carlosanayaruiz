@@ -116,9 +116,12 @@ const PHOTOS = {
     es: 'Manos escribiendo en una laptop sobre una mesa de madera',
     en: 'Hands typing on a laptop on a wooden table',
   },
-  'banda-noche': {
-    es: 'Manos escribiendo en una laptop de noche, con una lámpara cálida al fondo',
-    en: 'Hands typing on a laptop at night, with a warm lamp behind',
+  'banda-teclado': {
+    // vertical → horizontal: las manos y el teclado mandan; la pantalla, con
+    // código, queda de lado en el canto izquierdo y no es el centro.
+    crop: [0, 0.3, 1, 0.42],
+    es: 'Manos escribiendo de noche en una laptop con código en la pantalla',
+    en: 'Hands typing at night on a laptop with code on screen',
   },
   'cierre-escritorio': {
     es: 'Escritorio en penumbra con una laptop abierta y una lámpara',

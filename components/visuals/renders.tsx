@@ -4,12 +4,12 @@ import { PHOTOS, type PhotoKey } from '@/data/photos'
 const FLOW = '/3d/flow-3d.jpg'
 
 /**
- * Fondo de las bandas oscuras: una FOTO real (manos escribiendo de noche,
+ * Fondo de las bandas oscuras: una FOTO real (manos al teclado de noche,
  * Pexels — ver public/photos/CREDITS.md), no un render. Decorativa; el velo
  * de `.ink-scrim` sostiene el contraste AA del texto blanco encima.
  */
 export function InkArt({
-  photo = 'banda-noche',
+  photo = 'banda-teclado',
   sizes = '(min-width: 1280px) 1200px, 100vw',
 }: {
   photo?: PhotoKey

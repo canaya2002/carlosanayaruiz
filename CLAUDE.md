@@ -917,6 +917,13 @@ un artículo sin FAQ, anclas repetidas o frontmatter incompleto. Hoy: **0 proble
 
 ## Las portadas: 99 de 100, y cómo se emparejaron
 
+> ⚠ **SUPERADO (ronda 4, dic 2026):** los renders 3D de IA se retiraron. Las 105
+> portadas son ahora fotografía real de Pexels con tono cálido desaturado horneado,
+> generadas por `npm run blog:covers` (`scripts/blog-photo-covers.mjs` +
+> `scripts/blog-photo-catalog.tsv`, originales en `assets/blog-photos/`, fuera de
+> git). Créditos en `public/photos/CREDITS.md`. `/blog/*` es inmutable: si cambia
+> una foto, cambia el nombre del archivo. Lo que sigue es historia.
+
 Llegaron con el nombre que les puso la herramienta que las generó —`ChatGPT Image 21 ago
 2026, 13_31_41.png`, `Gemini_Generated_Image_wxqh77wxqh77wxqh.jpg`— que no dice nada ni a
 una persona ni a un buscador. 214 MB en 99 archivos.

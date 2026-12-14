@@ -231,14 +231,14 @@ export const PHOTOS = {
       en: 'Hands typing on a laptop on a wooden table',
     },
   },
-  'banda-noche': {
-    src: '/photos/banda-noche.jpg',
+  'banda-teclado': {
+    src: '/photos/banda-teclado.jpg',
     width: 1800,
-    height: 1013,
-    blur: 'data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkAA4BaJQBOgB60dXmAAAD+96meourfM8P9efqCt8cejbauDltIazfbWO89eyTyox4wXIJ581KDe1ZyAa00hJsT4FTUvORAAA==',
+    height: 1134,
+    blur: 'data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJZQAAp2tMOzjmAAA/vXgPsHotNbLvxRk1HwXhRH79nTuAEFi174DdiJctuO9S/SE2tCPPyfc0tvZVAA=',
     alt: {
-      es: 'Manos escribiendo en una laptop de noche, con una lámpara cálida al fondo',
-      en: 'Hands typing on a laptop at night, with a warm lamp behind',
+      es: 'Manos escribiendo de noche en una laptop con código en la pantalla',
+      en: 'Hands typing at night on a laptop with code on screen',
     },
   },
   'cierre-escritorio': {
