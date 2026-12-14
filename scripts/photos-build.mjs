@@ -21,6 +21,8 @@
  * (`caso-gastos`, `banda-teclado`) se pasan a horizontal.
  */
 import sharp from 'sharp'
+import { createHash } from 'node:crypto'
+import { readdir, unlink } from 'node:fs/promises'
 import { writeFile, mkdir } from 'node:fs/promises'
 
 const SRC = 'assets/photos-originales'
@@ -186,11 +188,19 @@ for (const [key, meta] of Object.entries(PHOTOS)) {
   const out = sharp(buf).resize({ width: 1800, withoutEnlargement: true })
   const file = await out.jpeg({ quality: 78, progressive: true, mozjpeg: true }).toBuffer()
   const fm = await sharp(file).metadata()
-  await writeFile(`${OUT}/${key}.jpg`, file)
+  // El nombre lleva el hash del contenido: /_next/image y los CDN cachean por
+  // URL, así que una foto sustituida con el mismo nombre seguiría sirviéndose
+  // vieja. Nombre nuevo = caché nueva.
+  const hash = createHash('sha1').update(file).digest('hex').slice(0, 8)
+  const name = `${key}-${hash}.jpg`
+  for (const f of await readdir(OUT)) {
+    if (f.endsWith('.jpg') && f !== name && (f === `${key}.jpg` || /^[a-z0-9-]+-[0-9a-f]{8}\.jpg$/.test(f) && f.slice(0, -13) === key)) await unlink(`${OUT}/${f}`)
+  }
+  await writeFile(`${OUT}/${name}`, file)
   const tiny = await sharp(file).resize(16).webp({ quality: 40 }).toBuffer()
   rows.push({
     key,
-    src: `/photos/${key}.jpg`,
+    src: `/photos/${name}`,
     width: fm.width,
     height: fm.height,
     blur: `data:image/webp;base64,${tiny.toString('base64')}`,

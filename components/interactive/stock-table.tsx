@@ -211,9 +211,11 @@ export function StockTable({ preset = 'warehouse', en, compact = false }: { pres
                     type="button"
                     className="r5-icon-btn"
                     onClick={() => scan(i)}
-                    aria-label={en ? `Scan one out: ${item.name.en}` : `Escanear una salida: ${item.name.es}`}
                   >
                     −1
+                    <span className="sr-only">
+                      {en ? ` · scan one out: ${item.name.en}` : ` · escanear una salida: ${item.name.es}`}
+                    </span>
                   </button>
                 </td>
               </tr>

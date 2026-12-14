@@ -12,7 +12,7 @@ export interface Photo {
 
 export const PHOTOS = {
   'hero-laptop': {
-    src: '/photos/hero-laptop.jpg',
+    src: '/photos/hero-laptop-deab873f.jpg',
     width: 1800,
     height: 1202,
     blur: 'data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQAgCdASoQAAsAA4BaJbACdAYu5nZFAOtn5DQA/gvB8ACl+RB2dMT5PYt/j4uHUDl2A2+Tl2O/W7cV6fnDs4CEvsgAfaEzl2jguojjRpz50s9fm3Ptp4omis0uDDSK4PlcXxVqLdN/QH3hCCay1f6YAAA=',
@@ -22,7 +22,7 @@ export const PHOTOS = {
     },
   },
   'hero-almacen': {
-    src: '/photos/hero-almacen.jpg',
+    src: '/photos/hero-almacen-3b380728.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAgCdASoQAAsAA4BaJagCdEf/i1eO3cD/kUVvsAAAzjajie/2GyY4W+c17gfUxOc80jy4Rafy8RnoU6rmllThDtpq712ab3R8+EHLazzoOMmmqPUT1otdC3T4Cb8mcQZLpJ/Vc7DHxH85tiagy3LfehYOAAAA',
@@ -32,7 +32,7 @@ export const PHOTOS = {
     },
   },
   'hero-equipo': {
-    src: '/photos/hero-equipo.jpg',
+    src: '/photos/hero-equipo-f37a4ccc.jpg',
     width: 1800,
     height: 1202,
     blur: 'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQAAsAA4BaJaACdAYtVdN9t5fIAAD+6j5k25wGSzDj1ccThsQc2MKiq1rJzU0DIBIlT6Il3vGibD06WrosXC4do2L0h1sr/R89J8tFNQlj7ja50AsanC45zRBjCnq9DA8abXYAAAA=',
@@ -42,7 +42,7 @@ export const PHOTOS = {
     },
   },
   'story-portal': {
-    src: '/photos/story-portal.jpg',
+    src: '/photos/story-portal-c7f78c7d.jpg',
     width: 1800,
     height: 1202,
     blur: 'data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwAgCdASoQAAsAA4BaJbACdAYvXqb0+VTZmXeAAP7m6OD3z3I6cf50Af0dC2VuwR/0Qlq6WIYNmyTErboAQy6+HtfPQULzzNqa9O2GmCXXZad+s7sopTlQ9jWX1O6SNIQXyu97LN8JsbleavR1jzyswAA=',
@@ -52,7 +52,7 @@ export const PHOTOS = {
     },
   },
   'story-flujo': {
-    src: '/photos/story-flujo.jpg',
+    src: '/photos/story-flujo-ed10c43d.jpg',
     width: 1800,
     height: 1202,
     blur: 'data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQAgCdASoQAAsAA4BaJQAB8bFjlcD5kCAAAP7Sm2eu4L/7XvZO78aAq12HCVpy/mfWJ3dg1ruch846ifSxgXSoUucNAkh7lhzICMaWpx0TWrrkqPu5PeJvocXnJtQRupuJKQx5UdEPg2mw9IZX/ojW/KruAAAA',
@@ -62,7 +62,7 @@ export const PHOTOS = {
     },
   },
   'story-tablero': {
-    src: '/photos/story-tablero.jpg',
+    src: '/photos/story-tablero-8e39d406.jpg',
     width: 1800,
     height: 1202,
     blur: 'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJZwAAqAh3pDO234AAP7rxAbfmvOs81XqiIvva5ed5eBidJ621cncwpANHv0NU5Vq1eyfC69Rzb0pL2XwQSdPQW7AZPtfH5utSpqOAAA=',
@@ -72,7 +72,7 @@ export const PHOTOS = {
     },
   },
   'story-seo': {
-    src: '/photos/story-seo.jpg',
+    src: '/photos/story-seo-b763e17d.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwAgCdASoQAAsAA4BaJQBWAMXc5eg5lPyeFdEAAP3Gof3hlxB32J5VAnIgNhESfCm0pgw9yfmr2GyJn91bsGzx0+IM943Xov2OdKUknYAvd4AxC1qLxJKbvcdHI9azLXzCUkQSidaDlmgewTX0AAAA',
@@ -82,7 +82,7 @@ export const PHOTOS = {
     },
   },
   'show-portal': {
-    src: '/photos/show-portal.jpg',
+    src: '/photos/show-portal-2244a4f6.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJZQCw7YsFnjmbNHjgAD+wp3Q1o5bkcTppKv2YYqwAS/81Q+dxq9nXpUm74p2bz9Ba/NAaO+Ha+6nRWFcp3Pkj7ocgzSgm86MN5wlK0oAAA==',
@@ -92,7 +92,7 @@ export const PHOTOS = {
     },
   },
   'show-tablero': {
-    src: '/photos/show-tablero.jpg',
+    src: '/photos/show-tablero-8efd5e37.jpg',
     width: 1800,
     height: 1202,
     blur: 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAgCdASoQAAsAA4BaJZQC7AYt9dDLI7dhf2dwAAD+8z1+Xj4+Ep07K5tdBmu6pwndaFQ97RQp7Ct/4t08p53x2w2txkreRx+tuQoNTUHWwZCzjlGHL3gA',
@@ -102,7 +102,7 @@ export const PHOTOS = {
     },
   },
   'show-flujo': {
-    src: '/photos/show-flujo.jpg',
+    src: '/photos/show-flujo-596b1857.jpg',
     width: 1800,
     height: 1201,
     blur: 'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQAgCdASoQAAsAA4BaJZgCsO/7BcX9CeteNUAA/vXPzl6duUvurGfy8m1RlanQGZn+LW3w1yz4OFqw3TAPwZaY+52Xp459XOTxP2O0TR8SEKBYbOkywxUb/IAqYnRTatngAA==',
@@ -112,7 +112,7 @@ export const PHOTOS = {
     },
   },
   'show-seo': {
-    src: '/photos/show-seo.jpg',
+    src: '/photos/show-seo-88a4b9ac.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAQCdASoQAAsAA4BaJQAALrxaRYYgAP7sw/nAEWojCed83+0n8b0+7E/41n3WjCiTmn57KXsagQmEsoqXPyY/HvsX7MO+bKUDkpWZGKVUwQBtmMtl7f8cpLQAAA==',
@@ -122,7 +122,7 @@ export const PHOTOS = {
     },
   },
   'caso-pagos': {
-    src: '/photos/caso-pagos.jpg',
+    src: '/photos/caso-pagos-587bea89.jpg',
     width: 1800,
     height: 815,
     blur: 'data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAcAA4BaJbACdDiKwTFAnQ1wAM47E/lMYUUkthZDmi9E9bd6TmeyqIjwe9+1bZvIII/H46r7gfL3xEZ4CJUIO8hezbX9DzCngrLXe4A9Pw8tbiSAYAAA',
@@ -132,7 +132,7 @@ export const PHOTOS = {
     },
   },
   'caso-erp': {
-    src: '/photos/caso-erp.jpg',
+    src: '/photos/caso-erp-34f11483.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQAAsAA4BaJbACdAfwBokkvCo9pdwAAP6DlVDDvbTwYbTDO2gSrXSe/vWyRuS4DJT0KgMjXuCquY/ZY89DiJ5RvuLZND7gHoP6MJZD8yI1lAHm3+C92Ti4BPnxrlsC6AC36udcsj9FibFsUgAAAA==',
@@ -142,7 +142,7 @@ export const PHOTOS = {
     },
   },
   'caso-rh': {
-    src: '/photos/caso-rh.jpg',
+    src: '/photos/caso-rh-332f4480.jpg',
     width: 1800,
     height: 1202,
     blur: 'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJZQAD5URLQX8hPKgAP70vBB5Byx/aVNwnAj3JYJS/9b7K+TJbkD8eF0CNCyOTumVAmNMm+PhhwRRXW+ayiNJ4bgoQ9ZAPopqDnhAAAA=',
@@ -152,7 +152,7 @@ export const PHOTOS = {
     },
   },
   'caso-facturas': {
-    src: '/photos/caso-facturas.jpg',
+    src: '/photos/caso-facturas-3a12ee98.jpg',
     width: 1800,
     height: 1013,
     blur: 'data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAkAA4BaJQBOj+ACygKHsSUCAAD+5vgXcvo+kUduRH5Ras5w+/ZleyT3razblL7pKbfX0xQmhysNTzQrYT1muu+TZHHmNOED28FlpNhjQkZS8PKwJAAA',
@@ -162,7 +162,7 @@ export const PHOTOS = {
     },
   },
   'caso-envios': {
-    src: '/photos/caso-envios.jpg',
+    src: '/photos/caso-envios-5d2e925c.jpg',
     width: 1800,
     height: 959,
     blur: 'data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAgAA4BaJYgCdAC3Zx0vdAAAzIvXI8ycvWnSe8nRRpT2wrpb3R5R5WNuhidsur9qFWRRDCjnbLLiac/rPxvt3lOzgAAA',
@@ -172,7 +172,7 @@ export const PHOTOS = {
     },
   },
   'caso-seguros': {
-    src: '/photos/caso-seguros.jpg',
+    src: '/photos/caso-seguros-1d709863.jpg',
     width: 1800,
     height: 1038,
     blur: 'data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAkAA4BaJaACdAEaxtpRTXmAAP7zUQVyOwR9ra5ljmydMjK7pXttjJzeOjEPKKQC3EMPAH59Bsqwb4B6BJ3iZtvcP+7NFJp5ZDZOCEvgZQl2l31SAAAA',
@@ -182,7 +182,7 @@ export const PHOTOS = {
     },
   },
   'caso-whatsapp': {
-    src: '/photos/caso-whatsapp.jpg',
+    src: '/photos/caso-whatsapp-408ed197.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAsAA4BaJYwAAsc0kSB6AADiBWveX3DcnJCkp3xWIb+W8y0dnW/zAdu4VtIE7tMZmWBL4RabqPCpbFBgpMbzGqyQMyNq+ZNHZVEoEybFGKKV5QEAAA==',
@@ -192,7 +192,7 @@ export const PHOTOS = {
     },
   },
   'caso-firma': {
-    src: '/photos/caso-firma.jpg',
+    src: '/photos/caso-firma-2afc316b.jpg',
     width: 1800,
     height: 1201,
     blur: 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAQCdASoQAAsAA4BaJQBOgBUymNVwAP7v15TO2KsGhtmhKghcjvZnK8wHueDdDC9WjmfGwIzYK2fgGei9obOY3+YXAOJIwnr4QduZzVGyvROcOkFuuQAA',
@@ -202,7 +202,7 @@ export const PHOTOS = {
     },
   },
   'caso-educacion': {
-    src: '/photos/caso-educacion.jpg',
+    src: '/photos/caso-educacion-98ee1619.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQAgCdASoQAAsAA4BaJaACdAEDqFVM3KVAAP7kRuMIFChcsyqq3/8w/iJ7WcGq13iakp4ZnK9/xkNUS+37JbbAQH8tyCxPJvCEnV3ciprjhXrrsB5x4GaCqgzx7Vj+vk7YTeEHaFwB5Os5qO7ZIA+xQCvMAAAA',
@@ -212,7 +212,7 @@ export const PHOTOS = {
     },
   },
   'caso-gastos': {
-    src: '/photos/caso-gastos.jpg',
+    src: '/photos/caso-gastos-3320ce43.jpg',
     width: 1800,
     height: 1215,
     blur: 'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAgCdASoQAAsAA4BaJYwC7AEbdtXf+NStCIAA/vbjALKJm+Kv9s9DwnBaMVRhPTzfTLI8h+ETZw32glPLNk0MuxtmRyXwstEnvXBNtpZcllbKA23RJLWY8AA=',
@@ -222,7 +222,7 @@ export const PHOTOS = {
     },
   },
   'perfil-escritorio': {
-    src: '/photos/perfil-escritorio.jpg',
+    src: '/photos/perfil-escritorio-976d296b.jpg',
     width: 1800,
     height: 1201,
     blur: 'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwAgCdASoQAAsAA4BaJZACxC8AgrTEn+Sk/j1wAPwSGEI+zMJ7+I2tjGua9vbSXl9O5Rb7pvtZbbNONRvBmeQpOf+u2eMRMkPl1OSYTcb2QEDaXXhUhr5gAAA=',
@@ -232,7 +232,7 @@ export const PHOTOS = {
     },
   },
   'banda-teclado': {
-    src: '/photos/banda-teclado.jpg',
+    src: '/photos/banda-teclado-3b1a4a9c.jpg',
     width: 1800,
     height: 1134,
     blur: 'data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJZQAAp2tMOzjmAAA/vXgPsHotNbLvxRk1HwXhRH79nTuAEFi174DdiJctuO9S/SE2tCPPyfc0tvZVAA=',
@@ -242,7 +242,7 @@ export const PHOTOS = {
     },
   },
   'cierre-escritorio': {
-    src: '/photos/cierre-escritorio.jpg',
+    src: '/photos/cierre-escritorio-da0224c8.jpg',
     width: 1800,
     height: 1397,
     blur: 'data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAwAA4BaJbACdAEO+q8DU5xAAP7yt0F16yk1M96tDnIHVJOBieQnwXvSc/fdbpKZnmPehwZnQg0F1UUycLvDw1Bk0/GhwuullREArunAAA==',
@@ -252,7 +252,7 @@ export const PHOTOS = {
     },
   },
   'practica-equipo': {
-    src: '/photos/practica-equipo.jpg',
+    src: '/photos/practica-equipo-f4a2e036.jpg',
     width: 1800,
     height: 1168,
     blur: 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAoAA4BaJZwAAo3vLrhegAD+7YjLzNbOgT50vh7YvTuLjJrFszOWE/lPau04qTZGYjyjj7hP98+WlWaG2u2/NNVm+t13DRQchXl41am2z0ve+ygoAA==',
@@ -262,7 +262,7 @@ export const PHOTOS = {
     },
   },
   'ind-distribuidores': {
-    src: '/photos/ind-distribuidores.jpg',
+    src: '/photos/ind-distribuidores-e72ae9b7.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQAgCdASoQAAsAA4BaJYwCdAYvh2wnyAGgI7YHoAD+lPFOUPzw75XB+FnTUVJUl3rN+JVLBo3J30U9rEqd7j9SJvgDLSgmawugJRPXiLfgInenSOgs6vaLjU64pKOpD0zzb/HmwEd6jgjOs8gACzMAAAA=',
@@ -272,7 +272,7 @@ export const PHOTOS = {
     },
   },
   'ind-construccion': {
-    src: '/photos/ind-construccion.jpg',
+    src: '/photos/ind-construccion-d4cc9f08.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAsAA4BaJZgCdAEJ3QumBTJAAP6QprYCbMJobElUtOOOS6m6qyaJr57ziyg8ERI1vId8pATLuzE3bD7339OWV6nZU/Uw/gZlUJj9IPjeM3yMTnNBZCJf0BWigAAA',
@@ -282,7 +282,7 @@ export const PHOTOS = {
     },
   },
   'ind-manufactura': {
-    src: '/photos/ind-manufactura.jpg',
+    src: '/photos/ind-manufactura-78f52ab2.jpg',
     width: 1800,
     height: 723,
     blur: 'data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAYAA4BaJQBWAB09ZTA3HgAA/LQWjhZWNRg1Jb/eBFyra+XOVekRmAsxgBU6pL0OpPdZgWkSiJi6Pv7oQPU20hLdnJQiD9f3IAAA',
@@ -292,7 +292,7 @@ export const PHOTOS = {
     },
   },
   'ind-logistica': {
-    src: '/photos/ind-logistica.jpg',
+    src: '/photos/ind-logistica-028cb94d.jpg',
     width: 1800,
     height: 1013,
     blur: 'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoQAAkAA4BaJZACdAEWz0brJWF4AAD+ak4RXVt2Ya9PvvzkM8uV0Ciq8CGY729ZJzQM0dPt6kdI/2QswRA2P7Put8HTHDMaPoFHswOzU7qgGQt0+px1gEJeyKlAAA==',
@@ -302,7 +302,7 @@ export const PHOTOS = {
     },
   },
   'ind-servicios': {
-    src: '/photos/ind-servicios.jpg',
+    src: '/photos/ind-servicios-0ead97f2.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAAsAA4BaJQBdgBuUOqKr1VgA/vPIqWX+v/VY2Dk/P+rCfPJ3EZwYREOrej6uv1rW/fkcK1CIg/Skxe6sPzrxEadPc58MekonqCEjJAzlbNSeImoAAA==',
@@ -312,7 +312,7 @@ export const PHOTOS = {
     },
   },
   'ind-salud': {
-    src: '/photos/ind-salud.jpg',
+    src: '/photos/ind-salud-14970624.jpg',
     width: 1800,
     height: 1200,
     blur: 'data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAsAA4BaJQBWAB37rIGnwAD+3Ll5RfL4IudbtHb1kTJDn/uhYgtBiKsyTDwW+K/SY5c3Npc2pQ8FaZrSnNOKb3kQT+Y7OvBrF2tfpjHWP9K9kgAAAA==',

@@ -60,7 +60,7 @@ const experienceData: Localized<Experience[]> = {
     {
       id: 'independiente',
       company: 'Carlos Anaya Ruiz — consultora de software',
-      position: 'Fundador; dirige cada proyecto',
+      position: 'Fundador',
       location: 'Ciudad de México (remoto)',
       country: 'MX',
       startDate: '2024-01',
@@ -175,7 +175,7 @@ const experienceData: Localized<Experience[]> = {
     {
       id: 'independiente',
       company: 'Carlos Anaya Ruiz — software consultancy',
-      position: 'Founder; leads every project',
+      position: 'Founder',
       location: 'Mexico City (remote)',
       country: 'MX',
       startDate: '2024-01',

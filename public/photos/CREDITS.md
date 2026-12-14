@@ -16,41 +16,41 @@ ambiente, no clientes**: ninguna lleva un pie que las atribuya a un cliente o a 
 El retrato de Carlos Anaya Ruiz (`/carlos-anaya-ruiz-estudio*.webp`) es propio y no está aquí.
 
 Originales a 2000 px en `assets/photos-originales/` (fuera de git). Se regeneran con
-`node scripts/photos-build.mjs`, que también escribe `data/photos.ts`.
+`node scripts/photos-build.mjs` (el nombre lleva el hash del contenido para invalidar cachés), que también escribe `data/photos.ts`.
 
 | Archivo | Fotógrafo | Página de origen | Licencia | Nota |
 |---|---|---|---|---|
-| `public/photos/hero-laptop.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/person-using-gray-laptop-computer-7857555/ | Pexels License |  |
-| `public/photos/hero-almacen.jpg` | [Tiger Lily](https://www.pexels.com/@tiger-lily/) | https://www.pexels.com/photo/4484151/ | Pexels License | ronda 5 |
-| `public/photos/hero-equipo.jpg` | [Mikael Blomkvist](https://www.pexels.com/@mikael-blomkvist/) | https://www.pexels.com/photo/6476265/ | Pexels License | ronda 5 |
-| `public/photos/story-portal.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/7857526/ | Pexels License | ronda 5 |
-| `public/photos/story-flujo.jpg` | [Christina Morillo](https://www.pexels.com/@divinetechygirl/) | https://www.pexels.com/photo/1181675/ | Pexels License | ronda 5 |
-| `public/photos/story-tablero.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/8353809/ | Pexels License | ronda 5 |
-| `public/photos/story-seo.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/7947999/ | Pexels License | ronda 5 |
-| `public/photos/show-portal.jpg` | [fauxels](https://www.pexels.com/@fauxels/) | https://www.pexels.com/photo/3183126/ | Pexels License | ronda 5 |
-| `public/photos/show-tablero.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/8353773/ | Pexels License | ronda 5 |
-| `public/photos/show-flujo.jpg` | [Jakub Zerdzicki](https://www.pexels.com/@jakubzerdzicki/) | https://www.pexels.com/photo/38888656/ | Pexels License | ronda 5 |
-| `public/photos/show-seo.jpg` | [Stanislav Kondratiev](https://www.pexels.com/@technobulka/) | https://www.pexels.com/photo/8824105/ | Pexels License | ronda 5 |
-| `public/photos/caso-pagos.jpg` | [iMin Technology](https://www.pexels.com/@imin-technology-276315592/) | https://www.pexels.com/photo/a-close-up-shot-of-a-person-holding-a-payment-terminal-12935063/ | Pexels License | recortada: sin el logo del recibo |
-| `public/photos/caso-erp.jpg` | [Tiger Lily](https://www.pexels.com/@tiger-lily/) | https://www.pexels.com/photo/4484155/ | Pexels License | ronda 5 |
-| `public/photos/caso-rh.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/8636626/ | Pexels License | ronda 5 |
-| `public/photos/caso-facturas.jpg` | [Artem Podrez](https://www.pexels.com/@artempodrez/) | https://www.pexels.com/photo/6779570/ | Pexels License | ronda 5 |
-| `public/photos/caso-envios.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/7363196/ | Pexels License | ronda 5: recortada |
-| `public/photos/caso-seguros.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/7821577/ | Pexels License | ronda 5: recortada: sin la barra del navegador ni los marcadores (marcas legibles) |
-| `public/photos/caso-whatsapp.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/man-s-thumbs-typing-on-a-smartphone-6669813/ | Pexels License |  |
-| `public/photos/caso-firma.jpg` | [Towfiqu barbhuiya](https://www.pexels.com/@towfiqu-barbhuiya-3440682/) | https://www.pexels.com/photo/9929279/ | Pexels License | ronda 5 |
-| `public/photos/caso-educacion.jpg` | [Roman Odintsov](https://www.pexels.com/@roman-odintsov/) | https://www.pexels.com/photo/person-writing-on-a-notepad-beside-a-laptop-5912280/ | Pexels License |  |
-| `public/photos/caso-gastos.jpg` | [Yaroslav Shuraev](https://www.pexels.com/@yaroslav-shuraev/) | https://www.pexels.com/photo/6282081/ | Pexels License | ronda 5: recortada a horizontal |
-| `public/photos/perfil-escritorio.jpg` | [ThisIsEngineering](https://www.pexels.com/@thisisengineering/) | https://www.pexels.com/photo/3861951/ | Pexels License | ronda 5 |
-| `public/photos/banda-teclado.jpg` | [Pavel Danilyuk](https://www.pexels.com/@pavel-danilyuk/) | https://www.pexels.com/photo/person-using-silver-and-black-laptop-computer-5496464/ | Pexels License | recortada a horizontal; sustituye a la de pantalla en blanco (6279113) |
-| `public/photos/cierre-escritorio.jpg` | [Christina Morillo](https://www.pexels.com/@divinetechygirl/) | https://www.pexels.com/photo/1181341/ | Pexels License | ronda 5: recortada: sin los logos rotulados en el cristal |
-| `public/photos/practica-equipo.jpg` | [Muhammad Jawadur Rahman](https://www.pexels.com/@srijonism/) | https://www.pexels.com/photo/15096572/ | Pexels License | ronda 5 |
-| `public/photos/ind-distribuidores.jpg` | [Tiger Lily](https://www.pexels.com/@tiger-lily/) | https://www.pexels.com/photo/4483942/ | Pexels License | ronda 5 |
-| `public/photos/ind-construccion.jpg` | [Mikael Blomkvist](https://www.pexels.com/@mikael-blomkvist/) | https://www.pexels.com/photo/8961131/ | Pexels License | ronda 5 |
-| `public/photos/ind-manufactura.jpg` | [Visen Group](https://www.pexels.com/@visen-group-2161585898/) | https://www.pexels.com/photo/37769416/ | Pexels License | ronda 5: recortada: sin el logo de la camiseta |
-| `public/photos/ind-logistica.jpg` | [Artem Podrez](https://www.pexels.com/@artempodrez/) | https://www.pexels.com/photo/5025643/ | Pexels License | ronda 5 |
-| `public/photos/ind-servicios.jpg` | [Mikhail Nilov](https://www.pexels.com/@mikhail-nilov/) | https://www.pexels.com/photo/8297058/ | Pexels License | ronda 5 |
-| `public/photos/ind-salud.jpg` | [Tima Miroshnichenko](https://www.pexels.com/@tima-miroshnichenko/) | https://www.pexels.com/photo/5407212/ | Pexels License | ronda 5 |
+| `public/photos/hero-laptop-deab873f.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/person-using-gray-laptop-computer-7857555/ | Pexels License |  |
+| `public/photos/hero-almacen-3b380728.jpg` | [Tiger Lily](https://www.pexels.com/@tiger-lily/) | https://www.pexels.com/photo/4484151/ | Pexels License | ronda 5 |
+| `public/photos/hero-equipo-f37a4ccc.jpg` | [Mikael Blomkvist](https://www.pexels.com/@mikael-blomkvist/) | https://www.pexels.com/photo/6476265/ | Pexels License | ronda 5 |
+| `public/photos/story-portal-c7f78c7d.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/7857526/ | Pexels License | ronda 5 |
+| `public/photos/story-flujo-ed10c43d.jpg` | [Christina Morillo](https://www.pexels.com/@divinetechygirl/) | https://www.pexels.com/photo/1181675/ | Pexels License | ronda 5 |
+| `public/photos/story-tablero-8e39d406.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/8353809/ | Pexels License | ronda 5 |
+| `public/photos/story-seo-b763e17d.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/7947999/ | Pexels License | ronda 5 |
+| `public/photos/show-portal-2244a4f6.jpg` | [fauxels](https://www.pexels.com/@fauxels/) | https://www.pexels.com/photo/3183126/ | Pexels License | ronda 5 |
+| `public/photos/show-tablero-8efd5e37.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/8353773/ | Pexels License | ronda 5 |
+| `public/photos/show-flujo-596b1857.jpg` | [Jakub Zerdzicki](https://www.pexels.com/@jakubzerdzicki/) | https://www.pexels.com/photo/38888656/ | Pexels License | ronda 5 |
+| `public/photos/show-seo-88a4b9ac.jpg` | [Stanislav Kondratiev](https://www.pexels.com/@technobulka/) | https://www.pexels.com/photo/8824105/ | Pexels License | ronda 5 |
+| `public/photos/caso-pagos-587bea89.jpg` | [iMin Technology](https://www.pexels.com/@imin-technology-276315592/) | https://www.pexels.com/photo/a-close-up-shot-of-a-person-holding-a-payment-terminal-12935063/ | Pexels License | recortada: sin el logo del recibo |
+| `public/photos/caso-erp-34f11483.jpg` | [Tiger Lily](https://www.pexels.com/@tiger-lily/) | https://www.pexels.com/photo/4484155/ | Pexels License | ronda 5 |
+| `public/photos/caso-rh-332f4480.jpg` | [Kampus Production](https://www.pexels.com/@kampus/) | https://www.pexels.com/photo/8636626/ | Pexels License | ronda 5 |
+| `public/photos/caso-facturas-3a12ee98.jpg` | [Artem Podrez](https://www.pexels.com/@artempodrez/) | https://www.pexels.com/photo/6779570/ | Pexels License | ronda 5 |
+| `public/photos/caso-envios-5d2e925c.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/7363196/ | Pexels License | ronda 5: recortada |
+| `public/photos/caso-seguros-1d709863.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/7821577/ | Pexels License | ronda 5: recortada: sin la barra del navegador ni los marcadores (marcas legibles) |
+| `public/photos/caso-whatsapp-408ed197.jpg` | [RDNE Stock project](https://www.pexels.com/@rdne/) | https://www.pexels.com/photo/man-s-thumbs-typing-on-a-smartphone-6669813/ | Pexels License |  |
+| `public/photos/caso-firma-2afc316b.jpg` | [Towfiqu barbhuiya](https://www.pexels.com/@towfiqu-barbhuiya-3440682/) | https://www.pexels.com/photo/9929279/ | Pexels License | ronda 5 |
+| `public/photos/caso-educacion-98ee1619.jpg` | [Roman Odintsov](https://www.pexels.com/@roman-odintsov/) | https://www.pexels.com/photo/person-writing-on-a-notepad-beside-a-laptop-5912280/ | Pexels License |  |
+| `public/photos/caso-gastos-3320ce43.jpg` | [Yaroslav Shuraev](https://www.pexels.com/@yaroslav-shuraev/) | https://www.pexels.com/photo/6282081/ | Pexels License | ronda 5: recortada a horizontal |
+| `public/photos/perfil-escritorio-976d296b.jpg` | [ThisIsEngineering](https://www.pexels.com/@thisisengineering/) | https://www.pexels.com/photo/3861951/ | Pexels License | ronda 5 |
+| `public/photos/banda-teclado-3b1a4a9c.jpg` | [Pavel Danilyuk](https://www.pexels.com/@pavel-danilyuk/) | https://www.pexels.com/photo/person-using-silver-and-black-laptop-computer-5496464/ | Pexels License | recortada a horizontal; sustituye a la de pantalla en blanco (6279113) |
+| `public/photos/cierre-escritorio-da0224c8.jpg` | [Christina Morillo](https://www.pexels.com/@divinetechygirl/) | https://www.pexels.com/photo/1181341/ | Pexels License | ronda 5: recortada: sin los logos rotulados en el cristal |
+| `public/photos/practica-equipo-f4a2e036.jpg` | [Muhammad Jawadur Rahman](https://www.pexels.com/@srijonism/) | https://www.pexels.com/photo/15096572/ | Pexels License | ronda 5 |
+| `public/photos/ind-distribuidores-e72ae9b7.jpg` | [Tiger Lily](https://www.pexels.com/@tiger-lily/) | https://www.pexels.com/photo/4483942/ | Pexels License | ronda 5 |
+| `public/photos/ind-construccion-d4cc9f08.jpg` | [Mikael Blomkvist](https://www.pexels.com/@mikael-blomkvist/) | https://www.pexels.com/photo/8961131/ | Pexels License | ronda 5 |
+| `public/photos/ind-manufactura-78f52ab2.jpg` | [Visen Group](https://www.pexels.com/@visen-group-2161585898/) | https://www.pexels.com/photo/37769416/ | Pexels License | ronda 5: recortada: sin el logo de la camiseta |
+| `public/photos/ind-logistica-028cb94d.jpg` | [Artem Podrez](https://www.pexels.com/@artempodrez/) | https://www.pexels.com/photo/5025643/ | Pexels License | ronda 5 |
+| `public/photos/ind-servicios-0ead97f2.jpg` | [Mikhail Nilov](https://www.pexels.com/@mikhail-nilov/) | https://www.pexels.com/photo/8297058/ | Pexels License | ronda 5 |
+| `public/photos/ind-salud-14970624.jpg` | [Tima Miroshnichenko](https://www.pexels.com/@tima-miroshnichenko/) | https://www.pexels.com/photo/5407212/ | Pexels License | ronda 5 |
 
 ## Portadas del blog (105)
 

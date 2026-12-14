@@ -9,7 +9,7 @@ const FLOW = '/3d/flow-3d.jpg'
  * de `.ink-scrim` sostiene el contraste AA del texto blanco encima.
  */
 export function InkArt({
-  photo = 'banda-teclado',
+  photo = 'perfil-escritorio',
   sizes = '(min-width: 1280px) 1200px, 100vw',
 }: {
   photo?: PhotoKey
