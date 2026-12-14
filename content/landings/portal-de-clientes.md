@@ -1,5 +1,5 @@
 ---
-title: "Portal de clientes a la medida, desde CDMX"
+title: "Portal de clientes a la medida, para empresas de cualquier país"
 seoTitle: "Portal de clientes a la medida | Carlos Anaya, CDMX"
 description: "Portales de clientes a la medida, desde CDMX para cualquier país: te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado. Agenda 15 min."
 ---
