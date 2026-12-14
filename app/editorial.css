@@ -977,3 +977,59 @@ article .cover img {
     }
   }
 }
+
+/* Carriles deslizables en móvil: la tarjeta blanca con sombra era del sistema anterior.
+   Ahora es una columna de texto con regla superior de tinta, como el resto de las filas. */
+@media (max-width: 760px) {
+  .swipe-row .channel {
+    border: 0 !important;
+    border-top: 1px solid var(--ed-ink, #16140f) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.9rem 0.25rem 0.5rem 0 !important;
+    min-height: 0 !important;
+  }
+}
+
+/* Registros de casos, fases y ejemplo de ahorro: filas con regla, no tarjetas blancas. */
+.case-register, .work-phases { gap: 0 !important; }
+.case-register li, .work-phases li {
+  padding: 1rem 0 1.1rem !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ed-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.case-register p, .work-phases p { color: var(--ed-ink-2) !important; }
+.work-phases span { color: var(--ed-ink) !important; }
+
+/* En la trayectoria, los logros son frases, no etiquetas: sin filete alrededor. */
+.chip-row li.grid,
+.saas-page .chip-row li.grid {
+  padding: 0.15rem 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* El retrato de «identidad»: la foto sola, sin marco blanco. */
+.fact-portrait {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.fact-portrait img { border-radius: 0.375rem; }
+
+/* La descripción de cada servicio se lee entera: el recorte a 3 líneas venía de
+   la tarjeta anterior y, sin `-webkit-box`, cortaba la frase sin puntos suspensivos. */
+.offer-grid > article > p {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+/* El calendario embebido se carga en tema claro; mientras llega, papel y no un bloque negro. */
+iframe.agenda-frame { background: #fbf9f5 !important; border: 1px solid var(--ed-line) !important; }

@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 
 /**
  * Las secciones de abajo usan `content-visibility: auto` con un alto
@@ -45,11 +45,25 @@ function settleOnHash() {
  */
 export function ScrollToTop() {
   const pathname = usePathname()
+  const first = useRef(true)
   useLayoutEffect(() => {
+    // La carga inicial (y recargar, o volver con «atrás») es del navegador: él
+    // restaura la posición. Forzar 0 ahí devolvía arriba a quien ya había
+    // empezado a bajar durante la hidratación.
+    if (first.current) {
+      first.current = false
+      return
+    }
     if (window.location.hash) return
     const root = document.documentElement
+    let touched = false
+    const INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+    const yieldToUser = () => {
+      touched = true
+    }
+    INPUT.forEach((type) => window.addEventListener(type, yieldToUser, { passive: true, once: true }))
     const snap = () => {
-      if (window.location.hash) return
+      if (window.location.hash || touched) return
       root.classList.add('nav-snap')
       window.scrollTo(0, 0)
       window.dispatchEvent(new Event('nav-snap'))
@@ -62,6 +76,7 @@ export function ScrollToTop() {
       cancelAnimationFrame(frame)
       timers.forEach((id) => window.clearTimeout(id))
       window.clearTimeout(clear)
+      INPUT.forEach((type) => window.removeEventListener(type, yieldToUser))
       root.classList.remove('nav-snap')
     }
   }, [pathname])

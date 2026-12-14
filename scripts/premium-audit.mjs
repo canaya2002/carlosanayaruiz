@@ -257,7 +257,7 @@ async function realWidth(browser, src) {
 }
 
 const list = await routes()
-const jobs = list.flatMap((route) => VIEWPORTS.filter((vp) => !TEMPLATE.test(route) || vp.w === 1440 || vp.w === 390).map((vp) => ({ route, vp })))
+const jobs = list.flatMap((route) => VIEWPORTS.filter((vp) => flag('all') || !TEMPLATE.test(route) || vp.w === 1440 || vp.w === 390).map((vp) => ({ route, vp })))
 const browser = await chromium.launch()
 const results = []
 let cursor = 0
@@ -295,7 +295,7 @@ const has = (r) =>
   r.console.length || r.pageErrors.length || r.failed.length || r.axe?.length || r.sticky?.covered?.length ||
   (r.carousel?.present && !(r.carousel.wraps && r.carousel.visible))
 const bad = results.filter(has)
-let md = `# Auditoría premium v2\n\nBase: ${BASE} · ${list.length} rutas (plantillas repetidas muestreadas: 2 por tipo, a 1440 y 390) = ${results.length} páginas · ${new Date().toISOString()}\n\n`
+let md = `# Auditoría premium\n\nBase: ${BASE} · ${list.length} rutas (${flag('all') ? 'todas, a 5 anchos' : 'plantillas repetidas muestreadas: 2 por tipo, a 1440 y 390'}) = ${results.length} páginas · ${new Date().toISOString()}\n\n`
 md += `| Chequeo | Páginas con hallazgo |\n|---|---|\n`
 const count = (fn) => results.filter(fn).length
 md += `| Errores de carga / HTTP ≥ 400 | ${count((r) => r.error || r.status >= 400)} |\n`
