@@ -330,3 +330,20 @@ section:has(> .v8-sec-scene) { overflow-x: clip; }
 .v8-sec-orb { inset: -10% 0; }
 .hero-visual.v8-hv { overflow-x: clip; overflow-y: visible; }
 .v8-hv-orb-b { right: 0; }
+
+/* ══ Ronda 8 — pasada 3 ══ */
+/* 2. KPIs del tablero de la historia: el valor y la variación nunca se enciman */
+.pv-kpis li { display: flex !important; flex-wrap: wrap; align-items: baseline; column-gap: 0.4rem; row-gap: 0.1rem; }
+.pv-kpis li > span, .pv-kpis li > .pv-spark { flex: 1 0 100%; }
+.pv-kpis strong { white-space: nowrap; }
+.pv-kpis .pv-delta { white-space: nowrap; }
+/* 3. Landings de servicio: la interfaz del héroe también en teléfono */
+@media (max-width: 1023px) {
+  .hero-in aside.margin:has(> .v8-hv) { display: block !important; position: static !important; width: 100%; max-width: 30rem; margin: 2.25rem auto 0 !important; }
+}
+/* 4. Demo «Tablero de ventas»: barras azul-morado */
+.r5-bar[data-low] i { background: #c7d2fe !important; }
+.r5-bar:not([data-low]) i { background: #818cf8 !important; }
+.r5-bar[data-on] i { background: linear-gradient(180deg, #4f46e5, #7c3aed) !important; }
+/* 6. Los resplandores con desenfoque quedan fijos (rendimiento); el resto del movimiento sigue */
+.v8-hero-aura i, .v8-scene-glow, .v8-hv-orb, .v8-ink-mesh i, .v8-sec-orb { animation: none !important; }

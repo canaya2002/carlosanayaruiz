@@ -436,7 +436,6 @@ export default async function ServicesHubPage({ params }: Props) {
             <p className="stamp">
               {en ? 'what each one covers' : 'qué incluye cada uno'}
             </p>
-            <SectionScene kind="pipeline-invoices" en={en} />
             <h2 className="mt-5 max-w-[18ch] text-d1 text-ink">
               {en
                 ? 'All of them, side by side'

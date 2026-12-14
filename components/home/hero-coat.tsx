@@ -53,9 +53,9 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
         </div>
         <ul className="v8-inv">
           {[
-            [t('Tornillo M8', 'M8 bolt'), 82, 'ok'],
-            [t('Cable 12 AWG', '12 AWG cable'), 46, 'ok'],
-            [t('Bisagra 3"', '3" hinge'), 14, 'low'],
+            [t('Tornillos', 'Bolts'), 82, 'ok'],
+            [t('Cable', 'Cable'), 46, 'ok'],
+            [t('Bisagras', 'Hinges'), 14, 'low'],
           ].map(([name, pct, tone], i) => (
             <li key={String(name)} style={v(i)} data-tone={tone}>
               <span>{name}</span>
