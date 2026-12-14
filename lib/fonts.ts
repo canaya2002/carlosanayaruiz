@@ -85,7 +85,7 @@ export const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
   display: 'swap',
   weight: '400',
-  style: ['normal', 'italic'],
+  style: 'italic',
   variable: '--font-serif',
   adjustFontFallback: true,
 })
