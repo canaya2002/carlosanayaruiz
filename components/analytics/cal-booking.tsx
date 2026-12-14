@@ -16,8 +16,7 @@ function needsTheme(value: unknown): boolean {
   return (
     type === '__iframeReady' ||
     type === '__windowLoadComplete' ||
-    type === 'navigatedToBooker' ||
-    type === 'availabilityLoaded'
+    type === 'navigatedToBooker'
   )
 }
 
@@ -25,7 +24,10 @@ function needsTheme(value: unknown): boolean {
  * Contraste AA dentro del iframe. El conmutador 12h/24h de Cal pinta la
  * opción inactiva con `text-muted-foreground/72` (#909090 sobre #f5f5f5 =
  * 2.92:1, lo marca axe). Cal acepta el mismo mensaje `ui` que manda su
- * embed.js; sin cargar embed.js, se lo mandamos nosotros. #333 al 72 % sobre
+ * embed.js; sin cargar embed.js, se lo mandamos nosotros.
+ * No se responde a `availabilityLoaded`: Cal vuelve a emitir ese aviso cada
+ * vez que recibe `ui`, y contestarlo abría un bucle (~100 avisos/s) que a
+ * veces dejaba el calendario en blanco (regresión frente a producción). #333 al 72 % sobre
  * #f5f5f5 da 5.0:1, y el resto del texto secundario de Cal queda en 12:1.
  * Medido con @axe-core/playwright a 390 y 1280.
  */
