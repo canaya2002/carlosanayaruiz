@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { HeroStrip } from '@/components/visuals/hero-strip'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -345,6 +346,8 @@ export default async function ContactPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <HeroStrip en={en} photos={['perfil-escritorio', 'hero-laptop', 'practica-equipo']} caption={['Carlos dirige personalmente cada proyecto.', 'Carlos personally leads every project.']} />
 
           {/* ═══ EL MENSAJE ══════════════════════════════════════
               El formulario trae su propio h2, sus propias regiones aria-live y

@@ -19,6 +19,7 @@ import {
 import { generateBlogIndexGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
 import { BlogFinder } from '@/components/pages/blog-finder'
+import { HeroStrip } from '@/components/visuals/hero-strip'
 import { Tilt } from '@/components/pages/tilt'
 
 /**
@@ -247,6 +248,8 @@ export default async function BlogIndexPage({ params }: Props) {
               </aside>
             </div>
           </section>
+
+          <HeroStrip en={locale === 'en'} photos={['hero-laptop', 'show-tablero', 'perfil-escritorio']} caption={['Guías prácticas sobre portales, tableros, automatización e IA aplicada.', 'Practical guides on portals, dashboards, automation and applied AI.']} />
 
           {/* ═══ LA REVISIÓN GRATIS ══════════════════════════════
               Antes del primer clúster y, si hay más de dos, otra vez

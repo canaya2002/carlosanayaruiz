@@ -269,3 +269,92 @@ main details.r7-faq > summary { list-style: none; }
   .sticky-agenda[data-past-hero='0'] { transition: transform 0.35s ease, visibility 0s linear 0.35s; }
 }
 @media (prefers-reduced-motion: reduce) { .sticky-agenda { transition: none !important; } }
+
+/* ══ Ronda 7 — héroes de páginas internas con degradado y movimiento; franja de fotos en blog, recursos y contacto ══ */
+main .hero-in,
+main .agenda-wrap {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 70% at 88% 8%, rgb(124 58 237 / 0.13), transparent 70%),
+    radial-gradient(55% 60% at 4% 92%, rgb(37 99 235 / 0.11), transparent 70%),
+    linear-gradient(180deg, rgb(247 246 242 / 0) 60%, rgb(238 241 251 / 0.9) 100%) !important;
+}
+main .hero-in::before,
+main .agenda-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: min(560px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 120deg, rgb(37 99 235 / 0.16), rgb(124 58 237 / 0.2), rgb(37 99 235 / 0.05), rgb(124 58 237 / 0.16));
+  filter: blur(60px);
+  z-index: -1;
+  pointer-events: none;
+}
+main .hero-in h1,
+main .agenda-copy h1 { letter-spacing: -0.03em; }
+main .hero-in .stamp,
+main .agenda-copy .stamp { color: #4f46e5; }
+
+.r7-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: clamp(0.6rem, 1.4vw, 1.25rem);
+  align-items: end;
+  width: min(1200px, calc(100% - 2 * var(--gutter, 1.25rem)));
+  margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: 0.5rem;
+}
+.r7-strip-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 30px 60px -34px rgb(30 27 75 / 0.55);
+  background: #e8e6df;
+}
+.r7-strip-item img { object-fit: cover; }
+.r7-strip-item[data-k='0'] { aspect-ratio: 16 / 10; }
+.r7-strip-item[data-k='1'] { transform: translateY(-1.5rem); }
+.r7-strip-item[data-k='2'] { transform: translateY(0.75rem); }
+.r7-strip-cap {
+  grid-column: 1 / -1;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #4b4a55;
+}
+.r7-strip-cap::before { content: ''; display: inline-block; width: 2.2rem; height: 2px; margin: 0 0.6rem 0.25rem 0; background: linear-gradient(90deg, #2563eb, #7c3aed); }
+@media (max-width: 699px) {
+  .r7-strip { grid-template-columns: 1.3fr 1fr; }
+  .r7-strip-item[data-k='2'] { display: none; }
+  .r7-strip-item[data-k='1'] { transform: translateY(-0.8rem); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .hero-in::before,
+    main .agenda-wrap::before { animation: r7-orb 18s ease-in-out infinite alternate; }
+    .r7-strip-item { animation: linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .r7-strip-item[data-k='0'] { animation-name: r7-strip-a; }
+    .r7-strip-item[data-k='1'] { animation-name: r7-strip-b; }
+    .r7-strip-item[data-k='2'] { animation-name: r7-strip-c; }
+    main .hero-in h1, main .agenda-copy h1 { animation: r7-hero-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes r7-orb { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-12%, 14%, 0) scale(1.18); } }
+@keyframes r7-strip-a { from { opacity: 0; transform: translateY(3rem) scale(0.96); clip-path: inset(12% 0 0 0 round 1.1rem); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 1.1rem); } }
+@keyframes r7-strip-b { from { opacity: 0; transform: translateY(5rem) scale(0.96); } to { opacity: 1; transform: translateY(-1.5rem); } }
+@keyframes r7-strip-c { from { opacity: 0; transform: translateY(6.5rem) scale(0.96); } to { opacity: 1; transform: translateY(0.75rem); } }
+@keyframes r7-hero-rise { from { opacity: 0.001; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+@media (max-width: 699px) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .r7-strip-item[data-k='1'] { animation-name: r7-strip-bm; }
+    }
+  }
+}
+@keyframes r7-strip-bm { from { opacity: 0; transform: translateY(4rem) scale(0.96); } to { opacity: 1; transform: translateY(-0.8rem); } }
