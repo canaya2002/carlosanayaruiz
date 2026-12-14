@@ -1,3 +1,4 @@
+import { Tilt } from '@/components/interactive/tilt'
 import type { Metadata, Viewport } from 'next'
 import { FONT_VARS } from '@/lib/fonts'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
@@ -325,6 +326,7 @@ export default async function LocaleLayout({
             <FxRoot />
             <OffscreenPause />
             <FaqAutoOpen />
+            <Tilt />
             <Footer />
           </div>
           <StickyAgenda

@@ -20,6 +20,7 @@ import { InkArt } from '@/components/visuals/renders'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
+import { HeroCoat } from '@/components/home/hero-coat'
 import { DemoLab } from '@/components/interactive/demo-lab'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -110,7 +111,7 @@ export default async function HomePage({ params }: Props) {
           <HeroStats en={en} />
         </div>
 
-        <HeroStudio alt={SEO_IMAGES.hdAlt[en ? 'en' : 'es']} en={en} />
+        <HeroCoat alt={SEO_IMAGES.studioAlt[en ? 'en' : 'es']} en={en} />
       </section>
       </div>
 
@@ -314,78 +315,3 @@ export default async function HomePage({ params }: Props) {
   )
 }
 
-/**
- * El retrato de estudio ES la imagen del héroe. Dos encuadres del mismo
- * archivo fuente: en el teléfono, rostro y hombros (851×710); desde 760 px,
- * el cuerpo (851×1417) recortado a 4:5 desde arriba, así que la cara nunca
- * se corta. Los dos se precargan con su `media`, porque en cada ancho la foto
- * es el candidato a LCP.
- *
- * Van como el ARCHIVO ORIGINAL a densidad 1, no por `/_next/image` con
- * `srcset`. Next genera candidatos de `deviceSizes` sin tope (1080w, 1200w…)
- * para una fuente de 851 px que no amplía, así que rotula 851 px como 1080w:
- * WebKit a 2× los elige y divide por la densidad que el descriptor declara
- * (`naturalWidth` 340, foto blanda). Con descriptores honestos tampoco
- * cuadra: a 2× cualquier candidato `w` reporta el ancho de la ranura, no el
- * del archivo. El encuadre más ancho que se pinta son 432 px CSS = 864 a 2×,
- * o sea el archivo entero, y los dos pesan 40 y 30 KB. Ya van como
- * inmutables en `next.config.ts`.
- */
-function HeroStudio({ alt, en }: { alt: string; en: boolean }) {
-  return (
-    <figure className="hero-studio ed-comp">
-      {/*
-        LCP móvil: el recorte en AVIF a 640 px (8.6 KB) para el teléfono
-        típico y a 851 px para 3×. El WebP queda como respaldo.
-      */}
-      {/* Ronda 7: retrato HD de Carlos sin fondo, sobre el degradado del héroe. */}
-      <link
-        rel="preload"
-        as="image"
-        imageSrcSet={SEO_IMAGES.hdCutAvif}
-        imageSizes="(min-width: 760px) 440px, calc(100vw - 2rem)"
-        type="image/avif"
-        fetchPriority="high"
-      />
-      <picture>
-        <source srcSet={SEO_IMAGES.hdCutAvif} sizes="(min-width: 760px) 440px, calc(100vw - 2rem)" type="image/avif" />
-        <source srcSet={SEO_IMAGES.hdCutWebp} sizes="(min-width: 760px) 440px, calc(100vw - 2rem)" type="image/webp" />
-        <img
-          src={SEO_IMAGES.hdCut}
-          width={SEO_IMAGES.hdCutWidth}
-          height={SEO_IMAGES.hdCutHeight}
-          alt={alt}
-          className="hero-studio-img r7-hero-cut"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-        />
-      </picture>
-      {/*
-        Tres impresiones de ambiente —almacén, tablero, equipo— alrededor del
-        retrato: dónde se usa lo que construyo. Son fotos de stock con
-        licencia (public/photos/CREDITS.md), no clientes, y por eso el rótulo
-        dice el TIPO de lugar y nada más. Decorativas: el contenido del héroe
-        es el h1 y el retrato. Nunca tapan la cara: van en los cantos.
-      */}
-      <div className="ed-print ed-print-a" aria-hidden="true">
-        <span className="ed-print-img">
-          <Photo k="hero-almacen" en={en} sizes="(min-width: 1100px) 15rem, (min-width: 760px) 12rem, 38vw" />
-        </span>
-        <span className="ed-print-cap">{en ? 'Inventory' : 'Inventario'}</span>
-      </div>
-      <div className="ed-print ed-print-b" aria-hidden="true">
-        <span className="ed-print-img">
-          <Photo k="hero-laptop" en={en} sizes="(min-width: 1100px) 17rem, (min-width: 760px) 13rem, 42vw" />
-        </span>
-        <span className="ed-print-cap">{en ? 'Dashboards' : 'Tableros'}</span>
-      </div>
-      <div className="ed-print ed-print-c" aria-hidden="true">
-        <span className="ed-print-img">
-          <Photo k="hero-equipo" en={en} sizes="(min-width: 1100px) 12rem, 30vw" />
-        </span>
-        <span className="ed-print-cap">{en ? 'Teams' : 'Equipos'}</span>
-      </div>
-    </figure>
-  )
-}

@@ -11,7 +11,7 @@ import { useEffect } from 'react'
  * Qué se inclina: `[data-tilt]` (las demos, «soft», 1.2°) y las fotos al
  * margen de las secciones de texto (`.ed-split-photo .ed-photo-frame`, 3°).
  */
-const SELECTOR = '[data-tilt], .ed-split-photo .ed-photo-frame, .r5-tilt'
+const SELECTOR = '[data-tilt], .ed-split-photo .ed-photo-frame, .r5-tilt, .r8-tilt'
 let mounted = 0
 let teardown: (() => void) | null = null
 
@@ -40,7 +40,7 @@ function start() {
     const box = current.getBoundingClientRect()
     const x = (last.clientX - box.left) / box.width - 0.5
     const y = (last.clientY - box.top) / box.height - 0.5
-    const max = current.dataset.tilt === 'soft' ? 1.2 : 3
+    const max = current.classList.contains('r8-tilt') ? 9 : current.dataset.tilt === 'soft' ? 1.2 : 3
     current.style.setProperty('--rx', `${(-y * max).toFixed(2)}deg`)
     current.style.setProperty('--ry', `${(x * max).toFixed(2)}deg`)
     current.setAttribute('data-tilting', '')

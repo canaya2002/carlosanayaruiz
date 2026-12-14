@@ -558,7 +558,7 @@ export default async function ServicesHubPage({ params }: Props) {
                       <span className="ed-photo-frame r5-tilt">
                         <Photo k={extra.photo} en={en} sizes="(min-width: 1100px) 34vw, 92vw" />
                       </span>
-                      <figcaption>{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+                      <figcaption>{en ? 'Example interface' : 'Interfaz de ejemplo'}</figcaption>
                     </figure>
                     <dl className="r5-svc-facts">
                       <div>

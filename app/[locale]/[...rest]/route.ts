@@ -190,7 +190,6 @@ function page(locale: Locale, rest: string[] = []): string {
     )
     .join('')}</ul>
 </section>`
-  const photo = (w: number) => `/_next/image?url=%2Fphotos%2Fcierre-escritorio.jpg&w=${w}&q=75`
 
   return `<!DOCTYPE html>
 <html lang="${locale}">
@@ -306,8 +305,8 @@ ${extra}
 </nav>
 </div>
 <figure>
-<img src="${photo(1080)}" srcset="${photo(640)} 640w, ${photo(1080)} 1080w" sizes="(min-width: 860px) 36rem, 92vw" width="1080" height="720" alt="" decoding="async" />
-<figcaption>${en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+<svg viewBox="0 0 540 360" width="1080" height="720" aria-hidden="true" style="width:100%;height:auto;display:block;border-radius:22px;background:linear-gradient(140deg,#eef0ff,#f7f2ff)"><rect x="30" y="30" width="480" height="300" rx="18" fill="#fff" stroke="#e3e4f3"/><circle cx="54" cy="52" r="5" fill="#ff8a8a"/><circle cx="70" cy="52" r="5" fill="#ffd27a"/><circle cx="86" cy="52" r="5" fill="#7ad99a"/><rect x="110" y="45" width="220" height="14" rx="7" fill="#f0f1fa"/><rect x="54" y="86" width="140" height="70" rx="12" fill="#f4f3ff"/><text x="70" y="114" font-family="Inter,system-ui,sans-serif" font-size="13" fill="#6b6b85">404</text><text x="70" y="140" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700" fill="#4338ca">/?</text><rect x="210" y="86" width="276" height="70" rx="12" fill="#f8f8fc"/><path d="M226 140 L262 124 L298 130 L334 108 L370 116 L406 98 L442 104 L470 94" fill="none" stroke="#5b5bf0" stroke-width="3" stroke-linecap="round"/><g fill="#5b5bf0"><rect x="54" y="250" width="34" height="56" rx="6" opacity=".35"/><rect x="98" y="226" width="34" height="80" rx="6" opacity=".5"/><rect x="142" y="238" width="34" height="68" rx="6" opacity=".65"/><rect x="186" y="206" width="34" height="100" rx="6" opacity=".8"/><rect x="230" y="190" width="34" height="116" rx="6"/></g><rect x="290" y="176" width="196" height="24" rx="12" fill="#eef0ff"/><rect x="290" y="212" width="160" height="24" rx="12" fill="#f4f3ff"/><rect x="290" y="248" width="180" height="24" rx="12" fill="#eef0ff"/><rect x="290" y="284" width="120" height="24" rx="12" fill="#4338ca"/></svg>
+<figcaption>${en ? 'Example interface' : 'Interfaz de ejemplo'}</figcaption>
 </figure>
 ${guessHtml}
 ${servicesHtml}

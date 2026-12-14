@@ -2,14 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link } from '@/i18n/navigation'
-import { Photo } from '@/components/visuals/photo'
-import type { PhotoKey } from '@/data/photos'
+import { Visual, type VisualKind } from '@/components/visuals/scenes'
 
 type Href = '/seo-tecnico' | '/desarrollo-web' | '/automatizacion-ia' | '/dashboards'
 
 interface Slide {
   id: string
-  photo: PhotoKey
+  kind: VisualKind
   href: Href
   title: { es: string; en: string }
   note: { es: string; en: string }
@@ -19,7 +18,7 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     id: 'portal',
-    photo: 'show-portal',
+    kind: 'portal-orders',
     href: '/desarrollo-web',
     title: { es: 'Portal de clientes', en: 'Client portal' },
     note: {
@@ -33,7 +32,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'board',
-    photo: 'show-tablero',
+    kind: 'kpi-ops',
     href: '/dashboards',
     title: { es: 'Tablero de operación', en: 'Operations dashboard' },
     note: {
@@ -47,7 +46,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'flow',
-    photo: 'show-flujo',
+    kind: 'pipeline-invoices',
     href: '/automatizacion-ia',
     title: { es: 'Automatización', en: 'Automation' },
     note: {
@@ -61,7 +60,7 @@ const SLIDES: Slide[] = [
   },
   {
     id: 'seo',
-    photo: 'show-seo',
+    kind: 'vitals',
     href: '/seo-tecnico',
     title: { es: 'SEO técnico', en: 'Technical SEO' },
     note: {
@@ -330,16 +329,11 @@ export function Showcase({ en }: { en: boolean }) {
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-                <figure className="pv-slide-visual ed-slide-photo">
-                  <span className="ed-photo-frame">
-                    <Photo
-                      k={slide.photo}
-                      en={en}
-                      sizes="(min-width: 1100px) 620px, (min-width: 1024px) 55vw, 92vw"
-                    />
-                  </span>
-                  <figcaption>{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
-                </figure>
+                <div className="pv-slide-visual">
+                  <div className="app-ui vis-host">
+                    <Visual kind={slide.kind} en={en} />
+                  </div>
+                </div>
               </div>
             )
           })}

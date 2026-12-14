@@ -35,7 +35,7 @@ export function CaseCard({
   heading?: 'h2' | 'h3'
 }) {
   const Title = heading
-  const caption = en ? 'Illustrative photo' : 'Foto ilustrativa'
+  const caption = en ? 'Example interface' : 'Interfaz de ejemplo'
   return (
     <article className="case-card">
       <figure className="ed-case-photo">

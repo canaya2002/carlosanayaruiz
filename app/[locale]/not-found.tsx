@@ -140,7 +140,7 @@ export default function LocaleNotFound() {
               />
             </span>
             <figcaption>
-              {en ? 'Illustrative photo' : 'Foto ilustrativa'}
+              {en ? 'Example interface' : 'Interfaz de ejemplo'}
             </figcaption>
           </figure>
           <section className="r5-404-svc" aria-labelledby="svc-404">

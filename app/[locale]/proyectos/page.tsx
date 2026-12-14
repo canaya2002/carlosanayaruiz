@@ -489,7 +489,7 @@ export default async function ProyectosPage({ params }: Props) {
                   showing: en ? 'Showing {n} of {total}' : 'Mostrando {n} de {total}',
                   reset: en ? 'Clear filters' : 'Quitar filtros',
                   illustrative: en ? 'Illustrative example' : 'Ejemplo ilustrativo',
-                  photo: en ? 'Illustrative photo' : 'Foto ilustrativa',
+                  photo: en ? 'Example interface' : 'Interfaz de ejemplo',
                   open: en ? 'Open' : 'Abrir',
                 }}
               />

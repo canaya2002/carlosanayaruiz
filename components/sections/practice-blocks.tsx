@@ -31,7 +31,7 @@ export function Specialties({ en, photo = false }: { en: boolean; photo?: boolea
           <span className="ed-photo-frame">
             <Photo k="practica-equipo" en={en} sizes="(min-width: 1100px) 460px, 92vw" />
           </span>
-          <figcaption className="vis-cap">{en ? 'Illustrative photo' : 'Foto ilustrativa'}</figcaption>
+          <figcaption className="vis-cap">{en ? 'Example interface' : 'Interfaz de ejemplo'}</figcaption>
         </figure>
       ) : null}
       <ol className="specialty-list">
