@@ -254,6 +254,7 @@ export function Showcase({ en }: { en: boolean }) {
       id="trabajo"
       aria-labelledby="showcase-title"
       aria-roledescription={en ? 'carousel' : 'carrusel'}
+      tabIndex={0}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}

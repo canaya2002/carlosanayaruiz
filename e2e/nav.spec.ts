@@ -381,10 +381,16 @@ test('home keeps the studio portrait as the hero image and a scroll story', asyn
   const portrait = page.locator('img.hero-studio-img')
   await expect(portrait).toBeVisible()
   // Sharp: the browser never paints it wider than the file it downloaded.
-  const fit = await portrait.evaluate((img: HTMLImageElement) => ({
-    natural: img.naturalWidth,
-    drawn: img.getBoundingClientRect().width * window.devicePixelRatio,
-  }))
+  // r7: con srcset de descriptores w, naturalWidth viene corregido por densidad
+  // (da el ancho de `sizes`, no el del archivo). Se mide el archivo real.
+  const fit = await portrait.evaluate(async (img: HTMLImageElement) => {
+    let natural = img.naturalWidth
+    try {
+      const blob = await fetch(img.currentSrc || img.src).then((r) => r.blob())
+      natural = (await createImageBitmap(blob)).width
+    } catch {}
+    return { natural, drawn: img.getBoundingClientRect().width * window.devicePixelRatio }
+  })
   // Playwright's Linux WebKit advertises image/avif but cannot decode it
   // (every AVIF, next/image included, loads with naturalWidth 0). Real Safari
   // decodes AVIF since 16, so the sharpness check only runs where it can.

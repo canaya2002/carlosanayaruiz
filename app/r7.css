@@ -358,3 +358,9 @@ main .agenda-copy .stamp { color: #4f46e5; }
   }
 }
 @keyframes r7-strip-bm { from { opacity: 0; transform: translateY(4rem) scale(0.96); } to { opacity: 1; transform: translateY(-0.8rem); } }
+
+/* Ronda 7 — el halo de degradado del hero no debe ensanchar la página en móvil. */
+main .hero-in,
+main .agenda-wrap { overflow: clip; }
+.pv-carousel:focus-visible { outline: 2px solid #4f46e5; outline-offset: 4px; }
+.pv-carousel:focus:not(:focus-visible) { outline: none; }
