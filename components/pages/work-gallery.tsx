@@ -3,7 +3,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 import { Photo } from '@/components/visuals/photo'
-import { MiniUi, photoFor, type WorkType } from '@/components/pages/work-visual'
+import { photoFor, type WorkType } from '@/components/pages/work-visual'
 
 export type { WorkType }
 
@@ -193,7 +193,6 @@ function CardBody({ card, labels, en }: { card: WorkCard; labels: WorkLabels; en
           quality={60}
           sizes="(min-width: 1100px) 400px, (min-width: 720px) 48vw, 94vw"
         />
-        <MiniUi type={card.type} en={en} />
         <span className="wg-photo-tag">{card.kind === 'demo' ? labels.illustrative : labels.photo}</span>
       </span>
       <span className="wg-copy">

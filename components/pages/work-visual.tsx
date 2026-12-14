@@ -138,7 +138,6 @@ export function WorkStage({
           priority
           sizes="(min-width: 80rem) 54rem, (min-width: 40rem) calc(100vw - 6.5rem), calc(100vw - 2.5rem)"
         />
-        <MiniUi type={type} en={en} />
         <span className="wg-photo-tag">
           {demo
             ? en

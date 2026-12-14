@@ -44,7 +44,7 @@ Mejor te lo digo ahora:
 ## Cómo trabajo: primero lo ves, después decides
 
 1. **Llamada de 15 minutos (no es de ventas ni de precios).** Me cuentas tu proceso en una frase y me compartes lo que necesito para armar tu versión inicial: un ejemplo de los datos, quién lo usa y dónde se atora.
-2. **Te armo una versión inicial sin costo, con tu propio proceso.** Un proceso, cinco días hábiles, máximo dos a la vez. La abres y la pruebas con tus datos.
+2. **La construimos sobre tu proceso real.** Un proceso, cinco días hábiles, máximo dos a la vez. La abres y la pruebas con tus datos.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona,** te mando el alcance de la versión completa por escrito y un precio cerrado. Después, entregas incrementales con Scrum, pruebas, despliegue controlado y documentación.
 5. **Soporte** mensual para cambios pequeños cuando ya está en marcha.
