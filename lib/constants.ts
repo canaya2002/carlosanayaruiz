@@ -74,6 +74,11 @@ export const WHATSAPP_URL = 'https://wa.me/525569201203'
  */
 export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/carlos-anaya-ruiz-732abb249/',
+  /** Página de empresa de la consultora en LinkedIn. */
+  linkedinCompany: 'https://www.linkedin.com/company/carlos-anaya-ruiz',
+  instagram: 'https://www.instagram.com/carlosanayadev/',
+  facebook: 'https://www.facebook.com/carlosanayasr',
+  x: 'https://x.com/CarlosAnayaRuiz',
   github: 'https://github.com/canaya2002',
   email: NAP.email,
   phone: NAP.phone,

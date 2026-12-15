@@ -1,0 +1,44 @@
+/* ═══ Ronda 11 · escenas legibles en teléfono ═══════════════════════
+   Las interfaces de ejemplo (Frame/.vis) se encogían dentro de tarjetas
+   de 120–320 px en el teléfono: el título de la barra se partía en cuatro
+   renglones y se cortaba. Cada interfaz es ahora un contenedor y se
+   simplifica según SU ancho, no el de la pantalla. En escritorio nada
+   cambia (las reglas solo aplican por debajo de 460 px de interfaz). */
+.vis { container: vis / inline-size; }
+@container vis (max-width: 460px) {
+  .vis .vis-dots,
+  .vis .r9-bar-team,
+  .vis .r10-live { display: none !important; }
+  .vis .vis-bar { flex-wrap: nowrap; gap: 0.45rem; }
+  .vis .vis-title { white-space: nowrap; min-width: 0; font-size: 0.75rem; }
+  .vis .vis-meta { flex: none; }
+  .vis .v-tiles > div { padding: 0.5rem; }
+  .vis .v-tiles .v-num { font-size: 0.95rem; letter-spacing: -0.01em; }
+}
+@container vis (max-width: 330px) {
+  .vis .vis-meta { display: none; }
+}
+
+/* Tira de escenas del héroe (contacto, blog, recursos…): en teléfono, una
+   sola escena a todo lo ancho en vez de dos de 140–180 px. */
+@media (max-width: 699px) {
+  .r7-strip { grid-template-columns: 1fr; }
+  .r7-strip-item[data-k='1'] { display: none; }
+}
+
+/* Perfil (portada): la tarjeta «conciliar_gastos.py» salía del borde de la
+   foto con 136 px de ancho. En teléfono va DEBAJO de la foto, montada
+   sobre su borde inferior, con el ancho de la foto. */
+@media (max-width: 47.99rem) {
+  .pv-profile-photo .ed-print-profile {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    display: block;
+    width: min(100%, 24rem);
+    margin: -2.25rem auto 0;
+    rotate: -1deg;
+  }
+  .pv-profile-photo .ed-print-profile .ed-print-img { aspect-ratio: 4 / 3; }
+  .pv-profile-photo { margin-bottom: 0 !important; }
+}
