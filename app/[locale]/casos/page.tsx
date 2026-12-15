@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
-  const title = en ? 'Custom software cases' : 'Casos de software a medida'
+  const title = en ? 'Case studies by project type' : 'Casos por tipo de proyecto'
   const description = en
     ? 'Custom software: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
     : 'Software a medida: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.'

@@ -17,6 +17,9 @@ He construido bots que generan ventas y he apagado bots que las destruían. La d
 
 ---
 
+
+¿Lo quieres en tu negocio? En la consultora construimos [chatbots con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Los tres trabajos de un bot de ventas
 
 **Trabajo 1 — Responder lo que bloquea la decisión.** Precio, tiempos, cobertura, requisitos, garantía. Es donde se resuelve la mayor parte de las conversaciones de un bot bien diseñado.

@@ -142,7 +142,8 @@ const ID = {
   website: `${BASE_URL}/#website`,
 } as const
 
-const langTag = (locale: Locale): string => (locale === 'en' ? 'en-US' : 'es-MX')
+// Solo idioma (es/en), sin región: la consultora atiende a empresas de cualquier país.
+const langTag = (locale: Locale): string => (locale === 'en' ? 'en' : 'es')
 
 const pageIdFor = (pageUrl: string): string => `${pageUrl}#webpage`
 const breadcrumbIdFor = (pageUrl: string): string => `${pageUrl}#breadcrumb`
@@ -300,20 +301,12 @@ const KNOWS_ABOUT: string[] = [
   'Full-Stack Development',
 ]
 
+/* Ronda SEO (dic 2026): sin ciudad ni países sueltos. Listar CDMX, México y
+   EE. UU. junto a «todo el mundo» era contradictorio y sugería un mercado
+   regional. La consultora atiende a empresas de cualquier país; la ciudad
+   no se lista como zona de servicio. */
 function areaServed(locale: Locale): JsonLdNode[] {
-  return [
-    {
-      '@type': 'City',
-      name: locale === 'en' ? 'Mexico City' : 'Ciudad de México',
-    },
-    { '@type': 'Country', name: locale === 'en' ? 'Mexico' : 'México' },
-    {
-      '@type': 'Country',
-      name: locale === 'en' ? 'United States' : 'Estados Unidos',
-    },
-    // Trabajo remoto: clientes de cualquier país, no solo los dos de arriba.
-    { '@type': 'Place', name: locale === 'en' ? 'Worldwide' : 'Todo el mundo' },
-  ]
+  return [{ '@type': 'Place', name: locale === 'en' ? 'Worldwide' : 'Todo el mundo' }]
 }
 
 /* SIN DIRECCIÓN, a propósito (2026-10-30). Ni `address`, ni `geo`, ni
@@ -451,8 +444,8 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
     jobTitle,
     description:
       locale === 'en'
-        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder of Carlos Anaya Ruiz, a software consultancy in Mexico City working with clients in any country: custom software, client portals, and automation for small and mid-size businesses. He personally leads every project. The first version is free, built on the client\'s own process in 5 business days. Formerly SDE II at a multinational technology company and National IT Manager at an international shipping line.'
-        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador de Carlos Anaya Ruiz, consultora de software en Ciudad de México con clientes de cualquier país: software a la medida, portales de clientes y automatización para pymes. Dirige personalmente cada proyecto. La primera versión, sin costo, sobre el proceso del cliente en 5 días hábiles. Ex Software Development Engineer II en una empresa tecnológica multinacional y ex Gerente Nacional de TI en una naviera internacional.',
+        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder of Carlos Anaya Ruiz, a software consultancy in Mexico City working with clients in any country: custom software, client portals, and automation for small and mid-size businesses. He personally leads every project. The first version is free, built on the client\'s own process in 5 business days. PMP and Scrum Master; Python is his strongest language. 40 projects for 25 companies across portals, dashboards, automation, integrations and applied AI.'
+        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador de Carlos Anaya Ruiz, consultora de software en Ciudad de México con clientes de cualquier país: software a la medida, portales de clientes y automatización para pymes. Dirige personalmente cada proyecto. La primera versión, sin costo, sobre el proceso del cliente en 5 días hábiles. PMP y Scrum Master; Python es su lenguaje principal. 40 proyectos para 25 empresas en portales, tableros, automatización, integraciones e IA aplicada.',
     email: `mailto:${NAP.email}`,
     nationality: { '@type': 'Country', name: 'Mexico' },
     knowsLanguage: KNOWS_LANGUAGE,
@@ -575,7 +568,7 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
  */
 export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
   return {
-    '@type': ['ProfessionalService', 'LocalBusiness'],
+    '@type': 'ProfessionalService',
     '@id': ID.business,
     name: SITE_CONFIG.name,
     alternateName:

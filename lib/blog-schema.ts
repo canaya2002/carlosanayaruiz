@@ -52,7 +52,7 @@ function articleNode(post: BlogPost, faq: readonly FaqPair[]): JsonLdNode {
     datePublished: post.publishedAt,
     // Igual que la publicación mientras nadie edite el texto. Ver arriba.
     dateModified: post.publishedAt,
-    inLanguage: 'es-MX',
+    inLanguage: 'es',
     author: { '@id': AUTHOR_ID },
     publisher: { '@id': AUTHOR_ID },
     isPartOf: { '@type': 'Blog', '@id': `${blogUrl()}#blog` },
@@ -140,7 +140,7 @@ export function generateBlogIndexGraph(posts: readonly BlogPost[]): SchemaGraph 
         name: 'Blog de Carlos Anaya Ruiz',
         description:
           'Artículos técnicos sobre inteligencia artificial aplicada, ciberseguridad, desarrollo full-stack, SEO técnico, cloud y SaaS. Nuevos cada semana.',
-        inLanguage: 'es-MX',
+        inLanguage: 'es',
         author: { '@id': AUTHOR_ID },
         publisher: { '@id': AUTHOR_ID },
         ...(SEO_IMAGES.avatar

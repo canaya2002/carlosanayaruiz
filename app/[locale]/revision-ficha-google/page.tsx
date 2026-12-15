@@ -188,11 +188,15 @@ export default async function RevisionFichaPage({ params }: Props) {
                   <span className="margin-prose">{copy.term}</span>
                 </div>
 
-                <div className="margin-row">
-                  <span className="margin-key">{copy.validityTitle}</span>
-                  <span className="margin-read">{vigencia}</span>
-                  <span className="margin-prose">{copy.validity}</span>
-                </div>
+                {/* La vigencia solo se pinta mientras la oferta está abierta:
+                    cerrada, una fecha vencida no le sirve a nadie. */}
+                {abierta ? (
+                  <div className="margin-row">
+                    <span className="margin-key">{copy.validityTitle}</span>
+                    <span className="margin-read">{vigencia}</span>
+                    <span className="margin-prose">{copy.validity}</span>
+                  </div>
+                ) : null}
 
                 <div className="margin-row">
                   <span className="margin-key">{copy.receiveTitle}</span>

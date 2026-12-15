@@ -17,6 +17,9 @@ La confusión es cara: cotizar un fine-tuning cuando el problema era una instruc
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Qué hace cada técnica
 
 **Prompt engineering** — Cambias las instrucciones que le das al modelo. No modificas nada del modelo. Costo: tu tiempo. Iteración: minutos.

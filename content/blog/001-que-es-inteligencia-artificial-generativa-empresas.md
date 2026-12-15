@@ -19,6 +19,9 @@ Llevo tiempo implementando estos sistemas en producción —en despachos jurídi
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Cómo funciona realmente (sin matemáticas)
 
 Un modelo generativo de texto hace una sola cosa: predice el siguiente fragmento de texto más probable dado todo lo anterior. Lo hace muy bien, sobre una cantidad de datos absurda, con miles de millones de parámetros ajustados durante meses de entrenamiento.

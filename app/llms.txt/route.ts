@@ -72,8 +72,8 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   privacidad: { es: 'Aviso de privacidad', en: 'Privacy notice' },
   terminos: { es: 'Términos de uso', en: 'Terms of use' },
   revisionFicha: {
-    es: 'Revisión gratis de tu ficha de Google (hasta el 30/11/2026)',
-    en: 'Free Google Business Profile review (until 2026-11-30)',
+    es: 'Revisión gratis de tu ficha de Google',
+    en: 'Free Google Business Profile review',
   },
   /* No se publica: ver el `continue` del bucle. */
   revisionFichaGracias: { es: 'Solicitud recibida', en: 'Request received' },
@@ -112,10 +112,10 @@ function buildDocument(): string {
     '> Bilingual practice: Spanish (primary) and English.',
     '',
     `Canonical site: ${SITE_CONFIG.url}`,
-    'Primary language: Spanish (es-MX, x-default). English (en-US) at the `/en`',
+    'Primary language: Spanish (hreflang es, x-default). English (hreflang en) at the `/en`',
     'prefix. The blog articles exist only in Spanish. /en/blog is an English',
     'index that links to /es/blog. /en/blog/{slug} redirects (308) to the',
-    'Spanish article, which declares only es-MX and x-default.',
+    'Spanish article, which declares only es and x-default.',
     ''
   )
 

@@ -1,6 +1,6 @@
 ---
 title: "Desarrollador Python para tu empresa"
-seoTitle: "Desarrollador Python para empresas | Carlos Anaya Ruiz"
+seoTitle: "Desarrollo en Python para empresas | Carlos Anaya Ruiz"
 description: "Desarrollo en Python para empresas de cualquier país: primera versión sin costo con tu proceso en 5 días hábiles; si te gusta, precio cerrado. Agenda."
 ---
 Si buscas un desarrollador Python, aquí tienes algo mejor resuelto: Carlos Anaya Ruiz es una consultora de software en Ciudad de México, y cada proyecto lo dirige Carlos personalmente, de principio a fin. Python es el lenguaje con el que Carlos más ha trabajado, y lo usamos para lo que más le piden las empresas: APIs, automatizaciones, integraciones entre sistemas, procesamiento de datos e IA aplicada. Trabajamos en remoto con equipos de cualquier país.

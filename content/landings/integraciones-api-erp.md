@@ -1,7 +1,7 @@
 ---
 title: "Integración de sistemas, APIs y ERP"
-seoTitle: "Integración de sistemas, APIs y ERP | Carlos Anaya"
-description: "Integración de ERP, CRM, facturación y pagos por API. Te armo una versión inicial sin costo con tu proceso; si te gusta, precio cerrado."
+seoTitle: "Integración de sistemas, APIs y ERP | Carlos Anaya Ruiz"
+description: "Integración de ERP, CRM, facturación y pagos por API y webhooks, sin doble captura. Primera versión sin costo con tu proceso en 5 días hábiles."
 ---
 Si tu equipo copia datos de un sistema a otro, cada día, a mano, tienes un problema de integración. Yo conecto **ERP, CRM, facturación, pagos, logística y herramientas internas** por API y webhook para que el dato se capture una sola vez y llegue donde tiene que llegar. Trabajamos desde Ciudad de México para empresas de cualquier país, y cada proyecto lo dirige Carlos personalmente.
 

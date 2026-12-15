@@ -40,11 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Se lee como resultado de búsqueda, no como eslogan: qué es, con qué,
     // dónde. Distinto de las páginas de SEO, automatización y dashboards.
     title: en
-      ? 'Custom software and client portals'
-      : 'Software a la medida y portales',
+      ? 'Custom Software Development for SMBs'
+      : 'Software a la medida para pymes',
     description: en
-      ? 'Custom software for small businesses: client portals, internal tools, and a first version at no cost and with no commitment.'
-      : 'Software a la medida para pymes: portales de clientes, herramientas internas y una primera versión sin costo ni compromiso.',
+      ? 'Custom software and client portals for small and mid-size businesses. A first version built on your real process in 5 business days, free.'
+      : 'Software a medida para pymes de cualquier país: sistemas internos, portales e integraciones. Primera versión sin costo con tu proceso en 5 días hábiles.',
   })
 }
 

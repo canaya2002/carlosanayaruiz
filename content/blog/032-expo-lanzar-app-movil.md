@@ -16,6 +16,9 @@ Lo que no es: una forma de reutilizar tu interfaz web tal cual. Compartes lógic
 
 ---
 
+
+¿Lo necesitas en un sistema de tu empresa? Construimos [software a la medida para pymes](/es/desarrollo-web): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Qué se comparte y qué no
 
 | Capa | ¿Se comparte? |

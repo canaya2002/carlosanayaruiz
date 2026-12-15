@@ -16,6 +16,9 @@ Es la característica más importante de Supabase y la que más se implementa ma
 
 ---
 
+
+¿Lo necesitas en un sistema de tu empresa? Construimos [software a la medida para pymes](/es/desarrollo-web): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Cómo funciona
 
 Activas RLS en una tabla y, a partir de ese momento, **nadie ve nada** hasta que escribas políticas que lo permitan. Denegación por defecto.

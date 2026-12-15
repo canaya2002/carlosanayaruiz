@@ -16,6 +16,9 @@ Esta es la metodología que uso, con las partidas que se olvidan de los dos lado
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### La fórmula base
 
 ```
