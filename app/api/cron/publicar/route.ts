@@ -87,7 +87,9 @@ function origenDelSitio(): string {
  * esa petición es la que arranca la regeneración, igual que en los artículos.
  */
 async function calentarSitemap(base: string, slugs: readonly string[]) {
-  const url = `${base}/sitemap.xml`
+  /* El sitemap es dinámico con s-maxage: la query salta la copia del CDN
+     y comprueba lo que genera el servidor ahora. */
+  const url = `${base}/sitemap.xml?cron=${Date.now()}`
   const INTENTOS = 3
   const ESPERA_MS = 800
   let status: number | string = 'sin intentos'
