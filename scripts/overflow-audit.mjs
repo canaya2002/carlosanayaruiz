@@ -19,7 +19,7 @@ import { resolveChrome } from './chrome-path.mjs'
 const CHROME = resolveChrome()
 
 const url = process.argv[2] ?? 'http://localhost:3600/es'
-const WIDTHS = [320, 360, 390, 414, 768, 1024, 1440, 1920]
+const WIDTHS = [320, 360, 375, 390, 414, 768, 1024, 1440, 1920]
 const PORT = 9455
 
 /**
@@ -198,7 +198,19 @@ const PROBE = `(() => {
       if (ox === 'auto' || ox === 'scroll') { saltar = true; break }
       if (ox === 'hidden' || ox === 'clip') {
         if (p !== document.body) {
-          limite = Math.min(limite, p.getBoundingClientRect().right)
+          // ¿El recortador vive DENTRO de un carril desplazable? Entonces el
+          // viewport no es el límite —la tarjeta se desliza hasta él— y lo
+          // único que corta de verdad es el canto del propio recortador.
+          // Sin esto, el texto de la 2.ª–4.ª tarjeta de un carril (fuera de
+          // pantalla hasta deslizar) se reportaba como «cortado por la
+          // tarjeta en 320» aunque la tarjeta lo contiene entero.
+          let enCarril = false
+          for (let q = p.parentElement; q && q !== document.body; q = q.parentElement) {
+            const qx = getComputedStyle(q).overflowX
+            if (qx === 'auto' || qx === 'scroll') { enCarril = true; break }
+          }
+          const borde = p.getBoundingClientRect().right
+          limite = enCarril ? borde : Math.min(limite, borde)
           const pc = typeof p.className === 'string' ? p.className : ''
           quien = p.tagName.toLowerCase() + (pc ? '.' + pc.split(' ')[0] : '')
         } else {

@@ -21,7 +21,7 @@ El trabajo no es "conectar cables". Lo difícil es decidir **qué sistema manda*
 ## Integraciones que puedo construir
 
 - **CONTPAQi y Aspel:** pedidos de tu tienda en línea, CRM o portal que llegan solos a CONTPAQi o Aspel, y existencias, precios y estados de factura que regresan, sin recaptura. Uso la vía que tu producto y versión permitan (SDK, servicio en la nube o importación de archivos) y lo reviso antes de prometer nada. Detalle en [cómo integrar CONTPAQi con tu tienda o CRM](/es/blog/integrar-contpaqi-tienda-en-linea-crm).
-- **ERP e inventarios:** inventario, compras y almacén que compartan el mismo estado, en lugar de conciliar en hojas separadas.
+- **ERP e inventarios:** inventario, compras y almacén que compartan el mismo estado, en lugar de conciliar en hojas separadas. Si tu ERP es SAP Business One, lo explico en [integración con SAP Business One](/es/blog/integracion-sap-business-one).
 - **Facturación electrónica CFDI 4.0:** emisión, validación y seguimiento de facturas desde tu sistema de ventas, con complemento de pago cuando aplica, por medio de tu PAC o de tu sistema de facturación. Hay un artículo con el detalle: [cómo automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0).
 - **Pagos y conciliación:** recepción de webhooks de pasarelas de pago, estados y cruce contra tu contabilidad.
 - **Logística:** solicitudes de envío y estados por webhook, con aviso al cliente cuando cambia el estado.

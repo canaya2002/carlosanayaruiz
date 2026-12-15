@@ -364,3 +364,27 @@ main .hero-in,
 main .agenda-wrap { overflow: clip; }
 .pv-carousel:focus-visible { outline: 2px solid #4f46e5; outline-offset: 4px; }
 .pv-carousel:focus:not(:focus-visible) { outline: none; }
+
+/* ══ v12b — carriles sin fuga lateral ══
+   `.swipe-row` llevaba margin-inline: -0.15rem, así que el carril medía 5 px
+   más que su contenedor y overflow-audit lo marcaba como fuga (CAUSA). Sin el
+   margen negativo, el primer contenido cae 2 px más a la derecha y el carril
+   mide exactamente su hueco. Se sigue deslizando igual: la segunda tarjeta
+   asoma por el canto derecho.
+   `.bf-chips` (filtros del blog) era un carril con sangrado negativo hasta el
+   canto de la pantalla: cortaba chips a media palabra en el canto y también se
+   fugaba. En teléfono ahora ENVUELVE, como en escritorio: todos los temas se
+   leen sin deslizar. */
+@media (max-width: 760px) {
+  .swipe-row { margin-inline: 0; padding-inline: 0.15rem 0.8rem; }
+}
+@media (max-width: 47.99rem) {
+  .bf-chips {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0.125rem 0;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+  .bf-chips .wg-chip { white-space: normal; }
+}

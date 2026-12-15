@@ -37,7 +37,7 @@ En WhatsApp hay reglas que el sistema debe respetar. Según la documentación de
 
 Aquí suele concentrarse buena parte del trabajo manual. El sistema lee los movimientos del estado de cuenta (por archivo descargado o por la conexión que tu banco ofrezca) y los cruza con las facturas abiertas: por referencia, por monto, por RFC o cuenta del ordenante. Lo que cuadra se aplica solo. Lo que no cuadra va a una bandeja para que alguien lo revise.
 
-Para transferencias SPEI hay una herramienta pública útil. Banco de México explica que, si el pago fue procesado por el SPEI y abonado en la cuenta receptora, la consulta arroja un Comprobante Electrónico de Pago (CEP), y que el CEP puede usarse como prueba fehaciente de que el participante receptor ya realizó la acreditación. [5] Si recibes muchos pagos, existe un servicio que permite descargar los CEP de hasta 500 transferencias por consulta, en formatos PDF y XML. [6] Sirve para validar el «ya te pagué» de un cliente que manda una captura de pantalla.
+Para transferencias SPEI hay una herramienta pública útil. Banco de México explica que, si el pago fue procesado por el SPEI y abonado en la cuenta receptora, la consulta arroja un Comprobante Electrónico de Pago (CEP), y que el CEP puede usarse como prueba fehaciente de que el participante receptor ya realizó la acreditación. [4] Si recibes muchos pagos, existe un servicio que permite descargar los CEP de hasta 500 transferencias por consulta, en formatos PDF y XML. [5] Sirve para validar el «ya te pagué» de un cliente que manda una captura de pantalla.
 
 #### 4. Complemento de pago, cuando aplica
 
@@ -131,9 +131,10 @@ Ver también: [automatizar la facturación CFDI 4.0](/es/blog/automatizar-factur
 
 ### Fuentes
 
-[1] SAT, Resolución Miscelánea Fiscal para 2026 (DOF 28/12/2025), regla 2.7.1.32 "Expedición de CFDI por pagos realizados": https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf
-[2] SAT, "Complemento de pagos" (documentación técnica, guía de llenado y preguntas frecuentes): https://wwwmat.sat.gob.mx/consultas/92764/comprobante-de-recepcion-de-pagos
-[3] Meta for Developers, "Service messages" (ventana de atención al cliente y consentimiento): https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
-[5] Banco de México, "Consulta del estado de un pago": https://www.banxico.org.mx/spei/d/%7BE460DE66-0001-7892-DA29-3290E6946E98%7D.pdf
-[6] Banco de México, "MI SPEI, Comprobante Electrónico de Pago (CEP) por lotes": https://www.banxico.org.mx/servicios/mi-spei_-transferencias-ban.html
+1. SAT, Resolución Miscelánea Fiscal para 2026 (DOF 28/12/2025), regla 2.7.1.32 "Expedición de CFDI por pagos realizados": https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf
+2. SAT, "Complemento de pagos" (documentación técnica, guía de llenado y preguntas frecuentes): https://wwwmat.sat.gob.mx/consultas/92764/comprobante-de-recepcion-de-pagos
+3. Meta for Developers, "Service messages" (ventana de atención al cliente y consentimiento): https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
+4. Banco de México, "Consulta del estado de un pago": https://www.banxico.org.mx/spei/d/%7BE460DE66-0001-7892-DA29-3290E6946E98%7D.pdf
+5. Banco de México, "MI SPEI, Comprobante Electrónico de Pago (CEP) por lotes": https://www.banxico.org.mx/servicios/mi-spei_-transferencias-ban.html
+
 Precios del servicio: /es/precios. Cálculo de ahorro: calculadora y ejemplo de / (hipotético).

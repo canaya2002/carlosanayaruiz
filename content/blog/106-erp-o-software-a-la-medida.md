@@ -147,9 +147,10 @@ Ver también: [integraciones con ERP](/es/integraciones-api-erp), [portal de cli
 
 ### Fuentes
 
-[1] Odoo, "External RPC API — Odoo 19.0 documentation": https://www.odoo.com/documentation/19.0/developer/reference/external_rpc_api.html
-[2] Apideck, "How to Integrate with the Odoo API (JSON-2 and XML-RPC)" (cita la referencia de API de Odoo sobre planes Custom): https://www.apideck.com/blog/how-to-integrate-with-the-odoo-api
-[3] SAP Support, "SAP Business One support": https://support.sap.com/en/offerings-programs/support-small-medium-enterprises/business-one.html
-[4] Microsoft Learn, "Create salesOrders - Business Central": https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_salesorder_create
-[5] CONTPAQi, base de conocimiento, "¿Cuáles son los manuales del SDK?": https://conocimiento.blob.core.windows.net/conocimiento/2026/Soporte_Tecnico/Tips_ST_75/contpaqi_comercial_premium_.htm
+1. Odoo, "External RPC API — Odoo 19.0 documentation": https://www.odoo.com/documentation/19.0/developer/reference/external_rpc_api.html
+2. Apideck, "How to Integrate with the Odoo API (JSON-2 and XML-RPC)" (cita la referencia de API de Odoo sobre planes Custom): https://www.apideck.com/blog/how-to-integrate-with-the-odoo-api
+3. SAP Support, "SAP Business One support": https://support.sap.com/en/offerings-programs/support-small-medium-enterprises/business-one.html
+4. Microsoft Learn, "Create salesOrders - Business Central": https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/api-reference/v2.0/api/dynamics_salesorder_create
+5. CONTPAQi, base de conocimiento, "¿Cuáles son los manuales del SDK?": https://conocimiento.blob.core.windows.net/conocimiento/2026/Soporte_Tecnico/Tips_ST_75/contpaqi_comercial_premium_.htm
+
 Precios del servicio: /es/precios.

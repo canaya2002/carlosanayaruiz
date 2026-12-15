@@ -134,14 +134,17 @@ Si hoy alguien recaptura pedidos de la tienda en CONTPAQi, vale la pena medirlo.
 
 Ver también: [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [casos de integraciones](/es/casos/integraciones) y [precios](/es/precios).
 
+Si tu ERP es SAP Business One y no CONTPAQi, lee [integración con SAP Business One](/es/blog/integracion-sap-business-one).
+
 ### Fuentes
 
-[1] CONTPAQi, base de conocimiento, "¿Cuáles son los manuales del SDK?": https://conocimiento.blob.core.windows.net/conocimiento/2026/Soporte_Tecnico/Tips_ST_75/contpaqi_comercial_premium_.htm
-[2] CONTPAQi, contenidos generales, "Manual de Referencia del SDK en CONTPAQi Factura Electrónica® y CONTPAQi Comercial Premium®": https://contenidos.contpaqi.com/generales
-[3] CONTPAQi, "CONTPAQi® Integra" (APIs de CONTPAQi Nube): https://integra.contpaqinube.com/
-[4] CONTPAQi, "Ficha de contenidos Comercial Start/Pro" (estructura de la base de datos): https://conocimiento.blob.core.windows.net/conocimiento/Contenidos/Fichas/Ficha_Contenidos_StartPro.pdf
-[5] IT Comunicación, "CONTPAQi se proyecta al futuro: Nube al 100 %, IA y una alianza para transformar a las PYMES": https://itcomunicacion.com.mx/contpaqi-se-proyecta-al-futuro-nube-al-100-ia-y-una-alianza-para-transformar-a-las-pymes/
-[6] Shopify, "About webhooks": https://shopify.dev/docs/apps/build/webhooks
-[7] Shopify, "WebhookSubscriptionTopic - GraphQL Admin": https://shopify.dev/docs/api/admin-graphql/latest/enums/WebhookSubscriptionTopic
-[8] SAT, "Anexo 20. Guía de llenado de los comprobantes fiscales digitales por Internet": http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/Anexo_20_Guia_de_llenado_CFDI.pdf
+1. CONTPAQi, base de conocimiento, "¿Cuáles son los manuales del SDK?": https://conocimiento.blob.core.windows.net/conocimiento/2026/Soporte_Tecnico/Tips_ST_75/contpaqi_comercial_premium_.htm
+2. CONTPAQi, contenidos generales, "Manual de Referencia del SDK en CONTPAQi Factura Electrónica® y CONTPAQi Comercial Premium®": https://contenidos.contpaqi.com/generales
+3. CONTPAQi, "CONTPAQi® Integra" (APIs de CONTPAQi Nube): https://integra.contpaqinube.com/
+4. CONTPAQi, "Ficha de contenidos Comercial Start/Pro" (estructura de la base de datos): https://conocimiento.blob.core.windows.net/conocimiento/Contenidos/Fichas/Ficha_Contenidos_StartPro.pdf
+5. IT Comunicación, "CONTPAQi se proyecta al futuro: Nube al 100 %, IA y una alianza para transformar a las PYMES": https://itcomunicacion.com.mx/contpaqi-se-proyecta-al-futuro-nube-al-100-ia-y-una-alianza-para-transformar-a-las-pymes/
+6. Shopify, "About webhooks": https://shopify.dev/docs/apps/build/webhooks
+7. Shopify, "WebhookSubscriptionTopic - GraphQL Admin": https://shopify.dev/docs/api/admin-graphql/latest/enums/WebhookSubscriptionTopic
+8. SAT, "Anexo 20. Guía de llenado de los comprobantes fiscales digitales por Internet": http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/Anexo_20_Guia_de_llenado_CFDI.pdf
+
 Precios del servicio: /es/precios.
