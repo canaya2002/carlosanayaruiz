@@ -17,6 +17,15 @@
 }
 @container vis (max-width: 330px) {
   .vis .vis-meta { display: none; }
+  /* En tarjetas muy angostas (p. ej. la del perfil en escritorio) el título
+     baja de renglón en vez de recortarse. */
+  .vis .vis-title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
+}
+/* Tarjeta mínima (la del perfil en escritorio): sin la bitácora, que no cabe;
+   queda el proceso y el aviso, completos y legibles. */
+@container vis (max-width: 240px) {
+  .vis .v-log { display: none; }
+  .vis .v-head { flex-wrap: wrap; gap: 0.35rem; }
 }
 
 /* Tira de escenas del héroe (contacto, blog, recursos…): en teléfono, una
