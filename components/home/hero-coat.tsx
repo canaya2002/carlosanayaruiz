@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Av, AcmeMark, Thumb, Toast, type PersonId, type ProductId } from '@/components/acme/acme'
+import { AcmeMark, AvStack, Thumb, Toast, type ProductId } from '@/components/acme/acme'
 
 /**
  * Ronda 8 — héroe de la portada. El retrato de estudio del abrigo (el que
@@ -78,6 +78,7 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
         <div className="v8-fc-head">
           <span className="v8-fc-ico v8-ico-chart" />
           <b>{t('Tablero', 'Dashboard')}</b>
+          <AvStack ids={['ana', 'lucia', 'javier']} size={18} className="r10-fc-team" />
           <span className="v8-fc-tabs">
             <i>7d</i>
             <i data-on="">30d</i>
@@ -110,29 +111,8 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
         </div>
       </div>
 
-      <div className="v8-fc v8-fc-team r8-tilt" aria-hidden="true">
-        <div className="v8-fc-head">
-          <span className="v8-fc-ico v8-ico-team" />
-          <b>{t('Equipo Acme', 'Acme team')}</b>
-        </div>
-        <ul className="v8-team">
-          {(
-            [
-              ['ana', t('Cotización aprobada', 'Quote approved')],
-              ['lucia', t('Factura enviada', 'Invoice sent')],
-              ['javier', t('Ruta asignada', 'Route assigned')],
-            ] as [PersonId, string][]
-          ).map(([who, what], i) => (
-            <li key={who} style={v(i)}>
-              <Av id={who} size={24} className="r9-fc-av" />
-              <span>{what}</span>
-              <span className="v8-check" />
-            </li>
-          ))}
-        </ul>
-      </div>
       <Toast
-        className="r9-hero-toast"
+        className="r9-hero-toast r10-hero-toast"
         delay={2.4}
         t={{ icon: 'mail', title: t('Factura enviada a Acme', 'Invoice sent to Acme'), sub: t('F-2291 · $48,320 MXN', 'F-2291 · $48,320 MXN') }}
       />

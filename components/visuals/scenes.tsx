@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { PRICES, priceLabel, type PriceId } from '@/data/offers'
 import { AcmeMark, AvStack, Av, MemoryCard, Toast, Typing, type PersonId, type ToastSpec } from '@/components/acme/acme'
 import { ProfilePicker } from '@/components/acme/picker'
+import { PillStack } from '@/components/acme/pills'
 import { sceneExtras } from '@/components/acme/scene-extras'
 
 /**
@@ -73,6 +74,13 @@ function Frame({
   return (
     <figure className={(compact ? 'vis vis-compact' : 'vis') + ' r9-vis'} data-vis={kind}>
       <span className="r9-ghost" aria-hidden="true" />
+      {compact ? (
+        <span className="r10-live" aria-hidden="true">
+          <AvStack ids={x.team.slice(0, 2)} size={16} />
+          <i />
+          {en ? 'Acme · live' : 'Acme · en vivo'}
+        </span>
+      ) : null}
       <div className={'vis-win' + (compact ? '' : ' r9-has-toast')} aria-hidden="true">
         <div className="vis-bar">
           <span className="vis-dots">
@@ -1492,17 +1500,24 @@ export function Visual({ kind, en, compact }: { kind: VisualKind; en: boolean; c
  * es la protagonista, como en la producción anterior, sobre capas de luz con
  * profundidad. Sin fotos de stock.
  */
+const AI_KINDS = new Set<VisualKind>(['chat', 'pipeline', 'pipeline-invoices', 'python-run', 'erp-map'])
+
 export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {
   const x = sceneExtras(kind, en)
   return (
     <div className="hero-visual v8-hv r9-hv">
       <span className="v8-hv-orb v8-hv-orb-a" aria-hidden="true" />
       <span className="v8-hv-orb v8-hv-orb-b" aria-hidden="true" />
+      <span className="r10-back" aria-hidden="true" />
       <div className="v8-hv-stage">
         <Visual kind={kind} en={en} />
       </div>
       <MemoryCard en={en} label={x.memory[0]} value={x.memory[1]} className="r9-hv-memory" />
-      <ProfilePicker ids={x.picker} en={en} title={x.pickerTitle} className="r9-hv-picker" />
+      {AI_KINDS.has(kind) ? (
+        <PillStack en={en} title={en ? 'Model per task' : 'Modelo por tarea'} className="r9-hv-pills" />
+      ) : (
+        <ProfilePicker ids={x.picker} en={en} title={x.pickerTitle} className="r9-hv-picker" />
+      )}
       <p className="r9-hv-cap">{en ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</p>
     </div>
   )
