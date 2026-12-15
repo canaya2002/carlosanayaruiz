@@ -61,7 +61,6 @@ Me conecto por API cuando existe, por base de datos o con archivos programados c
 Los precios publicados son en MXN, más IVA:
 
 - **Versión inicial:** sin costo, en 5 días hábiles.
-- **Arranque:** $6,500, precio fijo. Mapa de un proceso manual y primer pedazo funcionando en 7 días hábiles.
 - **Automatización de un proceso:** desde $15,000. **Tablero de indicadores:** desde $25,000.
 - **Portal de clientes o cotizador en línea:** desde $45,000. **Soporte mensual:** desde $2,500/mes.
 

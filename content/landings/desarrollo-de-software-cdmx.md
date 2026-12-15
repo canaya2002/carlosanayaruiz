@@ -59,7 +59,7 @@ La regla honesta: **si tu sistema no tiene API o no permite exportar datos, te l
 
 ## Precios publicados para proyectos en la capital
 
-Los precios son los mismos estés en Polanco, en Naucalpan o fuera del país. Todos en MXN, más IVA. La primera versión cuesta $0. El Arranque cuesta $6,500 a precio fijo: un proceso manual, su mapa y el primer pedazo funcionando, en 7 días hábiles. La automatización de un proceso va desde $15,000. Un tablero de indicadores, desde $25,000. Un portal de clientes o un cotizador en línea, desde $45,000. El soporte mensual, desde $2,500/mes. El detalle está en [precios](/es/precios).
+Los precios son los mismos estés en Polanco, en Naucalpan o fuera del país. Todos en MXN, más IVA. La primera versión cuesta $0. La automatización de un proceso va desde $15,000. Un tablero de indicadores, desde $25,000. Un portal de clientes o un cotizador en línea, desde $45,000. El soporte mensual, desde $2,500/mes. El detalle está en [precios](/es/precios).
 
 ## Servicios y giros relacionados en CDMX
 

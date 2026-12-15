@@ -6,7 +6,6 @@ import type { Locale } from '@/data/types'
  */
 export type PriceId =
   | 'first'
-  | 'kickoff'
   | 'automation'
   | 'dashboard'
   | 'portal'
@@ -36,21 +35,6 @@ export const PRICES: readonly Price[] = [
       name: 'First version',
       detail:
         'One process, scope in writing, 5 business days, at most 2 running at the same time.',
-    },
-  },
-  {
-    id: 'kickoff',
-    amount: 6500,
-    fixed: true,
-    es: {
-      name: 'Arranque',
-      detail:
-        'Un proceso que hoy haces a mano, con el mapa, el primer pedazo funcionando y el precio cerrado.',
-    },
-    en: {
-      name: 'Kickoff',
-      detail:
-        'One process you do by hand today, with the map, the first piece working, and a fixed price.',
     },
   },
   {

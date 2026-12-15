@@ -113,7 +113,6 @@ La última pregunta dice mucho. Un proveedor honesto tiene respuesta.
 Cada proveedor cobra distinto, así que compara contra entregables, no contra cifras sueltas. Como referencia, estos son mis precios publicados en [precios](/es/precios), en pesos mexicanos más IVA:
 
 - **Primera versión:** $0. Un proceso, construido sobre tu caso real.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: un proceso manual, su mapa y el primer pedazo funcionando.
 - **Automatización de un proceso:** desde $15,000.
 - **Tablero de indicadores:** desde $25,000.
 - **Portal de clientes o cotizador en línea:** desde $45,000. Ver [portal de clientes](/es/portal-de-clientes).
