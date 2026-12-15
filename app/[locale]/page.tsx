@@ -17,6 +17,8 @@ import { CasesPreview } from '@/components/sections/cases-preview'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
+import { Visual } from '@/components/visuals/scenes'
+import { FinishDeck } from '@/components/acme/finish-deck'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
@@ -160,6 +162,9 @@ export default async function HomePage({ params }: Props) {
       <HydrateNear target='.ink-band'>
         <section className="ink-band">
           <InkArt />
+          <div className="v8-ink-float r8-tilt r10-band-float" aria-hidden="true">
+            <Visual kind="portal-orders" en={en} compact />
+          </div>
           <div className="page-ink-copy">
             <h2>
               {en
@@ -288,7 +293,7 @@ export default async function HomePage({ params }: Props) {
           <h2 id="faq">{en ? 'Questions' : 'Preguntas'}</h2>
           <div className="saas-faq">
             {faq.map((item) => (
-              <details key={item.question}>
+              <details suppressHydrationWarning key={item.question}>
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>
               </details>
@@ -296,6 +301,7 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div className="saas-cta ed-cta-photo">
             <InkArt photo="cierre-escritorio" />
+            <FinishDeck en={en} />
             <p className="saas-cta-line">
               {en
                 ? 'The first version, at no cost.'

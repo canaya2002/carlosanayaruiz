@@ -322,11 +322,11 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
         const h1 = document.querySelector('.hero-screen h1.hero-offer')?.getBoundingClientRect()
         const lead = document.querySelector('.hero-screen .saas-lead')?.getBoundingClientRect()
         const gap = h1 && lead && h1.height > 8 ? lead.top - h1.bottom : -1
-        return { gap, text: document.querySelector('.hero-stats li:last-child strong')?.textContent || '' }
+        return { gap, text: document.querySelector('.hero-stats li:last-child strong .r10-sr')?.textContent || '' }
       }
       const early = await page.evaluate(pair)
       expect(early.gap, `${width}x${height} headline overlaps lead at t=0`).toBeGreaterThanOrEqual(8)
-      expect(early.text, `${width}x${height} stat not final at t=0`).toBe('USD 150K*')
+      expect(early.text, `${width}x${height} stat not final at t=0`).toBe('USD 150K')
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(1000)
       const fit = await page.evaluate(() => {
@@ -363,15 +363,15 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
           title && titleBox && titleBox.top < window.innerHeight && titleBox.bottom > 0
             ? Number(getComputedStyle(title).opacity) < 0.99 || title.querySelector('.word-rise') !== null
             : false
-        return { overflow, overlaps, clipped, text: money?.textContent || '', calcCut, gap, titleSeen }
+        return { overflow, overlaps, clipped, text: money?.querySelector('.r10-sr')?.textContent || '', calcCut, gap, titleSeen }
       })
       expect(fit.gap, `${width}x${height} headline overlaps lead after settle`).toBeGreaterThanOrEqual(8)
       expect(fit.overflow, `${width}x${height} overflow`).toBeLessThanOrEqual(1)
       expect(fit.overlaps, `${width}x${height} text covered by visual`).toBe(false)
-      expect(fit.clipped, `${width}x${height} USD 150K* clipped`).toBe(false)
+      expect(fit.clipped, `${width}x${height} USD 150K clipped`).toBe(false)
       expect(fit.calcCut, `${width}x${height} calculator result clipped`).toBe(false)
       expect(fit.titleSeen, `${width}x${height} calculator heading hidden`).toBe(false)
-      expect(fit.text).toBe('USD 150K*')
+      expect(fit.text).toBe('USD 150K')
     }
   }
 })
@@ -406,9 +406,9 @@ test('home keeps the studio portrait as the hero image and a scroll story', asyn
   // Nothing floats over the face.
   await expect(page.locator('.hero-screen .vis, .hero-screen .glass-hero')).toHaveCount(0)
   await expect(page.locator('.pv-story')).toBeVisible()
-  // Ronda 8: sin fotos de stock; tres interfaces en código flotan junto al retrato del abrigo.
+  // Ronda 10: sin fotos de stock; solo dos interfaces en código junto al retrato, fuera de su cara y pecho.
   await expect(page.locator('.hero-screen .ed-print img')).toHaveCount(0)
-  await expect(page.locator('.hero-screen .v8-fc')).toHaveCount(3)
+  await expect(page.locator('.hero-screen .v8-fc')).toHaveCount(2)
   await expect(page.locator('.hero-screen .deck-card')).toHaveCount(0)
   await expect(page.locator('.bento')).toHaveCount(1)
   await expect(page.locator('.bento .bento-tile')).toHaveCount(6)

@@ -351,7 +351,7 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">{trick.question}</h2>
             <div className="mt-10">
               {faq.map((item) => (
-                <details key={item.question} className="band group" open={item.question === trick.question}>
+                <details suppressHydrationWarning key={item.question} className="band group" open={item.question === trick.question}>
                   <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink">
                     <span>{item.question}</span>
                     <span aria-hidden="true" className="stamp shrink-0 group-open:rotate-45">+</span>
@@ -561,7 +561,7 @@ export async function IndustryView({
             <p className="stamp">FAQ</p>
             <div className="mt-8">
               {copy.faq.map((item) => (
-                <details key={item.question} className="band group" open>
+                <details suppressHydrationWarning key={item.question} className="band group" open>
                   <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink">
                     <span>{item.question}</span>
                     <span aria-hidden="true" className="stamp shrink-0 group-open:rotate-45">+</span>

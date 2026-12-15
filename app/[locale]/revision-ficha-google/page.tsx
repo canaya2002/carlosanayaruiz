@@ -332,7 +332,7 @@ export default async function RevisionFichaPage({ params }: Props) {
             <h2 className="max-w-[18ch] text-d1 text-ink">{copy.faqTitle}</h2>
             <div className="mt-12">
               {copy.faqs.map((faq) => (
-                <details key={faq.question} className="band group">
+                <details suppressHydrationWarning key={faq.question} className="band group">
                   <summary className="flex cursor-pointer list-none items-baseline gap-6 text-ink marker:hidden">
                     <span>{faq.question}</span>
                     <span

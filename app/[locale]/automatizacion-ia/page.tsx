@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SideScene } from '@/components/acme/side-scene'
 import { SectionPhoto } from '@/components/visuals/section-photo'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -323,6 +324,7 @@ export default async function AiAutomationPage({ params }: Props) {
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {en ? 'How the work runs' : 'Cómo corre el trabajo'}
             </h2>
+            <SideScene kind="process" en={en} />
             <p className="mt-6 max-w-[52ch] text-lead text-ink-muted">
               {en
                 ? 'Four steps, in this order. The limits are agreed before anything is built.'
@@ -426,6 +428,7 @@ export default async function AiAutomationPage({ params }: Props) {
               >
                 {t('toolsTitle')}
               </h2>
+              <SideScene kind="stack" en={en} />
             </div>
 
             <div className="mt-10" aria-hidden="true">
@@ -460,6 +463,7 @@ export default async function AiAutomationPage({ params }: Props) {
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('faqTitle')}
             </h2>
+            <SideScene kind="faq" en={en} />
             <p className="mt-6 max-w-[52ch] text-ink-muted">
               {en
                 ? 'The questions this service gets before the first call.'
@@ -468,7 +472,7 @@ export default async function AiAutomationPage({ params }: Props) {
 
             <div className="mt-10">
               {service.faq.map((item) => (
-                <details
+                <details suppressHydrationWarning
                   key={item.question}
                   name="faq-automatizacion-ia"
                   className="band group"

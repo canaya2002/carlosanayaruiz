@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SideScene } from '@/components/acme/side-scene'
 import { SectionPhoto } from '@/components/visuals/section-photo'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -365,6 +366,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
                 ? 'How a build runs, phase by phase'
                 : 'Cómo corre el proyecto, fase por fase'}
             </h2>
+            <SideScene kind="process" en={en} />
 
             <ol className="reveal-stagger mt-12">
               {service.process.map((step, index) => (
@@ -474,6 +476,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
               >
                 {en ? 'The stack this runs on' : 'El stack con el que corre'}
               </h2>
+              <SideScene kind="stack" en={en} />
             </div>
 
             <div className="mt-10">
@@ -513,6 +516,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('faqTitle')}
             </h2>
+            <SideScene kind="faq" en={en} />
             <p className="mt-6 max-w-[52ch] text-ink-muted">
               {en
                 ? 'What people ask before starting a build.'
@@ -521,7 +525,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
 
             <div className="mt-10">
               {service.faq.map((item) => (
-                <details key={item.question} className="band group">
+                <details suppressHydrationWarning key={item.question} className="band group">
                   <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink marker:hidden">
                     <span>{item.question}</span>
                     <span

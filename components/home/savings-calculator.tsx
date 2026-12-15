@@ -268,7 +268,7 @@ export function SavingsCalculator({
         </div>
       </div>
 
-      <details className="pv-calc-assume">
+      <details suppressHydrationWarning className="pv-calc-assume">
         <summary>{en ? 'Assumptions behind the estimate' : 'Supuestos de la estimación'}</summary>
         <ul>
           <li>
