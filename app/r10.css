@@ -331,3 +331,18 @@
 }
 @keyframes r10-side-in { 0% { opacity: 0; transform: translateY(8px); } 8%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
 @keyframes r10-dot { 0%, 100% { opacity: 0.3; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
+
+/* Stack en escritorio: franja ancha bajo el título, sin hueco vacío a la izquierda. */
+@media (min-width: 1100px) {
+  :where(section, div):has(> .r10-side-stack) { display: block; }
+  .r10-side.r10-side-stack {
+    position: relative; top: auto; max-width: none; margin: 2.2rem 0 2.8rem;
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.6rem; row-gap: 0.9rem; align-items: center;
+    padding: 1.1rem 1.3rem 1.2rem;
+  }
+  .r10-side-stack .r10-side-head { grid-column: 1 / -1; }
+  .r10-side-stack .r10-side-log { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+  .r10-side-stack .r10-side-log li { padding: 0.75rem 0.9rem; }
+  .r10-side-stack .r10-side-chips { grid-column: 1; }
+  .r10-side-stack .r10-side-toast { grid-column: 2; margin: 0; justify-self: end; }
+}
