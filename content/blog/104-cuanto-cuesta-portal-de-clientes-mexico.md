@@ -8,7 +8,7 @@ category: "Desarrollo"
 keyword: "cuánto cuesta un portal de clientes en México"
 tipo: "satelite"
 tags: ["portales","next.js","arquitectura","costos","pymes"]
-publishedAt: "2026-11-23T14:00:00Z"
+publishedAt: "2026-12-14T19:35:10Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 
@@ -39,7 +39,6 @@ Como la primera versión no cuesta, el orden correcto es: primero ves, después 
 | Qué | Precio |
 |---|---|
 | **Versión inicial con tu proceso** (un proceso, alcance por escrito, 5 días hábiles) | **$0 MXN** |
-| Arranque: un proceso que hoy haces a mano, con mapa y primer pedazo funcionando (7 días hábiles, precio cerrado) | $6,500 MXN + IVA |
 | Portal de clientes o cotizador en línea | desde $45,000 MXN + IVA |
 | Soporte mensual | desde $2,500 MXN/mes + IVA |
 

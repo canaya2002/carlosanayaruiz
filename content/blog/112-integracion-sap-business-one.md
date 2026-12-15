@@ -8,7 +8,7 @@ category: "Desarrollo"
 keyword: "integración sap business one"
 tipo: "satelite"
 tags: ["sap business one","integraciones","api","portal de clientes","dashboards"]
-publishedAt: "2026-10-26T14:00:00Z"
+publishedAt: "2026-12-15T06:44:41Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 La integración con SAP Business One se hace, en la mayoría de los casos nuevos, con el **Service Layer**, una API REST basada en OData; la **DI API** (basada en COM) sigue existiendo para complementos que corren en Windows junto al sistema. Lo que define tu caso es qué quieres conectar (una tienda, un portal, un tablero) y si el trabajo le toca a tu partner SAP o a un integrador. En este artículo explico las opciones técnicas, cuándo conviene cada quien, tres casos típicos, cómo se manejan los tiempos y qué cuesta.
@@ -69,7 +69,6 @@ Lo ideal es que ambos se hablen. Yo pido un usuario técnico con permisos mínim
 No prometo el plazo de un proyecto completo antes de conocer tu instalación. Lo que sí está definido:
 
 - **Versión inicial sin costo:** un proceso, 5 días hábiles, con tus datos de ejemplo.
-- **Arranque:** 7 días hábiles, precio fijo.
 - **El resto** se escribe en el alcance, con fechas por entregable, después de ver tu versión de SAP, tu Feature Pack, los permisos disponibles y si existe ambiente de pruebas.
 
 Lo que más alarga una integración no es el código: es esperar accesos, usuarios técnicos y respuestas del partner. Por eso lo pido el primer día.
@@ -79,7 +78,6 @@ Lo que más alarga una integración no es el código: es esperar accesos, usuari
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso. Si te gusta y te funciona, te doy alcance por escrito y precio cerrado. Mis precios publicados (MXN, más IVA), en [precios](/es/precios):
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles.
 - **Automatización de un proceso** (por ejemplo, tienda → orden de venta): **desde $15,000**.
 - **Tablero de indicadores:** desde $25,000.
 - **Portal de clientes o cotizador en línea:** desde $45,000.

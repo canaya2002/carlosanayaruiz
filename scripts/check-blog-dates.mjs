@@ -208,19 +208,37 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
 }
 
 /* ═══ 2b. EL CRON NO RE-ANUNCIA ARTÍCULOS CON FECHA PROPIA ═══════
-   app/api/cron/publicar/route.ts manda por correo todo lo publicado dentro
-   de una ventana de 8 días. Un artículo n > 100 con fecha propia dentro de
-   esa ventana en la próxima ejecución saldría por correo a los suscriptores
-   aunque nadie lo haya aprobado. Se comprueba el cron de 2026-12-15 (el
-   primero tras publicar n 102–105 con fechas anteriores a la ventana). */
+   app/api/cron/publicar/route.ts manda por correo, de lo publicado en una
+   ventana de 8 días, los 2 más recientes (MAX_CORREOS). Un artículo n > 100
+   dentro de esa selección saldría por correo a los suscriptores aunque nadie
+   lo haya aprobado.
+   - El cron del 15/12 ya corrió con las fechas viejas de 102–112 (fuera de la
+     ventana). Desde el 18/12 las fechas de 102–112 son las REALES de creación
+     (14 y 15/12), que sí caen dentro de la ventana: lo que se comprueba es que
+     nunca queden entre los 2 que se envían, en ninguna ejecución futura.
+   - Las ejecuciones son los martes y viernes 14:00 UTC, de 2026-12-18 a
+     2027-02-26. */
 {
-  const cron = Date.parse('2026-12-15T14:00:00Z')
   const VENTANA = 8 * 24 * 60 * 60 * 1000
-  const enVentana = BLOG_POSTS.filter((p) => {
-    const f = Date.parse(p.publishedAt)
-    return f <= cron && cron - f <= VENTANA
-  })
-  ok(!enVentana.some((p) => p.n > SERIES_SIZE), 'cron 15/12: ningún artículo con fecha propia (n > 100) cae en la ventana de 8 días')
+  const MAX_CORREOS = 2
+  const primer = Date.parse('2026-12-18T14:00:00Z')
+  let malas = []
+  let ejecuciones = 0
+  for (let t = primer; t <= Date.parse('2027-02-26T14:00:00Z'); t += 24 * 60 * 60 * 1000) {
+    const dia = new Date(t).getUTCDay()
+    if (dia !== 2 && dia !== 5) continue
+    ejecuciones++
+    const enviables = BLOG_POSTS.filter((p) => {
+      const f = Date.parse(p.publishedAt)
+      return f <= t && t - f <= VENTANA
+    })
+      .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt) || a.n - b.n)
+      .slice(-MAX_CORREOS)
+    for (const p of enviables) if (p.n > SERIES_SIZE) malas.push(new Date(t).toISOString().slice(0, 10) + ' n=' + p.n)
+  }
+  ok(ejecuciones > 15 && malas.length === 0, 'cron 18/12 en adelante (' + ejecuciones + ' ejecuciones): ningún n > 100 entra entre los 2 correos' + (malas.length ? ' — FALLA: ' + malas.join(', ') : ''))
+  const cron = Date.parse('2026-12-15T14:00:00Z')
+  ok(Date.parse(BLOG_POSTS.find((p) => p.n === 112).publishedAt) < cron && BLOG_POSTS.filter((p) => p.n >= 102 && p.n <= 112).every((p) => Date.parse(p.publishedAt) < cron), '102–112 llevan una fecha real anterior a la del n=33 (2026-12-15T14:00:00Z)')
 }
 
 /* ═══ 3. RENDERIZADOR ═════════════════════════════════════════════ */

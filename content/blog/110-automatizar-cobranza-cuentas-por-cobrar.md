@@ -8,7 +8,7 @@ category: "Automatización"
 keyword: "automatizar cobranza"
 tipo: "satelite"
 tags: ["automatización","cobranza","cuentas por cobrar","whatsapp","integraciones"]
-publishedAt: "2026-11-05T14:00:00Z"
+publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Automatización e IA agéntica"
 ---
 Automatizar la cobranza significa que un sistema calcule qué facturas vencen, mande recordatorios, concilie los pagos que llegan al banco y deje lista la documentación, incluido el complemento de pago cuando aplica. Tu equipo se queda con los casos que requieren criterio. En este artículo explico cada pieza, el flujo completo, qué no conviene automatizar, cuánto cuesta y un ejemplo con números hipotéticos.
@@ -87,7 +87,6 @@ Esas horas no desaparecen: se van a los casos difíciles, que son los que más d
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso (por ejemplo, la antigüedad de saldos automática o la conciliación de un mes de tu estado de cuenta). Si te gusta y te funciona, te doy precio cerrado. Según mis [precios](/es/precios), en pesos mexicanos más IVA:
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: un proceso manual, su mapa y el primer pedazo funcionando.
 - **Automatización de un proceso:** desde $15,000. La cobranza completa suele tener varias piezas; cada una se cotiza en el alcance.
 - **Tablero de indicadores** (cartera, días de cobro, cumplimiento por cliente): desde $25,000.
 - **Portal de clientes:** desde $45,000.

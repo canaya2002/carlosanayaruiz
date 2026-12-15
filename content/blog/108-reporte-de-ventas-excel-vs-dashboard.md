@@ -8,7 +8,7 @@ category: "Datos"
 keyword: "reporte de ventas en excel"
 tipo: "satelite"
 tags: ["dashboards","excel","ventas","indicadores","analítica"]
-publishedAt: "2026-10-29T14:00:00Z"
+publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 Un reporte de ventas en Excel funciona mientras una persona puede armarlo en poco tiempo, con una sola fuente de datos y sin que nadie dude de las cifras. Cuando se arma con exportaciones de varios sistemas, tarda horas cada semana o cada área tiene «su versión», conviene dar el salto a un dashboard conectado. En este artículo te explico qué indicadores de ventas importan, las señales de que Excel ya no alcanza, qué conservar de Excel, una tabla comparativa y un ejemplo con números hipotéticos.
@@ -100,7 +100,6 @@ Eso lo trabajo en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio reporte (tus datos de ejemplo, tus indicadores), en 5 días hábiles. Si te gusta y te funciona, te doy alcance por escrito y precio cerrado. Mis precios publicados (MXN, más IVA), en [precios](/es/precios):
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: mapa del reporte actual y primer pedazo funcionando.
 - **Tablero de indicadores:** **desde $25,000**.
 - **Automatización de un proceso** (por ejemplo, solo la consolidación automática que alimenta tu Excel): desde $15,000.
 - **Soporte mensual:** desde $2,500 al mes.

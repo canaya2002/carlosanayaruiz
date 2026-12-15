@@ -64,7 +64,7 @@ La regla es simple: **si tu sistema no tiene API o no permite exportar, te lo di
 
 ## Precios de referencia para proyectos en Monterrey
 
-Todos en pesos mexicanos, más IVA. La primera versión es sin costo. El **Arranque** cuesta $6,500 a precio fijo: tomo un proceso manual, lo mapeo y dejo el primer pedazo funcionando en 7 días hábiles. La automatización de un proceso arranca desde $15,000. Un tablero de indicadores de producción o ventas, desde $25,000. Un portal de clientes o cotizador en línea, desde $45,000. El soporte mensual, desde $2,500 al mes. Las licencias de tu ERP o los timbres de tu PAC los cobra cada proveedor y varían. Detalle completo en [precios](/es/precios).
+Todos en pesos mexicanos, más IVA. La primera versión es sin costo. La automatización de un proceso arranca desde $15,000. Un tablero de indicadores de producción o ventas, desde $25,000. Un portal de clientes o cotizador en línea, desde $45,000. El soporte mensual, desde $2,500 al mes. Las licencias de tu ERP o los timbres de tu PAC los cobra cada proveedor y varían. Detalle completo en [precios](/es/precios).
 
 ## Servicios y giros relacionados en Nuevo León
 

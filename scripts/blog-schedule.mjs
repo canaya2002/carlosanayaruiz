@@ -82,13 +82,47 @@ export function clusterOf(n) {
   return hit
 }
 
+/**
+ * Fechas REALES de creación de 102–112, tomadas de los commits que las
+ * añadieron (hora exacta, en UTC). Nacieron el 14 y el 15/12/2026 con fechas
+ * de octubre y noviembre para no entrar en la ventana de correo del cron; se
+ * corrigen a su fecha real, y por eso son la única excepción a la regla de
+ * `T14:00:00Z` y lunes/jueves. Cada una tiene que seguir ANTES de la fecha
+ * del n=33 (2026-12-15T14:00:00Z): así, en cada ejecución futura del cron los
+ * dos que se envían por correo siguen siendo los de la serie
+ * (`check-blog-dates.mjs`, 2b, lo comprueba).
+ *   · 102–105 → commit 9c55bde (2026-12-14 13:35:10 -06:00)
+ *   · 106–111 → commit d6b9a95 (2026-12-15 00:12:33 -06:00)
+ *   · 112     → commit 9011d0b (2026-12-15 00:44:41 -06:00)
+ * El 101 no está aquí: conserva la suya hasta que Carlos decida.
+ */
+export const FECHAS_DE_CREACION = {
+  102: '2026-12-14T19:35:10Z',
+  103: '2026-12-14T19:35:10Z',
+  104: '2026-12-14T19:35:10Z',
+  105: '2026-12-14T19:35:10Z',
+  106: '2026-12-15T06:12:33Z',
+  107: '2026-12-15T06:12:33Z',
+  108: '2026-12-15T06:12:33Z',
+  109: '2026-12-15T06:12:33Z',
+  110: '2026-12-15T06:12:33Z',
+  111: '2026-12-15T06:12:33Z',
+  112: '2026-12-15T06:44:41Z',
+}
+
+/** ¿Es la fecha real de creación declarada para ese número? */
+function esFechaDeCreacion(value, n) {
+  return n !== undefined && FECHAS_DE_CREACION[n] === value
+}
+
 /** `2026-12-03T14:00:00Z`, nada más: sin milisegundos, sin desfase, con Z. */
 const OVERRIDE_RE = /^(\d{4}-\d{2}-\d{2})T14:00:00Z$/
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
 
 /** Motivo por el que una fecha propia no vale, o `null` si vale. */
-export function overrideProblem(value) {
+export function overrideProblem(value, n) {
   if (typeof value !== 'string') return 'publishedAt tiene que ser texto'
+  if (esFechaDeCreacion(value, n)) return null
   const m = value.match(OVERRIDE_RE)
   if (!m) {
     return `publishedAt "${value}" no tiene la forma AAAA-MM-DDT14:00:00Z (ISO en UTC, con Z, a las 14:00:00 exactas)`
@@ -173,7 +207,7 @@ export function resolveSchedule(input) {
       if (p.publishedAt === undefined) {
         errors.push(`${nombre(p)}: n=${p.n} está fuera de la serie y no lleva publishedAt (obligatorio para n > ${SERIES_SIZE})`)
       } else {
-        const problema = overrideProblem(p.publishedAt)
+        const problema = overrideProblem(p.publishedAt, p.n)
         if (problema) errors.push(`${nombre(p)}: ${problema}`)
         else if (fechasSerie.has(p.publishedAt)) {
           errors.push(`${nombre(p)}: publishedAt ${p.publishedAt} coincide con una fecha de la serie`)
@@ -191,7 +225,7 @@ export function resolveSchedule(input) {
     }
 
     if (publishedAt) {
-      if (usadas.has(publishedAt)) {
+      if (usadas.has(publishedAt) && !esFechaDeCreacion(publishedAt, p.n)) {
         errors.push(`${nombre(p)}: publishedAt ${publishedAt} repetido (ya lo usa ${usadas.get(publishedAt)})`)
       }
       usadas.set(publishedAt, nombre(p))

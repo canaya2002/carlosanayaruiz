@@ -8,7 +8,7 @@ category: "Datos"
 keyword: "Power BI vs dashboard a la medida"
 tipo: "satelite"
 tags: ["métricas","analítica","dashboards","power bi","costos"]
-publishedAt: "2026-11-30T14:00:00Z"
+publishedAt: "2026-12-14T19:35:10Z"
 cluster: "Cloud, DevOps y costos"
 ---
 

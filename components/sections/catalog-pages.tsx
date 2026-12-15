@@ -106,20 +106,6 @@ const PRICE_INCLUDES: Record<PriceId, { es: string[]; en: string[] }> = {
     es: ['Un proceso', 'Alcance por escrito', '5 días hábiles', 'Máximo 2 en paralelo'],
     en: ['One process', 'Scope in writing', '5 business days', 'At most 2 at once'],
   },
-  kickoff: {
-    es: [
-      'Un proceso que hoy haces a mano',
-      'Mapa del proceso y el primer pedazo funcionando',
-      'Guía de uso y propuesta del siguiente paso',
-      '7 días hábiles · Precio cerrado',
-    ],
-    en: [
-      'One process you do by hand today',
-      'A map of the process and the first piece working',
-      'A usage guide and a proposal for the next step',
-      '7 business days · Fixed price',
-    ],
-  },
   automation: {
     es: ['Un flujo que hoy se hace a mano', 'Conectado a lo que ya usas', 'Alcance escrito antes de empezar'],
     en: ['One flow done by hand today', 'Connected to what you already use', 'Scope written before anyone starts'],
@@ -194,8 +180,8 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
       ? 'Custom software pricing, from $0'
       : 'Precios de software a medida, desde $0',
     description: en
-      ? 'First version at $0. Kickoff MXN 6,500. Automation from MXN 15,000, dashboards from MXN 25,000, portals from MXN 45,000. Plus VAT.'
-      : 'Primera versión a $0. Arranque $6,500 MXN; automatización desde $15,000, tablero desde $25,000 y portal desde $45,000 MXN más IVA. Precio cerrado.',
+      ? 'First version at $0. Automation from MXN 15,000, dashboards from MXN 25,000, portals from MXN 45,000. Plus VAT.'
+      : 'Primera versión a $0. Automatización desde $15,000, tablero desde $25,000 y portal desde $45,000 MXN más IVA. Precio cerrado.',
   })
 }
 

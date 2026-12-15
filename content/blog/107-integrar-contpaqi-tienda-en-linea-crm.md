@@ -8,7 +8,7 @@ category: "Automatización"
 keyword: "integrar contpaqi con tienda en línea"
 tipo: "satelite"
 tags: ["contpaqi","integraciones","ecommerce","crm","automatización"]
-publishedAt: "2026-11-12T14:00:00Z"
+publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Automatización e IA agéntica"
 ---
 Para integrar CONTPAQi con tu tienda en línea o tu CRM, primero identifica qué producto y versión tienes: los de escritorio como Comercial Premium se integran con su SDK local y un servicio intermedio, y los productos en la nube se integran por API. Con eso claro, el flujo típico es pedido de la tienda → documento en CONTPAQi → factura, sin recaptura. En este artículo explico las vías de integración, una tabla por producto, los casos de Shopify, WooCommerce, Mercado Libre y CRM, y los riesgos que hay que resolver antes de programar.
@@ -94,7 +94,6 @@ Con productos de escritorio, si el servidor se apaga, la integración se detiene
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso (un flujo, por ejemplo pedido → documento), en 5 días hábiles. Si te gusta y te funciona, te doy un precio cerrado. Mis precios publicados (MXN, más IVA):
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: mapa del proceso y primer pedazo funcionando.
 - **Automatización de un proceso** (por ejemplo, pedido de la tienda → factura en CONTPAQi): **desde $15,000**.
 - **Soporte mensual:** desde $2,500 al mes.
 

@@ -8,7 +8,7 @@ category: "Automatización"
 keyword: "chatbot de WhatsApp para empresas"
 tipo: "satelite"
 tags: ["chatbot","whatsapp","automatización","ia","atención a clientes"]
-publishedAt: "2026-11-19T14:00:00Z"
+publishedAt: "2026-12-14T19:35:10Z"
 cluster: "Automatización e IA agéntica"
 ---
 
@@ -77,7 +77,6 @@ Mis precios de referencia en [precios](/es/precios), en MXN antes de IVA, para d
 | Qué | Precio |
 |---|---|
 | **Versión inicial con tu proceso** (un proceso, 5 días hábiles) | **$0 MXN** |
-| Arranque (un proceso a mano, 7 días hábiles, precio cerrado) | $6,500 MXN + IVA |
 | Automatización de un proceso | desde $15,000 MXN + IVA |
 | Soporte mensual | desde $2,500 MXN/mes + IVA |
 
