@@ -60,7 +60,6 @@ Un caso muy tapatío: los proveedores de manufactura que deben subir informació
 No cobro distinto por estar en Zapopan, en Tlaquepaque o en otro país. Todo en MXN, más IVA:
 
 - Primera versión: $0, en 5 días hábiles.
-- Arranque: $6,500 precio fijo, 7 días hábiles; un proceso manual mapeado y su primer pedazo funcionando.
 - Automatización de un proceso: desde $15,000. Tablero de indicadores: desde $25,000.
 - Portal de clientes o cotizador en línea: desde $45,000. Soporte mensual: desde $2,500/mes.
 

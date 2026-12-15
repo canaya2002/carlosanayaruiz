@@ -93,7 +93,6 @@ Un portal propio no reemplaza tu ERP: lee las órdenes y escribe las facturas va
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso, por ejemplo, la carga de CFDI con validación contra tus órdenes reales. Si te gusta y te funciona, te doy precio cerrado. Según mis [precios](/es/precios), en pesos mexicanos más IVA:
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: un proceso manual, su mapa y el primer pedazo funcionando.
 - **Portal:** desde $45,000. Es el precio publicado para un portal de clientes; uno de proveedores parte de la misma base y su precio cerrado depende del alcance.
 - **Automatización de un proceso adicional** (por ejemplo, la conciliación de pagos): desde $15,000.
 - **Soporte mensual:** desde $2,500 al mes.

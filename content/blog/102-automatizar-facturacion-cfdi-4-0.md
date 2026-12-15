@@ -71,7 +71,7 @@ Un sistema bien hecho no deja estas decisiones a la memoria de nadie: ofrece las
 
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso de facturación (tus datos de ejemplo, tus validaciones). Si te gusta y te funciona, te doy un precio cerrado de la versión completa. Como referencia, el costo tiene tres partes distintas:
 
-**1. El desarrollo.** Si sigues, según mis precios publicados, una automatización de un proceso parte **desde $15,000 MXN más IVA**; el trabajo "Arranque" (un proceso que hoy haces a mano, con mapa y primer pedazo funcionando) cuesta **$6,500 MXN más IVA** en siete días hábiles, y la **primera versión es sin costo**. El número final se escribe en el alcance antes de empezar. Las variables que lo mueven son cuántos sistemas de origen tienes, si manejas complementos adicionales (por ejemplo, de pago o comercio exterior, que el SAT trata con guías de llenado propias [5]), y qué tan limpios están tus datos.
+**1. El desarrollo.** Si sigues, según mis precios publicados, una automatización de un proceso parte **desde $15,000 MXN más IVA**, y la **primera versión es sin costo**. El número final se escribe en el alcance antes de empezar. Las variables que lo mueven son cuántos sistemas de origen tienes, si manejas complementos adicionales (por ejemplo, de pago o comercio exterior, que el SAT trata con guías de llenado propias [5]), y qué tan limpios están tus datos.
 
 **2. El PAC.** El timbrado lo cobra tu proveedor autorizado de certificación y varía entre proveedores y paquetes. No incluyo precios de PAC porque no son míos y cambian; pídelos a tu proveedor y compáralos.
 

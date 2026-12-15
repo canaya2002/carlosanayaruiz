@@ -94,7 +94,6 @@ Con productos de escritorio, si el servidor se apaga, la integración se detiene
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso (un flujo, por ejemplo pedido → documento), en 5 días hábiles. Si te gusta y te funciona, te doy un precio cerrado. Mis precios publicados (MXN, más IVA):
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: mapa del proceso y primer pedazo funcionando.
 - **Automatización de un proceso** (por ejemplo, pedido de la tienda → factura en CONTPAQi): **desde $15,000**.
 - **Soporte mensual:** desde $2,500 al mes.
 

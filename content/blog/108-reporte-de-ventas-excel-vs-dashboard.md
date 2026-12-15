@@ -100,7 +100,6 @@ Eso lo trabajo en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio reporte (tus datos de ejemplo, tus indicadores), en 5 días hábiles. Si te gusta y te funciona, te doy alcance por escrito y precio cerrado. Mis precios publicados (MXN, más IVA), en [precios](/es/precios):
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: mapa del reporte actual y primer pedazo funcionando.
 - **Tablero de indicadores:** **desde $25,000**.
 - **Automatización de un proceso** (por ejemplo, solo la consolidación automática que alimenta tu Excel): desde $15,000.
 - **Soporte mensual:** desde $2,500 al mes.

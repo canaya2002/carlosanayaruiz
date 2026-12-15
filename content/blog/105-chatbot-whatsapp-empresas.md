@@ -77,7 +77,6 @@ Mis precios de referencia en [precios](/es/precios), en MXN antes de IVA, para d
 | Qué | Precio |
 |---|---|
 | **Versión inicial con tu proceso** (un proceso, 5 días hábiles) | **$0 MXN** |
-| Arranque (un proceso a mano, 7 días hábiles, precio cerrado) | $6,500 MXN + IVA |
 | Automatización de un proceso | desde $15,000 MXN + IVA |
 | Soporte mensual | desde $2,500 MXN/mes + IVA |
 

@@ -89,7 +89,6 @@ Si quieres ver cómo trabajo estas conexiones, está en [integraciones de sistem
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso, en 5 días hábiles. Si te gusta y te funciona, te doy alcance por escrito y precio cerrado. Mis precios publicados (MXN, más IVA) están en [precios](/es/precios):
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles: un proceso manual, su mapa y el primer pedazo funcionando.
 - **Automatización de un proceso:** desde $15,000.
 - **Tablero de indicadores:** desde $25,000.
 - **Portal de clientes o cotizador en línea:** desde $45,000.

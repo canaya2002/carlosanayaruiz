@@ -69,7 +69,6 @@ Lo ideal es que ambos se hablen. Yo pido un usuario técnico con permisos mínim
 No prometo el plazo de un proyecto completo antes de conocer tu instalación. Lo que sí está definido:
 
 - **Versión inicial sin costo:** un proceso, 5 días hábiles, con tus datos de ejemplo.
-- **Arranque:** 7 días hábiles, precio fijo.
 - **El resto** se escribe en el alcance, con fechas por entregable, después de ver tu versión de SAP, tu Feature Pack, los permisos disponibles y si existe ambiente de pruebas.
 
 Lo que más alarga una integración no es el código: es esperar accesos, usuarios técnicos y respuestas del partner. Por eso lo pido el primer día.
@@ -79,7 +78,6 @@ Lo que más alarga una integración no es el código: es esperar accesos, usuari
 Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso. Si te gusta y te funciona, te doy alcance por escrito y precio cerrado. Mis precios publicados (MXN, más IVA), en [precios](/es/precios):
 
 - **Primera versión:** $0.
-- **Arranque:** $6,500, precio fijo, 7 días hábiles.
 - **Automatización de un proceso** (por ejemplo, tienda → orden de venta): **desde $15,000**.
 - **Tablero de indicadores:** desde $25,000.
 - **Portal de clientes o cotizador en línea:** desde $45,000.
