@@ -279,8 +279,8 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                 </h1>
                 <p className="mt-8 max-w-[52ch] text-lead text-ink-muted">
                   {en
-                    ? 'Six starting prices, in MXN, before VAT. The scope is written before anyone starts.'
-                    : 'Seis precios de entrada, en MXN, antes de IVA. El alcance se escribe antes de empezar.'}
+                    ? 'Five starting prices, in MXN, before VAT. The scope is written before anyone starts.'
+                    : 'Cinco precios de entrada, en MXN, antes de IVA. El alcance se escribe antes de empezar.'}
                 </p>
                 <p className="mt-10">
                   <AgendaCta location="pricing" className="btn-primary">
