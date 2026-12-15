@@ -68,7 +68,7 @@ const experienceData: Localized<Experience[]> = {
       current: true,
       yearOnly: true,
       description:
-        'Automatización, IA y SEO técnico para pymes. Desde 2024; desde dic 2026, de tiempo completo.',
+        'Consultoría de software desde 2024: automatización, IA y SEO técnico para pymes.',
       highlights: [
         'Trabajo posicionamiento orgánico para pymes (legal, e-commerce, salud, tecnología y servicios) y automatizo auditorías sobre Search Console y GA4',
         'Automatizo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO',
@@ -183,7 +183,7 @@ const experienceData: Localized<Experience[]> = {
       current: true,
       yearOnly: true,
       description:
-        'Automation, AI, and technical SEO for small and mid-size businesses. Since 2024; full-time since Dec 2026.',
+        'Software consultancy since 2024: automation, AI, and technical SEO for small and mid-size businesses.',
       highlights: [
         'I work on organic search for small businesses (legal, e-commerce, health, technology, and services) and automate audits on Search Console and GA4',
         'I automate audits, reports, and live dashboards on Search Console, GA4, and DataForSEO',
