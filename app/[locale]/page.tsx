@@ -18,7 +18,7 @@ import { IndustryStrip, Specialties } from '@/components/sections/practice-block
 import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
 import { Visual } from '@/components/visuals/scenes'
-import { Toast } from '@/components/acme/acme'
+import { FinishDeck } from '@/components/acme/finish-deck'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
@@ -301,17 +301,7 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div className="saas-cta ed-cta-photo">
             <InkArt photo="cierre-escritorio" />
-            <div className="r10-cta-deck" aria-hidden="true">
-              <Toast
-                className="r10-cta-toast"
-                t={{ who: 'ana', title: en ? 'First version ready' : 'Primera versión lista', sub: en ? 'Acme Industrial · example' : 'Acme Industrial · ejemplo' }}
-              />
-              <Toast
-                className="r10-cta-toast"
-                delay={1.6}
-                t={{ icon: 'spark', title: en ? 'Closed price, in writing' : 'Precio cerrado, por escrito', sub: en ? 'Only if it is useful' : 'Solo si te sirve' }}
-              />
-            </div>
+            <FinishDeck en={en} />
             <p className="saas-cta-line">
               {en
                 ? 'The first version, at no cost.'

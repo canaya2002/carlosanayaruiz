@@ -167,13 +167,15 @@
   .saas-cta.ed-cta-photo { position: relative; }
   .r10-cta-deck {
     display: grid; gap: 0.7rem; position: absolute; z-index: 2;
-    right: clamp(1.5rem, 4vw, 3.5rem); top: 50%; translate: 0 -50%;
+    right: clamp(2.5rem, 5vw, 4.5rem); top: 50%; transform: translateY(-50%);
     width: 17.5rem; pointer-events: none;
   }
-  .r10-cta-deck .r9-toast { position: relative; inset: auto; width: 100%; margin: 0; }
-  .r10-cta-deck .r9-toast:nth-child(2) { margin-left: 2.2rem; width: calc(100% - 2.2rem); }
+  .r10-cta-deck .r9-toast { position: absolute; inset: auto; width: max-content; max-width: 19rem; margin: 0; }
+  .r10-cta-deck .r9-toast-txt b { white-space: nowrap; }
+  .r10-cta-deck .r9-toast:nth-of-type(2) { right: -1.2rem; top: -2.6rem; }
+  .r10-cta-deck .r9-toast:nth-of-type(3) { left: -3rem; bottom: -3.6rem; }
   .saas-cta.ed-cta-photo .saas-cta-line,
-  .saas-cta.ed-cta-photo .wa-row { max-width: calc(100% - 21rem); }
+  .saas-cta.ed-cta-photo .wa-row { max-width: calc(100% - 23rem); }
 }
 
 /* Preguntas: borde degradado y brillo al abrir. */
@@ -205,4 +207,42 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .r10-cta-toast { animation: r10-toast-loop 8s var(--r9-ease) calc(0.6s + var(--td, 0s)) infinite both; }
+}
+
+/* Tarjeta de cierre: avance de 5 días con borde degradado. */
+.r10-fin {
+  position: relative; display: grid; gap: 0.85rem; padding: 1rem 1.05rem 0.95rem;
+  border-radius: 20px; color: #ecebff;
+  background: linear-gradient(160deg, rgb(30 27 75 / 0.92), rgb(12 11 30 / 0.94));
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.75), 0 0 60px -20px rgb(124 58 237 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(10px);
+}
+.r10-fin::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--r10-ang, 0deg), rgb(99 102 241 / 0.2), rgb(192 132 252 / 0.95), rgb(236 72 153 / 0.6), rgb(99 102 241 / 0.2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.r10-fin-head { display: flex; align-items: center; gap: 0.6rem; }
+.r10-fin-head > span:not(.r9-avs) { display: grid; line-height: 1.2; flex: 1; min-width: 0; }
+.r10-fin-head b { font-size: 0.9rem; font-weight: 650; }
+.r10-fin-head small { font-size: 0.68rem; color: rgb(236 235 255 / 0.6); }
+.r10-fin-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.r10-fin-days li { display: grid; justify-items: center; gap: 0.3rem; }
+.r10-fin-days i { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 1.5px solid rgb(165 180 252 / 0.55); background: rgb(255 255 255 / 0.04); }
+.r10-fin-days small { font-size: 0.6rem; color: rgb(236 235 255 / 0.66); white-space: nowrap; }
+.r10-fin-bar { height: 6px; border-radius: 99px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.r10-fin-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #6366f1, #c084fc, #f472b6); transform-origin: left; }
+.r10-fin-foot { display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 0.72rem; color: rgb(236 235 255 / 0.65); }
+.r10-fin-foot b { color: #86efac; font-weight: 600; }
+.r10-fin-days li i { background: linear-gradient(135deg, #818cf8, #c084fc); border-color: transparent; box-shadow: 0 0 12px rgb(192 132 252 / 0.7); }
+@media (prefers-reduced-motion: no-preference) {
+  .r10-fin::after { animation: r10-spin 7s linear infinite; }
+  .r10-fin-bar i { animation: r10-fin-fill 7s var(--r9-ease, ease) infinite both; }
+  .r10-fin-days li i { animation: r10-fin-dot 7s ease infinite both; animation-delay: calc(var(--i) * 1.05s); }
+  .r10-cta-deck { animation: r8-float 9s ease-in-out infinite; }
+}
+@keyframes r10-fin-fill { 0% { transform: scaleX(0.04); } 75%, 100% { transform: scaleX(1); } }
+@keyframes r10-fin-dot {
+  0% { background: rgb(255 255 255 / 0.04); border-color: rgb(165 180 252 / 0.55); box-shadow: none; }
+  6%, 100% { background: linear-gradient(135deg, #818cf8, #c084fc); border-color: transparent; box-shadow: 0 0 12px rgb(192 132 252 / 0.7); }
 }
