@@ -213,7 +213,7 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
    dentro de esa selección saldría por correo a los suscriptores aunque nadie
    lo haya aprobado.
    - El cron del 15/12 ya corrió con las fechas viejas de 102–112 (fuera de la
-     ventana). Desde el 18/12 las fechas de 102–112 son las REALES de creación
+     ventana). Desde el 18/12 las fechas de 101–112 son las REALES de creación
      (14 y 15/12), que sí caen dentro de la ventana: lo que se comprueba es que
      nunca queden entre los 2 que se envían, en ninguna ejecución futura.
    - Las ejecuciones son los martes y viernes 14:00 UTC, de 2026-12-18 a
@@ -238,7 +238,7 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
   }
   ok(ejecuciones > 15 && malas.length === 0, 'cron 18/12 en adelante (' + ejecuciones + ' ejecuciones): ningún n > 100 entra entre los 2 correos' + (malas.length ? ' — FALLA: ' + malas.join(', ') : ''))
   const cron = Date.parse('2026-12-15T14:00:00Z')
-  ok(Date.parse(BLOG_POSTS.find((p) => p.n === 112).publishedAt) < cron && BLOG_POSTS.filter((p) => p.n >= 102 && p.n <= 112).every((p) => Date.parse(p.publishedAt) < cron), '102–112 llevan una fecha real anterior a la del n=33 (2026-12-15T14:00:00Z)')
+  ok(Date.parse(BLOG_POSTS.find((p) => p.n === 112).publishedAt) < cron && BLOG_POSTS.filter((p) => p.n >= 101 && p.n <= 112).every((p) => Date.parse(p.publishedAt) < cron), '101–112 llevan una fecha real anterior a la del n=33 (2026-12-15T14:00:00Z)')
 }
 
 /* ═══ 3. RENDERIZADOR ═════════════════════════════════════════════ */

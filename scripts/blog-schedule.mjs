@@ -97,6 +97,7 @@ export function clusterOf(n) {
  * El 101 no está aquí: conserva la suya hasta que Carlos decida.
  */
 export const FECHAS_DE_CREACION = {
+  101: '2026-12-14T01:55:09Z',
   102: '2026-12-14T19:35:10Z',
   103: '2026-12-14T19:35:10Z',
   104: '2026-12-14T19:35:10Z',
