@@ -16,6 +16,9 @@ En México, la mayoría de las PyMEs tienen entre 11 y 250 empleados, procesos d
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Paso 1: encuentra el proceso, no la tecnología
 
 Siéntate una semana a observar dónde se va el tiempo de tu gente. Busca actividades con estas cuatro características:

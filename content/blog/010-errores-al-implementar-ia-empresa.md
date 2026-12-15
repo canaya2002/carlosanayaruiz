@@ -30,6 +30,9 @@ En resumen, antes del detalle de cada uno:
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### 1. Empezar por la herramienta y no por el problema
 
 **Síntoma temprano:** la conversación arranca con "queremos implementar IA" en lugar de "este proceso nos está costando demasiado".

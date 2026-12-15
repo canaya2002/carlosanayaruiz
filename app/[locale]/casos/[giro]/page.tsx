@@ -62,8 +62,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical,
       languages: {
-        'es-MX': esUrl,
-        'en-US': enUrl,
+        es: esUrl,
+        en: enUrl,
         'x-default': esUrl,
       },
     },
@@ -133,7 +133,7 @@ export default async function SectorCasesPage({ params }: Props) {
         url: pageUrl,
         name: en ? group.h1.en : group.h1.es,
         description: en ? group.seoDescription.en : group.seoDescription.es,
-        inLanguage: en ? 'en-US' : 'es-MX',
+        inLanguage: en ? 'en' : 'es',
         isPartOf: { '@id': `${SITE_CONFIG.url}/#website` },
         about: { '@id': `${SITE_CONFIG.url}/#person` },
         mainEntity: { '@id': listId },

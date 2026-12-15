@@ -17,6 +17,9 @@ Es, con diferencia, la arquitectura más útil y más malentendida de la IA empr
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### El problema que resuelve
 
 Un modelo de lenguaje sabe lo que había en internet hasta su fecha de corte de entrenamiento. No sabe:

@@ -17,6 +17,9 @@ Esa inversión es lo que cuesta al principio y lo que paga después.
 
 ---
 
+
+¿Lo necesitas en un sistema de tu empresa? Construimos [software a la medida para pymes](/es/desarrollo-web): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### La estructura de archivos
 
 Cada carpeta dentro de `app/` es un segmento de ruta. Los archivos con nombres reservados definen su comportamiento:

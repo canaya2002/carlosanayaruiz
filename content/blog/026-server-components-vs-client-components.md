@@ -16,6 +16,9 @@ Lo que cuesta no es la sintaxis. Es dejar de pensar en "cargar datos con un efec
 
 ---
 
+
+¿Lo necesitas en un sistema de tu empresa? Construimos [software a la medida para pymes](/es/desarrollo-web): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Qué puede hacer cada uno
 
 | | Server Component | Client Component |

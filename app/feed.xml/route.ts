@@ -97,7 +97,7 @@ export async function GET() {
     <link>${blogUrl()}</link>
     <atom:link href="${self}" rel="self" type="application/rss+xml" />
     <description>Artículos técnicos sobre IA aplicada, ciberseguridad, desarrollo full-stack, SEO y cloud. Nuevos cada semana.</description>
-    <language>es-MX</language>
+    <language>es</language>
     <copyright>${xml(SITE_CONFIG.name)}</copyright>
     <managingEditor>${xml(NAP.email)} (${xml(SITE_CONFIG.name)})</managingEditor>
     <webMaster>${xml(NAP.email)} (${xml(SITE_CONFIG.name)})</webMaster>

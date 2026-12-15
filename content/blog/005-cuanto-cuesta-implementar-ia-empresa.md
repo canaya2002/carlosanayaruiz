@@ -16,6 +16,9 @@ Aquí van los números con los que trabajo, desglosados, y las tres partidas que
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### Las cinco partidas de costo
 
 **1. Licencias de herramientas (recurrente)**

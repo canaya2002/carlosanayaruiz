@@ -149,8 +149,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical,
       languages: {
-        'es-MX': projectUrl('es', slug),
-        'en-US': projectUrl('en', slug),
+        es: projectUrl('es', slug),
+        en: projectUrl('en', slug),
         'x-default': projectUrl('es', slug),
       },
     },
@@ -199,7 +199,7 @@ function buildGraph(
   const pageUrl = projectUrl(locale, company.slug)
   const workId = `${pageUrl}#work`
   const isOwnWork = company.kind === 'propio' || company.kind === 'demo'
-  const lang = locale === 'en' ? 'en-US' : 'es-MX'
+  const lang = locale === 'en' ? 'en' : 'es'
 
   const page: JsonLdNode = {
     '@type': 'ItemPage',

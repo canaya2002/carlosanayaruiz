@@ -121,7 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
        * inglés, y anunciar una que redirige es un par no recíproco.
        */
       languages: {
-        'es-MX': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
+        es: `${SITE_CONFIG.url}/es/blog/${post.slug}`,
         'x-default': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
       },
       /* Autodescubrimiento del feed. Lo llevaba el ÍNDICE del blog y no los

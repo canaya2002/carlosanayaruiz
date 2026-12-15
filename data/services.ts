@@ -104,6 +104,14 @@ const servicesData: Localized<Service[]> = {
       icon: Search,
       faq: [
         {
+          question: "¿Garantizas el primer lugar en Google?",
+          answer: "No. Nadie puede garantizar posiciones. Se corrige lo que impide que Google rastree, indexe y entienda tu sitio, y el avance se mide en Search Console.",
+        },
+        {
+          question: "¿El SEO técnico ayuda a aparecer en respuestas de IA?",
+          answer: "Sí. Un sitio rastreable, con datos estructurados correctos y contenido claro es la base para que Google y asistentes como ChatGPT o Claude lo encuentren y lo citen.",
+        },
+        {
           question: '¿Qué incluye una auditoría de SEO técnico?',
           answer: 'Un análisis completo de la arquitectura de tu sitio, estado de indexación, datos estructurados, Core Web Vitals, enlazado interno, canonicals, hreflang, robots/sitemap y renderizado. Recibes un reporte priorizado con correcciones específicas e impacto esperado.',
         },
@@ -176,6 +184,14 @@ const servicesData: Localized<Service[]> = {
       icon: Globe,
       faq: [
         {
+          question: "¿Cuánto cuesta un software a la medida?",
+          answer: "Depende del alcance. Primero ves una versión funcionando con tu proceso real, sin costo, en 5 días hábiles; si te gusta, recibes un precio cerrado por escrito. Las referencias están en la página de precios.",
+        },
+        {
+          question: "¿Trabajan con empresas fuera de México?",
+          answer: "Sí. La consultora trabaja en remoto con empresas de cualquier país, en español o en inglés, y Carlos Anaya Ruiz dirige personalmente cada proyecto.",
+        },
+        {
           question: '¿Cuánto tiempo toma desarrollar una aplicación web con Next.js?',
           answer: 'Depende del alcance, y el alcance se cierra en el primer paso: qué páginas existen, qué se renderiza en el servidor y qué necesita datos en vivo. Antes de tener eso por escrito, cualquier número de semanas que te dé es adivinanza. Con el alcance cerrado te doy fechas por entregable. Esas fechas asumen una persona de tu lado que pueda decidir y revisar; sin ese contacto el calendario se estira y eso no lo controlo yo.',
         },
@@ -244,6 +260,14 @@ const servicesData: Localized<Service[]> = {
       icon: Bot,
       faq: [
         {
+          question: "¿Qué procesos se pueden automatizar con IA?",
+          answer: "Clasificar correos y documentos, extraer datos de facturas, responder con la información validada de tu empresa (RAG) y mover datos entre tu CRM y otros sistemas.",
+        },
+        {
+          question: "¿Qué pasa si el chatbot no sabe la respuesta?",
+          answer: "Responde solo con contenido validado y, cuando no está seguro, pasa la conversación a una persona de tu equipo.",
+        },
+        {
           question: '¿El chatbot puede conectarse con mi CRM o base de datos?',
           answer: 'Sí. Diseño integraciones con HubSpot, Salesforce, Firestore, PostgreSQL y APIs REST/GraphQL. El chatbot puede consultar y escribir datos en tus sistemas de forma segura.',
         },
@@ -260,9 +284,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'dashboards',
       route: 'dashboards',
-      title: 'Herramientas internas',
+      title: 'Dashboards a medida',
       headline: 'Tableros y herramientas conectados a los datos que ya usas',
-      description: 'Herramientas internas para pymes: tableros y pantallas conectados a los datos que ya usas, para que el número no dependa de un export. En la práctica independiente armo auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO.',
+      description: 'Dashboards a medida y herramientas internas para pymes: tableros y pantallas conectados a los datos que ya usas, para que el número no dependa de un export. En la consultora armamos auditorías, reportes y dashboards en tiempo real sobre Search Console, GA4 y DataForSEO.',
       benefits: [
         'Visualización de datos clara con gráficas interactivas',
         'Diseño responsivo que funciona en cualquier dispositivo',
@@ -311,6 +335,14 @@ const servicesData: Localized<Service[]> = {
       ],
       icon: BarChart3,
       faq: [
+        {
+          question: "¿Dashboard a medida o Power BI?",
+          answer: "Power BI conviene si tu equipo ya lo usa y los datos están ordenados; a medida conviene si lo quieres dentro de tu portal o con lógica propia. Se trabaja con ambos.",
+        },
+        {
+          question: "¿Cuánto cuesta un dashboard a medida?",
+          answer: "Un tablero parte de $25,000 MXN más IVA. Antes ves la primera versión con tus datos, sin costo, en 5 días hábiles, y el precio cerrado llega solo si te gusta.",
+        },
         {
           question: '¿Qué librerías de visualización utilizas?',
           answer: 'Trabajo con Recharts, D3.js, Chart.js y Plotly según las necesidades del proyecto. Para dashboards de BI también tengo experiencia con Power BI y DAX para consultas complejas.',
@@ -382,6 +414,14 @@ const servicesData: Localized<Service[]> = {
       ],
       icon: Search,
       faq: [
+        {
+          question: "Do you guarantee first place on Google?",
+          answer: "No. Nobody can honestly guarantee rankings. The audit fixes what stops Google from crawling, indexing and understanding your site, and progress is measured in Search Console.",
+        },
+        {
+          question: "Does technical SEO help you appear in AI answers?",
+          answer: "Yes. A crawlable site with correct structured data and clear content is the foundation for Google and assistants like ChatGPT or Claude to find and cite it.",
+        },
         {
           question: 'What does a technical SEO audit include?',
           answer: 'A full analysis of your site architecture, indexation status, structured data, Core Web Vitals, internal linking, canonical tags, hreflang, robots/sitemap, and rendering. You get a prioritized report with specific fixes and expected impact.',
@@ -455,6 +495,14 @@ const servicesData: Localized<Service[]> = {
       icon: Globe,
       faq: [
         {
+          question: "How much does custom software cost?",
+          answer: "It depends on scope. First you see a working version built on your real process, free, in 5 business days; if you like it, you get a fixed price in writing. Reference prices are on the pricing page.",
+        },
+        {
+          question: "Do you work with companies outside Mexico?",
+          answer: "Yes. The consultancy works remotely with companies in any country, in English or Spanish, and Carlos Anaya Ruiz personally leads every project.",
+        },
+        {
           question: 'How long does it take to build a web app with Next.js?',
           answer: 'It depends on scope, and scope is closed in the first step: what pages exist, what renders on the server, and what needs live data. Before that is in writing, any number of weeks I give you is a guess. With scope closed I give you dates per deliverable. Those dates assume someone on your side who can decide and review; without that contact the calendar stretches, and that is not mine to control.',
         },
@@ -523,6 +571,14 @@ const servicesData: Localized<Service[]> = {
       icon: Bot,
       faq: [
         {
+          question: "Which processes can be automated with AI?",
+          answer: "Sorting emails and documents, extracting invoice data, answering from your company's validated information (RAG), and moving data between your CRM and other systems.",
+        },
+        {
+          question: "What happens when the chatbot doesn't know the answer?",
+          answer: "It answers only from validated content and, when it isn't confident, hands the conversation to a person on your team.",
+        },
+        {
           question: 'Can the chatbot connect with my CRM or database?',
           answer: 'Yes. I design integrations with HubSpot, Salesforce, Firestore, PostgreSQL, and REST/GraphQL APIs. The chatbot can query and write data to your systems securely.',
         },
@@ -539,9 +595,9 @@ const servicesData: Localized<Service[]> = {
     {
       id: 'dashboards',
       route: 'dashboards',
-      title: 'Internal tools',
+      title: 'Custom dashboards',
       headline: 'Dashboards and tools wired to the data you already use',
-      description: 'Internal tools for small and mid-size businesses: screens connected to the data you already have, so the number does not depend on an export. In the independent practice I build live audits, reports, and dashboards on Search Console, GA4, and DataForSEO.',
+      description: 'Custom dashboards and internal tools for small and mid-size businesses: screens connected to the data you already have, so the number does not depend on an export. At the consultancy we build live audits, reports, and dashboards on Search Console, GA4, and DataForSEO.',
       benefits: [
         'Clear data visualization with interactive charts',
         'Responsive design that works on any device',
@@ -590,6 +646,14 @@ const servicesData: Localized<Service[]> = {
       ],
       icon: BarChart3,
       faq: [
+        {
+          question: "Custom dashboard or Power BI?",
+          answer: "Power BI fits when your team already uses it and the data is tidy; a custom dashboard fits when you want it inside your portal or with your own logic. Both are supported.",
+        },
+        {
+          question: "How much does a custom dashboard cost?",
+          answer: "A dashboard starts at MXN 25,000 plus VAT. First you see a version with your own data, free, in 5 business days, and a fixed price comes only if you like it.",
+        },
         {
           question: 'What visualization libraries do you use?',
           answer: 'I work with Recharts, D3.js, Chart.js, and Plotly depending on project needs. For BI dashboards I also have experience with Power BI and DAX for complex queries.',

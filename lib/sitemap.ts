@@ -181,8 +181,8 @@ function url(key: RouteKey, locale: Locale): string {
 function alternates(key: RouteKey) {
   return {
     languages: {
-      'es-MX': url(key, 'es'),
-      'en-US': url(key, 'en'),
+      es: url(key, 'es'),
+      en: url(key, 'en'),
       'x-default': url(key, 'es'),
     },
   }
@@ -275,7 +275,7 @@ export function buildSitemapEntries(
       alternates: {
         languages: Object.fromEntries(
           SITE_CONFIG.locales.map((l) => [
-            l === 'en' ? 'en-US' : 'es-MX',
+            l === 'en' ? 'en' : 'es',
             `${SITE_CONFIG.url}/${l}${ROUTES.proyectos[l]}/${company.slug}`,
           ])
         ),
@@ -308,7 +308,7 @@ export function buildSitemapEntries(
     priority: post.tipo === 'pillar' ? 0.8 : 0.6,
     alternates: {
       languages: {
-        'es-MX': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
+        es: `${SITE_CONFIG.url}/es/blog/${post.slug}`,
         'x-default': `${SITE_CONFIG.url}/es/blog/${post.slug}`,
       },
     },
@@ -322,8 +322,8 @@ export function buildSitemapEntries(
       priority: 0.7,
       alternates: {
         languages: {
-          'es-MX': `${SITE_CONFIG.url}/es${sectorPath('es', group)}`,
-          'en-US': `${SITE_CONFIG.url}/en${sectorPath('en', group)}`,
+          es: `${SITE_CONFIG.url}/es${sectorPath('es', group)}`,
+          en: `${SITE_CONFIG.url}/en${sectorPath('en', group)}`,
           'x-default': `${SITE_CONFIG.url}/es${sectorPath('es', group)}`,
         },
       },
@@ -338,7 +338,7 @@ export function buildSitemapEntries(
       lastModified: '2026-12-13',
       changeFrequency: 'monthly' as ChangeFrequency,
       priority: 0.9,
-      alternates: { languages: { 'es-MX': loc, 'x-default': loc } },
+      alternates: { languages: { es: loc, 'x-default': loc } },
     }
   })
 

@@ -44,11 +44,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Carlos Anaya Ruiz — custom software consultancy'
-      : 'Carlos Anaya Ruiz — consultora de software a la medida',
+      ? 'Custom Software Development Consultancy | Carlos Anaya Ruiz'
+      : 'Consultora de software a la medida | Carlos Anaya Ruiz',
     description: en
-      ? 'Custom software for businesses in any country: portals, dashboards, automation, integrations, and AI. Free first version in 5 business days.'
-      : 'Software a medida para empresas de cualquier país: portales, tableros, automatización, integraciones e IA. Primera versión sin costo en 5 días hábiles.',
+      ? 'Founder-led custom software for businesses in any country: portals, dashboards, automation, integrations, AI. Free first version in 5 business days.'
+      : 'Software a la medida para empresas de cualquier país: portales, dashboards, automatización e IA. Ves la primera versión sin costo en 5 días hábiles.',
   })
 }
 

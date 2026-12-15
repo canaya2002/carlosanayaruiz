@@ -85,8 +85,8 @@ export function generatePageMetadata({
       // honoured. x-default points at Spanish: the practice is Mexico-based
       // and Spanish is the primary market.
       languages: {
-        'es-MX': `${SITE_CONFIG.url}/es${paths.es}`,
-        'en-US': `${SITE_CONFIG.url}/en${paths.en}`,
+        es: `${SITE_CONFIG.url}/es${paths.es}`,
+        en: `${SITE_CONFIG.url}/en${paths.en}`,
         'x-default': `${SITE_CONFIG.url}/es${paths.es}`,
       },
       /* El feed se anuncia aquí y no en el layout: el `alternates` de una

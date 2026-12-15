@@ -17,6 +17,9 @@ Uso los tres a diario en trabajo real: desarrollo de producto, análisis de docu
 
 ---
 
+
+¿Lo quieres aplicar a un proceso real? En la consultora hacemos [automatización con IA para empresas](/es/automatizacion-ia): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+
 ### La comparación rápida
 
 | Criterio | ChatGPT | Claude | Gemini |

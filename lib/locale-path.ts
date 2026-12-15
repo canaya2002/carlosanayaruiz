@@ -71,5 +71,5 @@ export function counterpart(fullPath: string, target: Locale): string {
 export function hreflangCluster(fullPath: string): Record<string, string> {
   const es = `${SITE_CONFIG.url}${counterpart(fullPath, 'es')}`
   const en = `${SITE_CONFIG.url}${counterpart(fullPath, 'en')}`
-  return { 'es-MX': es, 'en-US': en, 'x-default': es }
+  return { es, en, 'x-default': es }
 }

@@ -16,6 +16,9 @@ Estos son los umbrales de referencia y qué hacer para llegar a ellos.
 
 ---
 
+
+Si tu sitio no pasa estas métricas, una [auditoría SEO técnica](/es/seo-tecnico) ordena qué corregir primero según su impacto.
+
 ### Los tres indicadores
 
 | Métrica | Bueno | Necesita mejora | Malo |

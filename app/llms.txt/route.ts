@@ -112,10 +112,10 @@ function buildDocument(): string {
     '> Bilingual practice: Spanish (primary) and English.',
     '',
     `Canonical site: ${SITE_CONFIG.url}`,
-    'Primary language: Spanish (es-MX, x-default). English (en-US) at the `/en`',
+    'Primary language: Spanish (hreflang es, x-default). English (hreflang en) at the `/en`',
     'prefix. The blog articles exist only in Spanish. /en/blog is an English',
     'index that links to /es/blog. /en/blog/{slug} redirects (308) to the',
-    'Spanish article, which declares only es-MX and x-default.',
+    'Spanish article, which declares only es and x-default.',
     ''
   )
 

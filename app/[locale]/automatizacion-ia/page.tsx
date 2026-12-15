@@ -51,11 +51,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Se lee como resultado de búsqueda, no como eslogan, y no comparte
     // encabezado con ningún otro título del sitio.
     title: en
-      ? 'AI Automation & LLM Chatbots'
-      : 'Automatización con IA y chatbots LLM',
+      ? 'AI Automation & LLM Chatbot Development'
+      : 'Automatización con IA para empresas',
     description: en
-      ? 'LLM chatbots (GPT, Gemini, Claude) and automated workflows wired to your CRM, database and APIs, with spend limits and human escalation.'
-      : 'Chatbots con LLM (GPT, Gemini, Claude) y flujos automatizados conectados a tu CRM, base de datos y APIs, con límites de gasto y escalamiento humano.',
+      ? 'LLM chatbots, RAG assistants and AI agents wired to your CRM and APIs, with spend limits and human handoff. Free first version in 5 business days.'
+      : 'Chatbots con IA y automatización de procesos conectados a tu CRM y APIs, con límite de gasto y paso a humano. Primera versión sin costo en 5 días hábiles.',
   })
 }
 

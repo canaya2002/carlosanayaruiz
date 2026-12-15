@@ -41,11 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // con las otras tres páginas de servicio: así las cuatro nunca compiten
     // por la misma consulta.
     title: en
-      ? 'Custom Dashboards and Analytics'
-      : 'Dashboards a medida y analítica',
+      ? 'Custom Dashboard Development Services'
+      : 'Dashboards a medida para empresas',
     description: en
-      ? 'Dashboards wired to your real data sources: React and Next.js with Recharts and D3, plus Power BI and DAX. Defined metrics, readable on a phone.'
-      : 'Dashboards conectados a tus fuentes de datos reales: React y Next.js con Recharts y D3, más Power BI y DAX. Métricas definidas y lectura en celular.',
+      ? 'Custom dashboards wired to your real data: React/Next.js or Power BI, defined KPIs, readable on a phone. Free first version in 5 business days.'
+      : 'Dashboards a medida conectados a tu ERP, CRM o Excel: KPIs claros y legibles en celular, en React o Power BI. Primera versión sin costo en 5 días hábiles.',
   })
 }
 

@@ -82,7 +82,7 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Desarrollo web y plataformas', en: 'Web development and platforms' },
     service: '/desarrollo-web',
     slug: { es: 'plataformas', en: 'platforms' },
-    seoTitle: { es: 'Portales web a medida', en: 'Custom web portals' },
+    seoTitle: { es: 'Ejemplos de portales y plataformas', en: 'Custom portal examples' },
     seoDescription: {
       es: 'Portales web y desarrollo de software a medida: SaaS, ERP, recursos humanos, salud y comercio. Sin nombres de cliente. La primera versión, sin costo.',
       en: 'Custom web portals and software: SaaS, ERP, human resources, health, and commerce. No client names. The first version is free.',
@@ -154,7 +154,7 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Automatización empresarial', en: 'Business automation' },
     service: '/automatizacion-ia',
     slug: { es: 'automatizacion', en: 'automation' },
-    seoTitle: { es: 'Automatización de procesos', en: 'Process automation for businesses' },
+    seoTitle: { es: 'Ejemplos de automatización de procesos', en: 'Process automation examples' },
     seoDescription: {
       es: 'Automatización de procesos para empresas: CFDI, nómina, logística y comercio exterior. Sin nombres de cliente. Cada resultado está marcado como estimado.',
       en: 'Process automation for businesses: CFDI, payroll, logistics, and foreign trade. No client names. Each outcome is marked as estimated.',
@@ -226,7 +226,7 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'IA aplicada', en: 'Applied AI' },
     service: '/automatizacion-ia',
     slug: { es: 'ia-aplicada', en: 'applied-ai' },
-    seoTitle: { es: 'IA para empresas', en: 'AI for businesses' },
+    seoTitle: { es: 'Ejemplos de IA aplicada en empresas', en: 'Applied AI examples for businesses' },
     seoDescription: {
       es: 'IA para empresas: clasificación de documentos, extracción, asistentes con contenido validado y revisión humana. Sin nombres de cliente. Resultado estimado.',
       en: 'AI for businesses: document classification, extraction, assistants with validated content, and human review. No client names. Estimated outcome.',
@@ -346,7 +346,7 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Integraciones comerciales y financieras', en: 'Commercial and financial integrations' },
     service: '/automatizacion-ia',
     slug: { es: 'integraciones', en: 'integrations' },
-    seoTitle: { es: 'Integraciones de sistemas', en: 'System integrations' },
+    seoTitle: { es: 'Ejemplos de integraciones de sistemas', en: 'System integration examples' },
     seoDescription: {
       es: 'Integraciones para empresas: pagos, open finance, gastos, contratos y expedientes. Webhooks y conciliación. Sin nombres de cliente.',
       en: 'Integrations for businesses: payments, open finance, expenses, contracts, and case files. Webhooks and reconciliation. No client names.',
@@ -394,7 +394,7 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     title: { es: 'Dashboards y analítica', en: 'Dashboards and analytics' },
     service: '/dashboards',
     slug: { es: 'analitica', en: 'analytics' },
-    seoTitle: { es: 'Tableros y dashboards', en: 'Dashboards for businesses' },
+    seoTitle: { es: 'Ejemplos de dashboards para empresas', en: 'Dashboard examples for businesses' },
     seoDescription: {
       es: 'Tableros y dashboards para empresas: indicadores de recursos humanos, analítica de e-commerce y panel financiero. Sin nombres de cliente.',
       en: 'Dashboards for businesses: human-resources indicators, e-commerce analytics, and a finance panel. No client names.',

@@ -158,7 +158,7 @@ export function landingMetadata(slug: LandingSlug): Metadata {
   return {
     title: { absolute: doc.seoTitle },
     description: doc.description,
-    alternates: { canonical: url, languages: { 'es-MX': url, 'x-default': url } },
+    alternates: { canonical: url, languages: { es: url, 'x-default': url } },
     openGraph: {
       type: 'website',
       locale: 'es_MX',
@@ -201,7 +201,7 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
         url,
         name: doc.seoTitle,
         description: doc.description,
-        inLanguage: 'es-MX',
+        inLanguage: 'es',
         isPartOf: { '@id': SITE_CONFIG.url + '/#website' },
         breadcrumb: { '@id': url + '#breadcrumb' },
         mainEntity: { '@id': url + '#service' },
