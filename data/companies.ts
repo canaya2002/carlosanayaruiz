@@ -134,12 +134,12 @@ const companiesData: Localized<Company[]> = {
       endDate: null,
       yearOnly: true,
       summary:
-        'Automatización, IA y SEO técnico para pymes. Desde 2024; desde dic 2026, de tiempo completo.',
+        'Consultoría de software desde 2024: automatización, IA y SEO técnico para pymes.',
       seoTitle: 'Consultora: automatización, IA y SEO',
       seoDescription:
         'Consultora de software con clientes en cualquier país: automatización, IA y SEO técnico para pymes. La primera versión, sin costo, en 5 días hábiles.',
       detail: [
-        'Desde 2024 la consultora trabaja —y desde diciembre de 2026 de tiempo completo— en automatización, IA y SEO técnico para pymes. Carlos dirige personalmente cada proyecto.',
+        'Desde 2024 la consultora trabaja en automatización, IA y SEO técnico para pymes. Carlos dirige personalmente cada proyecto.',
         'Trabajo posicionamiento orgánico para pymes —legal, e-commerce, salud, tecnología y servicios— y automatizo auditorías sobre Search Console y GA4.',
         'Automatizo auditorías, reportes y dashboards sobre Search Console, GA4 y DataForSEO, y opero un pipeline que genera y programa 100 publicaciones con copy e imágenes de IA vía la API de Metricool.',
         'La oferta para una pyme nueva es concreta: construimos sin costo la primera versión del software, el portal o la automatización sobre su propio proceso, en 5 días hábiles. Precio cerrado solo si le gusta.',
@@ -391,11 +391,11 @@ const companiesData: Localized<Company[]> = {
       endDate: null,
       yearOnly: true,
       summary:
-        'Automation, AI, and technical SEO for small and mid-size businesses. Since 2024; full-time since Dec 2026.',
+        'Software consultancy since 2024: automation, AI, and technical SEO for small and mid-size businesses.',
       seoDescription:
         'Software consultancy based in Mexico City, with clients in any country: automation, AI, and technical SEO. The first version is free, in 5 business days.',
       detail: [
-        'Since 2024 the consultancy has worked —full-time since December 2026— on automation, AI, and technical SEO for small and mid-size businesses. Carlos personally leads every project.',
+        'Since 2024 the consultancy has worked on automation, AI, and technical SEO for small and mid-size businesses. Carlos personally leads every project.',
         'I work on organic search for small businesses — legal, e-commerce, health, technology, and services — and automate audits on Search Console and GA4.',
         'I automate audits, reports, and dashboards on Search Console, GA4, and DataForSEO, and I operate a pipeline that generates and schedules 100 posts, with AI copy and images, through the Metricool API.',
         'For a new business the offer is concrete: we build the first version of the software, the portal, or the automation on your own process, at no cost, in 5 business days. A fixed price only if you like it.',
