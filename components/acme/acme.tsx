@@ -63,16 +63,10 @@ export function Thumb({ id, size = 26 }: { id: ProductId; size?: number }) {
 export function AcmeMark({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
     <svg className={'r9-mark ' + className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <defs>
-        <linearGradient id="r9am" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff8a4c" />
-          <stop offset="0.55" stopColor="#e5488a" />
-          <stop offset="1" stopColor="#7c3aed" />
-        </linearGradient>
-      </defs>
       <rect width="24" height="24" rx="7" fill="#14132b" />
-      <path d="M6 18.5 11.2 5.5h1.6L18 18.5h-3.1l-1.1-3H10.2l-1.1 3z" fill="url(#r9am)" />
-      <path d="M11 13h2l-1-2.9z" fill="#14132b" />
+      <path d="M5.6 18.6 11 5.4h2l-2.2 5.6-3 7.6z" fill="#ff8a4c" />
+      <path d="M13 5.4 18.4 18.6h-3.2l-1.1-2.9h-3.3l.9-2.4h1.5L11.9 10l1.1-4.6z" fill="#c084fc" />
+      <circle cx="18.2" cy="6.2" r="1.6" fill="#e5488a" />
     </svg>
   )
 }

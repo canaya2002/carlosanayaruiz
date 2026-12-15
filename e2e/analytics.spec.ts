@@ -165,7 +165,7 @@ test('click_whatsapp carries page_path, cta_location and session UTM', async ({ 
   await page.goto('/es/servicios')
   await page.waitForLoadState('networkidle')
   await blockWhatsApp(page)
-  await page.locator('a[href*="wa.me/525569201203"]').first().click()
+  await page.locator('main a[href*="wa.me/525569201203"]:visible').first().click()
   await page.waitForTimeout(400)
   const p = await lastParams(page, 'click_whatsapp')
   expect(p?.page_path).toBe('/es/servicios')
