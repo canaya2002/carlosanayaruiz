@@ -24,7 +24,7 @@
 @media (min-width: 1280px) {
   .home-hero .v8-fc-inv { left: -38%; top: 10%; width: 12.5rem; }
   .home-hero .v8-fc-board { right: -21%; top: 6%; width: 12rem; }
-  .home-hero .r10-hero-toast { display: flex; left: -56%; right: auto; top: auto; bottom: 6%; width: max-content; max-width: 17rem; padding: 0.45rem 0.6rem 0.45rem 0.45rem; }
+  .home-hero .r10-hero-toast { display: flex; left: -47%; right: auto; top: auto; bottom: -2.4%; width: max-content; max-width: 17rem; padding: 0.45rem 0.6rem 0.45rem 0.45rem; }
 }
 @media (max-width: 759px) {
   /* En teléfono: dos tarjetas pequeñas DEBAJO del retrato, nada sobre él */
@@ -345,4 +345,23 @@
   .r10-side-stack .r10-side-log li { padding: 0.75rem 0.9rem; }
   .r10-side-stack .r10-side-chips { grid-column: 1; }
   .r10-side-stack .r10-side-toast { grid-column: 2; margin: 0; justify-self: end; }
+}
+
+/* Retrato: sin sombra recortada en caja (el drop-shadow + mask dejaba un bloque gris de bordes rectos).
+   El abrigo se funde limpio en la mancha morada. */
+.v8-hero-cut {
+  filter: none !important;
+  -webkit-mask-image: radial-gradient(ellipse 60% 74% at 50% 36%, #000 72%, transparent 100%), linear-gradient(#000 64%, transparent 97%) !important;
+  mask-image: radial-gradient(ellipse 60% 74% at 50% 36%, #000 72%, transparent 100%), linear-gradient(#000 64%, transparent 97%) !important;
+  -webkit-mask-composite: source-in !important;
+  mask-composite: intersect !important;
+}
+
+/* Aura sin box-shadow gigante (generaba bandas rectangulares al rasterizar); halo suave con degradado radial */
+.v8-hero-aura { box-shadow: none !important; }
+.home-hero .hero-studio.v8-hero::before {
+  content: ""; position: absolute; z-index: -3; pointer-events: none;
+  left: -8%; right: -8%; top: 30%; bottom: -16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(79 70 229 / 0.22), rgb(79 70 229 / 0.10) 55%, rgb(79 70 229 / 0) 100%);
 }
