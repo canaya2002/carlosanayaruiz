@@ -213,11 +213,8 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
         serviceType: cfg.serviceType,
         description: doc.description,
         url,
-        areaServed: [
-          { '@type': 'Country', name: 'México' },
-          { '@type': 'Place', name: 'Todo el mundo' },
-        ],
-        provider: { '@type': 'Person', '@id': SITE_CONFIG.url + '/#person', name: 'Carlos Anaya Ruiz', url: SITE_CONFIG.url + '/es/sobre-mi' },
+        areaServed: [{ '@type': 'Place', name: 'Todo el mundo' }],
+        provider: { '@id': SITE_CONFIG.url + '/#business' },
         offers: {
           '@type': 'Offer',
           name: 'Primera versión con tu propio proceso',
