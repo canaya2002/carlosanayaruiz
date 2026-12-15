@@ -13,6 +13,9 @@
   .vis .vis-title { white-space: nowrap; min-width: 0; font-size: 0.75rem; }
   .vis .vis-meta { flex: none; }
   .vis .v-tiles > div { padding: 0.5rem; }
+  /* El aviso flotante deja de tapar la última fila: va en flujo, debajo. */
+  .vis .r9-toast-in { position: relative; left: auto; right: auto; bottom: auto; margin: 0.6rem 0.75rem 0.75rem; }
+  .vis .r9-has-toast .vis-body { padding-bottom: 0.25rem; }
   .vis .v-tiles .v-num { font-size: 0.95rem; letter-spacing: -0.01em; }
 }
 @container vis (max-width: 330px) {
@@ -50,4 +53,27 @@
   }
   .pv-profile-photo .ed-print-profile .ed-print-img { aspect-ratio: 4 / 3; }
   .pv-profile-photo { margin-bottom: 0 !important; }
+}
+
+/* Ronda 11b · en teléfono ninguna escena se corta contra su borde: la escena
+   deja de ser una ventana recortada y crece hasta mostrar todas sus filas,
+   con su propio relleno abajo. El brillo y la animación se quedan. */
+@media (max-width: 699px) {
+  :where(.ed-print-img, .r7-strip-item, .ed-photo-frame, .ed-hv-photo, span, div, figure):has(> .v8-scene-fill) {
+    aspect-ratio: auto !important;
+    height: auto !important;
+  }
+  .v8-scene.v8-scene-fill {
+    position: relative;
+    inset: auto;
+    display: block;
+    padding: 1.1rem 0.9rem 1.6rem;
+  }
+  .v8-scene-fill .v8-scene-ui {
+    position: relative;
+    left: auto; right: auto; top: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .pv-profile-photo .ed-print-profile .ed-print-img { aspect-ratio: auto !important; }
 }

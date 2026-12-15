@@ -79,6 +79,8 @@ export const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/carlosanayadev/',
   facebook: 'https://www.facebook.com/carlosanayasr',
   x: 'https://x.com/CarlosAnayaRuiz',
+  medium: 'https://medium.com/@carlosanayaruiz',
+  crunchbase: 'https://www.crunchbase.com/organization/carlos-anaya-ruiz-eeb2',
   github: 'https://github.com/canaya2002',
   email: NAP.email,
   phone: NAP.phone,
