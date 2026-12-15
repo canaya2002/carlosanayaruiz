@@ -28,7 +28,7 @@ function Head({ title, sub }: { title: string; sub: string }) {
         <b>{title}</b>
         <small>{sub}</small>
       </span>
-      <AvStack ids={['ana', 'diego', 'valeria']} more={2} size={20} />
+      <AvStack ids={['ana', 'diego', 'valeria']} size={20} />
     </div>
   )
 }
