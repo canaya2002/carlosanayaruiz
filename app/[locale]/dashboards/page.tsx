@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SideScene } from '@/components/acme/side-scene'
 import { SectionPhoto } from '@/components/visuals/section-photo'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
@@ -323,6 +324,7 @@ export default async function DashboardsPage({ params }: Props) {
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {en ? 'How it works' : 'Cómo trabajamos'}
             </h2>
+            <SideScene kind="process" en={en} />
             <p className="mt-6 max-w-[52ch] text-lead text-ink-muted">
               {en
                 ? 'Four stages, in this order. The first two are where a data project is won or lost.'
@@ -430,6 +432,7 @@ export default async function DashboardsPage({ params }: Props) {
               <h2 id="stack-heading" className="mt-5 text-d1 text-ink">
                 {t('toolsTitle')}
               </h2>
+              <SideScene kind="stack" en={en} />
               <p className="mt-6 max-w-[62ch] text-ink-muted">
                 {en
                   ? 'Chosen per project, not by default. A single-source dashboard does not need a BI platform behind it.'
@@ -463,6 +466,7 @@ export default async function DashboardsPage({ params }: Props) {
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('faqTitle')}
             </h2>
+            <SideScene kind="faq" en={en} />
 
             <div className="mt-10 max-w-[72ch]">
               {service.faq.map((item) => (

@@ -326,7 +326,7 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
       }
       const early = await page.evaluate(pair)
       expect(early.gap, `${width}x${height} headline overlaps lead at t=0`).toBeGreaterThanOrEqual(8)
-      expect(early.text, `${width}x${height} stat not final at t=0`).toBe('USD 150K*')
+      expect(early.text, `${width}x${height} stat not final at t=0`).toBe('USD 150K')
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(1000)
       const fit = await page.evaluate(() => {
@@ -368,10 +368,10 @@ test('home hero does not overflow or cover its own text', async ({ page }) => {
       expect(fit.gap, `${width}x${height} headline overlaps lead after settle`).toBeGreaterThanOrEqual(8)
       expect(fit.overflow, `${width}x${height} overflow`).toBeLessThanOrEqual(1)
       expect(fit.overlaps, `${width}x${height} text covered by visual`).toBe(false)
-      expect(fit.clipped, `${width}x${height} USD 150K* clipped`).toBe(false)
+      expect(fit.clipped, `${width}x${height} USD 150K clipped`).toBe(false)
       expect(fit.calcCut, `${width}x${height} calculator result clipped`).toBe(false)
       expect(fit.titleSeen, `${width}x${height} calculator heading hidden`).toBe(false)
-      expect(fit.text).toBe('USD 150K*')
+      expect(fit.text).toBe('USD 150K')
     }
   }
 })

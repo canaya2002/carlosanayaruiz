@@ -159,7 +159,7 @@ function page(locale: Locale, rest: string[] = []): string {
   const links = [
     [services, nav.services],
     [cases, en ? 'Cases' : 'Casos'],
-    [about, en ? 'About' : 'Sobre mí'],
+    [about, en ? 'Founder' : 'Fundador'],
     [blog, nav.blog],
     [contact, nav.contact],
   ]
@@ -167,6 +167,16 @@ function page(locale: Locale, rest: string[] = []): string {
     .join('\n')
   const voice = en ? 'The first version, at no cost.' : 'La primera versión, sin costo.'
   const guesses = suggest(rest, locale)
+  const askedRaw = '/' + rest.join('/')
+  const asked = askedRaw.length > 30 ? askedRaw.slice(0, 29) + '…' : askedRaw
+  const rowsSrc = (guesses.length ? guesses : [
+    { href: services, label: nav.services },
+    { href: blog, label: nav.blog },
+    { href: contact, label: nav.contact },
+  ]).slice(0, 3)
+  const sceneRows = rowsSrc
+    .map((g, i) => `<li style="--i:${i}"><span class="dot"></span><b>${esc(g.label)}</b><small>${esc(g.href)}</small><em>${i === 0 ? (en ? 'Best match' : 'Sugerido') : (en ? 'Page' : 'Página')}</em></li>`)
+    .join('')
   const guessHtml = guesses.length
     ? `<section class="guess" aria-labelledby="guess-t">
 <h2 id="guess-t">${en ? 'Were you looking for…' : '¿Buscabas…?'}</h2>
@@ -262,11 +272,67 @@ function page(locale: Locale, rest: string[] = []): string {
   .svc a:hover i{transform:translateX(4px)}
   @media(prefers-reduced-motion:reduce){.svc i{transition:none}}
   footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding:1.4rem clamp(1rem,4vw,2.5rem);border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+
+  /* Ronda 10: 404 con la misma cabecera y el mismo acabado que el sitio. */
+  body{background:radial-gradient(900px 520px at 85% -10%,rgb(99 102 241 / .16),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgb(192 132 252 / .14),transparent 60%),var(--paper);font-family:Inter,ui-sans-serif,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+  .bar{position:sticky;top:0;z-index:20;background:rgb(244 241 235 / .82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .brand{display:inline-flex;align-items:center;gap:.6rem}
+  .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px rgb(99 102 241 / .35)}
+  .brand span{display:grid;line-height:1.1}
+  .brand b{font-size:1rem;letter-spacing:-.02em}
+  .brand small{font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .btn{background:linear-gradient(120deg,#4f46e5,#7c3aed)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 12px 30px -12px rgb(79 70 229 / .7)}
+  .btn.ghost{background:#fff!important;color:var(--ink)!important;box-shadow:0 0 0 1px var(--line)}
+  .voice{font-family:inherit!important;font-style:normal!important;font-weight:750!important;letter-spacing:-.03em;background:linear-gradient(100deg,#2340b5,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+  h1{letter-spacing:-.045em}
+  .scene{position:relative;margin:0;padding:1.5rem 0 2.6rem;perspective:1400px}
+  .win{position:relative;border-radius:22px;padding:0 0 1rem;color:#ecebff;background:linear-gradient(160deg,#1e1b4b,#0c0b1e);box-shadow:0 50px 90px -40px rgb(15 12 50 / .8),0 0 80px -30px rgb(124 58 237 / .6);transform:rotateY(-9deg) rotateX(5deg)}
+  .win::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--a,0deg),rgb(99 102 241 / .2),rgb(192 132 252 / .95),rgb(236 72 153 / .6),rgb(99 102 241 / .2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+  .wbar{display:flex;align-items:center;gap:.45rem;padding:.8rem 1rem;border-bottom:1px solid rgb(255 255 255 / .08)}
+  .wbar > i{width:9px;height:9px;border-radius:50%;background:rgb(255 255 255 / .18)}
+  .mk svg{width:20px;height:20px;display:block;margin-left:.4rem}
+  .wbar b{font-size:.85rem;font-weight:600;flex:1}
+  .avs{display:flex}.avs img{width:22px;height:22px;border-radius:50%;margin-left:-6px;box-shadow:0 0 0 2px #1e1b4b;object-fit:cover}
+  .q{display:flex;align-items:center;gap:.6rem;margin:1rem 1rem .4rem;padding:.7rem .85rem;border-radius:14px;background:rgb(255 255 255 / .06);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}
+  .q svg{width:18px;height:18px;color:#a5b4fc;flex:none}
+  .q code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.85rem;color:#fff}
+  .q em{font-style:normal;font-size:.72rem;padding:.2rem .55rem;border-radius:99px;background:rgb(244 63 94 / .16);color:#fda4af;white-space:nowrap}
+  .res{list-style:none;margin:.5rem 1rem 0;padding:0;display:grid;gap:.45rem}
+  .res li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.6rem;padding:.6rem .8rem;border-radius:12px;background:rgb(255 255 255 / .04)}
+  .res li:first-child{background:linear-gradient(90deg,rgb(99 102 241 / .28),rgb(192 132 252 / .12));box-shadow:inset 0 0 0 1px rgb(165 180 252 / .35)}
+  .res .dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#818cf8,#c084fc);box-shadow:0 0 10px rgb(192 132 252 / .8)}
+  .res b{font-size:.9rem;font-weight:600}
+  .res small{grid-column:2;font-size:.72rem;color:rgb(236 235 255 / .6);overflow-wrap:anywhere}
+  .res em{grid-row:1/3;grid-column:3;font-style:normal;font-size:.68rem;color:#86efac}
+  .spark{display:flex;align-items:flex-end;gap:6px;height:56px;margin:1rem 1rem 0}
+  .spark i{flex:1;height:var(--h);border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#a78bfa,#4f46e5);opacity:.85}
+  .toast{position:absolute;left:-1rem;bottom:.6rem;display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem .5rem .5rem;border-radius:16px;color:#fff;background:rgb(17 16 40 / .94);box-shadow:0 24px 50px -20px rgb(0 0 0 / .7),inset 0 0 0 1px rgb(255 255 255 / .1)}
+  .toast img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .toast span{display:grid;line-height:1.2}.toast b{font-size:.82rem;white-space:nowrap}.toast small{font-size:.7rem;color:rgb(255 255 255 / .6)}
+  .toast i{width:18px;height:18px;border-radius:50%;background:#22c55e}
+  .scene img{aspect-ratio:auto}
+  .scene figcaption{position:absolute;right:0;bottom:0;margin:0;font-family:inherit;font-style:normal;font-size:.75rem}
+  .svc a{border-radius:14px;padding-inline:.9rem;transition:background .3s,box-shadow .3s}
+  .svc a:hover{background:#fff;box-shadow:0 20px 40px -26px rgb(49 46 129 / .45)}
+  .guess{border-left:0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line),0 24px 50px -34px rgb(49 46 129 / .45)}
+  @media(prefers-reduced-motion:no-preference){
+    .win::after{animation:spin 7s linear infinite}
+    .win{animation:bob 9s ease-in-out infinite}
+    .toast{animation:tl 8s cubic-bezier(.2,.8,.2,1) 1s infinite both}
+    .res li{animation:rin .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + var(--i) * .18s)}
+  }
+  @keyframes spin{to{--a:360deg}}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  @keyframes tl{0%{opacity:0;transform:translateY(16px)}8%,64%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes rin{from{opacity:0;transform:translateX(14px)}}
+  @media(max-width:520px){.win{transform:none}.toast{left:.5rem}}
+  @media(max-width:430px){.menu-label{display:none}.menu summary{padding:0 .75rem}.bar{gap:.5rem}}
 </style>
 </head>
 <body>
 <header class="bar">
-<a class="brand" href="${esc(home)}">Carlos Anaya Ruiz</a>
+<a class="brand" href="${esc(home)}"><img src="/carlos-anaya-ruiz-avatar-192.webp" width="36" height="36" alt=""><span><b>Carlos Anaya Ruiz</b><small>${en ? 'Software consultancy' : 'Consultora de software'}</small></span></a>
 <nav class="wide" aria-label="${en ? 'Main' : 'Principal'}">
 ${links}
 <a href="${esc(other)}" hreflang="${otherLang}" lang="${otherLang}">${otherLabel}</a>
@@ -304,9 +370,15 @@ ${extra}
 <a href="mailto:${esc(NAP.email)}">${en ? 'report the broken link' : 'reportar el enlace roto'}</a>
 </nav>
 </div>
-<figure>
-<svg viewBox="0 0 540 360" width="1080" height="720" aria-hidden="true" style="width:100%;height:auto;display:block;border-radius:22px;background:linear-gradient(140deg,#eef0ff,#f7f2ff)"><rect x="30" y="30" width="480" height="300" rx="18" fill="#fff" stroke="#e3e4f3"/><circle cx="54" cy="52" r="5" fill="#ff8a8a"/><circle cx="70" cy="52" r="5" fill="#ffd27a"/><circle cx="86" cy="52" r="5" fill="#7ad99a"/><rect x="110" y="45" width="220" height="14" rx="7" fill="#f0f1fa"/><rect x="54" y="86" width="140" height="70" rx="12" fill="#f4f3ff"/><text x="70" y="114" font-family="Inter,system-ui,sans-serif" font-size="13" fill="#6b6b85">404</text><text x="70" y="140" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700" fill="#4338ca">/?</text><rect x="210" y="86" width="276" height="70" rx="12" fill="#f8f8fc"/><path d="M226 140 L262 124 L298 130 L334 108 L370 116 L406 98 L442 104 L470 94" fill="none" stroke="#5b5bf0" stroke-width="3" stroke-linecap="round"/><g fill="#5b5bf0"><rect x="54" y="250" width="34" height="56" rx="6" opacity=".35"/><rect x="98" y="226" width="34" height="80" rx="6" opacity=".5"/><rect x="142" y="238" width="34" height="68" rx="6" opacity=".65"/><rect x="186" y="206" width="34" height="100" rx="6" opacity=".8"/><rect x="230" y="190" width="34" height="116" rx="6"/></g><rect x="290" y="176" width="196" height="24" rx="12" fill="#eef0ff"/><rect x="290" y="212" width="160" height="24" rx="12" fill="#f4f3ff"/><rect x="290" y="248" width="180" height="24" rx="12" fill="#eef0ff"/><rect x="290" y="284" width="120" height="24" rx="12" fill="#4338ca"/></svg>
-<figcaption>${en ? 'Example interface' : 'Interfaz de ejemplo'}</figcaption>
+<figure class="scene" aria-hidden="true">
+<div class="win">
+<div class="wbar"><i></i><i></i><i></i><span class="mk"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#14132b"/><path d="M6 18 11 6h2l-4.5 12z" fill="#ff8a4c"/><path d="M13 6h2l3 12h-2.2z" fill="#c084fc"/><circle cx="18.5" cy="6" r="1.8" fill="#e5488a"/></svg></span><b>${en ? 'Search · Acme' : 'Buscador · Acme'}</b><span class="avs"><img src="/acme/ana.webp" alt=""><img src="/acme/diego.webp" alt=""><img src="/acme/valeria.webp" alt=""></span></div>
+<div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><code>${esc(asked)}</code><em>${en ? '0 results' : '0 resultados'}</em></div>
+<ul class="res">${sceneRows}</ul>
+<div class="spark"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:88%"></i><i style="--h:100%"></i></div>
+</div>
+<div class="toast"><img src="/acme/ana.webp" alt=""><span><b>${en ? 'Link reported' : 'Enlace reportado'}</b><small>Acme Industrial · ${en ? 'example' : 'ejemplo'}</small></span><i></i></div>
+<figcaption>${en ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</figcaption>
 </figure>
 ${guessHtml}
 ${servicesHtml}

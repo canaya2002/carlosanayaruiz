@@ -255,3 +255,79 @@
 @container (max-width: 29.5rem) {
   .r9-hv-pills { scale: 0.8; transform-origin: right bottom; bottom: 2.1rem; }
 }
+
+
+/* ---- Ronda 10 · escenas laterales en fases, stack y preguntas ---- */
+.r10-side {
+  position: relative; display: grid; gap: 0.8rem; margin-top: 2rem; max-width: 26rem;
+  padding: 1rem 1rem 1.1rem; border-radius: 22px; color: #ecebff;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(124 58 237 / 0.28), transparent 60%),
+    linear-gradient(160deg, #1e1b4b, #0c0b1e);
+  box-shadow: 0 50px 90px -40px rgb(15 12 50 / 0.8), 0 0 80px -34px rgb(124 58 237 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.r10-side::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--r10-ang, 0deg), rgb(99 102 241 / 0.2), rgb(192 132 252 / 0.95), rgb(236 72 153 / 0.6), rgb(99 102 241 / 0.2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.r10-side-cap { position: absolute; left: 0.25rem; bottom: -1.7rem; font-size: 0.72rem; color: var(--ed-muted, #6b6577); white-space: nowrap; }
+.r10-side { margin-bottom: 2.8rem; }
+.r10-side-head .r9-avs b { font-size: 0.55rem; letter-spacing: -0.02em; }
+.r10-side-head { display: flex; align-items: center; gap: 0.6rem; }
+.r10-side-head > span:not(.r9-avs) { display: grid; flex: 1; min-width: 0; line-height: 1.2; }
+.r10-side-head b { font-size: 0.9rem; font-weight: 650; }
+.r10-side-head small { font-size: 0.7rem; color: rgb(236 235 255 / 0.6); }
+.r10-side-phases, .r10-side-log { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.r10-side-phases li, .r10-side-log li {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 0.75rem; border-radius: 12px; background: rgb(255 255 255 / 0.045); font-size: 0.82rem;
+}
+.r10-side-phases i, .r10-side-log i { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px rgb(34 197 94 / 0.7); }
+.r10-side-phases li[data-s='now'] { background: linear-gradient(90deg, rgb(99 102 241 / 0.3), rgb(192 132 252 / 0.12)); box-shadow: inset 0 0 0 1px rgb(165 180 252 / 0.35); }
+.r10-side-phases li[data-s='now'] i { background: linear-gradient(135deg, #818cf8, #c084fc); box-shadow: 0 0 12px rgb(192 132 252 / 0.9); }
+.r10-side-phases li[data-s='next'] i { background: transparent; border: 1.5px solid rgb(165 180 252 / 0.5); box-shadow: none; }
+.r10-side-phases b, .r10-side-log span { font-weight: 550; }
+.r10-side-phases em { font-style: normal; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 99px; background: rgb(34 197 94 / 0.14); color: #86efac; white-space: nowrap; }
+.r10-side-phases li[data-s='now'] em { background: rgb(165 180 252 / 0.18); color: #c7d2fe; }
+.r10-side-phases li[data-s='next'] em { background: rgb(255 255 255 / 0.06); color: rgb(236 235 255 / 0.6); }
+.r10-side-log b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: #86efac; }
+.r10-side-meter { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem; font-size: 0.75rem; color: rgb(236 235 255 / 0.7); }
+.r10-side-meter b { color: #fff; }
+.r10-side-meter div { grid-column: 1 / -1; height: 7px; border-radius: 99px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.r10-side-meter div i { display: block; height: 100%; width: 68%; border-radius: inherit; background: linear-gradient(90deg, #6366f1, #c084fc, #f472b6); }
+.r10-side-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.r10-side-chips span { font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 99px; background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.r10-side-toast {
+  display: flex; align-items: center; gap: 0.55rem; justify-self: start; margin: 0.2rem 0 0 -1.6rem;
+  padding: 0.45rem 0.75rem 0.45rem 0.45rem; border-radius: 14px; background: rgb(17 16 40 / 0.96);
+  box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.r10-side-toast > span:last-child { display: grid; line-height: 1.25; }
+.r10-side-toast b { font-size: 0.78rem; }
+.r10-side-toast small { font-size: 0.68rem; color: rgb(255 255 255 / 0.6); }
+.r10-side-chat { display: grid; gap: 0.5rem; }
+.r10-side-chat p { display: flex; align-items: flex-end; gap: 0.5rem; margin: 0; font-size: 0.8rem; line-height: 1.4; }
+.r10-side-chat p span:not(.r9-av):not(.r10-side-ca) { padding: 0.5rem 0.7rem; border-radius: 14px; }
+.r10-side-chat .q span:not(.r9-av) { background: rgb(255 255 255 / 0.08); border-bottom-left-radius: 4px; }
+.r10-side-chat .a { justify-content: flex-end; }
+.r10-side-chat .a span:not(.r10-side-ca) { background: linear-gradient(120deg, #4f46e5, #7c3aed); border-bottom-right-radius: 4px; max-width: 80%; }
+.r10-side-ca { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 0.6rem; font-weight: 700; background: #fff; color: #312e81; }
+.r10-side-typing { justify-content: flex-start; padding-left: 2rem; }
+.r10-side-typing i { width: 6px; height: 6px; border-radius: 50%; background: rgb(236 235 255 / 0.6); }
+@media (max-width: 520px) { .r10-side-toast { margin-left: 0; } }
+@media (min-width: 1100px) {
+  :where(section, div):has(> .r10-side) { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 3.5rem; align-items: start; }
+  :where(section, div):has(> .r10-side) > :not(.r10-side) { grid-column: 1; }
+  .r10-side { grid-column: 2; grid-row: 1 / span 30; margin: 0 0 2rem; position: sticky; top: 6.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r10-side::after { animation: r10-spin 7s linear infinite; }
+  .r10-side-toast { animation: r10-toast-loop 9s var(--r9-ease, ease) 1.4s infinite both; }
+  .r10-side-meter div i { animation: r10-fin-fill 6s var(--r9-ease, ease) infinite both; transform-origin: left; }
+  .r10-side-phases li, .r10-side-log li, .r10-side-chat p, .r10-side-chips span { animation: r10-side-in 8s var(--r9-ease, ease) infinite both; animation-delay: calc(var(--i) * 0.45s); }
+  .r10-side-typing i { animation: r10-dot 1.2s ease-in-out infinite; }
+  .r10-side-typing i:nth-child(2) { animation-delay: 0.15s; } .r10-side-typing i:nth-child(3) { animation-delay: 0.3s; }
+}
+@keyframes r10-side-in { 0% { opacity: 0; transform: translateY(8px); } 8%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes r10-dot { 0%, 100% { opacity: 0.3; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }

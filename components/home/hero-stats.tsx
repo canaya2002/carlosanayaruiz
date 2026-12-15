@@ -35,15 +35,10 @@ export function HeroStats({ en }: { en: boolean }) {
           <span>{en ? 'companies' : 'empresas'}</span>
         </li>
         <li>
-          <N to={150} pre="USD " post="K*" />
+          <N to={150} pre="USD " post="K" />
           <span>{en ? 'estimated annual savings' : 'ahorro anual estimado'}</span>
         </li>
       </ul>
-      <p className="hero-stats-note">
-        {en
-          ? '*Aggregate estimate across delivered projects: hours freed × the client’s hourly cost.'
-          : '*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.'}
-      </p>
     </div>
   )
 }

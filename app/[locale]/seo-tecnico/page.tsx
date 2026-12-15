@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SideScene } from '@/components/acme/side-scene'
 import { SectionPhoto } from '@/components/visuals/section-photo'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
@@ -316,6 +317,7 @@ export default async function SeoTecnicoPage({ params }: Props) {
             <h2 className="mt-5 max-w-[18ch] text-d1 text-ink">
               {en ? 'How the work runs' : 'Cómo se ejecuta el trabajo'}
             </h2>
+            <SideScene kind="process" en={en} />
 
             <ol className="reveal-stagger mt-12">
               {service.process.map((step, index) => (
@@ -433,6 +435,7 @@ export default async function SeoTecnicoPage({ params }: Props) {
               >
                 {t('toolsTitle')}
               </h2>
+              <SideScene kind="stack" en={en} />
             </div>
 
             <div className="mt-10">
@@ -474,6 +477,7 @@ export default async function SeoTecnicoPage({ params }: Props) {
             <h2 className="mt-5 max-w-[16ch] text-d1 text-ink">
               {t('faqTitle')}
             </h2>
+            <SideScene kind="faq" en={en} />
 
             <div className="mt-10 max-w-[72ch]">
               {service.faq.map((item) => (
