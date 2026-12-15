@@ -180,8 +180,8 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
       ? 'Custom software pricing, from $0'
       : 'Precios de software a medida, desde $0',
     description: en
-      ? 'First version at $0. Automation from MXN 15,000, dashboards from MXN 25,000, portals from MXN 45,000. Plus VAT.'
-      : 'Primera versión a $0. Automatización desde $15,000, tablero desde $25,000 y portal desde $45,000 MXN más IVA. Precio cerrado.',
+      ? 'First version at no cost, built on your own process; a closed price only if you like it. Automation from MXN 15,000, dashboards from MXN 25,000, portals from MXN 45,000, plus VAT.'
+      : 'Primera versión sin costo sobre tu propio proceso; precio cerrado solo si te gusta. Automatización desde $15,000, tablero desde $25,000 y portal desde $45,000 MXN más IVA.',
   })
 }
 
