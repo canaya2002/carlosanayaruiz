@@ -1,7 +1,7 @@
 ---
 title: "Integración de sistemas, APIs y ERP"
 seoTitle: "Integración de sistemas, APIs y ERP | Carlos Anaya Ruiz"
-description: "Integración de ERP, CRM, facturación y pagos por API y webhooks, sin doble captura. Primera versión sin costo con tu proceso en 5 días hábiles."
+description: "Integración de CONTPAQi, Aspel, ERP, CRM y facturación CFDI 4.0 por API, sin doble captura. Primera versión sin costo con tu proceso en 5 días hábiles."
 ---
 Si tu equipo copia datos de un sistema a otro, cada día, a mano, tienes un problema de integración. Yo conecto **ERP, CRM, facturación, pagos, logística y herramientas internas** por API y webhook para que el dato se capture una sola vez y llegue donde tiene que llegar. Trabajamos desde Ciudad de México para empresas de cualquier país, y cada proyecto lo dirige Carlos personalmente.
 
@@ -20,8 +20,9 @@ El trabajo no es "conectar cables". Lo difícil es decidir **qué sistema manda*
 
 ## Integraciones que puedo construir
 
+- **CONTPAQi y Aspel:** pedidos de tu tienda en línea, CRM o portal que llegan solos a CONTPAQi o Aspel, y existencias, precios y estados de factura que regresan, sin recaptura. Uso la vía que tu producto y versión permitan (SDK, servicio en la nube o importación de archivos) y lo reviso antes de prometer nada. Detalle en [cómo integrar CONTPAQi con tu tienda o CRM](/es/blog/integrar-contpaqi-tienda-en-linea-crm).
 - **ERP e inventarios:** inventario, compras y almacén que compartan el mismo estado, en lugar de conciliar en hojas separadas.
-- **Facturación electrónica (CFDI):** emisión, validación y seguimiento de facturas desde tu sistema de ventas. Hay un artículo con el detalle: [cómo automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0).
+- **Facturación electrónica CFDI 4.0:** emisión, validación y seguimiento de facturas desde tu sistema de ventas, con complemento de pago cuando aplica, por medio de tu PAC o de tu sistema de facturación. Hay un artículo con el detalle: [cómo automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0).
 - **Pagos y conciliación:** recepción de webhooks de pasarelas de pago, estados y cruce contra tu contabilidad.
 - **Logística:** solicitudes de envío y estados por webhook, con aviso al cliente cuando cambia el estado.
 - **CRM y mensajería:** conversaciones de ventas por WhatsApp unidas a tu CRM.
@@ -81,6 +82,9 @@ Más páginas relacionadas: [servicios](/es/servicios), [automatización e IA](/
 
 **¿Qué ERPs puedes integrar?**
 Depende de que el sistema ofrezca una API, un webhook o una exportación confiable, no de la marca. En la llamada me dices cuál usas y lo reviso antes de prometer nada.
+
+**¿Integras CONTPAQi, Aspel y la facturación CFDI 4.0?**
+Sí. Conecto CONTPAQi y Aspel con tu tienda en línea, CRM, portal de clientes o tableros, y automatizo la emisión de CFDI 4.0 y sus complementos de pago desde tu sistema de ventas, con tu PAC. No soy distribuidor de esos sistemas: me conecto con lo que el fabricante documenta, y las licencias las sigue dando tu distribuidor.
 
 **¿Tengo que cambiar mi ERP actual?**
 No. La idea es conectar lo que ya tienes. Solo recomiendo cambiar de sistema si lo que hay no se puede conectar de forma segura.
