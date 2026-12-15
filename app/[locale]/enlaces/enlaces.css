@@ -37,6 +37,8 @@ body:has(.lnk) .vibe-root {
   --l-on-ink-soft: #c9c6d6;
   --l-on-ink-accent: #a78bfa;
   --l-wa: #25d366;
+  --l-carbon: #17161f;
+  --l-grad-light: linear-gradient(100deg, #93c5fd, #c4b5fd);
   --l-grad-text: linear-gradient(100deg, #2340b5, #7c3aed);
   --l-conic: conic-gradient(from 0deg, #7c3aed, #ec4899, #f97316, #3b82f6, #7c3aed);
   --l-focus: 0 0 0 3px var(--l-paper), 0 0 0 6px var(--l-indigo);
@@ -52,13 +54,14 @@ body:has(.lnk) .vibe-root {
   --l-fs-value: clamp(15px, 4vw, 18px);
   --l-fs-btn: 16px;
   --l-fs-btn-sub: 13px;
-  --l-fs-stat: clamp(26px, 7vw, 36px);
+  --l-fs-stat: clamp(24px, 6.6vw, 36px);
 
   --l-gutter: clamp(16px, 5vw, 24px);
   --l-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --l-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 30rem;
   margin-inline: auto;
@@ -206,7 +209,19 @@ body:has(.lnk) .vibe-root {
 
 /* ── Texto ── */
 .lnk-main {
+  position: relative;
   min-width: 0;
+}
+/* Brillo ambiental: detrás del contenido, empieza debajo del retrato. */
+.lnk-main::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -30% 10%;
+  background:
+    radial-gradient(closest-side at 50% 38%, rgb(79 70 229 / 0.1), rgb(79 70 229 / 0) 100%),
+    radial-gradient(closest-side at 62% 72%, rgb(124 58 237 / 0.08), rgb(124 58 237 / 0) 100%);
+  pointer-events: none;
 }
 .lnk-eyebrow {
   display: flex;
@@ -246,12 +261,9 @@ body:has(.lnk) .vibe-root {
 }
 .lnk-h1 em {
   display: block;
-  margin-top: 0.08em;
-  padding-bottom: 0.06em;
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  /* Misma sans bold del titular (el dueño rechazó la serif itálica el 14-dic). */
+  font: inherit;
+  font-style: normal;
   color: var(--l-violet);
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -399,6 +411,26 @@ body:has(.lnk) .vibe-root {
   box-shadow: var(--l-shadow-card);
   transition: transform 180ms var(--l-ease-out), border-color 180ms var(--l-ease-out);
 }
+.lnk-row::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgb(124 58 237 / 0.42), 0 0 22px -4px rgb(99 102 241 / 0.35),
+    0 16px 30px -16px rgb(79 70 229 / 0.45);
+  opacity: 0;
+  transition: opacity 180ms var(--l-ease-out);
+  pointer-events: none;
+}
+.lnk-row:focus-visible::after,
+.lnk-row:active::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .lnk-row:hover::after {
+    opacity: 1;
+  }
+}
 .lnk-wa {
   margin-top: 10px;
 }
@@ -454,18 +486,49 @@ body:has(.lnk) .vibe-root {
   }
 }
 
-/* ── Cifras ── */
+/* ── Cifras: la tarjeta oscura ── */
 .lnk-stats {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin: 22px 0 14px;
-  padding: 0 4px;
+  margin: 10px 0 2px;
+  padding: 20px 18px 18px;
+  border-radius: var(--l-r-card);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--l-carbon);
+  box-shadow: 0 22px 44px -22px rgba(23, 22, 31, 0.55), 0 2px 8px rgba(20, 20, 20, 0.12);
+}
+/* Canto de luz cónica, estático y tenue: el mismo material que el CTA. */
+.lnk-stats::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  background: var(--l-conic);
+  opacity: 0.6;
+  transform: translate(-50%, -50%) rotate(140deg);
+}
+.lnk-stats::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: calc(var(--l-r-card) - 1px);
+  background:
+    radial-gradient(70% 120% at 0% 0%, rgb(79 70 229 / 0.32), rgb(79 70 229 / 0) 60%),
+    radial-gradient(60% 110% at 100% 100%, rgb(124 58 237 / 0.26), rgb(124 58 237 / 0) 60%),
+    var(--l-carbon);
 }
 .lnk-stats > div {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
+  min-width: 0;
 }
 .lnk-stats > div:nth-child(2) {
   align-items: center;
@@ -483,8 +546,16 @@ body:has(.lnk) .vibe-root {
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  color: var(--l-brand);
+  color: #b9c4fb;
   white-space: nowrap;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .lnk-stats dd {
+    background: var(--l-grad-light);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 .lnk-cur {
   font-size: 0.5em;
@@ -493,10 +564,16 @@ body:has(.lnk) .vibe-root {
   vertical-align: 0.55em;
 }
 .lnk-stats dt {
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 13px;
   line-height: 1.3;
-  color: var(--l-ink-soft);
+  color: var(--l-on-ink-soft);
+}
+@media (forced-colors: active) {
+  .lnk-stats dd {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 /* ── Par LinkedIn ── */
@@ -647,6 +724,10 @@ body:has(.lnk) .vibe-root {
   .lnk-glow {
     inset: -14% -14% -16%;
   }
+  /* Igual que el halo: dentro del canto de .lnk o su clip lo corta en recto. */
+  .lnk-main::before {
+    inset: 0 -10% 10%;
+  }
   .lnk-legend {
     display: block;
     margin: 32px 0 0;
@@ -687,9 +768,22 @@ body:has(.lnk) .vibe-root {
   .lnk-row-wide {
     grid-column: 1 / -1;
   }
+  /* Losetas parejas: ícono arriba, texto a todo el ancho, flecha en la
+     esquina. El grid estira las dos a la misma altura de fila. */
   .lnk-rows .lnk-row:not(.lnk-row-wide) {
+    flex-direction: column;
     align-items: flex-start;
-    padding-block: 14px;
+    gap: 10px;
+    padding: 14px 16px 16px;
+  }
+  .lnk-rows .lnk-row:not(.lnk-row-wide) > .lnk-arrow {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+  }
+  .lnk-stats {
+    margin-top: 12px;
+    padding: 22px 24px 20px;
   }
   .lnk-social ul {
     justify-content: flex-start;
@@ -766,6 +860,9 @@ body:has(.lnk) .vibe-root {
   .lnk-up {
     animation: lnk-rise12-fade 350ms var(--l-ease-out) backwards;
     animation-delay: calc(500ms + var(--d, 0) * 40ms);
+  }
+  .lnk-main::before {
+    animation: lnk-fade 1200ms var(--l-ease-out) 200ms backwards;
   }
   .lnk-social li {
     animation: lnk-pop 250ms var(--l-ease-out) backwards;
