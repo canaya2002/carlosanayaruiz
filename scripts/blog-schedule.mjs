@@ -33,8 +33,15 @@ export const SERIES_SIZE = 100
  * Una fecha propia tiene que ser POSTERIOR a este día. Es el día en que se
  * introdujo el mecanismo: nada declarado a mano puede caer en el pasado del
  * sitio, donde ya hay URLs publicadas e indexadas.
+ *
+ * v12b: se bajó dos días (27/10 → 25/10) para el artículo 112 (SAP Business
+ * One). Del 29/10 al 03/12 los once lunes y jueves ya los ocupan 101–111, y
+ * 07/12, 10/12 y 14/12 caen en la ventana de 8 días del cron del 15/12. El
+ * lunes 26/10 es el único hueco pasado y fuera de la ventana. No mueve la
+ * fecha de ninguna URL existente: lunes y jueves no coinciden nunca con la
+ * serie (martes y viernes).
  */
-export const OVERRIDE_AFTER = '2026-10-27'
+export const OVERRIDE_AFTER = '2026-10-25'
 
 /**
  * Los diez clústeres del índice maestro, con el artículo donde empieza cada

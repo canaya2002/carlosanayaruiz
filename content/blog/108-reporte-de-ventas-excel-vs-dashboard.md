@@ -151,5 +151,6 @@ Ver también: [Power BI vs dashboard a la medida](/es/blog/power-bi-vs-dashboard
 
 ### Fuentes
 
-[1] Microsoft Support, "Excel specifications and limits": https://support.microsoft.com/en-gb/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3
+1. Microsoft Support, "Excel specifications and limits": https://support.microsoft.com/en-gb/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3
+
 Precios del servicio: /es/precios. Ejemplo de Acme Distribuciones: hipotético, con la fórmula de la calculadora del sitio (horas × costo por hora).

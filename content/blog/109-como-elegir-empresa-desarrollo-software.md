@@ -157,8 +157,9 @@ Ver también: [precios](/es/precios), [proyectos](/es/proyectos) y [ERP o softwa
 
 ### Fuentes
 
-[1] Ley Federal del Derecho de Autor, artículos 83 y 83 bis (obra por encargo), texto en la Cámara de Diputados: https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf
-[2] SAT, "Verificación de comprobantes fiscales digitales por internet": https://verificacfdi.facturaelectronica.sat.gob.mx/
-[3] SAT, "Consulta la relación de contribuyentes que realizan operaciones inexistentes" (artículo 69-B del CFF): https://wwwmat.sat.gob.mx/consultas/76675/consulta-la-relacion-de-contribuyentes-que-realizan-operaciones-inexistentes
-[4] SAT, "Opinión del cumplimiento": https://www.sat.gob.mx/portal/public/tramites/opinion-del-cumplimiento
+1. Ley Federal del Derecho de Autor, artículos 83 y 83 bis (obra por encargo), texto en la Cámara de Diputados: https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf
+2. SAT, "Verificación de comprobantes fiscales digitales por internet": https://verificacfdi.facturaelectronica.sat.gob.mx/
+3. SAT, "Consulta la relación de contribuyentes que realizan operaciones inexistentes" (artículo 69-B del CFF): https://wwwmat.sat.gob.mx/consultas/76675/consulta-la-relacion-de-contribuyentes-que-realizan-operaciones-inexistentes
+4. SAT, "Opinión del cumplimiento": https://www.sat.gob.mx/portal/public/tramites/opinion-del-cumplimiento
+
 Precios del servicio: /es/precios.

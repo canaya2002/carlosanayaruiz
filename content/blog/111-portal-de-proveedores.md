@@ -136,9 +136,10 @@ Ver también: [portal de clientes](/es/portal-de-clientes), [integraciones de si
 
 ### Fuentes
 
-[1] SAT, "Opinión del cumplimiento": https://www.sat.gob.mx/portal/public/tramites/opinion-del-cumplimiento
-[2] SAT, "Constancia de Situación Fiscal": https://wwwmat.sat.gob.mx/tramites/17596/solicitud-de-generacion-de-constancia-de-situacion-fiscal-con-cif-para-personas-fisicas-a-traves-de-sat-id
-[3] SAT, "Verificación de comprobantes fiscales digitales por internet": https://verificacfdi.facturaelectronica.sat.gob.mx/
-[4] SAT, "Consulta la relación de contribuyentes que realizan operaciones inexistentes" (artículo 69-B del CFF): https://wwwmat.sat.gob.mx/consultas/76675/consulta-la-relacion-de-contribuyentes-que-realizan-operaciones-inexistentes
-[5] SAT, Resolución Miscelánea Fiscal para 2026 (DOF 28/12/2025), regla 2.7.1.32 "Expedición de CFDI por pagos realizados": https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf
+1. SAT, "Opinión del cumplimiento": https://www.sat.gob.mx/portal/public/tramites/opinion-del-cumplimiento
+2. SAT, "Constancia de Situación Fiscal": https://wwwmat.sat.gob.mx/tramites/17596/solicitud-de-generacion-de-constancia-de-situacion-fiscal-con-cif-para-personas-fisicas-a-traves-de-sat-id
+3. SAT, "Verificación de comprobantes fiscales digitales por internet": https://verificacfdi.facturaelectronica.sat.gob.mx/
+4. SAT, "Consulta la relación de contribuyentes que realizan operaciones inexistentes" (artículo 69-B del CFF): https://wwwmat.sat.gob.mx/consultas/76675/consulta-la-relacion-de-contribuyentes-que-realizan-operaciones-inexistentes
+5. SAT, Resolución Miscelánea Fiscal para 2026 (DOF 28/12/2025), regla 2.7.1.32 "Expedición de CFDI por pagos realizados": https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf
+
 Precios del servicio: /es/precios.

@@ -23,7 +23,7 @@
  * ── LOS ARTÍCULOS NUEVOS: LUNES Y JUEVES, CON FECHA PROPIA ──
  * Un artículo con n > 100 no tiene sitio en la serie y DEBE declarar
  * `publishedAt` en su frontmatter (lunes o jueves, 14:00:00Z, posterior al
- * 2026-10-27, sin repetir ninguna fecha) y `cluster` (uno de los diez). Los
+ * 2026-10-25, sin repetir ninguna fecha) y `cluster` (uno de los diez). Los
  * de la serie NO pueden llevar `publishedAt`: falla. La regla completa está
  * en `blog-schedule.mjs` y la prueba en `check-blog-dates.mjs`.
  *

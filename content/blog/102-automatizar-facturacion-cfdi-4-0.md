@@ -121,9 +121,10 @@ Ver también: [precios](/es/precios), [automatización e IA para pymes](/es/auto
 
 ### Fuentes
 
-[1] SAT, "Formato de factura (Anexo 20)": http://omawww.sat.gob.mx/tramitesyservicios/Paginas/anexo_20.htm — vigencia de la versión 4.0 desde el 1 de enero de 2022 y uso obligatorio desde el 1 de abril de 2023, al terminar el periodo de convivencia con la versión 3.3 (31 de marzo de 2023).
-[2] SAT, infografía "Factura electrónica CFDI versión 4.0: ¿qué datos necesito proporcionar?": http://omawww.sat.gob.mx/factura/Paginas/documentos/Infografia_FacturaElectronica_Datos_Receptor.pdf
-[3] SAT, "Preguntas y respuestas sobre el Anexo 20 versión 4.0": http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/PregFrecCFDIVer4_0.pdf
-[4] SAT, "Proceso de cancelación": https://www.sat.gob.mx/minisitio/Factura/cancela_procesocancelacion.htm (verificada el 13-dic-2026)
-[5] SAT, "Material de ayuda para factura" (guías de llenado de factura global, nómina, complemento de pagos y comercio exterior): https://www.sat.gob.mx/minisitio/Factura/emite_materialdeayudaparafactura.htm
+1. SAT, "Formato de factura (Anexo 20)": http://omawww.sat.gob.mx/tramitesyservicios/Paginas/anexo_20.htm — vigencia de la versión 4.0 desde el 1 de enero de 2022 y uso obligatorio desde el 1 de abril de 2023, al terminar el periodo de convivencia con la versión 3.3 (31 de marzo de 2023).
+2. SAT, infografía "Factura electrónica CFDI versión 4.0: ¿qué datos necesito proporcionar?": http://omawww.sat.gob.mx/factura/Paginas/documentos/Infografia_FacturaElectronica_Datos_Receptor.pdf
+3. SAT, "Preguntas y respuestas sobre el Anexo 20 versión 4.0": http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/PregFrecCFDIVer4_0.pdf
+4. SAT, "Proceso de cancelación": https://www.sat.gob.mx/minisitio/Factura/cancela_procesocancelacion.htm (verificada el 13-dic-2026)
+5. SAT, "Material de ayuda para factura" (guías de llenado de factura global, nómina, complemento de pagos y comercio exterior): https://www.sat.gob.mx/minisitio/Factura/emite_materialdeayudaparafactura.htm
+
 Precios del servicio: /es/precios. Cálculo de ahorro: calculadora y ejemplo de / (hipotético).

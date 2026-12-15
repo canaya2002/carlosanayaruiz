@@ -119,5 +119,6 @@ Ver también: [servicios](/es/servicios), [automatización e IA para pymes](/es/
 
 ### Fuentes
 
-[1] Microsoft, "Precios de Power BI" (México): https://www.microsoft.com/es-mx/power-platform/products/power-bi/pricing — Pro USD 14.00 y Premium por usuario USD 24.00 por usuario al mes, pagado anualmente; Embedded, variable; límites de modelo 1 GB (Pro) / 100 GB (PPU) y 8 / 48 actualizaciones al día. Leída el 12-dic-2026.
+1. Microsoft, "Precios de Power BI" (México): https://www.microsoft.com/es-mx/power-platform/products/power-bi/pricing — Pro USD 14.00 y Premium por usuario USD 24.00 por usuario al mes, pagado anualmente; Embedded, variable; límites de modelo 1 GB (Pro) / 100 GB (PPU) y 8 / 48 actualizaciones al día. Leída el 12-dic-2026.
+
 Precios del servicio: /es/precios. Los ejemplos de 10 y 50 usuarios son aritmética hipotética con los precios de Microsoft.

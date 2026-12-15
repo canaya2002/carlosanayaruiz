@@ -91,7 +91,8 @@ console.log('  ── 1. VALIDACIÓN DE publishedAt ─────────�
 }
 
 ok(errores([...serie(), nuevo({ publishedAt: '2026-12-07T14:00:00Z' })]).length === 0, 'lunes 2026-12-07T14:00:00Z → aceptado')
-ok(errores([...serie(), nuevo({ publishedAt: '2026-10-29T14:00:00Z' })]).length === 0, 'jueves 2026-10-29 (el primero posterior al 27/10) → aceptado')
+ok(errores([...serie(), nuevo({ publishedAt: '2026-10-29T14:00:00Z' })]).length === 0, 'jueves 2026-10-29 → aceptado')
+ok(errores([...serie(), nuevo({ publishedAt: '2026-10-26T14:00:00Z' })]).length === 0, 'lunes 2026-10-26 (el primero posterior al 25/10) → aceptado')
 ok(
   errores([
     ...serie(),
@@ -109,7 +110,7 @@ rechaza('con desfase (08:00-06:00)', [...serie(), nuevo({ publishedAt: '2026-12-
 rechaza('con milisegundos', [...serie(), nuevo({ publishedAt: '2026-12-03T14:00:00.000Z' })], /forma/)
 rechaza('solo la fecha', [...serie(), nuevo({ publishedAt: '2026-12-03' })], /forma/)
 rechaza('fecha inexistente (2027-02-29)', [...serie(), nuevo({ publishedAt: '2027-02-29T14:00:00Z' })], /fecha real/)
-rechaza('lunes no posterior al 27/10 (2026-10-26)', [...serie(), nuevo({ publishedAt: '2026-10-26T14:00:00Z' })], /posterior/)
+rechaza('jueves no posterior al 25/10 (2026-10-22)', [...serie(), nuevo({ publishedAt: '2026-10-22T14:00:00Z' })], /posterior/)
 rechaza(
   'fecha duplicada entre dos nuevos',
   [

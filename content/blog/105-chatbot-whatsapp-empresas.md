@@ -127,8 +127,9 @@ Cuéntame qué le preguntan tus clientes por WhatsApp todos los días. En 15 min
 
 ### Fuentes
 
-[1] Meta, "Pricing on the WhatsApp Business Platform": https://developers.facebook.com/docs/whatsapp/pricing/ (también en https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing). La página indica que refleja cambios vigentes al 1 de octubre de 2026. Verificada el 13-dic-2026.
-[2] Meta, "Service messages": https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
-[3] Meta, "New pricing policy for AI Providers leveraging the WhatsApp Business Platform": https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers
-[4] Meta, "Get opt-in for WhatsApp": https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in
+1. Meta, "Pricing on the WhatsApp Business Platform": https://developers.facebook.com/docs/whatsapp/pricing/ (también en https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing). La página indica que refleja cambios vigentes al 1 de octubre de 2026. Verificada el 13-dic-2026.
+2. Meta, "Service messages": https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
+3. Meta, "New pricing policy for AI Providers leveraging the WhatsApp Business Platform": https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers
+4. Meta, "Get opt-in for WhatsApp": https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in
+
 Precios del servicio: /es/precios. Caso "CRM de ventas por WhatsApp": /es/casos (ficha en el listado). La empresa de servicios del ejemplo es hipotética.
