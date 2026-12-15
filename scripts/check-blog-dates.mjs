@@ -200,7 +200,7 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
 {
   const sitemap = readFileSync('lib/sitemap.ts', 'utf8')
   const feed = readFileSync('app/feed.xml/route.ts', 'utf8')
-  ok(/const publicados = getPublishedPosts\(now\)/.test(sitemap) && /post\.publishedAt\.slice\(0, 10\)/.test(sitemap), 'lib/sitemap.ts sigue usando getPublishedPosts(now) y publishedAt.slice(0, 10)')
+  ok(/const publicados = getPublishedPosts\(now\)/.test(sitemap) && /\(post\.updatedAt \?\? post\.publishedAt\)\.slice\(0, 10\)/.test(sitemap), 'lib/sitemap.ts sigue usando getPublishedPosts(now) y (updatedAt ?? publishedAt).slice(0, 10)')
   ok(/getPublishedPosts\(\)\.slice\(0, 50\)/.test(feed) && /new Date\(post\.publishedAt\)\.toUTCString\(\)/.test(feed), 'app/feed.xml sigue usando getPublishedPosts().slice(0, 50) y publishedAt')
   const blog = readFileSync('lib/blog.ts', 'utf8')
   ok(/publishedIn\(BLOG_POSTS, now\)/.test(blog) && /neighboursIn\(BLOG_POSTS, post, now\)/.test(blog) && /nextIn\(BLOG_POSTS, now\)/.test(blog), 'lib/blog.ts delega en lib/blog-order.ts (lo que se probó arriba)')

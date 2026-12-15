@@ -1,3 +1,4 @@
+import { CityLinks } from '@/components/sections/seo-landing'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -219,6 +220,18 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
         ? 'After something is already running. It is from $2,500 MXN a month, plus VAT, for small changes. It is not a way to buy the first build in installments.'
         : 'Cuando ya hay algo en marcha. Es desde $2,500 MXN al mes, más IVA, para cambios pequeños. No es una forma de pagar la primera construcción a plazos.',
     },
+    {
+      question: en ? 'How much does custom software cost?' : '¿Cuánto cuesta un software a la medida en México?',
+      answer: en
+        ? 'It depends on the scope: how many processes, roles, and systems it connects. As a floor, automating one process is from $15,000 MXN, a dashboard from $25,000, and a client portal from $45,000, plus VAT. Before any price you see a first version on your own process, at no cost, in 5 business days.'
+        : 'Depende del alcance: cuántos procesos, roles y sistemas conecta. Como piso, automatizar un proceso parte de $15,000 MXN, un tablero de $25,000 y un portal de clientes de $45,000, más IVA. Antes de cualquier precio ves una primera versión con tu propio proceso, sin costo, en 5 días hábiles.',
+    },
+    {
+      question: en ? 'Do you work with companies outside Mexico City?' : '¿Trabajas con empresas fuera de la Ciudad de México?',
+      answer: en
+        ? 'Yes. The practice is based in Mexico City and works remotely with companies across Mexico and in other countries, with video meetings and on-site visits when the project needs them. Prices are the same.'
+        : 'Sí. La consultora tiene base en la Ciudad de México y trabaja en remoto con empresas de Monterrey, Guadalajara, Querétaro, el resto de México y otros países, con reuniones por video y visitas cuando el proyecto lo pide. Los precios son los mismos.',
+    },
   ]
   const pageUrl = routeUrl('precios', locale)
   const graph = {
@@ -379,7 +392,8 @@ export async function industryMetadata(
   return generatePageMetadata({
     locale: locale as Locale,
     route: row.route,
-    title: copy.title,
+    title: copy.seoTitle ?? copy.title,
+    absoluteTitle: Boolean(copy.seoTitle),
     // Meta descripción de 110–160: la de la ficha es corta en algunos giros;
     // se completa solo en el metadata, el texto visible no cambia.
     description:
@@ -575,6 +589,7 @@ export async function IndustryView({
                 </details>
               ))}
             </div>
+            {en ? null : <CityLinks className="mt-10" />}
           </section>
         </div>
       </div>

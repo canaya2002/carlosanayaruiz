@@ -5,7 +5,7 @@ import { getCompanies } from '@/data/companies'
 import { getDemos } from '@/data/demos'
 import { CASE_GROUPS, sectorPath } from '@/data/case-register'
 import type { Locale } from '@/data/types'
-import { LANDING_SLUGS, LANDING_PATH } from '@/components/sections/seo-landing'
+import { LANDING_SLUGS, LANDING_PATH, LANDINGS } from '@/components/sections/seo-landing'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -303,7 +303,7 @@ export function buildSitemapEntries(
    */
   const articulos = publicados.map((post) => ({
     url: `${SITE_CONFIG.url}/es/blog/${post.slug}`,
-    lastModified: post.publishedAt.slice(0, 10),
+    lastModified: (post.updatedAt ?? post.publishedAt).slice(0, 10),
     changeFrequency: 'monthly' as ChangeFrequency,
     priority: post.tipo === 'pillar' ? 0.8 : 0.6,
     alternates: {
@@ -335,7 +335,7 @@ export function buildSitemapEntries(
     const loc = SITE_CONFIG.url + '/es/' + LANDING_PATH[slug]
     return {
       url: loc,
-      lastModified: '2026-12-13',
+      lastModified: LANDINGS[slug].updated,
       changeFrequency: 'monthly' as ChangeFrequency,
       priority: 0.9,
       alternates: { languages: { es: loc, 'x-default': loc } },

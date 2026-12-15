@@ -32,8 +32,8 @@
     "alt": "Portada del artículo «Cómo medir el ROI de un proyecto de inteligencia artificial»: interfaz ilustrativa"
   },
   "9": {
-    "src": "/blog/chatbot-con-inteligencia-artificial-que-vende-portada-carlos-anaya-ruiz.webp",
-    "alt": "Portada del artículo «Chatbots con IA: cómo construir uno que realmente venda»: interfaz ilustrativa"
+    "src": "/blog/chatbot-con-inteligencia-artificial-que-vende-portada-v12-carlos-anaya-ruiz.webp",
+    "alt": "Portada del artículo «Chatbot de ventas con IA: cómo construir uno que realmente venda»: interfaz ilustrativa"
   },
   "10": {
     "src": "/blog/errores-al-implementar-ia-empresa-portada-carlos-anaya-ruiz.webp",
@@ -418,5 +418,29 @@
   "105": {
     "src": "/blog/chatbot-whatsapp-empresas-portada-carlos-anaya-ruiz.webp",
     "alt": "Portada del artículo «Chatbot de WhatsApp para empresas: qué automatizar y cuánto cuesta»: interfaz ilustrativa"
+  },
+  "106": {
+    "src": "/blog/erp-o-software-a-la-medida-portada-carlos-anaya-ruiz.webp",
+    "alt": "Portada del artículo «¿ERP o software a la medida? Cómo decidir según tu operación»: interfaz ilustrativa"
+  },
+  "107": {
+    "src": "/blog/integrar-contpaqi-tienda-en-linea-crm-portada-carlos-anaya-ruiz.webp",
+    "alt": "Portada del artículo «Cómo integrar CONTPAQi con tu tienda en línea o tu CRM»: interfaz ilustrativa"
+  },
+  "108": {
+    "src": "/blog/reporte-de-ventas-excel-vs-dashboard-portada-carlos-anaya-ruiz.webp",
+    "alt": "Portada del artículo «Reporte de ventas en Excel vs dashboard: cuándo dar el salto»: interfaz ilustrativa"
+  },
+  "109": {
+    "src": "/blog/como-elegir-empresa-desarrollo-software-portada-carlos-anaya-ruiz.webp",
+    "alt": "Portada del artículo «Cómo elegir una empresa de desarrollo de software en México (checklist)»: interfaz ilustrativa"
+  },
+  "110": {
+    "src": "/blog/automatizar-cobranza-cuentas-por-cobrar-portada-carlos-anaya-ruiz.webp",
+    "alt": "Portada del artículo «Cómo automatizar la cobranza y las cuentas por cobrar»: interfaz ilustrativa"
+  },
+  "111": {
+    "src": "/blog/portal-de-proveedores-portada-carlos-anaya-ruiz.webp",
+    "alt": "Portada del artículo «Portal de proveedores: qué es, módulos y cuánto cuesta en México»: interfaz ilustrativa"
   }
 }

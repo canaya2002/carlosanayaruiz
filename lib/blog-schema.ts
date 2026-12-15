@@ -51,7 +51,7 @@ function articleNode(post: BlogPost, faq: readonly FaqPair[]): JsonLdNode {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     datePublished: post.publishedAt,
     // Igual que la publicación mientras nadie edite el texto. Ver arriba.
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     inLanguage: 'es',
     author: { '@id': AUTHOR_ID },
     publisher: { '@id': AUTHOR_ID },

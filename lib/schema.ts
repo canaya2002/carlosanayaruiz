@@ -315,12 +315,33 @@ const KNOWS_ABOUT: string[] = [
   'Full-Stack Development',
 ]
 
-/* Ronda SEO (dic 2026): sin ciudad ni países sueltos. Listar CDMX, México y
-   EE. UU. junto a «todo el mundo» era contradictorio y sugería un mercado
-   regional. La consultora atiende a empresas de cualquier país; la ciudad
-   no se lista como zona de servicio. */
-function areaServed(locale: Locale): JsonLdNode[] {
-  return [{ '@type': 'Place', name: locale === 'en' ? 'Worldwide' : 'Todo el mundo' }]
+/* Ronda SEO v12 (14 dic 2026): México como país principal, las cuatro
+   ciudades que tienen página propia (/es/desarrollo-de-software-{ciudad}) y,
+   al final, «Todo el mundo». No es contradictorio: el orden dice dónde se
+   concentra la demanda y el último nodo dice que se atiende a cualquier país.
+   Sin dirección en esas ciudades: no hay oficina ahí y el grafo no la inventa.
+   Una sola fuente para el ProfessionalService, los Service y las landings. */
+export const SERVICE_CITIES = [
+  { es: 'Ciudad de México', en: 'Mexico City' },
+  { es: 'Monterrey', en: 'Monterrey' },
+  { es: 'Guadalajara', en: 'Guadalajara' },
+  { es: 'Querétaro', en: 'Querétaro' },
+] as const
+
+export function cityNode(name: string, locale: Locale): JsonLdNode {
+  return {
+    '@type': 'City',
+    name,
+    containedInPlace: { '@type': 'Country', name: locale === 'en' ? 'Mexico' : 'México' },
+  }
+}
+
+export function areaServed(locale: Locale): JsonLdNode[] {
+  return [
+    { '@type': 'Country', name: locale === 'en' ? 'Mexico' : 'México' },
+    ...SERVICE_CITIES.map((c) => cityNode(locale === 'en' ? c.en : c.es, locale)),
+    { '@type': 'Place', name: locale === 'en' ? 'Worldwide' : 'Todo el mundo' },
+  ]
 }
 
 /* SIN DIRECCIÓN, a propósito (2026-10-30). Ni `address`, ni `geo`, ni
