@@ -14,7 +14,7 @@ function N({ to, pre = '', post = '' }: { to: number; pre?: string; post?: strin
         {post}
       </span>
       <span aria-hidden="true">
-        {pre}
+        {pre ? <small className="r10-unit">{pre}</small> : null}
         <span className="r9-count r10-count" style={{ ['--to' as string]: to, ['--len' as string]: String(to).length } as CSSProperties} />
         {post}
       </span>

@@ -24,7 +24,7 @@
 @media (min-width: 1280px) {
   .home-hero .v8-fc-inv { left: -38%; top: 10%; width: 12.5rem; }
   .home-hero .v8-fc-board { right: -21%; top: 6%; width: 12rem; }
-  .home-hero .r10-hero-toast { display: flex; left: -40%; right: auto; top: auto; bottom: 14%; width: max-content; max-width: 17rem; padding: 0.45rem 0.6rem 0.45rem 0.45rem; }
+  .home-hero .r10-hero-toast { display: flex; left: -56%; right: auto; top: auto; bottom: 6%; width: max-content; max-width: 17rem; padding: 0.45rem 0.6rem 0.45rem 0.45rem; }
 }
 @media (max-width: 759px) {
   /* En teléfono: dos tarjetas pequeñas DEBAJO del retrato, nada sobre él */
@@ -245,4 +245,13 @@
 @keyframes r10-fin-dot {
   0% { background: rgb(255 255 255 / 0.04); border-color: rgb(165 180 252 / 0.55); box-shadow: none; }
   6%, 100% { background: linear-gradient(135deg, #818cf8, #c084fc); border-color: transparent; box-shadow: 0 0 12px rgb(192 132 252 / 0.7); }
+}
+
+/* Cifras confirmadas: más grandes y con orgullo. */
+.r10-stats .r10-stat-num { font-size: clamp(2.1rem, 1.5rem + 1.5vw, 2.75rem) !important; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.r10-stats .r10-unit { font-size: 0.5em; letter-spacing: 0.02em; margin-right: 0.18em; vertical-align: 0.55em; }
+@media (max-width: 420px) { .r10-stats .r10-stat-num { font-size: 1.9rem !important; } }
+/* Teléfono: la pila de modelos más chica y bajo la ventana, sin tapar texto. */
+@container (max-width: 29.5rem) {
+  .r9-hv-pills { scale: 0.8; transform-origin: right bottom; bottom: 2.1rem; }
 }
