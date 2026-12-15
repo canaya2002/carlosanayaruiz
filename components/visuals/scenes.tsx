@@ -1328,11 +1328,11 @@ function Listing({ en }: { en: boolean }) {
 
 function PythonRun() {
   const steps: [string, string, Tone][] = [
-    ['leer movimientos_banco.csv', '1,284 filas', 'muted'],
-    ['validar RFC, fechas y montos', 'ok', 'ok'],
-    ['cruzar contra XML de CFDI', '1,281', 'ok'],
-    ['sin comprobante', '3 → revisión', 'warn'],
-    ['enviar resumen a finanzas', 'enviado', 'ok'],
+    ['leer movimientos.csv', '1,284 filas', 'muted'],
+    ['validar RFC y montos', 'ok', 'ok'],
+    ['cruzar con CFDI', '1,281', 'ok'],
+    ['sin comprobante', '3 → revisar', 'warn'],
+    ['enviar a finanzas', 'enviado', 'ok'],
   ]
   return (
     <Frame title="conciliar_gastos.py · corrida 08:00" en={false} kind="python-run" meta={<Chip tone="ok">exit 0</Chip>}>

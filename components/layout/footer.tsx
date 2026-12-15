@@ -11,6 +11,17 @@ function XLogo(props: { className?: string; 'aria-hidden'?: boolean | 'true' }) 
   )
 }
 
+/** Logo de Medium (lucide no lo trae). */
+function MediumLogo(props: { className?: string; 'aria-hidden'?: boolean | 'true' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <ellipse cx="6.75" cy="12" rx="6.75" ry="6.9" />
+      <ellipse cx="17.6" cy="12" rx="3.4" ry="6.5" />
+      <ellipse cx="22.8" cy="12" rx="1.2" ry="5.8" />
+    </svg>
+  )
+}
+
 /** Perfiles públicos confirmados (dic 2026). Mismo orden que el sameAs. */
 const SOCIAL_ITEMS: {
   href: string
@@ -22,6 +33,7 @@ const SOCIAL_ITEMS: {
   { href: SOCIAL_LINKS.instagram, label: 'Instagram', Icon: Instagram },
   { href: SOCIAL_LINKS.facebook, label: 'Facebook', Icon: Facebook },
   { href: SOCIAL_LINKS.x, label: 'X', Icon: XLogo },
+  { href: SOCIAL_LINKS.medium, label: 'Medium', Icon: MediumLogo },
   { href: SOCIAL_LINKS.github, label: 'GitHub', Icon: Github },
 ]
 import { NAP, SOCIAL_LINKS } from '@/lib/constants'

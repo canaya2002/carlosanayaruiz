@@ -266,6 +266,7 @@ const SAME_AS: string[] = [
   SOCIAL_LINKS.instagram,
   SOCIAL_LINKS.facebook,
   SOCIAL_LINKS.x,
+  SOCIAL_LINKS.medium,
   SOCIAL_LINKS.github,
 ]
 
@@ -275,6 +276,8 @@ const BUSINESS_SAME_AS: string[] = [
   SOCIAL_LINKS.instagram,
   SOCIAL_LINKS.facebook,
   SOCIAL_LINKS.x,
+  SOCIAL_LINKS.medium,
+  SOCIAL_LINKS.crunchbase,
 ]
 
 /** Topical expertise. Shared by #person and #business so they never drift. */
