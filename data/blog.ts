@@ -1786,7 +1786,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     keyword: "google business profile méxico",
     tipo: "satelite",
     tags: ["seo local","google business profile","google maps","reseñas","pymes"],
-    publishedAt: "2026-12-03T14:00:00Z",
+    publishedAt: "2026-12-14T01:55:09Z",
     file: "101-google-business-profile-mexico.md",
     words: 3011,
     readingMinutes: 15,
