@@ -1,17 +1,18 @@
 ---
 n: 9
-title: "Chatbots con IA: cómo construir uno que realmente venda"
-seoTitle: "Chatbot de ventas con IA: cómo vender más, prompts y costo"
+title: "Chatbot de ventas con IA: cómo construir uno que realmente venda"
+seoTitle: "Chatbot de ventas con IA: cómo vender más con chatbots"
 slug: "chatbot-con-inteligencia-artificial-que-vende"
-description: "Cómo construir un chatbot con IA que califica leads y cierra ventas: arquitectura, prompts, métricas y costo. Te armo una versión inicial sin costo."
+description: "Qué es un chatbot de ventas con IA, cómo califica prospectos, cotiza y da seguimiento, cuánto cuesta en México y cuándo no conviene."
 category: "Inteligencia Artificial"
-keyword: "chatbot con inteligencia artificial"
+keyword: "chatbot de ventas con ia"
 tipo: "satelite"
 tags: ["chatbot","ventas","atención a clientes","automatización"]
+updatedAt: "2026-12-14"
 ---
 
 
-**Un chatbot que vende no es el que responde más rápido, es el que califica bien y sabe cuándo salirse.** La mayoría de los bots fracasan porque están diseñados para contener al cliente dentro de la conversación, cuando su trabajo real es moverlo hacia adelante.
+**Un chatbot de ventas con IA es un asistente que contesta a tus prospectos con la información real de tu empresa, los califica con dos o tres preguntas, cotiza cuando hay reglas claras y pasa la conversación a un vendedor en el momento justo.** Así es como un chatbot ayuda a vender más: no responde más rápido, califica mejor y sabe cuándo salirse. La mayoría de los bots fracasan porque están diseñados para contener al cliente dentro de la conversación, cuando su trabajo real es moverlo hacia adelante.
 
 He construido bots que generan ventas y he apagado bots que las destruían. La diferencia casi nunca está en el modelo de IA. Está en el diseño de la conversación.
 
@@ -69,6 +70,22 @@ Escala a humano de inmediato cuando detectes:
 - **Tres turnos sin avanzar.** Si después de tres intercambios el cliente no obtuvo lo que buscaba, se acabó el intento.
 
 Regla dura: **el botón de "hablar con una persona" siempre visible y siempre funcional.** Esconderlo sube la contención y hunde la conversión.
+
+---
+
+### Chatbot de flujos o chatbot con IA: cuál conviene para vender
+
+Antes de hablar de modelos, separa los dos tipos. Un **chatbot de flujos** sigue botones y reglas fijas; un **chatbot con IA** entiende texto libre y responde con tu información (catálogo, precios, políticas) mediante RAG. La mayoría de los bots que venden bien son una mezcla: IA para entender y responder, reglas para cotizar y para decidir cuándo entra una persona.
+
+| Tu situación | Qué conviene |
+|---|---|
+| Menos de diez preguntas que se repiten y un solo producto | Chatbot de flujos: más barato y predecible |
+| Catálogo amplio, preguntas en texto libre, precios por cliente | Chatbot con IA conectado a tu catálogo y a tu CRM o ERP |
+| Venta consultiva con ticket alto | IA que califica y agenda; el cierre lo hace un vendedor |
+| Venta de ticket bajo y producto estándar | IA que cotiza y manda la liga de pago, con reglas cerradas |
+| Datos sensibles o regulados | Respuestas solo desde contenido validado y revisión humana |
+
+Las herramientas SaaS cobran una mensualidad y resuelven bien el caso de flujos. Un chatbot a la medida conviene cuando necesita leer tu inventario, tus listas de precios o tu CRM, que es donde un bot genérico se queda corto. La integración es la que te deja [conectar el chatbot con tu ERP o CRM](/es/integraciones-api-erp).
 
 ---
 
@@ -152,23 +169,29 @@ No lo construyas si tienes muy pocas consultas al día (una persona las atiende 
 
 ### Preguntas frecuentes
 
+**¿Qué es un chatbot de ventas con IA?**
+Un asistente conectado a tu información real que convierte el primer mensaje de un prospecto en una oportunidad calificada: responde lo que bloquea la decisión, hace dos o tres preguntas y entrega a un vendedor con el contexto ya capturado.
+
 **¿En qué canal conviene arrancar?**
 En el que ya te escriben. Si la mayoría de tus consultas llegan por WhatsApp, no empieces por un widget web.
 
 **¿Cuánto tarda tener uno decente?**
-La versión completa toma de 3 a 6 semanas para un bot con RAG sobre tu catálogo e integración con CRM. Menos si es solo FAQ; más si debe ejecutar transacciones. La versión inicial sin costo, con tu propio proceso, se arma en 5 días hábiles.
+Depende del alcance: un bot que solo contesta preguntas frecuentes se hace más rápido que uno con RAG sobre tu catálogo, integración con CRM o transacciones. El plazo del proyecto completo lo fijo por escrito en el alcance, después de que veas la versión inicial. La versión inicial sin costo, con tu propio proceso, se arma en 5 días hábiles.
 
 **¿Debe poder cobrar?**
 Solo para tickets bajos y productos estandarizados. Para venta consultiva, el bot califica y agenda; el cierre es humano.
 
-**¿Cuánto cuesta un chatbot de WhatsApp para una empresa?**
-Tiene tres partes: lo que cobra Meta por mensaje, el consumo del modelo de IA y el desarrollo con su mantenimiento. Mi precio de referencia para automatizar un proceso parte desde $15,000 MXN más IVA, y antes puedes ver una versión inicial sin costo con tu propio proceso.
+**¿Cuánto cuesta un chatbot de ventas con IA?**
+Tiene tres partes: el canal (en WhatsApp, lo que cobra Meta por mensaje; detalle en [chatbot de WhatsApp para empresas](/es/blog/chatbot-whatsapp-empresas)), el consumo del modelo de IA y el desarrollo con su mantenimiento. Mi precio de referencia para automatizar un proceso parte desde $15,000 MXN más IVA, y antes puedes ver una versión inicial sin costo con tu propio proceso.
 
-**¿Un chatbot con IA puede cerrar ventas por sí solo?**
-Para tickets bajos y productos estandarizados, sí puede. Para venta consultiva, el bot califica y agenda, y el cierre es humano.
+**¿Un chatbot de ventas reemplaza a los vendedores?**
+No. Les quita lo repetitivo (horarios, existencias, requisitos, primera calificación) y les entrega prospectos con contexto. La negociación y el cierre de una venta consultiva siguen siendo de una persona.
 
-**¿Cuánto tarda en estar listo?**
-La versión inicial de un flujo se arma en cinco días hábiles; el plazo de la versión completa se escribe en el alcance antes de empezar.
+**¿Conviene un chatbot SaaS de mensualidad o uno a la medida?**
+Si tu caso cabe en flujos fijos y no necesita leer tus sistemas, un SaaS suele bastar. Si el bot debe consultar inventario, precios por cliente o tu CRM, conviene a la medida: parte desde $15,000 MXN más IVA, y antes ves una versión inicial sin costo con tu propio proceso.
+
+**¿Cómo vender más con chatbots?**
+Mide tres cosas antes de tocar el bot: cuántas conversaciones terminan en una oportunidad calificada, cuánto tarda en responder una persona cuando el bot entrega y cuántas oportunidades se cierran. Luego ajusta lo que más pierde: casi siempre es la entrega tardía al vendedor, no el modelo de IA.
 
 ---
 

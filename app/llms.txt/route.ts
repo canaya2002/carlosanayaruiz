@@ -6,6 +6,7 @@ import {
   type RouteKey,
 } from '@/lib/constants'
 import { getServices } from '@/data/services'
+import { LANDINGS, LANDING_PATH, LANDING_SLUGS } from '@/components/sections/seo-landing'
 import { getEducation } from '@/data/education'
 import { getExperiences } from '@/data/experience'
 
@@ -104,8 +105,9 @@ function buildDocument(): string {
     `# ${NAP.name}`,
     '',
     '> Carlos Anaya Ruiz is a software consultancy, founded and led by Carlos',
-    '> Anaya Ruiz, who personally leads every project. Remote from Mexico City,',
-    '> with clients in any country. The work is client',
+    '> Anaya Ruiz, who personally leads every project. Based in Mexico City, it',
+    '> serves companies across Mexico (including Monterrey, Guadalajara and',
+    '> Querétaro) and in other countries, remotely. The work is client',
     '> portals, dashboards, automations, applied AI, and integrations for',
     '> companies in any country. Technical SEO is one of the services: indexing,',
     '> structured data, Core Web Vitals, and site architecture.',
@@ -171,6 +173,18 @@ function buildDocument(): string {
     )
   }
 
+  push(
+    '## Spanish-only commercial pages',
+    '',
+    'Landing pages written in Spanish (hreflang es and x-default). The four city',
+    'pages describe remote work, with video meetings and on-site visits when a',
+    'project needs them; there is no office in those cities.',
+    ''
+  )
+  for (const slug of LANDING_SLUGS) {
+    push(`- ${LANDINGS[slug].crumb} — ${SITE_CONFIG.url}/es/${LANDING_PATH[slug]}`)
+  }
+  push('')
   push('## Pages', '')
   for (const key of routeKeys) {
     const label = ROUTE_LABELS[key]

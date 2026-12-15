@@ -160,6 +160,8 @@ export type IndustryId =
 export interface IndustryCopy {
   name: string
   title: string
+  /** Título SEO completo (≤60, sin plantilla). Ausente: «{title} | Carlos Anaya Ruiz». */
+  seoTitle?: string
   description: string
   pains: string[]
   builds: { name: string; detail: string }[]
@@ -190,7 +192,8 @@ export const INDUSTRIES: readonly Industry[] = [
     plate: 'board',
     es: {
       name: 'Distribuidores',
-      title: 'Software para distribuidores',
+      title: 'Software para distribuidoras',
+      seoTitle: 'Software y portal de pedidos para distribuidoras',
       description:
         'Para una distribuidora que cotiza por cliente, reparte desde más de un almacén y cierra el mes contra el ERP o contra Excel.',
       pains: [
@@ -223,6 +226,21 @@ export const INDUSTRIES: readonly Industry[] = [
       demos: ['demo-guadalajara-restaurante'],
       prices: ['first', 'portal', 'automation', 'dashboard'],
       faq: [
+        {
+          question: '¿Portal de pedidos B2B o tienda en línea?',
+          answer:
+            'Una tienda en línea vende al público con un precio para todos. Un portal de pedidos B2B le muestra a cada cliente su lista de precios, su crédito y su historial, y manda el pedido directo al sistema que ya llevas. Si vendes a negocios con precio por cliente, conviene el portal.',
+        },
+        {
+          question: '¿Se conecta con CONTPAQi, SAP Business One u Odoo?',
+          answer:
+            'Sí, cuando el sistema permite leer y escribir datos por su API o su SDK, según la versión que tengas. Si tu versión no lo permite, se usa un archivo programado, y te lo digo desde la primera llamada.',
+        },
+        {
+          question: '¿Cuánto cuesta un portal de pedidos para distribuidora?',
+          answer:
+            'Un portal de clientes o cotizador en línea parte de $45,000 MXN más IVA. Antes ves una primera versión sin costo con tu propio catálogo, en 5 días hábiles.',
+        },
         {
           question: '¿Reemplaza al ERP?',
           answer:
@@ -289,6 +307,7 @@ export const INDUSTRIES: readonly Industry[] = [
     es: {
       name: 'Construcción',
       title: 'Software para constructoras',
+      seoTitle: 'Software para constructoras a la medida | Carlos Anaya Ruiz',
       description:
         'Para una constructora que cotiza por partida, tiene varias obras abiertas y le manda el estado al cliente por mensajes sueltos.',
       pains: [
@@ -318,6 +337,11 @@ export const INDUSTRIES: readonly Industry[] = [
       demos: ['demo-phoenix-obra'],
       prices: ['first', 'portal', 'dashboard'],
       faq: [
+        {
+          question: '¿El residente puede capturar el avance desde el celular?',
+          answer:
+            'Sí. Es una aplicación web: el residente sube el avance y las fotos desde la obra y la oficina lo ve en el tablero, sin instalar nada.',
+        },
         {
           question: '¿Incluye el presupuesto de obra completo?',
           answer:
@@ -372,6 +396,7 @@ export const INDUSTRIES: readonly Industry[] = [
     es: {
       name: 'Manufactura',
       title: 'Software para manufactura',
+      seoTitle: 'Software para manufactura a la medida | Carlos Anaya Ruiz',
       description:
         'Para una planta chica que sigue la orden en una libreta y se entera del faltante cuando la línea ya paró.',
       pains: [
@@ -400,6 +425,16 @@ export const INDUSTRIES: readonly Industry[] = [
       demos: ['demo-guadalajara-restaurante'],
       prices: ['first', 'dashboard', 'automation'],
       faq: [
+        {
+          question: '¿Sirve para proveedores automotrices o aeroespaciales?',
+          answer:
+            'Sí, para lo que vive fuera del ERP: trazabilidad de lotes, documentos de calidad por pieza, avisos de mínimos y tableros por turno. La certificación de calidad es de tu planta; el software guarda la evidencia ordenada y a la mano.',
+        },
+        {
+          question: '¿Se conecta con el ERP de la planta?',
+          answer:
+            'Si el ERP permite leer órdenes y existencias por API, base de datos o una exportación programada, sí. La viabilidad se comprueba en la primera versión, sin costo.',
+        },
         {
           question: '¿Es un MES?',
           answer:
@@ -453,6 +488,7 @@ export const INDUSTRIES: readonly Industry[] = [
     es: {
       name: 'Logística',
       title: 'Software para logística',
+      seoTitle: 'Software para logística a la medida | Carlos Anaya Ruiz',
       description:
         'Para una empresa de reparto o de transporte que responde “¿dónde va mi carga?” desde el teléfono de quien despachó.',
       pains: [
@@ -481,6 +517,11 @@ export const INDUSTRIES: readonly Industry[] = [
       demos: ['demo-monterrey-logistica'],
       prices: ['first', 'portal', 'dashboard', 'automation'],
       faq: [
+        {
+          question: '¿Se conecta con mis transportistas o paqueterías?',
+          answer:
+            'Si el transportista publica una API de rastreo o manda archivos con los estados, sí. Si solo tiene un portal web, se evalúa en la primera versión y te digo qué se puede leer.',
+        },
         {
           question: '¿Trae GPS de la flota?',
           answer:
@@ -533,7 +574,8 @@ export const INDUSTRIES: readonly Industry[] = [
     plate: 'portal',
     es: {
       name: 'Servicios profesionales',
-      title: 'Software para despachos',
+      title: 'Software para despachos contables y legales',
+      seoTitle: 'Software para despachos contables | Carlos Anaya Ruiz',
       description:
         'Para un despacho —contable, legal, de arquitectura— que recibe el expediente por correo y no tiene un lugar donde el cliente vea qué falta.',
       pains: [
@@ -563,6 +605,16 @@ export const INDUSTRIES: readonly Industry[] = [
       demos: ['demo-los-angeles-admision', 'demo-tijuana-contabilidad'],
       prices: ['first', 'portal', 'automation'],
       faq: [
+        {
+          question: '¿Sirve para un despacho contable?',
+          answer:
+            'Sí: un portal donde cada cliente sube sus documentos del mes y descarga sus declaraciones y sus CFDI, con el estado de su asunto escrito. Lo que pide criterio profesional se queda con tu equipo.',
+        },
+        {
+          question: '¿Cuánto cuesta un portal para mi despacho?',
+          answer:
+            'Un portal de clientes parte de $45,000 MXN más IVA. Antes ves una primera versión sin costo con un asunto tipo de tu despacho, en 5 días hábiles.',
+        },
         {
           question: '¿Esto es el despacho donde trabajé?',
           answer:
@@ -617,6 +669,7 @@ export const INDUSTRIES: readonly Industry[] = [
     es: {
       name: 'Salud',
       title: 'Software para clínicas',
+      seoTitle: 'Software para clínicas a la medida | Carlos Anaya Ruiz',
       description:
         'Para una clínica o un consultorio que reparte citas, resultados y avisos entre la recepción y el teléfono.',
       pains: [
@@ -646,6 +699,11 @@ export const INDUSTRIES: readonly Industry[] = [
       demos: ['demo-houston-clinica', 'demo-queretaro-dental'],
       prices: ['first', 'portal', 'automation'],
       faq: [
+        {
+          question: '¿Se conecta con mi agenda actual o con WhatsApp?',
+          answer:
+            'Si tu agenda tiene API o exporta datos, sí. Los recordatorios por WhatsApp salen por la API oficial de WhatsApp Business, con plantillas que aprueba Meta.',
+        },
         {
           question: '¿Guarda el expediente clínico?',
           answer:

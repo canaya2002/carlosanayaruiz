@@ -21,6 +21,7 @@ import type { DemoKind } from '@/components/interactive/demo'
 import { Count } from '@/components/interactive/count'
 import { HydrateNear } from '@/components/motion/hydrate-near'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
+import { areaServed, cityNode } from '@/lib/schema'
 
 /**
  * La demo de cada landing (ronda 5), justo después de la primera sección de
@@ -44,6 +45,26 @@ const LANDING_DEMO: Record<LandingSlug, { kind: DemoKind; title: string; lead: s
     title: 'Un pedido recorriendo tus sistemas',
     lead: 'Ejecuta la sincronización: tienda, API, inventario, ERP y facturación. Si falta existencia, se detiene para que alguien decida.',
   },
+  'desarrollo-de-software-cdmx': {
+    kind: 'track:matters',
+    title: 'Expedientes con estado visible',
+    lead: 'Filtra por etapa y mueve un expediente: tu cliente ve dónde está sin escribirle a nadie. Datos de ejemplo de Acme.',
+  },
+  'desarrollo-de-software-monterrey': {
+    kind: 'board:oee',
+    title: 'La línea, contra su meta',
+    lead: 'Eficiencia por turno, por día o por mes, con la meta marcada. Pasa el puntero, toca una barra o usa las flechas. Datos de ejemplo de Acme.',
+  },
+  'desarrollo-de-software-guadalajara': {
+    kind: 'stock:distributor',
+    title: 'Existencias que avisan solas',
+    lead: 'Busca un SKU, registra salidas y mira cómo aparece la alerta de reorden cuando un producto cruza su mínimo. Datos de ejemplo de Acme.',
+  },
+  'desarrollo-de-software-queretaro': {
+    kind: 'track:shipments',
+    title: 'Cada embarque, con su estado',
+    lead: 'Avanza un envío y el destinatario recibe el aviso. Nadie llama para preguntar dónde va. Datos de ejemplo de Acme.',
+  },
 }
 
 /**
@@ -65,6 +86,10 @@ export type LandingSlug =
   | 'desarrollador-python-freelance'
   | 'portal-de-clientes'
   | 'integraciones-api-erp'
+  | 'desarrollo-de-software-cdmx'
+  | 'desarrollo-de-software-monterrey'
+  | 'desarrollo-de-software-guadalajara'
+  | 'desarrollo-de-software-queretaro'
 
 export interface LandingConfig {
   slug: LandingSlug
@@ -77,6 +102,10 @@ export interface LandingConfig {
   crumb: string
   /** Fotos de ambiente para las primeras secciones de texto, en orden. */
   photos: PhotoKey[]
+  /** Páginas de ciudad (ronda SEO v12): la ciudad que declara el Service. */
+  city?: string
+  /** Última vez que cambió el texto de la página (lastmod del sitemap). */
+  updated: string
 }
 
 export const LANDINGS: Record<LandingSlug, LandingConfig> = {
@@ -90,6 +119,7 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     waMessage: 'Hola Carlos, vengo de tu página de desarrollador Python. Mi proceso es ',
     crumb: 'Desarrollador Python',
     photos: ['show-flujo', 'caso-facturas', 'hero-equipo'],
+    updated: '2026-12-13',
   },
   'portal-de-clientes': {
     slug: 'portal-de-clientes',
@@ -101,6 +131,7 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     waMessage: 'Hola Carlos, vengo de tu página de portal de clientes. Mis clientes hoy preguntan por ',
     crumb: 'Portal de clientes',
     photos: ['show-portal', 'caso-envios', 'caso-whatsapp'],
+    updated: '2026-12-13',
   },
   'integraciones-api-erp': {
     slug: 'integraciones-api-erp',
@@ -112,6 +143,59 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     waMessage: 'Hola Carlos, vengo de tu página de integraciones. Los sistemas que no se hablan son ',
     crumb: 'Integraciones de sistemas',
     photos: ['caso-erp', 'caso-pagos', 'hero-almacen'],
+    updated: '2026-12-13',
+  },
+  'desarrollo-de-software-cdmx': {
+    slug: 'desarrollo-de-software-cdmx',
+    stamp: 'Ciudad de México · a la medida · remoto y presencial',
+    serviceType: 'Desarrollo de software a la medida',
+    visual: 'matters',
+    blogRoute: 'desarrolloWeb',
+    blogTitle: 'Escrito sobre desarrollo a la medida',
+    waMessage: 'Hola Carlos, vengo de tu página de desarrollo de software en CDMX. Mi proceso es ',
+    crumb: 'Desarrollo de software en CDMX',
+    photos: ['ind-servicios', 'show-portal', 'hero-equipo'],
+    city: 'Ciudad de México',
+    updated: '2026-12-14',
+  },
+  'desarrollo-de-software-monterrey': {
+    slug: 'desarrollo-de-software-monterrey',
+    stamp: 'Monterrey · a la medida · remoto',
+    serviceType: 'Desarrollo de software a la medida',
+    visual: 'line',
+    blogRoute: 'dashboards',
+    blogTitle: 'Escrito sobre tableros y operación',
+    waMessage: 'Hola Carlos, vengo de tu página de desarrollo de software en Monterrey. Mi proceso es ',
+    crumb: 'Desarrollo de software en Monterrey',
+    photos: ['ind-manufactura', 'show-tablero', 'hero-almacen'],
+    city: 'Monterrey',
+    updated: '2026-12-14',
+  },
+  'desarrollo-de-software-guadalajara': {
+    slug: 'desarrollo-de-software-guadalajara',
+    stamp: 'Guadalajara · a la medida · remoto',
+    serviceType: 'Desarrollo de software a la medida',
+    visual: 'orders',
+    blogRoute: 'desarrolloWeb',
+    blogTitle: 'Escrito sobre desarrollo a la medida',
+    waMessage: 'Hola Carlos, vengo de tu página de desarrollo de software en Guadalajara. Mi proceso es ',
+    crumb: 'Desarrollo de software en Guadalajara',
+    photos: ['ind-distribuidores', 'caso-erp', 'show-flujo'],
+    city: 'Guadalajara',
+    updated: '2026-12-14',
+  },
+  'desarrollo-de-software-queretaro': {
+    slug: 'desarrollo-de-software-queretaro',
+    stamp: 'Querétaro · a la medida · remoto',
+    serviceType: 'Desarrollo de software a la medida',
+    visual: 'shipments',
+    blogRoute: 'automatizacionIa',
+    blogTitle: 'Escrito sobre automatización',
+    waMessage: 'Hola Carlos, vengo de tu página de desarrollo de software en Querétaro. Mi proceso es ',
+    crumb: 'Desarrollo de software en Querétaro',
+    photos: ['ind-logistica', 'caso-envios', 'show-tablero'],
+    city: 'Querétaro',
+    updated: '2026-12-14',
   },
 }
 
@@ -149,6 +233,10 @@ export const LANDING_PATH: Record<LandingSlug, string> = {
   'desarrollador-python-freelance': 'desarrollador-python',
   'portal-de-clientes': 'portal-de-clientes',
   'integraciones-api-erp': 'integraciones-api-erp',
+  'desarrollo-de-software-cdmx': 'desarrollo-de-software-cdmx',
+  'desarrollo-de-software-monterrey': 'desarrollo-de-software-monterrey',
+  'desarrollo-de-software-guadalajara': 'desarrollo-de-software-guadalajara',
+  'desarrollo-de-software-queretaro': 'desarrollo-de-software-queretaro',
 }
 const urlOf = (slug: LandingSlug) => SITE_CONFIG.url + '/es/' + LANDING_PATH[slug]
 
@@ -213,7 +301,7 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
         serviceType: cfg.serviceType,
         description: doc.description,
         url,
-        areaServed: [{ '@type': 'Place', name: 'Todo el mundo' }],
+        areaServed: cfg.city ? [cityNode(cfg.city, 'es')] : areaServed('es'),
         provider: { '@id': SITE_CONFIG.url + '/#business' },
         offers: {
           '@type': 'Offer',
@@ -318,6 +406,7 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
             <p className="stamp">sigue leyendo</p>
             <h2 className="mt-5 max-w-[22ch] text-d2 text-ink">Servicios y guías relacionadas</h2>
             <LandingLinks exclude={slug} className="mt-8" />
+            <CityLinks exclude={slug} className="mt-8" />
           </section>
 
           <BlogStrip route={cfg.blogRoute} locale={locale} title={cfg.blogTitle} />
@@ -376,6 +465,36 @@ export function LandingLinksSection({ locale }: { locale: Locale }) {
       <p className="stamp">más servicios</p>
       <h2 className="mt-5 max-w-[22ch] text-d2 text-ink">También construyo</h2>
       <LandingLinks className="mt-8" />
+      <CityLinks className="mt-8" />
     </section>
+  )
+}
+
+/** Las cuatro páginas de ciudad (ronda SEO v12). */
+export const CITY_LINKS: { slug: LandingSlug; name: string }[] = [
+  { slug: 'desarrollo-de-software-cdmx', name: 'Ciudad de México' },
+  { slug: 'desarrollo-de-software-monterrey', name: 'Monterrey' },
+  { slug: 'desarrollo-de-software-guadalajara', name: 'Guadalajara' },
+  { slug: 'desarrollo-de-software-queretaro', name: 'Querétaro' },
+]
+
+/**
+ * Renglón discreto «También atiendo en…»: enlaza las páginas de ciudad desde
+ * servicios, giros y las demás landings. Solo texto y `link-stylus`, sin
+ * bloque nuevo: va dentro de una sección que ya existe.
+ */
+export function CityLinks({ exclude, className = '' }: { exclude?: LandingSlug; className?: string }) {
+  const cities = CITY_LINKS.filter((c) => c.slug !== exclude)
+  return (
+    <p className={'max-w-[68ch] text-sm text-ink-muted ' + className}>
+      {exclude ? 'También trabajo con empresas de ' : 'Desarrollo de software a la medida para empresas de '}
+      {cities.map((c, i) => (
+        <Fragment key={c.slug}>
+          <NextLink className="link-stylus" href={'/es/' + LANDING_PATH[c.slug]}>{c.name}</NextLink>
+          {i < cities.length - 2 ? ', ' : i === cities.length - 2 ? ' y ' : ''}
+        </Fragment>
+      ))}
+      , del resto de México y de otros países: en remoto, con reuniones por video y visitas cuando el proyecto lo pide.
+    </p>
   )
 }

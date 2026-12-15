@@ -86,6 +86,10 @@ for (const file of files) {
     /* Opcional: solo lo llevan los 10 títulos que pasan de ~60 caracteres.
        `?? undefined` para que la clave no se emita cuando no existe. */
     seoTitle: fm.seoTitle ?? undefined,
+    /* Opcional (ronda SEO v12): fecha AAAA-MM-DD de una edición REAL del
+       texto. Alimenta `dateModified` y el `lastmod` del sitemap. Sin ella,
+       las dos siguen siendo la fecha de publicación. */
+    updatedAt: fm.updatedAt ?? undefined,
     title: fm.title,
     description: fm.description,
     category: fm.category,
@@ -155,7 +159,7 @@ const lines = posts.map((p) => {
     keyword: ${JSON.stringify(p.keyword)},
     tipo: ${JSON.stringify(p.tipo)},
     tags: ${JSON.stringify(p.tags)},
-    publishedAt: ${JSON.stringify(p.publishedAt)},
+    publishedAt: ${JSON.stringify(p.publishedAt)},${p.updatedAt ? `\n    updatedAt: ${JSON.stringify(p.updatedAt)},` : ''}
     file: ${JSON.stringify(p.file)},
     words: ${p.words},
     readingMinutes: ${p.readingMinutes},${
@@ -217,6 +221,8 @@ export interface BlogPost {
   tags: readonly string[]
   /** ISO con hora, en UTC. */
   publishedAt: string
+  /** AAAA-MM-DD de la última edición real del texto. Ausente: no se ha editado. */
+  updatedAt?: string
   /** Nombre del .md en content/blog/. */
   file: string
   words: number
