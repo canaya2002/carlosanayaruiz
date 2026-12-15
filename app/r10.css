@@ -145,7 +145,7 @@
   }
 }
 @keyframes r10-spin { to { --r10-ang: 360deg; } }
-@keyframes r10-rise { from { rotate: x 16deg; translate: 0 48px; scale: 0.94; opacity: 0.4; } to { rotate: x 0deg; translate: 0 0; scale: 1; opacity: 1; } }
+@keyframes r10-rise { from { rotate: x 16deg; translate: 0 48px; scale: 0.94; } to { rotate: x 0deg; translate: 0 0; scale: 1; } }
 @keyframes r10-toast-loop {
   0% { opacity: 0; transform: translateY(18px) scale(0.96); }
   8%, 62% { opacity: 1; transform: translateY(0) scale(1); }
