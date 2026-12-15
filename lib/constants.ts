@@ -310,6 +310,8 @@ export const ROUTES = {
   sobreMi: { es: '/sobre-mi', en: '/about' },
   contacto: { es: '/contacto', en: '/contact' },
   agenda: { es: '/agenda', en: '/agenda' },
+  /** Link in bio: reemplaza el linktree aparte. Mismo segmento en los dos idiomas. */
+  enlaces: { es: '/enlaces', en: '/enlaces' },
   libros: { es: '/recursos', en: '/resources' },
   casos: { es: '/casos', en: '/cases' },
   proyectos: { es: '/proyectos', en: '/projects' },

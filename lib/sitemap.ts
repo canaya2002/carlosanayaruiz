@@ -102,6 +102,8 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   sobreMi: { changeFrequency: 'monthly', priority: 0.7 },
   contacto: { changeFrequency: 'yearly', priority: 0.7 },
   agenda: { changeFrequency: 'monthly', priority: 0.7 },
+  /* La página de enlaces nació después de CONTENT_UPDATED. */
+  enlaces: { changeFrequency: 'monthly', priority: 0.5, lastModified: '2026-12-15' },
   libros: { changeFrequency: 'monthly', priority: 0.6 },
   /* 0.8 y no 0.9. Salía empatada con las cuatro páginas de servicio y POR
      ENCIMA de `/es/servicios` (0.8), que es el hub que reparte hacia ellas. Y

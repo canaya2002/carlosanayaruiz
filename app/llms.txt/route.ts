@@ -90,6 +90,7 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
     en: 'Professional services',
   },
   salud: { es: 'Salud', en: 'Healthcare' },
+  enlaces: { es: 'Enlaces', en: 'Links' },
 }
 
 function buildDocument(): string {
