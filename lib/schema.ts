@@ -263,7 +263,18 @@ const homeCrumb = (locale: Locale): BreadcrumbItem => ({
  */
 const SAME_AS: string[] = [
   SOCIAL_LINKS.linkedin,
+  SOCIAL_LINKS.instagram,
+  SOCIAL_LINKS.facebook,
+  SOCIAL_LINKS.x,
   SOCIAL_LINKS.github,
+]
+
+/** La consultora: su página de empresa en LinkedIn y las redes de la marca. */
+const BUSINESS_SAME_AS: string[] = [
+  SOCIAL_LINKS.linkedinCompany,
+  SOCIAL_LINKS.instagram,
+  SOCIAL_LINKS.facebook,
+  SOCIAL_LINKS.x,
 ]
 
 /** Topical expertise. Shared by #person and #business so they never drift. */
@@ -612,7 +623,7 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
       availableLanguage: AVAILABLE_LANGUAGES,
     },
     hasOfferCatalog: offerCatalog(locale),
-    sameAs: SAME_AS,
+    sameAs: BUSINESS_SAME_AS,
   }
 }
 

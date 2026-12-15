@@ -1,6 +1,29 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { Github, Linkedin } from 'lucide-react'
+import { Facebook, Github, Instagram, Linkedin } from 'lucide-react'
+
+/** Logo de X (lucide no lo trae; el pájaro de Twitter ya no es la marca). */
+function XLogo(props: { className?: string; 'aria-hidden'?: boolean | 'true' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
+}
+
+/** Perfiles públicos confirmados (dic 2026). Mismo orden que el sameAs. */
+const SOCIAL_ITEMS: {
+  href: string
+  label: string | { es: string; en: string }
+  Icon: (p: { className?: string; 'aria-hidden'?: boolean | 'true' }) => React.ReactNode
+}[] = [
+  { href: SOCIAL_LINKS.linkedin, label: 'LinkedIn', Icon: Linkedin },
+  { href: SOCIAL_LINKS.linkedinCompany, label: { es: 'LinkedIn · consultora', en: 'LinkedIn · consultancy' }, Icon: Linkedin },
+  { href: SOCIAL_LINKS.instagram, label: 'Instagram', Icon: Instagram },
+  { href: SOCIAL_LINKS.facebook, label: 'Facebook', Icon: Facebook },
+  { href: SOCIAL_LINKS.x, label: 'X', Icon: XLogo },
+  { href: SOCIAL_LINKS.github, label: 'GitHub', Icon: Github },
+]
 import { NAP, SOCIAL_LINKS } from '@/lib/constants'
 import type { StaticPathname } from '@/i18n/routing'
 import { Newsletter } from '@/components/sections/newsletter'
@@ -273,28 +296,19 @@ export async function Footer() {
           <div className="border-t border-hairline pt-4">
             <FooterHeading>{ta('socialLinks')}</FooterHeading>
             <ul className="mt-3">
-              <li>
-                <a
-                  href={SOCIAL_LINKS.linkedin}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className={`${linkClass} gap-2.5`}
-                >
-                  <Linkedin className="size-4 shrink-0" aria-hidden="true" />
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SOCIAL_LINKS.github}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className={`${linkClass} gap-2.5`}
-                >
-                  <Github className="size-4 shrink-0" aria-hidden="true" />
-                  GitHub
-                </a>
-              </li>
+              {SOCIAL_ITEMS.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className={`${linkClass} gap-2.5`}
+                  >
+                    <Icon className="size-4 shrink-0" aria-hidden="true" />
+                    {typeof label === 'string' ? label : en ? label.en : label.es}
+                  </a>
+                </li>
+              ))}
             </ul>
             <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-ink-muted">
               {t('builtWith')}
