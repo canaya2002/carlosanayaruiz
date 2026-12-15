@@ -8,7 +8,7 @@ category: "Automatización"
 keyword: "chatbot de WhatsApp para empresas"
 tipo: "satelite"
 tags: ["chatbot","whatsapp","automatización","ia","atención a clientes"]
-publishedAt: "2026-11-19T14:00:00Z"
+publishedAt: "2026-12-14T19:35:10Z"
 cluster: "Automatización e IA agéntica"
 ---
 

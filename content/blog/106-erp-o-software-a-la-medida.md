@@ -8,7 +8,7 @@ category: "Desarrollo"
 keyword: "erp o software a la medida"
 tipo: "satelite"
 tags: ["erp","software a la medida","integraciones","desarrollo","costos"]
-publishedAt: "2026-11-09T14:00:00Z"
+publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 Si tu operación funciona como la de casi todas las empresas de tu giro, te conviene un ERP. Si lo que te hace diferente es justo un proceso que ningún ERP resuelve bien, te conviene software a la medida. Y muchas veces lo más sensato es combinar los dos: el ERP para contabilidad, inventario y facturación, y un módulo a la medida conectado para lo que es tuyo. En este artículo te explico cómo decidir entre ERP o software a la medida: las señales de cada camino, cómo se ve la opción intermedia, qué costos totales conviene sumar y una tabla para ubicar tu caso.

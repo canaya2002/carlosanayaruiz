@@ -8,7 +8,7 @@ category: "Desarrollo"
 keyword: "integración sap business one"
 tipo: "satelite"
 tags: ["sap business one","integraciones","api","portal de clientes","dashboards"]
-publishedAt: "2026-10-26T14:00:00Z"
+publishedAt: "2026-12-15T06:44:41Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 La integración con SAP Business One se hace, en la mayoría de los casos nuevos, con el **Service Layer**, una API REST basada en OData; la **DI API** (basada en COM) sigue existiendo para complementos que corren en Windows junto al sistema. Lo que define tu caso es qué quieres conectar (una tienda, un portal, un tablero) y si el trabajo le toca a tu partner SAP o a un integrador. En este artículo explico las opciones técnicas, cuándo conviene cada quien, tres casos típicos, cómo se manejan los tiempos y qué cuesta.

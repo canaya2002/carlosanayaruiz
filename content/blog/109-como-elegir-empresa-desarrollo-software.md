@@ -8,7 +8,7 @@ category: "Desarrollo"
 keyword: "cómo elegir empresa de desarrollo de software"
 tipo: "satelite"
 tags: ["desarrollo","software a la medida","proveedores","checklist","contratos"]
-publishedAt: "2026-11-16T14:00:00Z"
+publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 Para elegir una empresa de desarrollo de software, no compares solo precios. Revisa lo que puedes comprobar antes de firmar: quién dirige el proyecto, qué queda por escrito, a nombre de quién quedan el código y las cuentas, y si puedes ver algo funcionando antes de pagar. Aquí tienes un checklist con esos criterios, las señales de alerta, las preguntas para la primera llamada y una tabla para comparar propuestas.

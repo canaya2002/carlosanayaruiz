@@ -8,7 +8,7 @@ category: "Automatización"
 keyword: "automatizar cobranza"
 tipo: "satelite"
 tags: ["automatización","cobranza","cuentas por cobrar","whatsapp","integraciones"]
-publishedAt: "2026-11-05T14:00:00Z"
+publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Automatización e IA agéntica"
 ---
 Automatizar la cobranza significa que un sistema calcule qué facturas vencen, mande recordatorios, concilie los pagos que llegan al banco y deje lista la documentación, incluido el complemento de pago cuando aplica. Tu equipo se queda con los casos que requieren criterio. En este artículo explico cada pieza, el flujo completo, qué no conviene automatizar, cuánto cuesta y un ejemplo con números hipotéticos.

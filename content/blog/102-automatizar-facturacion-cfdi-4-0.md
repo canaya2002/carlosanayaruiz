@@ -8,7 +8,7 @@ category: "Automatización"
 keyword: "automatizar facturación CFDI 4.0"
 tipo: "satelite"
 tags: ["automatización","facturación","cfdi","python","integraciones"]
-publishedAt: "2026-11-26T14:00:00Z"
+publishedAt: "2026-12-14T19:35:10Z"
 cluster: "Automatización e IA agéntica"
 ---
 

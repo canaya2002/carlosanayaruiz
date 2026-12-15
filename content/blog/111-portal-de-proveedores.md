@@ -8,7 +8,7 @@ category: "Desarrollo"
 keyword: "portal de proveedores"
 tipo: "satelite"
 tags: ["desarrollo","portal de proveedores","compras","cfdi","integraciones"]
-publishedAt: "2026-11-02T14:00:00Z"
+publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Desarrollo full-stack moderno"
 ---
 Un portal de proveedores es un sistema web donde tus proveedores se dan de alta, suben sus documentos, consultan sus órdenes de compra, cargan sus facturas (CFDI) y ven cuándo se les paga, sin correos ni llamadas de por medio. En este artículo explico qué módulos lleva, qué valida al recibir una factura, cuándo conviene uno propio en lugar del módulo de tu ERP y cuánto cuesta.
