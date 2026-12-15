@@ -1,7 +1,7 @@
 ---
 title: "Portal de clientes a la medida, para empresas de cualquier país"
 seoTitle: "Portal de clientes a la medida | Carlos Anaya Ruiz"
-description: "Portal de clientes a medida: pedidos, facturas, documentos y estado en autoservicio, conectado a tu ERP. Primera versión sin costo en 5 días hábiles."
+description: "Portal de clientes a medida: pedidos, facturas, documentos y estado del pedido, conectado a tu ERP. Primera versión sin costo en 5 días hábiles."
 ---
 Un portal de clientes es el lugar donde tu cliente entra por sí mismo a ver el estado de su pedido, su expediente, sus facturas o su cotización, sin llamarte ni escribirte para preguntarlo. Diseñamos y desarrollamos **portales web a la medida para empresas de cualquier país**, con acceso seguro por cliente y conectados a los sistemas que ya usas. Cada proyecto lo dirige Carlos personalmente.
 

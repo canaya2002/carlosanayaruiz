@@ -194,7 +194,7 @@ export async function pricingMetadata(params: Promise<{ locale: string }>): Prom
       : 'Precios de software a medida, desde $0',
     description: en
       ? 'First version at $0. Kickoff MXN 6,500. Automation from MXN 15,000, dashboards from MXN 25,000, portals from MXN 45,000. Plus VAT.'
-      : 'Primera versión a $0. Arranque desde $6,500 MXN; automatización desde $15,000, tablero desde $25,000 y portal desde $45,000 MXN más IVA. Precio cerrado.',
+      : 'Primera versión a $0. Arranque $6,500 MXN; automatización desde $15,000, tablero desde $25,000 y portal desde $45,000 MXN más IVA. Precio cerrado.',
   })
 }
 
@@ -380,7 +380,12 @@ export async function industryMetadata(
     locale: locale as Locale,
     route: row.route,
     title: copy.title,
-    description: copy.description,
+    // Meta descripción de 110–160: la de la ficha es corta en algunos giros;
+    // se completa solo en el metadata, el texto visible no cambia.
+    description:
+      copy.description.length < 110
+        ? copy.description + (locale === 'en' ? ' Free first version in 5 business days.' : ' Primera versión sin costo en 5 días hábiles.')
+        : copy.description,
   })
 }
 

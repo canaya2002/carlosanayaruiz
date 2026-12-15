@@ -304,7 +304,7 @@ const KNOWS_ABOUT: string[] = [
 /* Ronda SEO (dic 2026): sin ciudad ni países sueltos. Listar CDMX, México y
    EE. UU. junto a «todo el mundo» era contradictorio y sugería un mercado
    regional. La consultora atiende a empresas de cualquier país; la ciudad
-   vive solo en `address`. */
+   no se lista como zona de servicio. */
 function areaServed(locale: Locale): JsonLdNode[] {
   return [{ '@type': 'Place', name: locale === 'en' ? 'Worldwide' : 'Todo el mundo' }]
 }

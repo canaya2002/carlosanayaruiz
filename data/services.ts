@@ -184,11 +184,11 @@ const servicesData: Localized<Service[]> = {
       icon: Globe,
       faq: [
         {
-          question: "¿Cuánto cuesta un software a la medida?",
+          question: "¿Cuánto cuesta desarrollar software a la medida?",
           answer: "Depende del alcance. Primero ves una versión funcionando con tu proceso real, sin costo, en 5 días hábiles; si te gusta, recibes un precio cerrado por escrito. Las referencias están en la página de precios.",
         },
         {
-          question: "¿Trabajan con empresas fuera de México?",
+          question: "¿Trabajas con empresas fuera de México?",
           answer: "Sí. La consultora trabaja en remoto con empresas de cualquier país, en español o en inglés, y Carlos Anaya Ruiz dirige personalmente cada proyecto.",
         },
         {
@@ -265,7 +265,7 @@ const servicesData: Localized<Service[]> = {
         },
         {
           question: "¿Qué pasa si el chatbot no sabe la respuesta?",
-          answer: "Responde solo con contenido validado y, cuando no está seguro, pasa la conversación a una persona de tu equipo.",
+          answer: "Se configura para responder solo con contenido validado y, cuando no tiene certeza, pasa la conversación a una persona de tu equipo.",
         },
         {
           question: '¿El chatbot puede conectarse con mi CRM o base de datos?',
@@ -337,7 +337,7 @@ const servicesData: Localized<Service[]> = {
       faq: [
         {
           question: "¿Dashboard a medida o Power BI?",
-          answer: "Power BI conviene si tu equipo ya lo usa y los datos están ordenados; a medida conviene si lo quieres dentro de tu portal o con lógica propia. Se trabaja con ambos.",
+          answer: "Power BI conviene si tu equipo ya lo usa y los datos están ordenados; uno a medida conviene si lo quieres dentro de tu portal o con lógica propia. Trabajamos con ambos.",
         },
         {
           question: "¿Cuánto cuesta un dashboard a medida?",
@@ -416,7 +416,7 @@ const servicesData: Localized<Service[]> = {
       faq: [
         {
           question: "Do you guarantee first place on Google?",
-          answer: "No. Nobody can honestly guarantee rankings. The audit fixes what stops Google from crawling, indexing and understanding your site, and progress is measured in Search Console.",
+          answer: "No. Nobody can honestly guarantee rankings. The audit finds what stops Google from crawling, indexing and understanding your site, tells you how to fix it, and progress is measured in Search Console.",
         },
         {
           question: "Does technical SEO help you appear in AI answers?",
@@ -576,7 +576,7 @@ const servicesData: Localized<Service[]> = {
         },
         {
           question: "What happens when the chatbot doesn't know the answer?",
-          answer: "It answers only from validated content and, when it isn't confident, hands the conversation to a person on your team.",
+          answer: "It's set up to answer only from validated content and, when it isn't confident, hands the conversation to a person on your team.",
         },
         {
           question: 'Can the chatbot connect with my CRM or database?',
@@ -648,7 +648,7 @@ const servicesData: Localized<Service[]> = {
       faq: [
         {
           question: "Custom dashboard or Power BI?",
-          answer: "Power BI fits when your team already uses it and the data is tidy; a custom dashboard fits when you want it inside your portal or with your own logic. Both are supported.",
+          answer: "Power BI fits when your team already uses it and the data is tidy; a custom dashboard fits when you want it inside your portal or with your own logic. We work with both.",
         },
         {
           question: "How much does a custom dashboard cost?",

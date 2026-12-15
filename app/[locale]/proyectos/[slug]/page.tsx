@@ -135,7 +135,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // `seoTitle` / `seoDescription` solo existen donde `nombre — rol` pasaba de
   // 60 o el `summary` se quedaba corto como descripción. Ver data/companies.ts.
   const title = company.seoTitle ?? `${company.name} — ${company.role}`
-  const description = company.seoDescription ?? company.summary
+  const rawDescription = company.seoDescription ?? company.summary
+  // Meta descripción de 110–160 sin inventar datos: las fichas cortas se
+  // completan con lo que la ficha muestra (o, en los ejemplos, con la oferta).
+  const en = locale === 'en'
+  const tail =
+    company.kind === 'demo'
+      ? en ? ' Free first version in 5 business days.' : ' Primera versión sin costo en 5 días hábiles.'
+      : rawDescription.length < 90
+        ? en ? " Project page with role, dates and scope, on Carlos Anaya Ruiz's site." : ' Ficha con rol, periodo y alcance, en el sitio de Carlos Anaya Ruiz.'
+        : en ? ' Role, dates and scope.' : ' Rol, periodo y alcance.'
+  const description = rawDescription.length < 110 ? rawDescription + tail : rawDescription
 
   const base = generatePageMetadata({
     locale,

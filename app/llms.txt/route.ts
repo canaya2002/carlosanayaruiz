@@ -72,8 +72,8 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   privacidad: { es: 'Aviso de privacidad', en: 'Privacy notice' },
   terminos: { es: 'Términos de uso', en: 'Terms of use' },
   revisionFicha: {
-    es: 'Revisión gratis de tu ficha de Google (hasta el 30/11/2026)',
-    en: 'Free Google Business Profile review (until 2026-11-30)',
+    es: 'Revisión gratis de tu ficha de Google',
+    en: 'Free Google Business Profile review',
   },
   /* No se publica: ver el `continue` del bucle. */
   revisionFichaGracias: { es: 'Solicitud recibida', en: 'Request received' },

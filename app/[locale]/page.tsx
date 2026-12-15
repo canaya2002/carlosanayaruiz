@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'home',
     absoluteTitle: true,
     title: en
-      ? 'Custom Software Development Consultancy | Carlos Anaya Ruiz'
+      ? 'Custom Software Consultancy | Carlos Anaya Ruiz'
       : 'Consultora de software a la medida | Carlos Anaya Ruiz',
     description: en
       ? 'Founder-led custom software for businesses in any country: portals, dashboards, automation, integrations, AI. Free first version in 5 business days.'

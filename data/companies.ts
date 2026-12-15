@@ -135,7 +135,7 @@ const companiesData: Localized<Company[]> = {
       yearOnly: true,
       summary:
         'Automatización, IA y SEO técnico para pymes. Desde 2024; desde dic 2026, de tiempo completo.',
-      seoTitle: 'Rol actual: automatización, IA y SEO',
+      seoTitle: 'Consultora de software: automatización, IA y SEO',
       seoDescription:
         'Consultora de software con clientes en cualquier país: automatización, IA y SEO técnico para pymes. La primera versión, sin costo, en 5 días hábiles.',
       detail: [
@@ -386,7 +386,7 @@ const companiesData: Localized<Company[]> = {
       city: 'Mexico City',
       coords: [19.4326, -99.1332],
       role: 'Founder; leads every project',
-      seoTitle: 'Current role: automation, AI and SEO',
+      seoTitle: 'Software consultancy: automation, AI and SEO',
       startDate: '2024-01',
       endDate: null,
       yearOnly: true,

@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : 'Auditoría SEO técnica y consultoría',
     description: en
       ? 'Technical SEO audits by an engineer: indexation, JSON-LD, Core Web Vitals, hreflang and Next.js migrations. Findings ranked by impact, with fixes.'
-      : 'Auditoría SEO técnica: indexación, Core Web Vitals, JSON-LD, hreflang y migraciones a Next.js. Hallazgos ordenados por impacto y cómo corregir cada uno.',
+      : 'Auditoría SEO técnica: indexación, Core Web Vitals, JSON-LD, hreflang y migraciones a Next.js. Hallazgos ordenados por impacto, con la corrección de cada uno.',
   })
 }
 

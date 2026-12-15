@@ -33,7 +33,7 @@ export default async function Image({ params }: Params) {
     title: copy.h1,
     subtitle: copy.subtitle,
     facts: en
-      ? ['3 business days', 'until 11/30/2026', 'no account access']
-      : ['3 días hábiles', 'hasta el 30/11/2026', 'sin acceso a tu cuenta'],
+      ? ['3 business days', '3 recommendations', 'no account access']
+      : ['3 días hábiles', '3 recomendaciones', 'sin acceso a tu cuenta'],
   })
 }

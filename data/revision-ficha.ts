@@ -87,7 +87,7 @@ export interface ReviewCopy {
 const ES: ReviewCopy = {
   metaTitle: 'Revisión gratis de tu ficha de Google | Carlos Anaya Ruiz',
   metaDescription:
-    'Reviso gratis tu ficha de Google Maps y te mando 3 recomendaciones por correo en 3 días hábiles. Sin acceso a tu cuenta. Válido hasta el 30/11/2026.',
+    'Reviso gratis tu ficha de Google Maps y te mando 3 recomendaciones por correo en 3 días hábiles. Sin acceso a tu cuenta.',
   h1: 'Revisión gratis de tu ficha de Google',
   subtitle:
     'Te digo qué está frenando a tu negocio en Google Maps y qué arreglar primero. Sin compromiso y sin letras chiquitas.',
@@ -155,7 +155,7 @@ const ES: ReviewCopy = {
     },
   ],
   closed:
-    'La revisión gratis cerró el 30 de noviembre de 2026. Si quieres ayuda con tu ficha, escríbeme a carlos@carlosanayaweb.com',
+    'La revisión gratis ya cerró. Si quieres ayuda con tu ficha, escríbeme a carlos@carlosanayaweb.com',
   form: {
     nombre: 'Nombre',
     email: 'Correo electrónico',
@@ -193,7 +193,7 @@ const ES: ReviewCopy = {
 const EN: ReviewCopy = {
   metaTitle: 'Free Google Business Profile review | Carlos Anaya Ruiz',
   metaDescription:
-    'I review your Google Maps listing for free and email you 3 recommendations within 3 business days. No access to your account. Valid until 11/30/2026.',
+    'I review your Google Maps listing for free and email you 3 recommendations within 3 business days. No access to your account.',
   h1: 'Free review of your Google Business Profile',
   subtitle:
     'I tell you what is holding your business back on Google Maps and what to fix first. No commitment and no fine print.',
@@ -262,7 +262,7 @@ const EN: ReviewCopy = {
     },
   ],
   closed:
-    'The free review closed on November 30, 2026. If you want help with your listing, write to me at carlos@carlosanayaweb.com',
+    'The free review has closed. If you want help with your listing, write to me at carlos@carlosanayaweb.com',
   form: {
     nombre: 'Name',
     email: 'Email',
