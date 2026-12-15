@@ -521,7 +521,7 @@ export default async function DesarrolloWebPage({ params }: Props) {
 
             <div className="mt-10">
               {service.faq.map((item) => (
-                <details key={item.question} className="band group">
+                <details suppressHydrationWarning key={item.question} className="band group">
                   <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink marker:hidden">
                     <span>{item.question}</span>
                     <span

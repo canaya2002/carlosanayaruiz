@@ -627,7 +627,7 @@ export default async function ContactPage({ params }: Props) {
 
             <div className="mt-12">
               {faqs.map((faq) => (
-                <details key={faq.question} className="band group">
+                <details suppressHydrationWarning key={faq.question} className="band group">
                   <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink marker:hidden">
                     <span>{faq.question}</span>
                     <span

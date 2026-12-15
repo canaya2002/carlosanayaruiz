@@ -786,7 +786,7 @@ export function Header() {
                 abre las hijas, que ya están en el HTML. */}
             {groups.map((group) => (
               <li key={group.id} className="border-b border-hairline">
-                <details className="menu-fold">
+                <details suppressHydrationWarning className="menu-fold">
                   <summary className="menu-fold-summary">
                     <Link
                       href={group.hub}

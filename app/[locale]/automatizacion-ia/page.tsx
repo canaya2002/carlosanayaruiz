@@ -468,7 +468,7 @@ export default async function AiAutomationPage({ params }: Props) {
 
             <div className="mt-10">
               {service.faq.map((item) => (
-                <details
+                <details suppressHydrationWarning
                   key={item.question}
                   name="faq-automatizacion-ia"
                   className="band group"

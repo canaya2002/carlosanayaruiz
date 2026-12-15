@@ -477,7 +477,7 @@ export default async function SeoTecnicoPage({ params }: Props) {
 
             <div className="mt-10 max-w-[72ch]">
               {service.faq.map((item) => (
-                <details key={item.question} className="band group">
+                <details suppressHydrationWarning key={item.question} className="band group">
                   <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-ink marker:hidden">
                     <span>{item.question}</span>
                     <span

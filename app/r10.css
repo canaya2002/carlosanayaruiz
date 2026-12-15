@@ -155,3 +155,54 @@
 @keyframes r10-back-float { 0%, 100% { translate: 0 0; } 50% { translate: -6px -8px; } }
 @keyframes r10-float-sm { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 .r10-hero-toast .r9-toast-txt b { white-space: nowrap; }
+
+
+/* ---- Ronda 10 · bandas y cierre con más profundidad ---- */
+@media (min-width: 980px) {
+  .ink-band .page-ink-copy { max-width: min(36rem, 52vw); }
+  .ink-band .v8-ink-float, .page-ink .v8-ink-float { top: 44%; }
+}
+.r10-cta-deck { display: none; }
+@media (min-width: 900px) {
+  .saas-cta.ed-cta-photo { position: relative; }
+  .r10-cta-deck {
+    display: grid; gap: 0.7rem; position: absolute; z-index: 2;
+    right: clamp(1.5rem, 4vw, 3.5rem); top: 50%; translate: 0 -50%;
+    width: 17.5rem; pointer-events: none;
+  }
+  .r10-cta-deck .r9-toast { position: relative; inset: auto; width: 100%; margin: 0; }
+  .r10-cta-deck .r9-toast:nth-child(2) { margin-left: 2.2rem; width: calc(100% - 2.2rem); }
+  .saas-cta.ed-cta-photo .saas-cta-line,
+  .saas-cta.ed-cta-photo .wa-row { max-width: calc(100% - 21rem); }
+}
+
+/* Preguntas: borde degradado y brillo al abrir. */
+.saas-faq details { position: relative; transition: box-shadow 0.35s ease, translate 0.35s ease; }
+.saas-faq details::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--r10-ang, 0deg), transparent 0 55%, rgb(79 70 229 / 0.85), rgb(192 132 252 / 0.85), transparent 85%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.35s ease;
+}
+.saas-faq details:hover, .saas-faq details[open] { box-shadow: 0 24px 50px -28px rgb(49 46 129 / 0.45); }
+.saas-faq details:hover::after, .saas-faq details[open]::after { opacity: 1; animation: r10-spin 7s linear infinite; }
+
+/* Pasos: tarjetas con profundidad y entrada 3D al hacer scroll. */
+.saas-steps li { transition: box-shadow 0.35s ease, translate 0.35s ease; }
+.saas-steps li:hover { box-shadow: 0 30px 60px -32px rgb(49 46 129 / 0.5); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .saas-steps { perspective: 1200px; }
+    .saas-steps li, .saas-faq details {
+      animation: r10-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .saas-faq details:hover::after, .saas-faq details[open]::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .r10-cta-toast { animation: r10-toast-loop 8s var(--r9-ease) calc(0.6s + var(--td, 0s)) infinite both; }
+}
