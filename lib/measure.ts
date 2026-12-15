@@ -1,4 +1,5 @@
 import { sendGAEvent, sendGTMEvent } from '@/lib/gtag'
+import { contextParams, measurementAllowed } from '@/lib/measure-gate'
 
 export { GA_ID, GTM_ID } from '@/lib/measure-ids'
 
@@ -32,8 +33,9 @@ function isDuplicate(event: string, clean: Record<string, string | number | bool
 }
 
 export function track(event: string, params: Params = {}) {
+  if (typeof window === 'undefined' || !measurementAllowed()) return
   const clean = Object.fromEntries(
-    Object.entries(params).filter((entry) => entry[1] !== undefined)
+    Object.entries({ ...contextParams(), ...params }).filter((entry) => entry[1] !== undefined)
   ) as Record<string, string | number | boolean>
   if (typeof window !== 'undefined' && isDuplicate(event, clean)) return
   sendGTMEvent({ event, ...clean })

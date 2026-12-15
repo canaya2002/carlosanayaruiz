@@ -12,6 +12,8 @@
  * Los dos encolan en `window.dataLayer` aunque gtag.js/gtm.js todavía no
  * hayan llegado: al cargar, procesan la cola completa.
  */
+import { measurementAllowed } from '@/lib/measure-gate'
+
 type Layer = { push: (entry: unknown) => void }
 
 function layer(): Layer {
@@ -22,12 +24,12 @@ function layer(): Layer {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function sendGAEvent(..._args: unknown[]): void {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !measurementAllowed()) return
   // eslint-disable-next-line prefer-rest-params
   layer().push(arguments)
 }
 
 export function sendGTMEvent(data: Record<string, unknown>): void {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !measurementAllowed()) return
   layer().push(data)
 }

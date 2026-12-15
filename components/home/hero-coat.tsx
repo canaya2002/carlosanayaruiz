@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { Av, AcmeMark, Thumb, Toast, type PersonId, type ProductId } from '@/components/acme/acme'
 
 /**
  * Ronda 8 — héroe de la portada. El retrato de estudio del abrigo (el que
@@ -47,18 +48,23 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
 
       <div className="v8-fc v8-fc-inv r8-tilt" aria-hidden="true">
         <div className="v8-fc-head">
-          <span className="v8-fc-ico v8-ico-box" />
+          <AcmeMark size={22} className="r9-fc-mark" />
           <b>{t('Inventario', 'Inventory')}</b>
           <span className="v8-live">{t('en vivo', 'live')}</span>
         </div>
         <ul className="v8-inv">
-          {[
-            [t('Tornillos', 'Bolts'), 82, 'ok'],
-            [t('Cable', 'Cable'), 46, 'ok'],
-            [t('Bisagras', 'Hinges'), 14, 'low'],
-          ].map(([name, pct, tone], i) => (
+          {(
+            [
+              [t('Tornillos', 'Bolts'), 82, 'ok', 'tornillos'],
+              [t('Cable', 'Cable'), 46, 'ok', 'cable'],
+              [t('Bisagras', 'Hinges'), 14, 'low', 'bisagras'],
+            ] as [string, number, string, ProductId][]
+          ).map(([name, pct, tone, img], i) => (
             <li key={String(name)} style={v(i)} data-tone={tone}>
-              <span>{name}</span>
+              <span className="r9-inv-name">
+                <Thumb id={img} size={22} />
+                {name}
+              </span>
               <span className="v8-bar">
                 <i style={{ ['--w' as string]: `${pct}%` } as CSSProperties} />
               </span>
@@ -81,7 +87,9 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
         <div className="v8-kpi">
           <strong>
             <span className="v8-tick">{t('Pedidos', 'Orders')}</span>
-            <span className="v8-num">+18%</span>
+            <span className="v8-num">
+              +<span className="r9-count" style={{ ['--to' as string]: 18, ['--len' as string]: 2 } as CSSProperties} />%
+            </span>
           </strong>
           <svg viewBox="0 0 220 70" className="v8-spark" preserveAspectRatio="none">
             <defs>
@@ -105,22 +113,29 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
       <div className="v8-fc v8-fc-team r8-tilt" aria-hidden="true">
         <div className="v8-fc-head">
           <span className="v8-fc-ico v8-ico-team" />
-          <b>{t('Equipo', 'Team')}</b>
+          <b>{t('Equipo Acme', 'Acme team')}</b>
         </div>
         <ul className="v8-team">
-          {[
-            ['AL', t('Cotización aprobada', 'Quote approved')],
-            ['MR', t('Factura enviada', 'Invoice sent')],
-            ['JS', t('Ruta asignada', 'Route assigned')],
-          ].map(([who, what], i) => (
+          {(
+            [
+              ['ana', t('Cotización aprobada', 'Quote approved')],
+              ['lucia', t('Factura enviada', 'Invoice sent')],
+              ['javier', t('Ruta asignada', 'Route assigned')],
+            ] as [PersonId, string][]
+          ).map(([who, what], i) => (
             <li key={who} style={v(i)}>
-              <span className="v8-av" data-c={i}>{who}</span>
+              <Av id={who} size={24} className="r9-fc-av" />
               <span>{what}</span>
               <span className="v8-check" />
             </li>
           ))}
         </ul>
       </div>
+      <Toast
+        className="r9-hero-toast"
+        delay={2.4}
+        t={{ icon: 'mail', title: t('Factura enviada a Acme', 'Invoice sent to Acme'), sub: t('F-2291 · $48,320 MXN', 'F-2291 · $48,320 MXN') }}
+      />
       <figcaption className="v8-hero-cap">{t('Interfaces de ejemplo', 'Example interfaces')}</figcaption>
     </figure>
   )

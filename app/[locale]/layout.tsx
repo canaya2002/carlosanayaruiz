@@ -1,4 +1,5 @@
 import { Tilt } from '@/components/interactive/tilt'
+import { Spotlight } from '@/components/acme/spotlight'
 import type { Metadata, Viewport } from 'next'
 import { FONT_VARS } from '@/lib/fonts'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
@@ -327,6 +328,7 @@ export default async function LocaleLayout({
             <OffscreenPause />
             <FaqAutoOpen />
             <Tilt />
+            <Spotlight />
             <Footer />
           </div>
           <StickyAgenda

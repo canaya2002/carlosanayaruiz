@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { PRICES, priceLabel, type PriceId } from '@/data/offers'
+import { AcmeMark, AvStack, Av, MemoryCard, Toast, Typing, type PersonId, type ToastSpec } from '@/components/acme/acme'
+import { ProfilePicker } from '@/components/acme/picker'
+import { sceneExtras } from '@/components/acme/scene-extras'
 
 /**
  * «Fragmentos de producto» — un recorte del software que vende cada página.
@@ -63,21 +66,29 @@ function Frame({
   compact?: boolean
   children: ReactNode
 }) {
+  // Ronda 9: cada interfaz es de «Acme Industrial» (empresa de ejemplo), con
+  // su equipo en la barra, una capa desenfocada detrás (profundidad), borde
+  // con luz y un aviso que entra solo.
+  const x = sceneExtras(kind, en)
   return (
-    <figure className={compact ? 'vis vis-compact' : 'vis'} data-vis={kind}>
-      <div className="vis-win" aria-hidden="true">
+    <figure className={(compact ? 'vis vis-compact' : 'vis') + ' r9-vis'} data-vis={kind}>
+      <span className="r9-ghost" aria-hidden="true" />
+      <div className={'vis-win' + (compact ? '' : ' r9-has-toast')} aria-hidden="true">
         <div className="vis-bar">
           <span className="vis-dots">
             <i />
             <i />
             <i />
           </span>
+          <AcmeMark size={18} className="r9-bar-mark" />
           <span className="vis-title">{title}</span>
+          <AvStack ids={x.team} more={x.more} size={20} className="r9-bar-team" />
           {meta ? <span className="vis-meta">{meta}</span> : null}
         </div>
         <div className="vis-body">{children}</div>
+        {compact ? null : <Toast t={x.toast} className="r9-toast-in" delay={1.6} />}
       </div>
-      <figcaption className="vis-cap">{en ? 'Illustrative example' : 'Ejemplo ilustrativo'}</figcaption>
+      <figcaption className="vis-cap">{en ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</figcaption>
     </figure>
   )
 }
@@ -140,7 +151,9 @@ function Ring({ value, size = 'md' }: { value: number; size?: 'sm' | 'md' }) {
           strokeDasharray={`${(c * value) / 100} ${c}`}
         />
       </svg>
-      <b>{value}</b>
+      <b>
+        <span className="r9-count" style={{ ['--to' as string]: value, ['--len' as string]: String(value).length } as CSSProperties} />
+      </b>
     </span>
   )
 }
@@ -228,8 +241,9 @@ function Portal({ en, orders, compact }: { en: boolean; orders?: boolean; compac
         ))}
       </ul>
       {compact ? null : (
-        <p className="v-bubble v-in" style={d(5)}>
-          <b>{en ? 'Team' : 'Equipo'}</b>
+        <p className="v-bubble v-in r9-bubble" style={d(5)}>
+          <Av id="sofia" size={26} className="r9-bubble-av" />
+          <b>{en ? 'Sofía · Acme' : 'Sofía · Acme'}</b>
           <span>{c.note}</span>
           <time>09:42</time>
         </p>
@@ -465,8 +479,9 @@ function Chat({ en }: { en: boolean }) {
       meta={<Chip tone="muted">{en ? '3 sources' : '3 fuentes'}</Chip>}
     >
       <div className="v-chat">
-        <p className="v-msg is-me v-in" style={d(0)}>
-          {en ? 'When does order 4471 ship?' : '¿Cuándo sale el pedido 4471?'}
+        <p className="v-msg is-me v-in r9-msg" style={d(0)}>
+          <Av id="sofia" size={22} className="r9-msg-av" />
+          <span>{en ? 'When does Acme order 4471 ship?' : '¿Cuándo sale el pedido 4471 de Acme?'}</span>
         </p>
         <div className="v-msg is-bot v-in" style={d(1)}>
           <p>
@@ -479,16 +494,12 @@ function Chat({ en }: { en: boolean }) {
             <Chip tone="brand">{en ? 'Email · 12/03' : 'Correo · 12/03'}</Chip>
           </span>
         </div>
-        <p className="v-msg is-me v-in" style={d(2)}>
-          {en ? 'Draft an email to let them know.' : 'Prepara un correo para avisarle.'}
+        <p className="v-msg is-me v-in r9-msg" style={d(2)}>
+          <Av id="sofia" size={22} className="r9-msg-av" />
+          <span>{en ? 'Draft an email to let them know.' : 'Prepara un correo para avisarle.'}</span>
         </p>
         <div className="v-msg is-bot is-typing v-in" style={d(3)}>
-          <span className="v-typing">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>{en ? 'Drafting' : 'Redactando'}</span>
+          <Typing label={en ? 'Acme assistant is drafting' : 'El asistente de Acme está redactando'} />
         </div>
       </div>
       <div className="v-input v-in" style={d(4)}>
@@ -1123,7 +1134,7 @@ function Matters({ en }: { en: boolean }) {
                 <strong>{title}</strong>
                 <span>
                   <small data-t={due === 'hoy' || due === 'today' ? 'warn' : undefined}>{due}</small>
-                  <b className="v-avatar">{who}</b>
+                  <Av id={(({ MR: 'marco', CA: 'camila', LG: 'lucia' }) as Record<string, PersonId>)[who] ?? 'ana'} size={22} />
                 </span>
               </div>
             ))}
@@ -1482,13 +1493,17 @@ export function Visual({ kind, en, compact }: { kind: VisualKind; en: boolean; c
  * profundidad. Sin fotos de stock.
  */
 export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {
+  const x = sceneExtras(kind, en)
   return (
-    <div className="hero-visual v8-hv">
+    <div className="hero-visual v8-hv r9-hv">
       <span className="v8-hv-orb v8-hv-orb-a" aria-hidden="true" />
       <span className="v8-hv-orb v8-hv-orb-b" aria-hidden="true" />
       <div className="v8-hv-stage">
         <Visual kind={kind} en={en} />
       </div>
+      <MemoryCard en={en} label={x.memory[0]} value={x.memory[1]} className="r9-hv-memory" />
+      <ProfilePicker ids={x.picker} en={en} title={x.pickerTitle} className="r9-hv-picker" />
+      <p className="r9-hv-cap">{en ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</p>
     </div>
   )
 }

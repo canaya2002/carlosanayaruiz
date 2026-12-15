@@ -22,6 +22,18 @@ async function gtagCount(page: Page, name: string) {
    el servidor local (http) TODOS los chunks se piden por https y fallan: sin
    JS no hay listeners que contar. Solo en la prueba, y solo esa directiva, se
    retira de la cabecera del documento; producción (https) no cambia. */
+/* Ronda 9: en robots, ?qa=1 y fuera del dominio NO se mide. Para contar los
+   comandos se activa el modo en seco: se encolan en dataLayer pero gtag.js y
+   gtm.js no se cargan, así que nada sale a Google. Las pruebas «sin medir»
+   no lo activan. */
+test.beforeEach(async ({ page }, info) => {
+  if (!info.title.startsWith('no measurement')) {
+    await page.addInitScript(() => {
+      ;(window as unknown as { __carMeasureDryRun?: boolean }).__carMeasureDryRun = true
+    })
+  }
+})
+
 test.beforeEach(async ({ page, browserName }) => {
   if (browserName !== 'webkit') return
   await page.route('**/*', async (route) => {
@@ -120,4 +132,70 @@ test('generate_lead fires exactly once when the form is delivered', async ({ pag
   await expect.poll(() => gtagCount(page, 'generate_lead'), { timeout: 8000 }).toBe(1)
   await page.waitForTimeout(800)
   expect(await gtagCount(page, 'generate_lead')).toBe(1)
+})
+
+async function lastParams(page: Page, name: string) {
+  return page.evaluate((event) => {
+    const layer = ((window as unknown as { dataLayer?: unknown[] }).dataLayer ?? []) as unknown[]
+    const hits = layer.filter((e) => e && Object.prototype.toString.call(e) === '[object Arguments]' && (e as ArrayLike<unknown>)[1] === event)
+    const last = hits[hits.length - 1] as ArrayLike<unknown> | undefined
+    return last ? (last[2] as Record<string, string>) : null
+  }, name)
+}
+
+test('no measurement for robots: no GA4/GTM script and no events', async ({ page }) => {
+  const google: string[] = []
+  page.on('request', (r) => {
+    if (/googletagmanager|google-analytics|g\/collect/.test(r.url())) google.push(r.url())
+  })
+  await page.goto('/es')
+  await page.waitForLoadState('networkidle')
+  await blockWhatsApp(page)
+  await page.locator('.hero-screen a[href*="wa.me/525569201203"]').first().click()
+  await page.waitForTimeout(2500)
+  expect(google).toEqual([])
+  expect(await gtagCount(page, 'click_whatsapp')).toBe(0)
+  expect(await page.locator('script[src*="googletagmanager"]').count()).toBe(0)
+})
+
+test('click_whatsapp carries page_path, cta_location and session UTM', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/es?utm_source=google&utm_medium=cpc&utm_campaign=python')
+  await page.waitForLoadState('networkidle')
+  await page.goto('/es/servicios')
+  await page.waitForLoadState('networkidle')
+  await blockWhatsApp(page)
+  await page.locator('main a[href*="wa.me/525569201203"]:visible').first().click()
+  await page.waitForTimeout(400)
+  const p = await lastParams(page, 'click_whatsapp')
+  expect(p?.page_path).toBe('/es/servicios')
+  expect(p?.cta_location).toBeTruthy()
+  expect(p?.utm_source).toBe('google')
+  expect(p?.utm_medium).toBe('cpc')
+  expect(p?.utm_campaign).toBe('python')
+})
+
+test('click_agenda fires once from the header CTA with its location', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/es/servicios')
+  await page.waitForLoadState('networkidle')
+  await page.locator('header a[data-agenda-cta]').first().click()
+  await page.waitForURL('**/agenda')
+  await page.waitForTimeout(400)
+  expect(await gtagCount(page, 'click_agenda')).toBe(1)
+  const p = await lastParams(page, 'click_agenda')
+  expect(p?.page_path).toBeTruthy()
+  expect(p?.cta_location).toBeTruthy()
+})
+
+test('click_email fires on mailto links', async ({ page }) => {
+  await page.goto('/es/contacto')
+  await page.waitForLoadState('networkidle')
+  const mail = page.locator('a[href^="mailto:"]').first()
+  test.skip((await mail.count()) === 0, 'sin enlace mailto en la página')
+  await page.evaluate(() => document.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a[href^="mailto:"]')) e.preventDefault() }, true))
+  await mail.click()
+  await page.waitForTimeout(400)
+  expect(await gtagCount(page, 'click_email')).toBe(1)
+  expect((await lastParams(page, 'click_email'))?.page_path).toBe('/es/contacto')
 })

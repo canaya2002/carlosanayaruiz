@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { Av } from '@/components/acme/acme'
 
 function Visual({ kind }: { kind: string }) {
   if (kind === 'bars') {
@@ -16,9 +17,9 @@ function Visual({ kind }: { kind: string }) {
   if (kind === 'people') {
     return (
       <div className="bv-people" aria-hidden="true">
-        <b>AR</b>
-        <b>ML</b>
-        <b>JG</b>
+        <Av id="ana" size={40} ring />
+        <Av id="marco" size={40} ring />
+        <Av id="mei" size={40} ring />
       </div>
     )
   }
