@@ -213,10 +213,10 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
         : 'Depende del alcance: cuántos procesos, roles y sistemas conecta. Como piso, automatizar un proceso parte de $15,000 MXN, un tablero de $25,000 y un portal de clientes de $45,000, más IVA. Antes de cualquier precio ves una primera versión con tu propio proceso, sin costo, en 5 días hábiles.',
     },
     {
-      question: en ? 'Do you work with companies outside Mexico City?' : '¿Trabajas con empresas fuera de la Ciudad de México?',
+      question: en ? 'Do you work with companies outside Mexico City?' : '¿Trabajan con empresas fuera de la Ciudad de México?',
       answer: en
-        ? 'Yes. The practice is based in Mexico City and works remotely with companies across Mexico and in other countries, with video meetings and on-site visits when the project needs them. Prices are the same.'
-        : 'Sí. La consultora tiene base en la Ciudad de México y trabaja en remoto con empresas de Monterrey, Guadalajara, Querétaro, el resto de México y otros países, con reuniones por video y visitas cuando el proyecto lo pide. Los precios son los mismos.',
+        ? 'Yes. We work with companies in any country, remotely, and with visits when the project needs them.'
+        : 'Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.',
     },
   ]
   const pageUrl = routeUrl('precios', locale)

@@ -188,8 +188,8 @@ const servicesData: Localized<Service[]> = {
           answer: "Depende del alcance. Primero ves una versión funcionando con tu proceso real, sin costo, en 5 días hábiles; si te gusta, recibes un precio cerrado por escrito. Las referencias están en la página de precios.",
         },
         {
-          question: "¿Trabajas con empresas fuera de México?",
-          answer: "Sí. La consultora trabaja en remoto con empresas de cualquier país, en español o en inglés, y Carlos Anaya Ruiz dirige personalmente cada proyecto.",
+          question: "¿Trabajan con empresas fuera de México?",
+          answer: "Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.",
         },
         {
           question: '¿Cuánto tiempo toma desarrollar una aplicación web con Next.js?',
@@ -500,7 +500,7 @@ const servicesData: Localized<Service[]> = {
         },
         {
           question: "Do you work with companies outside Mexico?",
-          answer: "Yes. The consultancy works remotely with companies in any country, in English or Spanish, and Carlos Anaya Ruiz personally leads every project.",
+          answer: "Yes. We work with companies in any country, remotely, and with visits when the project needs them.",
         },
         {
           question: 'How long does it take to build a web app with Next.js?',
