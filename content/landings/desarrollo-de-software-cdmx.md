@@ -70,14 +70,14 @@ Los precios son los mismos estés en Polanco, en Naucalpan o fuera del país. To
 - [Cuánto cuesta un portal de clientes en México](/es/blog/cuanto-cuesta-portal-de-clientes-mexico)
 - [Cómo automatizar la cobranza y las cuentas por cobrar](/es/blog/automatizar-cobranza-cuentas-por-cobrar)
 
-También trabajo con empresas de [Monterrey](/es/desarrollo-de-software-monterrey), [Guadalajara](/es/desarrollo-de-software-guadalajara) y [Querétaro](/es/desarrollo-de-software-queretaro), del resto de México y de otros países.
+También trabajamos con empresas de [Monterrey](/es/desarrollo-de-software-monterrey), [Guadalajara](/es/desarrollo-de-software-guadalajara) y [Querétaro](/es/desarrollo-de-software-queretaro). Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ## Preguntas frecuentes
 
 **¿Tienes oficina en la CDMX?**
 Mi base de operación está en la Ciudad de México, pero no tengo una oficina abierta al público. Trabajo remoto y, cuando el proyecto lo pide, voy a tu oficina, almacén o clínica.
 
-**¿Atiendes empresas del Estado de México, como Tlalnepantla, Naucalpan o Cuautitlán?**
+**¿Atienden empresas del Estado de México, como Tlalnepantla, Naucalpan o Cuautitlán?**
 Sí. Buena parte de los almacenes de la zona metropolitana está en el Estado de México, y la forma de trabajo es la misma: remoto, con visitas cuando hace falta.
 
 **Soy un despacho y manejo información confidencial. ¿Cómo cuidas eso?**

@@ -479,7 +479,7 @@ export const CITY_LINKS: { slug: LandingSlug; name: string }[] = [
 ]
 
 /**
- * Renglón discreto «También atiendo en…»: enlaza las páginas de ciudad desde
+ * Renglón discreto «También trabajamos con empresas de…»: enlaza las páginas de ciudad desde
  * servicios, giros y las demás landings. Solo texto y `link-stylus`, sin
  * bloque nuevo: va dentro de una sección que ya existe.
  */
@@ -487,14 +487,14 @@ export function CityLinks({ exclude, className = '' }: { exclude?: LandingSlug; 
   const cities = CITY_LINKS.filter((c) => c.slug !== exclude)
   return (
     <p className={'max-w-[68ch] text-sm text-ink-muted ' + className}>
-      {exclude ? 'También trabajo con empresas de ' : 'Desarrollo de software a la medida para empresas de '}
+      {exclude ? 'También trabajamos con empresas de ' : 'Desarrollo de software a la medida para empresas de '}
       {cities.map((c, i) => (
         <Fragment key={c.slug}>
           <NextLink className="link-stylus" href={'/es/' + LANDING_PATH[c.slug]}>{c.name}</NextLink>
           {i < cities.length - 2 ? ', ' : i === cities.length - 2 ? ' y ' : ''}
         </Fragment>
       ))}
-      , del resto de México y de otros países: en remoto, con reuniones por video y visitas cuando el proyecto lo pide.
+      . Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
     </p>
   )
 }

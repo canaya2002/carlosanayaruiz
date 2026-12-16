@@ -123,7 +123,7 @@ Sí, si los datos fiscales del cliente están completos y validados. Si falta al
 Normalmente no cambias de PAC. La versión sí puede importar: lo revisamos en la llamada.
 
 **¿Trabajan con empresas fuera de la CDMX?**
-Sí, en todo México y en otros países, de forma remota y con visitas cuando el proyecto lo pide.
+Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ### Siguiente paso
 

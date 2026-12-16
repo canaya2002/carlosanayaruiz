@@ -137,8 +137,8 @@ Sí, con permisos por usuario. Dirección ve todo; cada vendedor, su cartera y s
 **¿Qué tan seguido se actualiza?**
 Lo defines tú: diario, cada hora o casi en tiempo real, según la fuente y lo que realmente necesites.
 
-**¿Trabajas con empresas fuera de la Ciudad de México?**
-Sí, en todo México y en otros países. El trabajo es remoto, por videollamada, con visitas cuando el proyecto lo pide.
+**¿Trabajan con empresas fuera de la Ciudad de México?**
+Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ### Siguiente paso
 

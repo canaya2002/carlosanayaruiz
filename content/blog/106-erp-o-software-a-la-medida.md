@@ -133,8 +133,8 @@ Se evalúan alternativas: SDK local, lectura de base de datos o archivos de impo
 **¿Eres partner de algún ERP?**
 No. Me conecto con los medios documentados por cada fabricante. Licencias y soporte del ERP los da su fabricante o partner.
 
-**¿Atiendes empresas fuera de la Ciudad de México?**
-Sí, en todo México y en otros países. El trabajo es remoto, con videollamadas, y hay visitas presenciales cuando el proyecto lo pide.
+**¿Trabajan con empresas fuera de la Ciudad de México?**
+Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ### Siguiente paso
 

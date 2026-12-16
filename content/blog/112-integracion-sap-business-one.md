@@ -116,8 +116,8 @@ Las dos cosas. Empiezo leyendo; la escritura (pedidos, por ejemplo) se agrega co
 **¿Afecta el rendimiento de SAP?**
 Si se diseña bien, no debería: paginación, caché y consultas acotadas. Se mide en pruebas antes de salir a producción.
 
-**¿Trabajas con empresas fuera de México?**
-Sí. Atiendo empresas en todo México y en otros países, de forma remota y con visitas cuando el proyecto lo pide.
+**¿Trabajan con empresas fuera de México?**
+Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ### Siguiente paso
 

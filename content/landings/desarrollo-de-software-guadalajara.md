@@ -74,12 +74,12 @@ Condiciones completas en [precios](/es/precios).
 - [Cómo integrar CONTPAQi con tu tienda en línea y CRM](/es/blog/integrar-contpaqi-tienda-en-linea-crm)
 - [Portal de proveedores](/es/blog/portal-de-proveedores)
 
-También trabajo con empresas de [la Ciudad de México](/es/desarrollo-de-software-cdmx), [Monterrey](/es/desarrollo-de-software-monterrey) y [Querétaro](/es/desarrollo-de-software-queretaro), del resto de México y de otros países.
+También trabajamos con empresas de [la Ciudad de México](/es/desarrollo-de-software-cdmx), [Monterrey](/es/desarrollo-de-software-monterrey) y [Querétaro](/es/desarrollo-de-software-queretaro). Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ## Preguntas frecuentes
 
 **¿Tienes oficina en Guadalajara?**
-No. Mi base está en la Ciudad de México y trabajo con empresas de Guadalajara de forma remota, en el mismo horario. Viajo cuando el proyecto lo requiere, por ejemplo para ver una planta o capacitar.
+No. La base está en la Ciudad de México y trabajamos con empresas de Guadalajara de forma remota, en el mismo horario. Visitamos cuando el proyecto lo requiere, por ejemplo para ver una planta o capacitar.
 
 **Ya tengo desarrolladores en mi empresa. ¿Para qué te necesito?**
 Para sacar un proyecto acotado que tu equipo no alcanza a atender. Lo entrego en tu repositorio, documentado, para que ellos lo mantengan sin depender de mí.
@@ -87,8 +87,8 @@ Para sacar un proyecto acotado que tu equipo no alcanza a atender. Lo entrego en
 **¿Puedes automatizar la carga al portal de proveedores de mi cliente OEM?**
 Depende del portal. Si tiene API, lo conecto. Si no, te lo digo en la llamada y vemos la alternativa que sí funcione.
 
-**¿Atiendes Zapopan, Tlajomulco, El Salto o el interior de Jalisco?**
-Sí. Da igual si estás en el corredor industrial de El Salto o en Los Altos: trabajamos a distancia y voy en persona cuando hace falta.
+**¿Atienden Zapopan, Tlajomulco, El Salto o el interior de Jalisco?**
+Sí. Da igual si estás en el corredor industrial de El Salto o en Los Altos: trabajamos a distancia y visitamos en persona cuando hace falta.
 
 **Soy distribuidor y uso CONTPAQi. ¿Puedo tener pedidos en línea sin cambiar de sistema?**
 En muchos casos sí, conectando el cotizador a tus existencias y precios. Primero reviso qué permite tu versión, y si hay un límite, te lo digo antes de empezar.

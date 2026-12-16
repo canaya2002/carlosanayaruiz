@@ -75,7 +75,7 @@ Licencias de ERP, PAC o APIs de terceros las cobra cada proveedor y varían. Tod
 - [ERP o software a la medida: cuál te conviene](/es/blog/erp-o-software-a-la-medida)
 - [Cómo implementar IA en pymes de México](/es/blog/como-implementar-ia-en-pymes-mexico)
 
-También trabajo con empresas de [Ciudad de México](/es/desarrollo-de-software-cdmx), [Monterrey](/es/desarrollo-de-software-monterrey) y [Guadalajara](/es/desarrollo-de-software-guadalajara), y atiendo al resto de México y a otros países.
+También trabajamos con empresas de [Ciudad de México](/es/desarrollo-de-software-cdmx), [Monterrey](/es/desarrollo-de-software-monterrey) y [Guadalajara](/es/desarrollo-de-software-guadalajara). Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ## Preguntas frecuentes
 

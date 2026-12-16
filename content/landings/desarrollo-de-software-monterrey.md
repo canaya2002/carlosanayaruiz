@@ -75,7 +75,7 @@ Todos en pesos mexicanos, más IVA. La primera versión es sin costo. La automat
 - [Qué conviene saber antes de un portal de proveedores](/es/blog/portal-de-proveedores)
 - [Reporte de ventas: Excel contra dashboard](/es/blog/reporte-de-ventas-excel-vs-dashboard)
 
-También trabajo con empresas de [Ciudad de México](/es/desarrollo-de-software-cdmx), [Guadalajara](/es/desarrollo-de-software-guadalajara) y [Querétaro](/es/desarrollo-de-software-queretaro), además del resto de México y de otros países.
+También trabajamos con empresas de [Ciudad de México](/es/desarrollo-de-software-cdmx), [Guadalajara](/es/desarrollo-de-software-guadalajara) y [Querétaro](/es/desarrollo-de-software-queretaro). Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
 ## Preguntas frecuentes
 
