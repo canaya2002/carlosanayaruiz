@@ -20,6 +20,7 @@ import { generateBlogIndexGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
 import { BlogFinder } from '@/components/pages/blog-finder'
 import { HeroStrip } from '@/components/visuals/hero-strip'
+import { RecentPosts } from '@/components/sections/recent-posts'
 import { Tilt } from '@/components/pages/tilt'
 
 /**
@@ -256,6 +257,13 @@ export default async function BlogIndexPage({ params }: Props) {
               después del segundo: con el listado largo, quien llega a media
               página no vuelve arriba a buscarla. Solo con artículos: sin
               ninguno, la sección «todavía nada» va sola. */}
+          {/* Lo más reciente: los últimos publicados por fecha, antes del
+              buscador y de los clústeres, para que no queden enterrados en
+              su tema. Solo publicados: respeta el calendario. */}
+          {posts.length > 0 ? (
+            <RecentPosts locale={locale} limit={6} variant="blog" />
+          ) : null}
+
           {posts.length > 0 ? <ReviewCta id="revision-cta-1" /> : null}
 
           {posts.length > 0 ? (

@@ -290,7 +290,7 @@ li[data-tone='low'] .v8-bar i { background: linear-gradient(90deg, #f59e0b, #f97
 
 
 /* ══ Ronda 8 — pasada 2 ══ */
-.cover, .cover-thumb, #blog-list .entry .cover-thumb, .wg-media, .pv-slide, .pv-track-card, .r5-demo, details.r7-faq, .pv-seg,
+.cover, .cover-thumb, #blog-list .entry .cover-thumb, .blog-cards .entry .cover-thumb, .wg-media, .pv-slide, .pv-track-card, .r5-demo, details.r7-faq, .pv-seg,
 .pv-calc-card, .pv-calc-chart, .step-ui, .savings-example, .lead-card, .glass-form, .region-map-frame, .map-inset-frame, .ed-photo-frame {
   border-radius: 24px !important;
 }
