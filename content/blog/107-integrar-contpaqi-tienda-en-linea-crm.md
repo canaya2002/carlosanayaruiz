@@ -11,18 +11,18 @@ tags: ["contpaqi","integraciones","ecommerce","crm","automatización"]
 publishedAt: "2026-12-15T06:12:33Z"
 cluster: "Automatización e IA agéntica"
 ---
-Para integrar CONTPAQi con tu tienda en línea o tu CRM, primero identifica qué producto y versión tienes: los de escritorio como Comercial Premium se integran con su SDK local y un servicio intermedio, y los productos en la nube se integran por API. Con eso claro, el flujo típico es pedido de la tienda → documento en CONTPAQi → factura, sin recaptura. En este artículo explico las vías de integración, una tabla por producto, los casos de Shopify, WooCommerce, Mercado Libre y CRM, y los riesgos que hay que resolver antes de programar.
+Para integrar CONTPAQi con tu tienda en línea o tu CRM, primero identifica qué producto y versión tienes: los de escritorio como Comercial Premium se integran con su SDK local y un servicio intermedio, y los productos en la nube se integran por API. Con eso claro, el flujo típico es pedido de la tienda → documento en CONTPAQi → factura, sin recaptura. En este artículo explicamos las vías de integración, una tabla por producto, los casos de Shopify, WooCommerce, Mercado Libre y CRM, y los riesgos que hay que resolver antes de programar.
 
-> **Oferta:** te armo una versión inicial sin costo con tu propio proceso; si te gusta y te funciona, seguimos con un precio cerrado. [Agenda 15 minutos](/es/agenda) para reunir lo necesario (no es una llamada de ventas).
+> **Oferta:** te armamos una versión inicial sin costo con tu propio proceso; si te gusta y te funciona, seguimos con un precio cerrado. [Agenda 15 minutos](/es/agenda) para reunir lo necesario (no es una llamada de ventas).
 
-*Este texto es informativo. No soy partner ni distribuidor de CONTPAQi; me conecto con lo que el fabricante documenta. Licencias y soporte del sistema los da CONTPAQi o su distribuidor.*
+*Este texto es informativo. No somos partner ni distribuidores de CONTPAQi; nos conectamos con lo que el fabricante documenta. Licencias y soporte del sistema los da CONTPAQi o su distribuidor.*
 
 ### Primero: qué producto de CONTPAQi tienes
 
 Bajo la marca CONTPAQi conviven productos con arquitecturas distintas. Esto define todo lo demás.
 
 - **SDK de escritorio.** CONTPAQi publica un manual de referencia del SDK que, según describe, permite crear aplicaciones para el sistema de CONTPAQi Factura electrónica® y CONTPAQi Comercial Premium®. [2] En su nota de soporte sobre manuales del SDK, CONTPAQi lista con SDK a Comercial Premium, Factura Electrónica y Contabilidad/Bancos, y aclara que CONTPAQi Nóminas no cuenta con SDK. [1]
-- **Base de datos.** Para Comercial Start/Pro, CONTPAQi incluye en su documentación un archivo con la estructura interna de la BDD formada por tablas e índices. [4] Sirve para leer información. Para escribir, no lo recomiendo: escribir directo en la base de datos se salta las reglas de negocio del sistema.
+- **Base de datos.** Para Comercial Start/Pro, CONTPAQi incluye en su documentación un archivo con la estructura interna de la BDD formada por tablas e índices. [4] Sirve para leer información. Para escribir, no lo recomendamos: escribir directo en la base de datos se salta las reglas de negocio del sistema.
 - **Nube.** CONTPAQi tiene un portal de APIs (CONTPAQi Integra) para conectarse con sus productos en la nube, con ambientes de prueba y llaves para producción. [3] Según una nota de prensa del sector, la empresa habilitó arquitecturas de APIs para que distribuidores y desarrolladores aliados adapten los productos a cada pyme. [5]
 
 Antes de diseñar, confirma con tu distribuidor qué incluye tu licencia y tu versión. Es la pregunta que más tiempo ahorra.
@@ -47,7 +47,7 @@ El flujo que más piden distribuidores y comercios:
 2. **El servicio de integración lo recibe.** En Shopify, por ejemplo, una app puede suscribirse al tema de webhook `orders/create`, que ocurre cada vez que se crea un pedido. [7] En otras plataformas se usa su API o webhooks, según lo que cada una documente.
 3. **Se valida:** cliente, RFC si pide factura, productos mapeados, existencias.
 4. **Se crea el documento en CONTPAQi** (pedido, remisión o factura, según tu proceso).
-5. **Si toca factura, se timbra** con tu configuración actual. Detallo este paso en [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0).
+5. **Si toca factura, se timbra** con tu configuración actual. Detallamos este paso en [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0).
 6. **Se devuelve el estado** a la tienda: folio, factura, y existencias actualizadas.
 7. **Los errores quedan registrados** en un lugar donde alguien los pueda resolver.
 
@@ -58,7 +58,7 @@ El CRM es donde vive la venta antes de ser venta. Los dos flujos típicos:
 - **Cliente.** Cuando un prospecto se convierte en cliente en el CRM, se da de alta en CONTPAQi con sus datos fiscales completos. Así no se captura dos veces y no se escribe el nombre de dos formas.
 - **Cotización → pedido.** La cotización aprobada en el CRM se convierte en documento en CONTPAQi. De regreso, el CRM puede mostrar si ya se facturó y si ya se cobró.
 
-La regla que aplico: **cada dato tiene un solo dueño**. Los datos fiscales y el inventario los manda CONTPAQi; el seguimiento comercial lo manda el CRM. Si los dos sistemas pueden editar lo mismo, tarde o temprano no coinciden.
+La regla que aplicamos: **cada dato tiene un solo dueño**. Los datos fiscales y el inventario los manda CONTPAQi; el seguimiento comercial lo manda el CRM. Si los dos sistemas pueden editar lo mismo, tarde o temprano no coinciden.
 
 ### Riesgos que hay que resolver antes de programar
 
@@ -91,7 +91,7 @@ Con productos de escritorio, si el servidor se apaga, la integración se detiene
 
 ### Cuánto cuesta integrar CONTPAQi con tu tienda o CRM
 
-Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proceso (un flujo, por ejemplo pedido → documento), en 5 días hábiles. Si te gusta y te funciona, te doy un precio cerrado. Mis precios publicados (MXN, más IVA):
+Lo primero no cuesta: te armamos una versión inicial sin costo con tu propio proceso (un flujo, por ejemplo pedido → documento), en 5 días hábiles. Si te gusta y te funciona, te damos un precio cerrado. Nuestros precios publicados (MXN, más IVA):
 
 - **Primera versión:** $0.
 - **Automatización de un proceso** (por ejemplo, pedido de la tienda → factura en CONTPAQi): **desde $15,000**.
@@ -99,12 +99,12 @@ Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proce
 
 Lo que mueve el precio: cuántos canales de venta conectas, si hay CRM además de la tienda, cuántos productos hay que mapear y si hay que sincronizar existencias. Las licencias de CONTPAQi, de la tienda, del CRM y el timbrado los cobra cada proveedor y varían.
 
-### Cómo lo hago: primero lo ves, después decides
+### Cómo lo hacemos: primero lo ves, después decides
 
-Lo dirijo yo de principio a fin. Trabajo integraciones con Python (FastAPI) o Node y PostgreSQL para la cola y el registro de errores. Más detalle en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp); si eres distribuidor, también en [software para distribuidores](/es/distribuidores).
+Yo dirijo cada proyecto, de principio a fin. Trabajamos integraciones con Python (FastAPI) o Node y PostgreSQL para la cola y el registro de errores. Más detalle en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp); si eres distribuidor, también en [software para distribuidores](/es/distribuidores).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesito: qué producto y versión de CONTPAQi tienes, qué tienda o CRM usas y un ejemplo de pedido.
-2. **Te armo una versión inicial sin costo con tu propio proceso:** un flujo, cinco días hábiles.
+1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesitamos: qué producto y versión de CONTPAQi tienes, qué tienda o CRM usas y un ejemplo de pedido.
+2. **Te armamos una versión inicial sin costo con tu propio proceso:** un flujo, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.
 
@@ -122,12 +122,12 @@ Sí, si los datos fiscales del cliente están completos y validados. Si falta al
 **¿Necesito cambiar de PAC o de versión?**
 Normalmente no cambias de PAC. La versión sí puede importar: lo revisamos en la llamada.
 
-**¿Trabajas con empresas fuera de la CDMX?**
+**¿Trabajan con empresas fuera de la CDMX?**
 Sí, en todo México y en otros países, de forma remota y con visitas cuando el proyecto lo pide.
 
 ### Siguiente paso
 
-Si hoy alguien recaptura pedidos de la tienda en CONTPAQi, vale la pena medirlo. En 15 minutos reúno lo necesario para armar tu versión inicial sin costo.
+Si hoy alguien recaptura pedidos de la tienda en CONTPAQi, vale la pena medirlo. En 15 minutos reunimos lo necesario para armar tu versión inicial sin costo.
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
