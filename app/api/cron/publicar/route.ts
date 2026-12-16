@@ -157,6 +157,9 @@ export async function GET(request: Request) {
   const rutas = [
     '/es/blog',
     '/es/blog/opengraph-image/card',
+    /* La portada enseña los 3 artículos más recientes. */
+    '/es',
+    '/en',
     '/sitemap.xml',
     '/feed.xml',
   ]

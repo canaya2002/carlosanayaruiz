@@ -13,6 +13,7 @@ import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { Story } from '@/components/home/story'
 import { TrackRecord } from '@/components/home/track-record'
+import { RecentPosts } from '@/components/sections/recent-posts'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { BentoGrid } from '@/components/visuals/bento'
@@ -51,6 +52,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : 'Software a la medida para empresas de cualquier país: portales, dashboards, automatización e IA. Ves la primera versión sin costo en 5 días hábiles.',
   })
 }
+
+/* Los 3 artículos más recientes dependen del reloj (el calendario publica
+   martes y viernes a las 08:00 CDMX). Sin revalidate la portada se quedaría
+   con la lista del último despliegue. Mismo intervalo que el blog. */
+export const revalidate = 900
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params
@@ -287,6 +293,9 @@ export default async function HomePage({ params }: Props) {
       <HydrateNear target=".pv-track">
         <TrackRecord items={experiences} en={en} />
       </HydrateNear>
+
+      {/* Lo más reciente del blog, antes de las preguntas y del cierre. */}
+      <RecentPosts locale={locale} limit={3} variant="home" />
 
       <HydrateNear target='[aria-labelledby="faq"]'>
         <section className="saas-section reveal" aria-labelledby="faq">
