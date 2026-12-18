@@ -310,7 +310,7 @@ function generateDirectorSchema(slug: string): JsonLdNode {
     jobTitle: person.jobTitle,
     worksFor: { '@id': ID.business },
     image: `${BASE_URL}${person.image}`,
-    knowsAbout: [...person.knowsAbout],
+    knowsAbout: [...person.specialties],
   }
 }
 

@@ -1,7 +1,9 @@
+'use client'
+
+import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
-import { SEO_IMAGES } from '@/lib/constants'
-import { DIRECTORS } from '@/data/team'
+import { TEAM, type TeamMember } from '@/data/team'
 
 const PILLARS = [
   {
@@ -47,16 +49,168 @@ const PILLARS = [
   },
 ] as const
 
-const BADGES: Record<string, { es: string; en: string }> = {
-  'juan-pablo-mendoza-alcazar': { es: 'Ingeniería · IA', en: 'Engineering · AI' },
-  'ximena-fernanda-valdes-robles': { es: 'SEO · Crecimiento', en: 'SEO · Growth' },
-  'jorge-alejandro-cardenas-villasenor': {
-    es: 'Consultoría · Operación',
-    en: 'Consulting · Operations',
-  },
+function TeamModal({
+  person,
+  en,
+  onClose,
+}: {
+  person: TeamMember
+  en: boolean
+  onClose: () => void
+}) {
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.body.style.overflow = prev
+      document.removeEventListener('keydown', handleKey)
+    }
+  }, [onClose])
+
+  return (
+    <div
+      className="trust-modal-overlay"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={person.name}
+    >
+      <div className="trust-modal">
+        <button
+          className="trust-modal-close"
+          onClick={onClose}
+          aria-label={en ? 'Close' : 'Cerrar'}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div className="trust-modal-body">
+          <div className="team-modal-header">
+            <Image
+              src={person.image}
+              alt={person.name}
+              width={person.width}
+              height={person.height}
+              sizes="120px"
+              className="team-modal-photo"
+            />
+            <div>
+              <p className="trust-modal-label">
+                {en ? person.role.en : person.role.es}
+              </p>
+              <h2 className="trust-modal-title">{person.name}</h2>
+              <p className="team-modal-meta">
+                {en ? person.since.en : person.since.es}
+                <span aria-hidden="true"> · </span>
+                {en ? person.place.en : person.place.es}
+              </p>
+            </div>
+          </div>
+
+          <div className="trust-modal-section">
+            <p>{en ? person.bio.en : person.bio.es}</p>
+          </div>
+
+          {person.formation && (
+            <div className="trust-modal-section">
+              <h3>{en ? 'Education' : 'Formación'}</h3>
+              <p>{en ? person.formation.en : person.formation.es}</p>
+            </div>
+          )}
+
+          {person.certs && person.certs.length > 0 && (
+            <div className="trust-modal-section">
+              <h3>{en ? 'Certifications' : 'Certificaciones'}</h3>
+              <p className="trust-modal-tags">
+                {person.certs.map((c) => (
+                  <span key={c} className="trust-modal-tag">
+                    {c}
+                  </span>
+                ))}
+              </p>
+            </div>
+          )}
+
+          {person.recognitions && person.recognitions.length > 0 && (
+            <div className="trust-modal-section">
+              <h3>{en ? 'Recognitions' : 'Reconocimientos'}</h3>
+              <ul className="trust-modal-modules">
+                {person.recognitions.map((r) => (
+                  <li key={r.title}>
+                    <strong>{r.title}</strong>
+                    <span className="team-modal-recog-detail">
+                      {en ? r.detail.en : r.detail.es}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {person.background && person.background.length > 0 && (
+            <div className="trust-modal-section">
+              <h3>{en ? 'Background' : 'Trayectoria'}</h3>
+              <p className="trust-modal-tags">
+                {person.background.map((b) => (
+                  <span key={b} className="trust-modal-tag">
+                    {b}
+                  </span>
+                ))}
+              </p>
+            </div>
+          )}
+
+          <div className="trust-modal-section">
+            <h3>{en ? 'Specialties' : 'Especialidades'}</h3>
+            <p className="trust-modal-tags">
+              {person.specialties.map((s) => (
+                <span key={s} className="trust-modal-tag">
+                  {s}
+                </span>
+              ))}
+            </p>
+          </div>
+
+          {person.domain && person.domain.length > 0 && (
+            <div className="trust-modal-section">
+              <h3>{en ? 'Domain' : 'Dominio'}</h3>
+              <p className="trust-modal-tags">
+                {person.domain.map((d) => (
+                  <span key={d} className="trust-modal-tag">
+                    {d}
+                  </span>
+                ))}
+              </p>
+            </div>
+          )}
+
+          <div className="trust-modal-footer">
+            <Link href="/agenda" className="trust-modal-cta">
+              {en ? 'Talk to the team' : 'Hablar con el equipo'}
+              <span aria-hidden="true"> →</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export function TeamBand({ en }: { en: boolean }) {
+  const [openSlug, setOpenSlug] = useState<string | null>(null)
+  const openPerson = openSlug
+    ? TEAM.find((m) => m.slug === openSlug) ?? null
+    : null
+  const handleClose = useCallback(() => setOpenSlug(null), [])
+
   return (
     <section
       className="saas-section trust-band"
@@ -64,9 +218,7 @@ export function TeamBand({ en }: { en: boolean }) {
       aria-labelledby="equipo-title"
     >
       <div className="trust-stage">
-        <p className="trust-kicker">
-          {en ? 'The team' : 'El equipo'}
-        </p>
+        <p className="trust-kicker">{en ? 'The team' : 'El equipo'}</p>
         <h2 id="equipo-title">
           {en
             ? 'Carlos leads every project. The directors keep it moving.'
@@ -79,57 +231,44 @@ export function TeamBand({ en }: { en: boolean }) {
         </p>
 
         <ul className="trust-people">
-          <li className="trust-person" id="carlos-anaya-ruiz">
-            <Image
-              src="/carlos-anaya-ruiz-retrato-fondo-negro-1024.webp"
-              alt={SEO_IMAGES.hdAlt[en ? 'en' : 'es']}
-              width={SEO_IMAGES.hdBlackWidth}
-              height={SEO_IMAGES.hdBlackHeight}
-              sizes="(min-width: 900px) 240px, 46vw"
-            />
-            <div className="trust-person-info">
-              <p className="trust-role">
-                {en ? 'Founder · General Director' : 'Fundador · Director General'}
-              </p>
-              <h3>Carlos Anaya Ruiz</h3>
-              <p>
-                {en
-                  ? 'Since May 2024. PMP and Scrum Master. He personally leads every project.'
-                  : 'Desde mayo de 2024. PMP y Scrum Master. Lidera personalmente cada proyecto.'}
-              </p>
-              <span className="trust-badge">PMP · Scrum Master</span>
-            </div>
-          </li>
-          {DIRECTORS.map((person) => {
-            const badge = BADGES[person.slug]
-            return (
-              <li className="trust-person" id={person.slug} key={person.slug}>
+          {TEAM.map((person) => (
+            <li className="trust-person" id={person.slug} key={person.slug}>
+              <button
+                className="trust-person-trigger"
+                data-team-trigger={person.slug}
+                onClick={() => setOpenSlug(person.slug)}
+                type="button"
+                aria-label={`${en ? 'View background' : 'Ver trayectoria'}: ${person.name}`}
+              >
                 <Image
                   src={person.image}
                   alt={person.name}
                   width={person.width}
                   height={person.height}
-                  sizes="(min-width: 900px) 240px, 46vw"
+                  sizes="(min-width: 1024px) 240px, (min-width: 560px) 46vw, 92vw"
                 />
                 <div className="trust-person-info">
-                  <p className="trust-role">{person.jobTitle}</p>
-                  <h3>{person.name}</h3>
-                  <p>
-                    {en ? person.since.en : person.since.es}
-                    <span aria-hidden="true"> · </span>
-                    {en ? person.place.en : person.place.es}
+                  <p className="trust-role">
+                    {en ? person.role.en : person.role.es}
                   </p>
-                  <p>{en ? person.focus.en : person.focus.es}</p>
-                  {badge && (
-                    <span className="trust-badge">{en ? badge.en : badge.es}</span>
-                  )}
+                  <h3>{person.name}</h3>
+                  <p className="trust-person-focus">
+                    {en ? person.focus.en : person.focus.es}
+                  </p>
+                  <span className="trust-person-cta" aria-hidden="true">
+                    {en ? 'View background' : 'Ver trayectoria'}
+                    <span> →</span>
+                  </span>
                 </div>
-              </li>
-            )
-          })}
+              </button>
+            </li>
+          ))}
         </ul>
 
-        <ul className="trust-pillars" aria-label={en ? 'Operational continuity' : 'Continuidad operativa'}>
+        <ul
+          className="trust-pillars"
+          aria-label={en ? 'Operational continuity' : 'Continuidad operativa'}
+        >
           {PILLARS.map((p) => (
             <li className="trust-pillar" key={p.es}>
               <span className="trust-pillar-icon" aria-hidden="true">
@@ -144,12 +283,16 @@ export function TeamBand({ en }: { en: boolean }) {
         </ul>
 
         <p className="section-more" style={{ marginTop: '1.2rem' }}>
-          <Link href="/sobre-mi" style={{ color: '#c4b5fd', fontWeight: 650, textDecoration: 'none' }}>
+          <Link href="/sobre-mi" className="trust-link">
             {en ? 'More about the team' : 'Más del equipo'}
             <span aria-hidden="true"> →</span>
           </Link>
         </p>
       </div>
+
+      {openPerson && (
+        <TeamModal person={openPerson} en={en} onClose={handleClose} />
+      )}
     </section>
   )
 }
