@@ -638,3 +638,101 @@
 .case-grid-full {
   gap: 1rem;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   MÓVIL (<= 540px): redes como lista glassmorphic de 1 columna.
+   Cada fila: icono · nombre + handle completo en 1 línea · pill · ↗
+   Ningún handle se parte y ningún pill toca el borde de su fila.
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .trust-public .trust-count span {
+    font-size: clamp(3.1rem, 15vw, 6.2rem);
+    letter-spacing: -0.05em;
+  }
+}
+
+@media (max-width: 540px) {
+  .trust-nets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    margin-top: 1.3rem;
+  }
+  .trust-nets > li:last-child:nth-child(odd) { grid-column: auto; }
+  .trust-nets > li { min-width: 0; }
+
+  .trust-net {
+    display: grid;
+    grid-template-columns: 2.45rem minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 0.7rem;
+    row-gap: 0.05rem;
+    min-height: 0;
+    padding: 0.6rem 0.75rem 0.6rem 0.6rem;
+    border-radius: 14px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .trust-net-head { display: contents; }
+
+  .trust-net-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 2.45rem;
+    height: 2.45rem;
+    padding: 0.55rem;
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgb(99 102 241 / 0.28), rgb(124 58 237 / 0.16));
+    border: 1px solid rgb(167 139 250 / 0.22);
+    box-sizing: border-box;
+  }
+
+  .trust-net-name {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .trust-net-handle {
+    grid-column: 2 / 5;
+    grid-row: 2;
+    font-size: clamp(0.84rem, 3.7vw, 0.95rem);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+    min-width: 0;
+  }
+
+  .trust-net-tag {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    font-size: 0.6rem;
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .trust-net-go {
+    grid-column: 4;
+    grid-row: 1;
+    margin: 0;
+    font-size: 0;           /* oculta "Seguir" en móvil; la flecha sigue visible */
+    color: #c4b5fd;
+  }
+  .trust-net-go .trust-net-go-arrow {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .trust-net-tag { display: none; }
+}
