@@ -89,8 +89,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     },
     h1: { es: 'Portales web a medida', en: 'Custom web portals' },
     intro: {
-      es: 'Desarrollo de software a medida para equipos de cualquier país: portales web con roles, tableros y el flujo que el equipo ya opera. No publico el nombre de la empresa. El resultado de cada ficha es estimado.',
-      en: 'Custom software for teams in any country: web portals with roles, dashboards, and the flow the team already runs. I do not publish the company name. Each outcome is estimated.',
+      es: 'Desarrollo de software a medida para equipos de cualquier país: portales web con roles, tableros y el flujo que el equipo ya opera. No publico el nombre de la empresa.',
+      en: 'Custom software for teams in any country: web portals with roles, dashboards, and the flow the team already runs. I do not publish the company name.',
     },
     projects: [
       job(1, 2024, ['Consultoría TI', 'IT consulting'],
@@ -156,8 +156,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     slug: { es: 'automatizacion', en: 'automation' },
     seoTitle: { es: 'Ejemplos de automatización de procesos', en: 'Process automation examples' },
     seoDescription: {
-      es: 'Automatización de procesos para empresas: CFDI, nómina, logística y comercio exterior. Sin nombres de cliente. Cada resultado está marcado como estimado.',
-      en: 'Process automation for businesses: CFDI, payroll, logistics, and foreign trade. No client names. Each outcome is marked as estimated.',
+      es: 'Automatización de procesos para empresas: CFDI, nómina, logística y comercio exterior. Sin nombres de cliente.',
+      en: 'Process automation for businesses: CFDI, payroll, logistics, and foreign trade. No client names.',
     },
     h1: { es: 'Automatización de procesos', en: 'Process automation' },
     intro: {
@@ -228,8 +228,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     slug: { es: 'ia-aplicada', en: 'applied-ai' },
     seoTitle: { es: 'Ejemplos de IA aplicada en empresas', en: 'Applied AI examples for businesses' },
     seoDescription: {
-      es: 'IA para empresas: clasificación de documentos, extracción, asistentes con contenido validado y revisión humana. Sin nombres de cliente. Resultado estimado.',
-      en: 'AI for businesses: document classification, extraction, assistants with validated content, and human review. No client names. Estimated outcome.',
+      es: 'IA para empresas: clasificación de documentos, extracción, asistentes con contenido validado y revisión humana. Sin nombres de cliente.',
+      en: 'AI for businesses: document classification, extraction, assistants with validated content, and human review. No client names.',
     },
     h1: { es: 'IA para empresas', en: 'AI for businesses' },
     intro: {
@@ -294,8 +294,8 @@ export const CASE_GROUPS: readonly CaseGroup[] = [
     slug: { es: 'cloud', en: 'cloud' },
     seoTitle: { es: 'Cloud y DevOps para empresas', en: 'Cloud and DevOps for businesses' },
     seoDescription: {
-      es: 'Infraestructura cloud y DevOps para empresas: Docker, CI/CD, AWS, secretos y monitoreo. Sin nombres de cliente. Resultado estimado.',
-      en: 'Cloud infrastructure and DevOps for businesses: Docker, CI/CD, AWS, secrets, and monitoring. No client names. Estimated outcome.',
+      es: 'Infraestructura cloud y DevOps para empresas: Docker, CI/CD, AWS, secretos y monitoreo. Sin nombres de cliente.',
+      en: 'Cloud infrastructure and DevOps for businesses: Docker, CI/CD, AWS, secrets, and monitoring. No client names.',
     },
     h1: { es: 'Cloud y DevOps', en: 'Cloud and DevOps' },
     intro: {

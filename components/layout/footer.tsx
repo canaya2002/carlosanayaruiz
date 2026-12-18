@@ -11,6 +11,14 @@ function XLogo(props: { className?: string; 'aria-hidden'?: boolean | 'true' }) 
   )
 }
 
+function TikTokLogo(props: { className?: string; 'aria-hidden'?: boolean | 'true' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.77 1.52V6.76a4.85 4.85 0 0 1-1-.07z" />
+    </svg>
+  )
+}
+
 /** Logo de Medium (lucide no lo trae). */
 function MediumLogo(props: { className?: string; 'aria-hidden'?: boolean | 'true' }) {
   return (
@@ -33,6 +41,7 @@ const SOCIAL_ITEMS: {
   { href: SOCIAL_LINKS.instagram, label: 'Instagram', Icon: Instagram },
   { href: SOCIAL_LINKS.facebook, label: 'Facebook', Icon: Facebook },
   { href: SOCIAL_LINKS.x, label: 'X', Icon: XLogo },
+  { href: SOCIAL_LINKS.tiktok, label: 'TikTok', Icon: TikTokLogo },
   { href: SOCIAL_LINKS.medium, label: 'Medium', Icon: MediumLogo },
   { href: SOCIAL_LINKS.github, label: 'GitHub', Icon: Github },
 ]
@@ -332,7 +341,10 @@ export async function Footer() {
         <div className="mt-14 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="stamp">
             &copy; <span data-numeric="">{year}</span> {NAP.name}.{' '}
-            {t('allRightsReserved')}
+            {t('allRightsReserved')}{' '}
+            {en
+              ? 'Persona física con actividad empresarial in Mexico. Carlos leads every project, backed by the directors.'
+              : 'Persona física con actividad empresarial en México. Carlos dirige cada proyecto, con el respaldo de sus directores.'}
           </p>
 
           <ul className="flex flex-wrap items-center gap-x-8">

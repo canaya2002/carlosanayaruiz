@@ -23,7 +23,7 @@ export default async function Image({
     locale: lc,
     eyebrow: en ? 'Cases · Remote' : 'Casos · Remoto',
     title: en ? group.h1.en : group.h1.es,
-    subtitle: en ? 'No client names. Estimated outcome.' : 'Sin nombres de cliente. Resultado estimado.',
+    subtitle: en ? 'No client names on this register.' : 'Este registro no publica nombres de cliente.',
     facts: [String(group.projects.length), en ? 'projects' : 'proyectos', en ? 'Any country' : 'Cualquier país'],
   })
 }

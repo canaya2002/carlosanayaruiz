@@ -27,6 +27,12 @@ export const SITE_CONFIG = {
   defaultLocale: 'es' as const,
   /** First publication of the site. Used as datePublished; never "today". */
   foundingDate: '2025-02-01',
+  /**
+   * Inicio de la consultoría. Distinto de `foundingDate`, que es la primera
+   * publicación del sitio y alimenta `datePublished`. No mover el de arriba
+   * para corregir este.
+   */
+  practiceFounded: '2024-05',
 } as const
 
 /**
@@ -79,7 +85,10 @@ export const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/carlosanayadev/',
   facebook: 'https://www.facebook.com/carlosanayasr',
   x: 'https://x.com/CarlosAnayaRuiz',
+  tiktok: 'https://www.tiktok.com/@carlosanayaruiz',
   medium: 'https://medium.com/@carlosanayaruiz',
+  /** Ficha de Google Business Profile. El cid es público. */
+  googleBusiness: 'https://www.google.com/maps?cid=6998104330342863896',
   crunchbase: 'https://www.crunchbase.com/organization/carlos-anaya-ruiz-eeb2',
   github: 'https://github.com/canaya2002',
   email: NAP.email,
@@ -191,6 +200,13 @@ export const SEARCH_VERIFICATION = {
  * exactly the size it is served at.
  * ════════════════════════════════════════════════════════════════
  */
+/** Retrato con abrigo. Logo de la entidad en el grafo. 1200×1200. */
+export const LOGO = {
+  src: '/logo-abrigo-1200.png',
+  width: 1200,
+  height: 1200,
+} as const
+
 export const SEO_IMAGES = {
   /** Primary headshot. Square source, served responsively. */
   avatar: '/carlos-anaya-ruiz.jpg',

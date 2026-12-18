@@ -4,9 +4,9 @@ import type { PhotoKey } from '@/data/photos'
 import {
   CASE_PROJECTS,
   COMPANY_COUNT,
-  FEATURED_CASES,
   type FeaturedCase,
 } from '@/data/cases'
+import { RealCaseGrid } from '@/components/sections/real-cases'
 
 /**
  * Una foto de AMBIENTE por giro (Pexels, ver public/photos/CREDITS.md). No
@@ -60,15 +60,14 @@ export function CaseCard({
 }
 
 export function CasesPreview({ en }: { en: boolean }) {
-  const preview = FEATURED_CASES.slice(0, 4)
   return (
     <section className="saas-section cases-preview" aria-labelledby="casos-title">
       <div className="section-head">
-        <h2 id="casos-title">{en ? 'Cases by industry' : 'Casos por giro'}</h2>
+        <h2 id="casos-title">{en ? 'Named cases' : 'Casos con nombre'}</h2>
         <p>
           {en
-            ? 'Projects built as outside development for company teams in any country. We do not publish their names.'
-            : 'Proyectos hechos como desarrollo externo para equipos de empresas en cualquier país. Por confidencialidad no publicamos sus nombres.'}
+            ? 'Five engagements published with the label the work actually has: product analysis, development and design, a design proposal, or an implementation. No invented impact figures, and no client reviews.'
+            : 'Cinco trabajos publicados con la etiqueta que de verdad tienen: análisis de producto, desarrollo y diseño, propuesta, o implementación. Sin cifras de impacto inventadas y sin reseñas de clientes.'}
         </p>
         <p className="proof-line">
           <strong>
@@ -80,11 +79,7 @@ export function CasesPreview({ en }: { en: boolean }) {
           </strong>
         </p>
       </div>
-      <div className="case-grid">
-        {preview.map((item) => (
-          <CaseCard key={item.id} item={item} en={en} />
-        ))}
-      </div>
+      <RealCaseGrid en={en} />
       <p className="section-more">
         <Link href="/casos">
           {en ? 'See all cases' : 'Ver todos los casos'}

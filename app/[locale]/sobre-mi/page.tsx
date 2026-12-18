@@ -15,6 +15,7 @@ import { getSkillCategories } from '@/data/skills'
 import { getAwards } from '@/data/awards'
 import { NAP, SEO_IMAGES, SOCIAL_LINKS } from '@/lib/constants'
 import { AgendaCta } from '@/components/agenda-cta'
+import { TeamBand } from '@/components/sections/team-band'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateProfilePageGraph } from '@/lib/schema'
 import { formatShortDate } from '@/lib/utils'
@@ -319,6 +320,8 @@ export default async function AboutPage({ params }: Props) {
               </AgendaCta>
             }
           />
+
+          <TeamBand en={en} />
 
           {/* ═══ HECHOS DE PERFIL ════════════════════════════════
               Cuatro filas, no cuatro paneles. El término a la izquierda y el

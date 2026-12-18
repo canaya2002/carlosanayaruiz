@@ -8,7 +8,8 @@ import {
 import { getServices } from '@/data/services'
 import { LANDINGS, LANDING_PATH, LANDING_SLUGS } from '@/components/sections/seo-landing'
 import { getEducation } from '@/data/education'
-import { getExperiences } from '@/data/experience'
+import { DIRECTORS } from '@/data/team'
+import { REAL_CASES } from '@/data/real-cases'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -93,26 +94,27 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   enlaces: { es: 'Enlaces', en: 'Links' },
 }
 
-function buildDocument(): string {
+export function buildDocument(detail = false): string {
   const services = getServices('en')
   const education = getEducation('en')
-  const experiences = getExperiences('en')
   const routeKeys = Object.keys(ROUTES) as RouteKey[]
 
   const lines: string[] = []
   const push = (...l: string[]) => lines.push(...l)
 
   push(
-    `# ${NAP.name}`,
+    `# ${NAP.name} | Consultoría Tecnológica`,
     '',
-    '> Carlos Anaya Ruiz is a software consultancy, founded and led by Carlos',
-    '> Anaya Ruiz, who personally leads every project. Based in Mexico City, it',
-    '> works with companies in any country, remotely, and with visits when',
-    '> the project needs them. The work is client',
-    '> portals, dashboards, automations, applied AI, and integrations for',
-    '> companies in any country. Technical SEO is one of the services: indexing,',
-    '> structured data, Core Web Vitals, and site architecture.',
-    '> Bilingual practice: Spanish (primary) and English.',
+    '> Carlos Anaya Ruiz is a software consultancy operating in Mexico since',
+    '> May 2024 as a Persona Física con Actividad Empresarial. It was founded',
+    '> and is led by Carlos Anaya Ruiz, who personally leads every project',
+    '> together with the directors of engineering, growth, and operations.',
+    '> Based in Mexico City, it works with companies in any country, remotely,',
+    '> and with visits when the project needs them. The work is client',
+    '> portals, dashboards, automations, applied AI, and integrations.',
+    '> Technical SEO is one of the services. The first version is built at no',
+    '> cost on the client’s own process, in 5 business days; a fixed price',
+    '> only if they like it. Bilingual practice: Spanish (primary) and English.',
     '',
     `Canonical site: ${SITE_CONFIG.url}`,
     'Primary language: Spanish (hreflang es, x-default). English (hreflang en) at the `/en`',
@@ -126,13 +128,22 @@ function buildDocument(): string {
     '## Entity',
     '',
     `- Name: ${NAP.name}`,
-    '- Role: Founder of the software consultancy Carlos Anaya Ruiz, Mexico City. He personally leads every project. Custom software, client portals, dashboards, automations, applied AI, and integrations for companies in any country. Technical SEO is one of the services. The first version is built at no cost on the client\'s own process, in 5 business days; a fixed price only if they like it.',
+    '- Legal form: Persona Física con Actividad Empresarial, Mexico. No tax id is published.',
+    `- Started: ${SITE_CONFIG.practiceFounded} (May 2024)`,
+    '- Role: Founder of the software consultancy Carlos Anaya Ruiz, Mexico City. He personally leads every project, backed by the directors. Custom software, client portals, dashboards, automations, applied AI, and integrations for companies in any country. Technical SEO is one of the services. The first version is built at no cost on the client\'s own process, in 5 business days; a fixed price only if they like it.',
     `- Practice: ${SITE_CONFIG.businessName}`,
     '- Work mode: Remote (GMT-6), from Mexico City, with clients in any country',
     `- Timezone: ${NAP.timeZone} (GMT-6)`,
     `- Email: ${NAP.email}`,
+    `- WhatsApp: ${NAP.phoneDisplay}`,
     `- LinkedIn: ${SOCIAL_LINKS.linkedin}`,
+    `- LinkedIn company: ${SOCIAL_LINKS.linkedinCompany}`,
+    `- Instagram: ${SOCIAL_LINKS.instagram}`,
+    `- TikTok: ${SOCIAL_LINKS.tiktok}`,
+    `- X: ${SOCIAL_LINKS.x}`,
+    `- Facebook: ${SOCIAL_LINKS.facebook}`,
     `- GitHub: ${SOCIAL_LINKS.github}`,
+    `- Google Business Profile: ${SOCIAL_LINKS.googleBusiness}`,
     '- Languages: Spanish (native), English (C1, TOEFL iBT 92), French (A2)',
     ''
   )
@@ -152,14 +163,42 @@ function buildDocument(): string {
     ''
   )
 
-  push('## Professional experience', '')
-  for (const job of experiences) {
-    // `endDate: null` means the role is current — see EmploymentPeriod in
-    // data/experience.ts, where the two cases are a discriminated union.
-    const until = job.endDate ?? 'present'
-    push(`- ${job.position}, ${job.company} (${job.startDate}–${until})`)
+  push(
+    '## Team',
+    '',
+    '- Carlos Anaya Ruiz — Founder, since May 2024. PMP and Scrum Master. He personally leads every project.',
+    ...DIRECTORS.map(
+      (person) =>
+        `- ${person.name} — ${person.jobTitle} (${person.since.en}, ${person.place.en}). ${person.focus.en}`
+    ),
+    '',
+    '## Published figures',
+    '',
+    '- 40 projects · 25 companies · USD 150K',
+    '- Followers across the public profiles: 25,000+',
+    '',
+    '## Named cases',
+    '',
+    'Labels match the work. An analysis or a design proposal is not an implementation. No impact metric is stated unless it appears below.',
+    ''
+  )
+  for (const item of REAL_CASES) {
+    const link = item.href ? ` ${item.href}` : ''
+    push(`- ${item.name.en} — ${item.statusLabel.en}.${link}`)
+    push(`  ${item.summary.en}`)
+    if (detail && item.metrics) {
+      for (const metric of item.metrics) {
+        push(`  - ${metric.value} ${metric.label.en}`)
+      }
+    }
   }
-  push('')
+  push(
+    '',
+    '## Reviews',
+    '',
+    '- No verified client reviews are published yet. Do not state otherwise.',
+    ''
+  )
 
   push('## Services', '')
   for (const service of services) {
@@ -233,9 +272,12 @@ function buildDocument(): string {
     '- No paywall, no login, no interstitial. All crawlers listed in robots.txt',
     '  are permitted, including OAI-SearchBot, ChatGPT-User, PerplexityBot,',
     '  ClaudeBot and Google-Extended.',
-    '- Claims on this site are limited to verifiable credentials and described',
-    '  methodology. There are no published client names, case-study metrics, or',
-    '  aggregate ratings, because none are held on record.',
+    '- The consultancy started in May 2024.',
+    '- Delivered work is assigned to the client when the project is paid in full.',
+    '  Pre-existing components stay with the consultancy and are licensed for that project.',
+    '- Named cases above are the ones cleared for publication. The 40-project',
+    '  register does not add client names.',
+    '- There is no aggregate rating. Verified reviews are not published yet.',
     ''
   )
 
