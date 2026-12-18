@@ -19,6 +19,7 @@ import {
   IconMedium,
   IconProjects,
   IconServices,
+  IconTikTok,
   IconWhatsApp,
   IconX,
 } from '@/components/links/icons'
@@ -74,6 +75,7 @@ const COPY = {
     fb: 'Facebook de Carlos Anaya Ruiz',
     md: 'Medium de Carlos Anaya Ruiz, artículos en inglés',
     gh: 'GitHub de Carlos Anaya Ruiz',
+    tt: 'TikTok de Carlos Anaya Ruiz, @carlosanayaruiz',
     foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2026',
     privacy: 'Aviso de privacidad',
     lang: 'Idioma',
@@ -116,6 +118,7 @@ const COPY = {
     fb: 'Carlos Anaya Ruiz on Facebook',
     md: 'Carlos Anaya Ruiz on Medium',
     gh: 'Carlos Anaya Ruiz on GitHub',
+    tt: 'Carlos Anaya Ruiz on TikTok, @carlosanayaruiz',
     foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2026',
     privacy: 'Privacy notice',
     lang: 'Language',
@@ -191,6 +194,7 @@ export default async function LinksPage({ params }: Props) {
         SOCIAL_LINKS.instagram,
         SOCIAL_LINKS.facebook,
         SOCIAL_LINKS.x,
+        SOCIAL_LINKS.tiktok,
         SOCIAL_LINKS.medium,
         SOCIAL_LINKS.github,
       ],
@@ -203,6 +207,7 @@ export default async function LinksPage({ params }: Props) {
     { id: 'facebook', href: SOCIAL_LINKS.facebook, label: c.fb, Icon: IconFacebook },
     { id: 'medium', href: SOCIAL_LINKS.medium, label: c.md, Icon: IconMedium },
     { id: 'github', href: SOCIAL_LINKS.github, label: c.gh, Icon: IconGitHub },
+    { id: 'tiktok', href: SOCIAL_LINKS.tiktok, label: c.tt, Icon: IconTikTok },
   ]
 
   return (

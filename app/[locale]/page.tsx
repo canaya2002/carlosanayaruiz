@@ -15,6 +15,8 @@ import { Story } from '@/components/home/story'
 import { TrackRecord } from '@/components/home/track-record'
 import { RecentPosts } from '@/components/sections/recent-posts'
 import { CasesPreview } from '@/components/sections/cases-preview'
+import { PublicBuild } from '@/components/sections/public-build'
+import { TeamBand } from '@/components/sections/team-band'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
@@ -156,6 +158,10 @@ export default async function HomePage({ params }: Props) {
         <CasesPreview en={en} />
       </HydrateNear>
 
+      <HydrateNear target=".trust-public">
+        <PublicBuild en={en} />
+      </HydrateNear>
+
       <HydrateNear target='[aria-labelledby="especialidades-title"]'>
         <Specialties en={en} photo />
       </HydrateNear>
@@ -188,6 +194,10 @@ export default async function HomePage({ params }: Props) {
             </AgendaCta>
           </div>
         </section>
+      </HydrateNear>
+
+      <HydrateNear target="#equipo">
+        <TeamBand en={en} />
       </HydrateNear>
 
       <HydrateNear target='.pv-profile'>

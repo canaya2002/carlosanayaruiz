@@ -96,7 +96,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-12-12'
+const LAST_UPDATED = '2026-12-18'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -237,19 +237,18 @@ export default async function PrivacyPage({ params }: Props) {
           body: (
             <>
               <p>
-                The party responsible for the personal data that reaches me
-                through this site is <strong>Carlos Anaya Ruiz</strong>, an
-                independent technical SEO and software development consultant.
-                For the purposes of this notice, the data controller is Carlos
-                Anaya Ruiz, RFC (tax ID) AARC02050492A, with address at Calle
-                Salvador Alvarado 84, interior 13, Colonia Escandón I Sección,
-                Miguel Hidalgo, Mexico City, C.P. 11800.
+                The party responsible for the personal data that reaches this
+                site is <strong>Carlos Anaya Ruiz</strong>, who operates the
+                consultancy in Mexico as a Persona Física con Actividad
+                Empresarial. For the purposes of this notice, the address is
+                Calle Salvador Alvarado 84, interior 13, Colonia Escandón I
+                Sección, Miguel Hidalgo, Mexico City, C.P. 11800.
               </p>
               <p>
-                One person runs this site. There is no team, no agency and no
-                sales department that receives your data simply because it
-                exists. The channel for anything related to this notice —
-                including ARCO requests — is {emailLink}.
+                Carlos personally leads every project, backed by the directors
+                of engineering, growth, and operations. The channel for
+                anything related to this notice — including ARCO requests — is{' '}
+                {emailLink}.
               </p>
               <p>
                 This document is the privacy notice required by Mexico&rsquo;s
@@ -814,21 +813,19 @@ export default async function PrivacyPage({ params }: Props) {
           body: (
             <>
               <p>
-                El responsable del tratamiento de los datos personales que me
+                El responsable del tratamiento de los datos personales que
                 llegan a través de este sitio es{' '}
-                <strong>Carlos Anaya Ruiz</strong>, consultor independiente de
-                SEO técnico y desarrollo de software. Para efectos de este
-                aviso, el responsable es Carlos Anaya Ruiz, con RFC
-                AARC02050492A y domicilio en Calle Salvador Alvarado 84,
-                interior 13, colonia Escandón I Sección, alcaldía Miguel
+                <strong>Carlos Anaya Ruiz</strong>, quien opera la consultoría
+                en México como Persona Física con Actividad Empresarial. Para
+                efectos de este aviso, el domicilio es Calle Salvador Alvarado
+                84, interior 13, colonia Escandón I Sección, alcaldía Miguel
                 Hidalgo, Ciudad de México, C.P. 11800.
               </p>
               <p>
-                Este sitio lo opera una sola persona. No hay equipo, ni agencia,
-                ni área comercial que reciba tus datos por el simple hecho de
-                que existan. El canal para cualquier asunto relacionado con este
-                aviso —incluidas las solicitudes de derechos ARCO— es{' '}
-                {emailLink}.
+                Carlos dirige personalmente cada proyecto, con el respaldo de
+                los directores de ingeniería, crecimiento y operación. El canal
+                para cualquier asunto relacionado con este aviso —incluidas las
+                solicitudes de derechos ARCO— es {emailLink}.
               </p>
               <p>
                 Este documento es el aviso de privacidad que exige la Ley

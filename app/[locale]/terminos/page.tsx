@@ -68,7 +68,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-12-12'
+const LAST_UPDATED = '2026-12-18'
 
 /** Dominio pelado, para el texto. Derivado para que un cambio de dominio
  *  actualice también el copy. */
@@ -212,8 +212,11 @@ export default async function TermsPage({ params }: Props) {
             <>
               <p>
                 These terms govern the use of <code>{DOMAIN}</code>, a site
-                operated by <strong>Carlos Anaya Ruiz</strong>, an independent
-                technical SEO and software development consultant. Browsing the site, reading its content or using its
+                operated by <strong>Carlos Anaya Ruiz</strong>, a software
+                consultancy in Mexico under the régimen of Persona Física con
+                Actividad Empresarial. Carlos personally leads every project,
+                backed by the directors of engineering, growth, and operations.
+                Browsing the site, reading its content or using its
                 contact form means you accept them; if you do not agree with
                 something here, the reasonable course is not to use the site.
               </p>
@@ -347,6 +350,41 @@ export default async function TermsPage({ params }: Props) {
           ),
         },
         {
+          id: 'client-ip',
+          title: 'Who owns the delivered work',
+          body: (
+            <>
+              <p>
+                When a project is paid in full, the intellectual property in
+                the work delivered for that project — source code, design, and
+                documents produced for the client — is assigned to the client.
+                Until that payment, it stays with the consultancy.
+              </p>
+              <p>
+                Components that already existed before the project, and
+                third-party libraries, stay with their owners. The client
+                receives a licence to use those pre-existing components as
+                part of the delivered system. The proposal or contract names
+                them. The site itself, this text, and the consultancy’s own
+                tools are not part of that assignment.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: 'continuity',
+          title: 'Operational continuity',
+          body: (
+            <p>
+              Carlos personally leads every project. Engineering, growth, and
+              operations each have a director, so delivery does not depend on
+              a single calendar. Repositories, accesses, and the written scope
+              of a paid project are handed over with the delivery, on the
+              terms of the proposal.
+            </p>
+          ),
+        },
+        {
           id: 'ip',
           title: 'Intellectual property',
           body: (
@@ -465,8 +503,11 @@ export default async function TermsPage({ params }: Props) {
             <>
               <p>
                 Estos términos rigen el uso de <code>{DOMAIN}</code>, sitio
-                operado por <strong>Carlos Anaya Ruiz</strong>, consultor
-                independiente de SEO técnico y desarrollo de software. Navegar el sitio, leer su contenido o usar
+                operado por <strong>Carlos Anaya Ruiz</strong>, consultoría
+                que trabaja en México como Persona Física con Actividad
+                Empresarial. Carlos dirige personalmente cada proyecto, con
+                el respaldo de los directores de ingeniería, crecimiento y
+                operación. Navegar el sitio, leer su contenido o usar
                 su formulario de contacto implica aceptarlos; si algo aquí no te
                 parece, lo razonable es no usar el sitio.
               </p>
@@ -598,6 +639,41 @@ export default async function TermsPage({ params }: Props) {
                 infraestructura puede ser bloqueado.
               </p>
             </>
+          ),
+        },
+        {
+          id: 'propiedad-cliente',
+          title: 'De quién es el trabajo entregado',
+          body: (
+            <>
+              <p>
+                Al liquidar el proyecto, la propiedad intelectual de lo
+                entregado para ese proyecto —código, diseño y documentos
+                producidos para el cliente— queda a nombre del cliente. Hasta
+                ese pago, queda en la consultoría.
+              </p>
+              <p>
+                Los componentes que ya existían antes del proyecto, y las
+                librerías de terceros, siguen siendo de sus titulares. El
+                cliente recibe una licencia para usar esos componentes previos
+                como parte del sistema entregado. La propuesta o el contrato
+                los nombra. Este sitio, este texto y las herramientas propias
+                de la consultoría no entran en esa cesión.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: 'continuidad',
+          title: 'Continuidad operativa',
+          body: (
+            <p>
+              Carlos dirige personalmente cada proyecto. Ingeniería,
+              crecimiento y operación tienen cada uno un director, así que la
+              entrega no depende de una sola agenda. Los repositorios, los
+              accesos y el alcance escrito de un proyecto pagado se entregan
+              con el sistema, en los términos de la propuesta.
+            </p>
           ),
         },
         {

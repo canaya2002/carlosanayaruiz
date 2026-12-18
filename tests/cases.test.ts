@@ -58,6 +58,9 @@ describe('employer names', () => {
       '../lib/schema.ts',
       '../lib/constants.ts',
       '../app/llms.txt/route.ts',
+      '../app/llms-full.txt/route.ts',
+      '../data/real-cases.ts',
+      '../data/team.ts',
     ]) {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8')
       for (const pattern of EMPLOYERS) assert.doesNotMatch(source, pattern, file)

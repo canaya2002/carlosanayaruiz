@@ -39,10 +39,12 @@ import {
   NAP,
   SOCIAL_LINKS,
   SEO_IMAGES,
+  LOGO,
   ROUTES,
   routeUrl,
   type RouteKey,
 } from './constants'
+import { DIRECTORS } from '@/data/team'
 import type { Locale } from '@/data/types'
 import { getServices } from '@/data/services'
 import { getAwards } from '@/data/awards'
@@ -266,6 +268,7 @@ const SAME_AS: string[] = [
   SOCIAL_LINKS.instagram,
   SOCIAL_LINKS.facebook,
   SOCIAL_LINKS.x,
+  SOCIAL_LINKS.tiktok,
   SOCIAL_LINKS.medium,
   SOCIAL_LINKS.github,
 ]
@@ -276,9 +279,37 @@ const BUSINESS_SAME_AS: string[] = [
   SOCIAL_LINKS.instagram,
   SOCIAL_LINKS.facebook,
   SOCIAL_LINKS.x,
+  SOCIAL_LINKS.tiktok,
   SOCIAL_LINKS.medium,
   SOCIAL_LINKS.crunchbase,
 ]
+
+const directorId = (slug: string): string => `${BASE_URL}/#${slug}`
+
+function generateLogoSchema(): JsonLdNode {
+  return {
+    '@type': 'ImageObject',
+    '@id': `${BASE_URL}/#logo`,
+    url: `${BASE_URL}${LOGO.src}`,
+    contentUrl: `${BASE_URL}${LOGO.src}`,
+    width: LOGO.width,
+    height: LOGO.height,
+  }
+}
+
+function generateDirectorSchema(slug: string): JsonLdNode {
+  const person = DIRECTORS.find((item) => item.slug === slug)
+  if (!person) throw new Error(`Director desconocido: ${slug}`)
+  return {
+    '@type': 'Person',
+    '@id': directorId(person.slug),
+    name: person.name,
+    jobTitle: person.jobTitle,
+    worksFor: { '@id': ID.business },
+    image: `${BASE_URL}${person.image}`,
+    knowsAbout: [...person.knowsAbout],
+  }
+}
 
 /** Topical expertise. Shared by #person and #business so they never drift. */
 const KNOWS_ABOUT: string[] = [
@@ -606,14 +637,20 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
     '@type': 'ProfessionalService',
     '@id': ID.business,
     name: SITE_CONFIG.name,
-    alternateName:
+    alternateName: [
+      locale === 'en'
+        ? 'Carlos Anaya Ruiz | Technology consultancy'
+        : 'Carlos Anaya Ruiz | Consultoría Tecnológica',
       locale === 'en' ? 'Software consultancy' : 'Consultora de software',
+    ],
+    foundingDate: SITE_CONFIG.practiceFounded,
+    logo: { '@id': `${BASE_URL}/#logo` },
     slogan:
       locale === 'en'
         ? 'Carlos personally leads every project.'
         : 'Cada proyecto lo dirige Carlos personalmente.',
     url: BASE_URL,
-    image: { '@id': ID.personImage },
+    image: { '@id': `${BASE_URL}/#logo` },
     description:
       locale === 'en'
         ? 'Software consultancy in Mexico City, serving clients in any country: custom software, client and employee portals, internal tools, and AI automation for small and mid-size businesses. Carlos Anaya Ruiz, the founder, personally leads every project. The first version is free, built on the client\'s own process in 5 business days; a fixed price only if they like it.'
@@ -624,8 +661,13 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
       addressCountry: 'MX',
     },
     founder: { '@id': ID.person },
-    employee: { '@id': ID.person },
+    employee: [
+      { '@id': ID.person },
+      ...DIRECTORS.map((person) => ({ '@id': directorId(person.slug) })),
+    ],
+    telephone: NAP.phoneDisplay,
     email: `mailto:${NAP.email}`,
+    hasMap: SOCIAL_LINKS.googleBusiness,
     areaServed: areaServed(locale),
     availableLanguage: AVAILABLE_LANGUAGES,
     knowsAbout: KNOWS_ABOUT,
@@ -642,6 +684,7 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
       '@type': 'ContactPoint',
       contactType:
         locale === 'en' ? 'Sales enquiries' : 'Consultas de negocio',
+      telephone: NAP.phoneDisplay,
       email: `mailto:${NAP.email}`,
       url: routeUrl('contacto', locale),
       availableLanguage: AVAILABLE_LANGUAGES,
@@ -871,7 +914,9 @@ export function generateLayoutGraph(locale: Locale): SchemaGraph {
   return graph([
     generatePersonSchema(locale),
     generatePersonImageSchema(locale),
+    generateLogoSchema(),
     generateProfessionalServiceSchema(locale),
+    ...DIRECTORS.map((person) => generateDirectorSchema(person.slug)),
     generateWebSiteSchema(locale),
   ])
 }

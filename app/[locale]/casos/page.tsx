@@ -19,6 +19,8 @@ import {
   FEATURED_CASES,
 } from '@/data/cases'
 import { CaseCard } from '@/components/sections/cases-preview'
+import { RealCaseGrid } from '@/components/sections/real-cases'
+import { REAL_CASES } from '@/data/real-cases'
 import { HeroVisual } from '@/components/visuals/scenes'
 import { AgendaCta } from '@/components/agenda-cta'
 import { SectorLink } from '@/components/sections/project-sheet'
@@ -35,8 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const en = locale === 'en'
   const title = en ? 'Case studies by project type' : 'Casos por tipo de proyecto'
   const description = en
-    ? 'Custom software: web portals, process automation, dashboards, integrations, and AI for businesses. No client names.'
-    : 'Software a medida: portales web, automatización de procesos, tableros, integraciones e IA para empresas. Sin nombres de cliente.'
+    ? 'Five named cases with the label the work has, plus 40 projects for 25 companies. No invented impact figures and no client reviews.'
+    : 'Cinco casos con nombre y con la etiqueta del trabajo, más 40 proyectos en 25 empresas. Sin cifras de impacto inventadas y sin reseñas.'
   const canonical = routeUrl('casos', locale as Locale)
   const meta = generatePageMetadata({
     locale: locale as Locale,
@@ -78,9 +80,7 @@ export default async function CasesPage({ params }: Props) {
       item: {
         '@type': 'CreativeWork',
         name: `${en ? project.sector.en : project.sector.es} · ${project.year}`,
-        description: en
-          ? `${project.problem.en} ${project.built.en} ${project.outcome.en}`
-          : `${project.problem.es} ${project.built.es} ${project.outcome.es}`,
+        description: en ? `${project.problem.en} ${project.built.en}` : `${project.problem.es} ${project.built.es}`,
         dateCreated: String(project.year),
         creator: { '@id': `${SITE_CONFIG.url}/#person` },
       },
@@ -95,8 +95,8 @@ export default async function CasesPage({ params }: Props) {
         route: 'casos',
         name: en ? 'Cases by industry' : 'Casos por giro',
         description: en
-          ? 'Projects built as outside development for company teams in any country. Client names are not published.'
-          : 'Proyectos hechos como desarrollo externo para equipos de empresas en cualquier país. No se publican nombres de cliente.',
+          ? 'Five named cases, labeled as analysis, development, design, or implementation, plus a register of projects whose company names are not published.'
+          : 'Cinco casos con nombre, etiquetados como análisis, desarrollo, diseño o implementación, y un registro de proyectos cuyo nombre de empresa no se publica.',
         type: 'CollectionPage',
         hasBreadcrumb: true,
         mainEntityId: listId,
@@ -132,8 +132,8 @@ export default async function CasesPage({ params }: Props) {
         <h1>{en ? 'Cases by industry' : 'Casos por giro'}</h1>
         <p className="saas-lead">
           {en
-            ? 'Projects built as outside development for company teams in any country: custom software, web portals, process automation, dashboards, integrations, and AI for businesses. We do not publish their names. Each outcome is estimated.'
-            : 'Proyectos hechos como desarrollo externo para equipos de empresas en cualquier país: desarrollo de software a medida, portales web, automatización de procesos, tableros, integraciones e IA para empresas. Por confidencialidad no publicamos sus nombres. El resultado de cada ficha es estimado.'}
+            ? 'Five engagements are published with a name and with the label the work has. The register below keeps the company names off the page. There are no client reviews on this site.'
+            : 'Cinco trabajos se publican con nombre y con la etiqueta del encargo. El registro de abajo no pone el nombre de la empresa. En este sitio no hay reseñas de clientes.'}
         </p>
         <div className="saas-actions">
           <AgendaCta className="btn-primary" location="cases-hero">
@@ -143,6 +143,9 @@ export default async function CasesPage({ params }: Props) {
         </div>
         {/* Índice de giros: salta a cada grupo con su recuento. */}
         <nav className="r5-jump" aria-label={en ? 'Jump to an industry' : 'Ir a un giro'}>
+          <a href="#con-nombre">
+            {en ? 'Named' : 'Con nombre'} <span>{REAL_CASES.length}</span>
+          </a>
           <a href="#featured-title">
             {en ? 'In detail' : 'En detalle'} <span>{FEATURED_CASES.length}</span>
           </a>
@@ -155,6 +158,16 @@ export default async function CasesPage({ params }: Props) {
         <div className="case-hero-visual">
           <HeroVisual kind="kpi-ops" en={en} />
         </div>
+      </section>
+
+      <section className="saas-section" id="con-nombre" aria-labelledby="con-nombre-title">
+        <h2 id="con-nombre-title">{en ? 'Named cases' : 'Casos con nombre'}</h2>
+        <p className="saas-lead">
+          {en
+            ? 'The label is the one in the source: product analysis, an owned product, development and design, a design proposal, or an implementation. Impact figures appear only on the anonymized implementation, and only the four that were approved.'
+            : 'La etiqueta es la de la fuente: análisis de producto, producto propio, desarrollo y diseño, propuesta, o implementación. Las cifras de impacto solo aparecen en la implementación anonimizada, y solo las cuatro que están aprobadas.'}
+        </p>
+        <RealCaseGrid en={en} />
       </section>
 
       <section className="saas-section" aria-labelledby="featured-title">
