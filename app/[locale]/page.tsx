@@ -128,6 +128,10 @@ export default async function HomePage({ params }: Props) {
 
       <StackMarquee />
 
+      <HydrateNear target=".trust-public">
+        <PublicBuild en={en} />
+      </HydrateNear>
+
       {/*
         Todo lo que está bajo el pliegue se hidrata al acercarse (o al tocarlo),
         cada bloque en su propio límite: el HTML servido es idéntico, pero la
@@ -156,10 +160,6 @@ export default async function HomePage({ params }: Props) {
 
       <HydrateNear target=".cases-preview">
         <CasesPreview en={en} />
-      </HydrateNear>
-
-      <HydrateNear target=".trust-public">
-        <PublicBuild en={en} />
       </HydrateNear>
 
       <HydrateNear target='[aria-labelledby="especialidades-title"]'>

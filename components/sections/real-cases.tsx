@@ -3,23 +3,31 @@ import { REAL_CASES, type RealCase } from '@/data/real-cases'
 
 function CaseFigure({ item, en }: { item: RealCase; en: boolean }) {
   if (item.image) {
+    const url = item.href
+      ? new URL(item.href).hostname
+      : undefined
     return (
-      <figure className="ed-case-photo">
-        <span className="ed-photo-frame">
-          <Image
-            src={item.image.src}
-            alt={en ? item.image.alt.en : item.image.alt.es}
-            width={item.image.width}
-            height={item.image.height}
-            sizes="(min-width: 1100px) 560px, 96vw"
-          />
-        </span>
+      <figure className="case-browser" data-url={url}>
+        <div className="case-browser-bar" aria-hidden="true">
+          <span className="case-browser-dots"><span /></span>
+          {url && <span className="case-browser-url">{url}</span>}
+        </div>
+        <Image
+          src={item.image.src}
+          alt={en ? item.image.alt.en : item.image.alt.es}
+          width={item.image.width}
+          height={item.image.height}
+          sizes="(min-width: 1100px) 560px, 96vw"
+        />
       </figure>
     )
   }
 
   return (
-    <ul className="trust-metrics" aria-label={en ? 'Approved figures' : 'Cifras aprobadas'}>
+    <ul
+      className="trust-metrics"
+      aria-label={en ? 'Approved figures' : 'Cifras aprobadas'}
+    >
       {item.metrics?.map((metric) => (
         <li key={metric.value + metric.label.es}>
           <strong>{metric.value}</strong>
@@ -30,7 +38,13 @@ function CaseFigure({ item, en }: { item: RealCase; en: boolean }) {
   )
 }
 
-export function RealCaseCard({ item, en }: { item: RealCase; en: boolean }) {
+export function RealCaseCard({
+  item,
+  en,
+}: {
+  item: RealCase
+  en: boolean
+}) {
   const name = en ? item.name.en : item.name.es
   return (
     <article className="case-card trust-case" id={`caso-${item.id}`}>

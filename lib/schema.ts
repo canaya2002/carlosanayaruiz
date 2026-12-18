@@ -45,6 +45,7 @@ import {
   type RouteKey,
 } from './constants'
 import { DIRECTORS } from '@/data/team'
+import { REAL_CASES } from '@/data/real-cases'
 import type { Locale } from '@/data/types'
 import { getServices } from '@/data/services'
 import { getAwards } from '@/data/awards'
@@ -265,6 +266,7 @@ const homeCrumb = (locale: Locale): BreadcrumbItem => ({
  */
 const SAME_AS: string[] = [
   SOCIAL_LINKS.linkedin,
+  SOCIAL_LINKS.linkedinCompany,
   SOCIAL_LINKS.instagram,
   SOCIAL_LINKS.facebook,
   SOCIAL_LINKS.x,
@@ -281,6 +283,7 @@ const BUSINESS_SAME_AS: string[] = [
   SOCIAL_LINKS.x,
   SOCIAL_LINKS.tiktok,
   SOCIAL_LINKS.medium,
+  SOCIAL_LINKS.github,
   SOCIAL_LINKS.crunchbase,
 ]
 
@@ -895,6 +898,23 @@ export function generateSingleServiceSchema(
     },
     mainEntityOfPage: { '@id': pageIdFor(resolved.url) },
   }
+}
+
+export function generateRealCaseSchemas(locale: Locale): JsonLdNode[] {
+  return REAL_CASES.map((item) => {
+    const name = locale === 'en' ? item.name.en : item.name.es
+    const node: JsonLdNode = {
+      '@type': 'CreativeWork',
+      name,
+      description: locale === 'en' ? item.summary.en : item.summary.es,
+      creator: { '@id': ID.person },
+      provider: { '@id': ID.business },
+    }
+    if (item.href) {
+      node.url = item.href
+    }
+    return node
+  })
 }
 
 /* ══════════════════════════════════════════════════════════════════════

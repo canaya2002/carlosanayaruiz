@@ -8,6 +8,7 @@ import { routeUrl } from '@/lib/constants'
 import { OG_SIZE } from '@/lib/og'
 import {
   generateBreadcrumbSchema,
+  generateRealCaseSchemas,
   generateWebPageSchema,
   type JsonLdNode,
 } from '@/lib/schema'
@@ -35,10 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
-  const title = en ? 'Case studies by project type' : 'Casos por tipo de proyecto'
+  const title = en ? 'Cases — 5 named, 40 projects, 25 companies' : 'Casos — 5 con nombre, 40 proyectos, 25 empresas'
   const description = en
-    ? 'Five named cases with the label the work has, plus 40 projects for 25 companies. No invented impact figures and no client reviews.'
-    : 'Cinco casos con nombre y con la etiqueta del trabajo, más 40 proyectos en 25 empresas. Sin cifras de impacto inventadas y sin reseñas.'
+    ? 'Five named cases with the real label: analysis, development, design, or implementation. 40 projects for 25 companies. No invented impact figures.'
+    : 'Cinco casos con nombre y etiqueta real: análisis, desarrollo, diseño o implementación. 40 proyectos en 25 empresas. Sin cifras de impacto inventadas.'
   const canonical = routeUrl('casos', locale as Locale)
   const meta = generatePageMetadata({
     locale: locale as Locale,
@@ -110,6 +111,7 @@ export default async function CasesPage({ params }: Props) {
         lc,
         pageUrl
       ),
+      ...generateRealCaseSchemas(lc),
     ],
   }
 
