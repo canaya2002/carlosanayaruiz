@@ -38,9 +38,56 @@
   .r7-strip-item[data-k='1'] { display: none; }
 }
 
-/* Perfil (portada): la tarjeta «conciliar_gastos.py» salía del borde de la
-   foto con 136 px de ancho. En teléfono va DEBAJO de la foto, montada
-   sobre su borde inferior, con el ancho de la foto. */
+/* ═══ Ronda 11b · anti-clipping fix — ALL VIEWPORTS (desktop + mobile) ═══
+   Garantiza que Especialidades, conciliar_gastos.py, Servicios, Casos,
+   Industrias, Contacto, Blog, Agenda, Sobre mí NUNCA recorten filas ni
+   subtítulos en ningún viewport. */
+:where(.ed-print-img, .r7-strip-item, .ed-photo-frame, .ed-hv-photo, .r7-journey-photo, span, div, figure):has(> .v8-scene-fill) {
+  aspect-ratio: auto !important;
+  height: auto !important;
+}
+
+.v8-scene.v8-scene-fill {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: clamp(0.85rem, 1.8vw, 1.35rem);
+  overflow: hidden;
+}
+
+.v8-scene-fill .v8-scene-ui {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateZ(0);
+}
+
+.v8-scene-fill .v8-scene-ui:hover {
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-3px);
+}
+
+/* ═══ Perfil · fix «conciliar_gastos.py» sobre retrato de Carlos ═══
+   Desktop AND mobile: la tarjeta nunca se superpone al retrato de forma
+   incorrecta; en escritorio flota en la esquina inferior derecha. */
+.pv-profile-photo {
+  transform-style: flat !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+.pv-profile-photo img:not(.ed-print img) {
+  animation: none !important;
+  position: relative;
+  z-index: 1;
+  border-radius: 1.25rem !important;
+}
+
+/* Móvil: la tarjeta va DEBAJO de la foto, montada sobre su borde inferior. */
 @media (max-width: 47.99rem) {
   .pv-profile-photo .ed-print-profile {
     position: relative;
@@ -51,29 +98,131 @@
     margin: -2.25rem auto 0;
     rotate: -1deg;
   }
-  .pv-profile-photo .ed-print-profile .ed-print-img { aspect-ratio: 4 / 3; }
+  .pv-profile-photo .ed-print-profile .ed-print-img {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    border-radius: 20px;
+  }
   .pv-profile-photo { margin-bottom: 0 !important; }
 }
 
-/* Ronda 11b · en teléfono ninguna escena se corta contra su borde: la escena
-   deja de ser una ventana recortada y crece hasta mostrar todas sus filas,
-   con su propio relleno abajo. El brillo y la animación se quedan. */
-@media (max-width: 699px) {
-  :where(.ed-print-img, .r7-strip-item, .ed-photo-frame, .ed-hv-photo, span, div, figure):has(> .v8-scene-fill) {
+/* Escritorio: la tarjeta flota en la esquina inferior derecha del retrato. */
+@media (min-width: 48rem) {
+  .pv-profile-photo .ed-print-profile {
+    position: absolute;
+    z-index: 10 !important;
+    right: -8%;
+    bottom: -6%;
+    width: 64%;
+    max-width: 21rem;
+    rotate: 1.5deg;
+    background: #ffffff !important;
+    border: 1px solid rgb(79 70 229 / 0.14);
+    box-shadow: 0 24px 48px -18px rgb(15 14 28 / 0.32);
+    padding: 6px;
+  }
+  .pv-profile-photo .ed-print-profile .ed-print-img {
     aspect-ratio: auto !important;
     height: auto !important;
+    border-radius: 20px;
   }
-  .v8-scene.v8-scene-fill {
-    position: relative;
-    inset: auto;
-    display: block;
-    padding: 1.1rem 0.9rem 1.6rem;
-  }
-  .v8-scene-fill .v8-scene-ui {
-    position: relative;
-    left: auto; right: auto; top: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .pv-profile-photo .ed-print-profile .ed-print-img { aspect-ratio: auto !important; }
+}
+
+/* ═══ Story · «Una práctica, cuatro resultados» ═══════════════════════ */
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .pv-story { height: 240vh !important; }
+}
+
+.pv-story-words button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  display: inline;
+}
+
+/* ═══ Showcase / Dial / Page-ink · fix clipping ══════════════════════ */
+.showcase-stage {
+  overflow: visible !important;
+  height: auto !important;
+}
+
+.showcase-stage-bg,
+.showcase-stage-veil {
+  border-radius: inherit;
+}
+
+.dial {
+  overflow: visible !important;
+}
+
+.page-ink {
+  overflow: hidden;
+  min-height: 28rem;
+}
+
+/* ═══ Fundador / Agenda / Precios · upgrades ═════════════════════════ */
+.fact-stage.fact-stage-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 1rem !important;
+}
+
+iframe.agenda-frame {
+  border-radius: 1.25rem !important;
+  box-shadow: 0 24px 60px -30px rgb(15 14 28 / 0.18) !important;
+  min-height: 700px !important;
+}
+
+.count-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.count-tile .count-num {
+  text-align: left;
+}
+
+/* ═══ Final visual QA polish (Perfil card position + Story button contrast) ═══ */
+.pv-profile-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.25rem !important;
+}
+.pv-profile-photo .ed-print-profile {
+  position: relative !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  width: min(92%, 20.5rem) !important;
+  max-width: 20.5rem !important;
+  margin: -2.25rem 0 0 auto !important;
+  rotate: 1deg !important;
+  z-index: 10 !important;
+  background: #ffffff !important;
+  border: 1px solid rgb(79 70 229 / 0.16) !important;
+  box-shadow: 0 24px 48px -18px rgb(15 14 28 / 0.3) !important;
+  padding: 6px !important;
+}
+.pv-profile-photo .ed-print-profile .r9-toast-in {
+  display: none !important;
+}
+.pv-story-words button {
+  color: rgb(244 241 235 / 0.45) !important;
+  transition: color 0.35s ease;
+}
+.pv-story-words button:hover {
+  color: rgb(244 241 235 / 0.85) !important;
+}
+.pv-story[data-step="0"] .pv-story-words [data-i="0"],
+.pv-story[data-step="1"] .pv-story-words [data-i="1"],
+.pv-story[data-step="2"] .pv-story-words [data-i="2"],
+.pv-story[data-step="3"] .pv-story-words [data-i="3"] {
+  color: #ffffff !important;
 }

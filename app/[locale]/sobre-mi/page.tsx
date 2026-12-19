@@ -21,7 +21,6 @@ import { generateProfilePageGraph } from '@/lib/schema'
 import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
-import { PageInk } from '@/components/visuals/page-ink'
 import { CountUp } from '@/components/pages/count-up'
 
 /**
@@ -304,49 +303,17 @@ export default async function AboutPage({ params }: Props) {
             </div>
           </section>
 
-          <PageInk
-            en={en}
-            kind="board"
-            title={en ? 'Replies within 24 hours.' : 'Responde en menos de 24 h.'}
-            body={
-              en
-                ? 'Based in Mexico City, working with clients anywhere. PMP and Scrum Master. Spanish and English. Carlos personally leads every project.'
-                : 'Desde Ciudad de México, con clientes de cualquier país. PMP y Scrum Master. Español e inglés. Carlos dirige personalmente cada proyecto.'
-            }
-            action={
-              <AgendaCta className="btn-primary" location="about-ink">
-                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-                <span className="btn-arrow" aria-hidden="true">→</span>
-              </AgendaCta>
-            }
-          />
-
           <TeamBand en={en} />
 
           {/* ═══ HECHOS DE PERFIL ════════════════════════════════
-              Cuatro filas, no cuatro paneles. El término a la izquierda y el
-              dato a la derecha: es una ficha, y una ficha se lee en columna. */}
+              Cuatro tarjetas en rejilla 2×2. El retrato ya aparece en el
+              Hero y en TeamBand, así que no se repite aquí. */}
           <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
             <p className="stamp">
               {en ? 'identity · on record' : 'identidad · en registro'}
             </p>
 
-            <div className="fact-stage">
-              <figure className="fact-portrait">
-                <Image
-                  src={SEO_IMAGES.hdBlack}
-                  alt={SEO_IMAGES.hdAlt[locale]}
-                  width={SEO_IMAGES.hdBlackWidth}
-                  height={SEO_IMAGES.hdBlackHeight}
-                  sizes="(max-width: 480px) 90vw, 425px"
-                  quality={95}
-                  className="portrait-shot studio-main"
-                />
-                <figcaption>
-                  <b>{personal.name}</b>
-                  <span>{personal.location}</span>
-                </figcaption>
-              </figure>
+            <div className="fact-stage fact-stage-grid">
               {facts.map((fact) => (
                 <article key={fact.term} className="fact-tile">
                   <span className="fact-mark" aria-hidden="true">

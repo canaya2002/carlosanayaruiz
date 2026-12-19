@@ -225,8 +225,9 @@ li[data-tone='low'] .v8-bar i { background: linear-gradient(90deg, #f59e0b, #f97
     display: block; position: absolute; z-index: 1;
     right: clamp(1.5rem, 5vw, 5rem); top: 50%;
     width: min(26rem, 34vw);
+    max-height: calc(100% - 2rem);
     translate: 0 -50%;
-    animation: r8-float 8s ease-in-out infinite;
+    animation: r8-ink-float 8s ease-in-out infinite;
   }
   .v8-ink-float .vis-win { border-radius: 22px; box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08); }
   .v8-ink-float .vis-cap { color: rgb(255 255 255 / 0.55); }
@@ -245,6 +246,7 @@ li[data-tone='low'] .v8-bar i { background: linear-gradient(90deg, #f59e0b, #f97
 }
 @keyframes r8-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8%, 6%) scale(1.12); } }
 @keyframes r8-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes r8-ink-float { 0%, 100% { translate: 0 -50%; } 50% { translate: 0 calc(-50% - 8px); } }
 @keyframes r8-in { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
 @keyframes r8-grow { from { transform: scaleX(0); } }
 @keyframes r8-rise { from { transform: scaleY(0); } }

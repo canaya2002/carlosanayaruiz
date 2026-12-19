@@ -50,43 +50,56 @@ const STEPS = [
  */
 export function Story({ en }: { en: boolean }) {
   const ref = useRef<HTMLElement>(null)
+  const progressRef = useRef<HTMLSpanElement>(null)
   const lang = en ? 'en' : 'es'
 
   useEffect(() => {
     const node = ref.current
     if (!node) return
+
     const pinned = window.matchMedia('(prefers-reduced-motion: no-preference)')
     let frame = 0
+    let lastStep = -1
+
     const update = () => {
-      if (!pinned.matches) {
-        node.style.removeProperty('--p')
-        node.style.removeProperty('--sp')
-        return
-      }
+      if (!pinned.matches) return
+
       const box = node.getBoundingClientRect()
+
+      // Only do work when the section is near / inside the viewport
+      if (box.bottom <= 0 || box.top >= window.innerHeight) return
+
       const total = node.offsetHeight - window.innerHeight
       const progress = total <= 0 ? 1 : Math.min(1, Math.max(0, -box.top / total))
-      node.style.setProperty('--p', progress.toFixed(3))
+
+      // Update only the progress bar span via transform — no CSS custom props on section
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress.toFixed(3)})`
+      }
+
       const raw = progress * STEPS.length * 0.999
       const n = Math.min(STEPS.length - 1, Math.floor(raw))
-      // Progreso DENTRO de la escena: alimenta la deriva 3D de la maqueta activa.
-      node.style.setProperty('--sp', (raw - n).toFixed(3))
-      const step = String(n)
-      if (node.dataset.step !== step) {
-        node.dataset.step = step
+
+      // Only touch the DOM when the discrete step actually changes
+      if (n !== lastStep) {
+        lastStep = n
+        node.dataset.step = String(n)
         node.querySelectorAll<HTMLElement>('.pv-story-scene').forEach((scene, i) => {
           scene.dataset.state = i < n ? 'past' : i === n ? 'now' : 'next'
         })
       }
     }
+
     const onScroll = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(update)
     }
+
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     pinned.addEventListener('change', onScroll)
+
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
@@ -95,6 +108,30 @@ export function Story({ en }: { en: boolean }) {
     }
   }, [])
 
+  /**
+   * Clicking a word scrolls smoothly to the position inside the story section
+   * that corresponds to that step's progress fraction.
+   */
+  const handleWordClick = (stepIndex: number) => {
+    const node = ref.current
+    if (!node) return
+
+    const reduced = !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    const total = node.offsetHeight - window.innerHeight
+
+    if (total <= 0 || reduced) {
+      // Not pinned / reduced motion: just scroll the scene into view
+      const scene = node.querySelectorAll<HTMLElement>('.pv-story-scene')[stepIndex]
+      scene?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      return
+    }
+
+    // Calculate the scroll position that puts this step at the start of its range
+    const fraction = stepIndex / STEPS.length
+    const targetScrollY = node.offsetTop + fraction * total
+    window.scrollTo({ top: targetScrollY, behavior: 'smooth' })
+  }
+
   return (
     <section className="pv-story" ref={ref} data-step="0" aria-labelledby="story-title">
       <div className="pv-story-pin">
@@ -102,13 +139,23 @@ export function Story({ en }: { en: boolean }) {
           <p className="pv-eyebrow">{en ? 'One practice, four outcomes' : 'Una práctica, cuatro resultados'}</p>
           <h2 id="story-title" className="pv-story-words">
             {STEPS.map((step, i) => (
-              <span key={step.id} data-i={i}>
+              <button
+                key={step.id}
+                type="button"
+                data-i={i}
+                onClick={() => handleWordClick(i)}
+                style={{
+                  all: 'unset',
+                  cursor: 'pointer',
+                  display: 'inline',
+                }}
+              >
                 {step.word[lang]}
-              </span>
+              </button>
             ))}
           </h2>
           <div className="pv-story-progress" aria-hidden="true">
-            <span />
+            <span ref={progressRef} />
           </div>
           <ol className="pv-story-dots" aria-hidden="true">
             {STEPS.map((step, i) => (
