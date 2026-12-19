@@ -10,6 +10,7 @@ import {
   type RealCase,
   type CaseCategory,
 } from '@/data/real-cases'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 function CaseFigure({ item, en }: { item: RealCase; en: boolean }) {
   if (item.image) {
@@ -183,7 +184,7 @@ export function RealCaseCard({
 }) {
   const name = en ? item.name.en : item.name.es
   return (
-    <article className="case-card trust-case" id={`caso-${item.id}`}>
+    <TiltCard as="article" maxTilt={4} className="case-card trust-case" id={`caso-${item.id}`}>
       <button
         className="case-trigger"
         data-case-trigger={item.id}
@@ -206,7 +207,7 @@ export function RealCaseCard({
           </span>
         </div>
       </button>
-    </article>
+    </TiltCard>
   )
 }
 

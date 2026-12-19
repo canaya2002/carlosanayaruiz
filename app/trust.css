@@ -1,8 +1,55 @@
 /* ───────────────────────────────────────────────────────────────
    Equipo · redes · casos reales.
-   Superficie oscura editorial (#0B0C10), tipografía nítida,
-   bordes sutiles, cero neón. Hover mueve solo transform y opacity.
+   Premium 3D: biseles metálicos, cristal esmerilado, medallones
+   táctiles, profundidad multicapa. Superficie oscura
+   arquitectónica (#0B0C10 / #0E1017).
    ─────────────────────────────────────────────────────────────── */
+
+/* ── TILT-3D ENGINE ── */
+.tilt-3d {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease;
+  will-change: transform;
+}
+.tilt-3d[data-tilting='true'] {
+  transition: transform 0.08s linear,
+              box-shadow 0.15s ease,
+              border-color 0.15s ease;
+}
+.tilt-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.tilt-3d:hover::before,
+.tilt-3d[data-tilting='true']::before {
+  opacity: 1;
+}
+.tilt-3d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+}
 
 /* ── STAGE ── */
 .trust-stage {
@@ -10,8 +57,16 @@
   padding: clamp(1.6rem, 1rem + 2.4vw, 3rem);
   border-radius: 20px;
   color: #FAFAFA;
-  background: #0B0C10;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(124, 58, 237, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 90%, rgba(59, 130, 246, 0.07), transparent 55%),
+    #090A0F;
   border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 30px 70px -24px rgba(10, 12, 24, 0.5),
+    0 12px 28px -12px rgba(10, 12, 24, 0.3);
 }
 
 /* ── KICKER ── */
@@ -67,7 +122,11 @@
   font-weight: 780;
   letter-spacing: -0.05em;
   line-height: 0.95;
-  color: #FAFAFA;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 58%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(139, 92, 246, 0.28));
 }
 .trust-count-desc {
   font-size: clamp(1rem, 0.6rem + 1.6vw, 1.5rem) !important;
@@ -112,47 +171,110 @@
   height: 100%;
 }
 
+/* ── NETWORK TILE 3D ── */
 .trust-net {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.85rem 0.5rem 0.75rem;
+  gap: 0.55rem;
+  padding: 1rem 0.5rem 0.85rem;
   color: rgb(255 255 255 / 0.72);
   text-decoration: none;
   border-radius: 14px;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(255 255 255 / 0.03);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
   text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 6px 20px -8px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
 }
 
+/* ── 3D SQUIRCLE MEDALLION ── */
 .trust-net-icon {
+  position: relative;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  color: rgb(255 255 255 / 0.6);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  transform: translateZ(20px);
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+    0 4px 12px -2px rgba(0, 0, 0, 0.45);
 }
 .trust-net-icon svg {
-  width: 100%;
-  height: 100%;
-  fill: currentColor;
+  width: 28px;
+  height: 28px;
+  fill: #FFFFFF;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  position: relative;
+  z-index: 1;
+}
+
+/* Brand medallion gradients */
+.trust-net-icon[data-brand='instagram'] {
+  background: linear-gradient(145deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 4px 14px -2px rgba(221, 42, 123, 0.4);
+}
+.trust-net-icon[data-brand='linkedin'] {
+  background: linear-gradient(145deg, #0A66C2 0%, #004182 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 4px 14px -2px rgba(10, 102, 194, 0.4);
+}
+.trust-net-icon[data-brand='tiktok'] {
+  background: linear-gradient(145deg, #18181B 0%, #09090B 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.5),
+    0 4px 14px -2px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(0, 224, 255, 0.12),
+    0 0 0 1px rgba(255, 0, 80, 0.08);
+}
+.trust-net-icon[data-brand='x'] {
+  background: linear-gradient(145deg, #27272A 0%, #09090B 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 4px 14px -2px rgba(0, 0, 0, 0.5);
+}
+.trust-net-icon[data-brand='facebook'] {
+  background: linear-gradient(145deg, #1877F2 0%, #0C4A9E 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 4px 14px -2px rgba(24, 119, 242, 0.4);
+}
+.trust-net-icon[data-brand='github'] {
+  background: linear-gradient(145deg, #334155 0%, #0F172A 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.4),
+    0 4px 14px -2px rgba(51, 65, 85, 0.4);
 }
 
 .trust-net-label {
   font-size: 0.78rem;
   line-height: 1.3;
+  transform: translateZ(10px);
 }
 .trust-net-label strong {
   display: block;
   font-weight: 620;
-  color: rgb(255 255 255 / 0.88);
+  color: rgb(255 255 255 / 0.92);
 }
 
-.trust-net-arrow {
-  font-size: 0.75rem;
-  color: rgb(255 255 255 / 0.3);
-}
-
+/* GitHub full-width row (last odd child) */
 .trust-nets > li:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
@@ -176,7 +298,7 @@
   }
   .trust-nets > li:last-child:nth-child(odd) > .trust-net {
     flex-direction: column;
-    padding: 0.85rem 0.5rem 0.75rem;
+    padding: 1rem 0.5rem 0.85rem;
   }
   .trust-nets > li:last-child:nth-child(odd) .trust-net-label strong {
     display: block;
@@ -190,8 +312,12 @@
     gap: 0.75rem;
   }
   .trust-net-icon {
-    width: 32px;
-    height: 32px;
+    width: 52px;
+    height: 52px;
+  }
+  .trust-net-icon svg {
+    width: 30px;
+    height: 30px;
   }
 }
 
@@ -228,8 +354,11 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 14px;
-  background: rgb(255 255 255 / 0.03);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.012) 100%);
   border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 8px 24px -8px rgba(0, 0, 0, 0.45);
   min-width: 0;
 }
 
@@ -322,8 +451,11 @@
   align-items: flex-start;
   padding: 0.85rem 0.95rem;
   border-radius: 12px;
-  background: rgb(255 255 255 / 0.03);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.012) 100%);
   border: 1px solid rgb(255 255 255 / 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 12px -4px rgba(0, 0, 0, 0.3);
   min-width: 0;
   height: auto;
   overflow-wrap: break-word;
@@ -337,9 +469,12 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: rgb(255 255 255 / 0.06);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
   border: 1px solid rgb(255 255 255 / 0.1);
-  color: rgb(255 255 255 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px -1px rgba(0, 0, 0, 0.3);
+  color: rgb(255 255 255 / 0.55);
 }
 
 .trust-pillar-icon svg {
@@ -387,20 +522,15 @@
   padding: 0.35rem 0.85rem;
   font-size: 0.8rem;
   font-weight: 560;
-  color: rgb(255 255 255 / 0.55);
-  background: transparent;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  color: #334155 !important;
+  background: #ffffff !important;
+  border: 1px solid rgb(15 23 42 / 0.14) !important;
   border-radius: 999px;
   cursor: pointer;
   font-family: inherit;
   line-height: 1.4;
 }
 
-.case-filter-pill {
-  color: #334155 !important;
-  background: #ffffff !important;
-  border: 1px solid rgb(15 23 42 / 0.14) !important;
-}
 .case-filter-pill:hover {
   color: #0b0c10 !important;
   border-color: rgb(15 23 42 / 0.35) !important;
@@ -409,6 +539,9 @@
   color: #FAFAFA !important;
   background: #0B0C10 !important;
   border-color: #0B0C10 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px -2px rgba(124, 58, 237, 0.2);
 }
 
 .case-filter-pill:focus-visible {
@@ -418,13 +551,17 @@
 
 /* ── CASE CARD (trust context) ── */
 .trust-case {
-  background: #0B0C10 !important;
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.008) 100%), #0B0C10 !important;
   border: 1px solid rgb(255 255 255 / 0.1) !important;
   border-radius: 18px !important;
   overflow: hidden !important;
   padding: 0 !important;
   color: #FAFAFA !important;
-  box-shadow: 0 20px 44px -24px rgb(11 12 16 / 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px -24px rgb(11 12 16 / 0.5),
+    0 8px 20px -10px rgb(11 12 16 / 0.3) !important;
 }
 .trust-case .case-trigger-summary {
   color: rgb(255 255 255 / 0.72) !important;
@@ -813,47 +950,69 @@
   margin-top: 0.1rem;
 }
 
-/* ── HOVER INTERACTIONS ── */
+/* ── HOVER INTERACTIONS (desktop with pointer) ── */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .trust-person {
-    transition: border-color 0.25s ease,
-                transform 0.25s ease;
-  }
   .trust-person:hover {
     border-color: rgb(255 255 255 / 0.18);
-    transform: translateY(-2px);
+  }
+  .trust-person:hover img {
+    transform: scale(1.035);
+  }
+  .trust-person img {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .trust-net {
-    transition: border-color 0.2s ease,
-                transform 0.2s ease,
-                background 0.2s ease;
-  }
   .trust-net:hover {
-    border-color: rgb(255 255 255 / 0.22);
-    background: rgb(255 255 255 / 0.06);
-    transform: translateY(-3px);
+    border-color: rgb(255 255 255 / 0.2);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
   }
   .trust-net:hover .trust-net-icon {
-    color: rgb(255 255 255 / 0.85);
-  }
-  .trust-net:hover .trust-net-arrow {
-    color: rgb(255 255 255 / 0.6);
+    transform: translateZ(28px) scale(1.06);
   }
   .trust-net-icon {
-    transition: color 0.2s ease;
-  }
-  .trust-net-arrow {
-    transition: color 0.2s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .trust-case {
-    transition: border-color 0.25s ease,
-                transform 0.25s ease;
+  /* Brand glow on hover */
+  .trust-net[data-brand='instagram']:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 6px 20px -8px rgba(0, 0, 0, 0.5),
+      0 0 24px -6px rgba(221, 42, 123, 0.2);
   }
+  .trust-net[data-brand='linkedin']:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 6px 20px -8px rgba(0, 0, 0, 0.5),
+      0 0 24px -6px rgba(10, 102, 194, 0.2);
+  }
+  .trust-net[data-brand='tiktok']:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 6px 20px -8px rgba(0, 0, 0, 0.5),
+      0 0 24px -6px rgba(0, 224, 255, 0.15);
+  }
+  .trust-net[data-brand='x']:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 6px 20px -8px rgba(0, 0, 0, 0.5),
+      0 0 24px -6px rgba(255, 255, 255, 0.1);
+  }
+  .trust-net[data-brand='facebook']:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 6px 20px -8px rgba(0, 0, 0, 0.5),
+      0 0 24px -6px rgba(24, 119, 242, 0.2);
+  }
+  .trust-net[data-brand='github']:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 6px 20px -8px rgba(0, 0, 0, 0.5),
+      0 0 24px -6px rgba(148, 163, 184, 0.15);
+  }
+
   .trust-case:hover {
     border-color: rgb(255 255 255 / 0.16) !important;
-    transform: translateY(-2px);
   }
 
   .case-trigger-cta span,
@@ -935,8 +1094,26 @@
   }
 }
 
+/* ── ACTIVE TACTILE FEEDBACK (mobile) ── */
+.trust-net:active {
+  transform: scale(0.97);
+}
+.trust-person:active {
+  transform: scale(0.98);
+}
+.trust-case:active {
+  transform: scale(0.98);
+}
+
 /* ── REDUCED MOTION ── */
 @media (prefers-reduced-motion: reduce) {
+  .tilt-3d {
+    transform: none !important;
+    transition: none !important;
+  }
+  .tilt-3d::before {
+    display: none !important;
+  }
   .trust-person,
   .trust-net,
   .trust-case,
@@ -944,8 +1121,9 @@
   .trust-modal-cta span,
   .case-trigger-cta span,
   .trust-person-cta span,
-  .trust-net-arrow,
-  .trust-link {
+  .trust-link,
+  .trust-net-icon,
+  .trust-person img {
     transition: none !important;
   }
 }

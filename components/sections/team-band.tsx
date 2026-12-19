@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { TEAM, type TeamMember } from '@/data/team'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 const PILLARS = [
   {
@@ -233,7 +234,7 @@ export function TeamBand({ en }: { en: boolean }) {
 
         <ul className="trust-people">
           {TEAM.map((person) => (
-            <li className="trust-person" id={person.slug} key={person.slug}>
+            <TiltCard as="li" maxTilt={4.5} className="trust-person" id={person.slug} key={person.slug}>
               <button
                 className="trust-person-trigger"
                 data-team-trigger={person.slug}
@@ -262,7 +263,7 @@ export function TeamBand({ en }: { en: boolean }) {
                   </span>
                 </div>
               </button>
-            </li>
+            </TiltCard>
           ))}
         </ul>
 
