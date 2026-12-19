@@ -167,9 +167,9 @@ interface Ring3D {
 }
 
 const RINGS: Ring3D[] = [
-  { rollDeg: -32, pitchDeg: 68, orbs: [0, 120, 240], speed: 18 },
-  { rollDeg: 32, pitchDeg: 68, orbs: [60, 240], speed: -14 },
-  { rollDeg: 8, pitchDeg: 74, orbs: [150, 330], speed: 22 },
+  { rollDeg: -32, pitchDeg: 50, orbs: [0, 120, 240], speed: 18 },
+  { rollDeg: 32, pitchDeg: 50, orbs: [60, 240], speed: -14 },
+  { rollDeg: 8, pitchDeg: 54, orbs: [150, 330], speed: 22 },
 ]
 
 /* Map flat orb index to network index */
@@ -261,7 +261,7 @@ function AtomCanvas({ layer }: { layer: 'back' | 'front' }) {
       const cx = w / 2
       const cy = h / 2
       const radiusX = Math.min(w * 0.38, 220)
-      const radiusY = radiusX * 0.42
+      const radiusY = radiusX
       const focal = 600
 
       for (let ri = 0; ri < RINGS.length; ri++) {
@@ -365,7 +365,7 @@ function useOrbPositions(containerSize: { w: number; h: number }) {
 
     const { w, h } = containerSize
     const radiusX = Math.min(w * 0.38, 220)
-    const radiusY = radiusX * 0.42
+    const radiusY = radiusX
     const focal = 600
 
     const tick = (now: number) => {
