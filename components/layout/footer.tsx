@@ -130,7 +130,7 @@ export async function Footer() {
     { href: '/', label: tn('home') },
     { href: '/sobre-mi', label: tn('about') },
     /* El blog SOLO existe en español, así que su enlace fuerza `locale="es"`
-       en las dos lenguas. Sin esto, `<Link href="/blog">` localizaba al
+       en las dos lenguas. Sin esto, `<Link prefetch={false} href="/blog">` localizaba al
        locale activo y las 15 páginas EN emitían `/en/blog` — una URL que
        responde 308. Eran 45 enlaces internos a un redirect solo desde aquí
        y el pie. `app/sitemap.ts` ya resuelve lo mismo con `url('blog','es')`
@@ -176,7 +176,7 @@ export async function Footer() {
             de verdad está en curso: el tiempo de respuesta, con el
             punto que late. Es la misma pareja que abre la portada. */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
-          <Link href="/" className="press firm-colophon text-ink">
+          <Link prefetch={false} href="/" className="press firm-colophon text-ink">
             <span className="font-display text-d2">{NAP.name}</span>
             <span className="firm-colophon-descriptor">
               {en
@@ -256,7 +256,7 @@ export async function Footer() {
             <ul className="mt-3">
               {services.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
+                  <Link prefetch={false} href={item.href} className={linkClass}>
                     {item.label}
                   </Link>
                 </li>
@@ -269,7 +269,7 @@ export async function Footer() {
             <ul className="mt-3 sm:columns-2 sm:gap-x-8">
               {navigation.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     locale={item.soloEs ? 'es' : undefined}
                     className={linkClass}
@@ -349,12 +349,12 @@ export async function Footer() {
 
           <ul className="flex flex-wrap items-center gap-x-8">
             <li>
-              <Link href="/privacidad" className={linkClass}>
+              <Link prefetch={false} href="/privacidad" className={linkClass}>
                 {tl('privacyTitle')}
               </Link>
             </li>
             <li>
-              <Link href="/terminos" className={linkClass}>
+              <Link prefetch={false} href="/terminos" className={linkClass}>
                 {tl('termsTitle')}
               </Link>
             </li>

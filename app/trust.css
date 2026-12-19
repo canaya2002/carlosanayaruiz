@@ -300,8 +300,8 @@
   border: 1px solid rgba(139, 92, 246, 0.12);
   border-radius: 1rem;
   padding: 1.25rem 1.5rem 1.5rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   overflow: hidden;
   min-height: 260px;
 }
@@ -1428,8 +1428,8 @@
 /* ── Dark glass modifier for demos inside showcase stage ── */
 .demo-glass {
   background: rgba(13, 12, 29, 0.55);
-  backdrop-filter: blur(20px) saturate(170%);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(10px) saturate(170%);
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
   border-color: rgb(255 255 255 / 0.12);
   color: #fafafa;
   box-shadow:
@@ -2620,3 +2620,6 @@
   }
   .dock-medallion { transition: none !important; }
 }
+
+/* Perf containment */
+.trust-public, .trust-cases, .trust-team { contain: layout style; }

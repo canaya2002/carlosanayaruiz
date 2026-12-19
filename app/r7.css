@@ -289,7 +289,7 @@ main .agenda-wrap::before {
   aspect-ratio: 1;
   border-radius: 50%;
   background: conic-gradient(from 120deg, rgb(37 99 235 / 0.16), rgb(124 58 237 / 0.2), rgb(37 99 235 / 0.05), rgb(124 58 237 / 0.16));
-  filter: blur(60px);
+  filter: blur(24px);
   z-index: -1;
   pointer-events: none;
 }

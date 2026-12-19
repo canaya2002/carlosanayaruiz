@@ -140,7 +140,7 @@ function CaseModal({
           )}
 
           <div className="trust-modal-footer">
-            <Link href="/agenda" className="trust-modal-cta">
+            <Link prefetch={false} href="/agenda" className="trust-modal-cta">
               {en
                 ? 'Book a diagnostic for a similar project'
                 : 'Agendar diagnostico para un proyecto similar'}
@@ -185,70 +185,91 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0)
   const [modalId, setModalId] = useState<string | null>(null)
   const [paused, setPaused] = useState(false)
-  const [, setProgress] = useState(0)
+  const [isVisible, setIsVisible] = useState(false)
   const count = REAL_CASES.length
-  const rafRef = useRef(0)
-  const startRef = useRef(0)
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const intervalRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const modalCase = modalId
     ? REAL_CASES.find((c) => c.id === modalId) ?? null
     : null
   const handleClose = useCallback(() => setModalId(null), [])
 
-  const resetTimer = useCallback(() => {
-    startRef.current = Date.now()
-    setProgress(0)
+  // IntersectionObserver + visibilitychange to track isVisible
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting && document.visibilityState === 'visible')
+      },
+      { rootMargin: '150px' }
+    )
+    observer.observe(el)
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        setIsVisible(false)
+      } else {
+        // Re-check intersection when tab becomes visible again
+        const rect = el.getBoundingClientRect()
+        const inView =
+          rect.bottom >= -150 &&
+          rect.top <= window.innerHeight + 150
+        setIsVisible(inView)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
   }, [])
 
-  const selectIdx = useCallback(
-    (i: number) => {
-      setActiveIdx(i)
-      resetTimer()
-    },
-    [resetTimer]
-  )
+  const selectIdx = useCallback((i: number) => {
+    setActiveIdx(i)
+  }, [])
 
+  // Lightweight setInterval auto-advance — only when conditions are met
   useEffect(() => {
-    if (paused) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      return
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    if (!startRef.current) startRef.current = Date.now()
-
-    let running = true
-    const tick = () => {
-      if (!running) return
-      const elapsed = Date.now() - startRef.current
-      const pct = Math.min(elapsed / AUTO_MS, 1)
-      setProgress(pct)
-      if (pct >= 1) {
-        setActiveIdx((p) => (p + 1) % count)
-        startRef.current = Date.now()
+    if (!isVisible || paused || !!modalId || reducedMotion) {
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current)
+        intervalRef.current = null
       }
-      rafRef.current = requestAnimationFrame(tick)
+      return
     }
-    rafRef.current = requestAnimationFrame(tick)
+
+    intervalRef.current = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % count)
+    }, AUTO_MS)
+
     return () => {
-      running = false
-      cancelAnimationFrame(rafRef.current)
+      if (intervalRef.current !== null) {
+        clearInterval(intervalRef.current)
+        intervalRef.current = null
+      }
     }
-  }, [paused, count])
+  }, [isVisible, paused, modalId, count])
 
   const item = REAL_CASES[activeIdx]
   const name = en ? item.name.en : item.name.es
   const deliverables = item.modules.slice(0, 3)
 
-  const hoverPause = useCallback(() => {
-    setPaused(true)
-  }, [])
+  const hoverPause = useCallback(() => setPaused(true), [])
+  const hoverResume = useCallback(() => setPaused(false), [])
 
-  const hoverResume = useCallback(() => {
-    setPaused(false)
-    resetTimer()
-  }, [resetTimer])
+  const animationShouldRun = isVisible && !paused && !modalId
+  const progressPlayState = animationShouldRun ? 'running' : 'paused'
 
   return (
-    <div className="showcase-wrap">
+    <div className="showcase-wrap" ref={sectionRef}>
       <div
         className="showcase-tabs"
         role="tablist"
@@ -300,7 +321,11 @@ export function RealCaseGrid({ en }: { en: boolean }) {
 
         <div className="showcase-view">
           <div className="showcase-demo">
-            <CaseLiveDemo caseId={item.id} en={en} />
+            <CaseLiveDemo
+              caseId={item.id}
+              en={en}
+              isVisible={isVisible && !modalId}
+            />
           </div>
 
           <div className="showcase-info">
@@ -352,16 +377,16 @@ export function RealCaseGrid({ en }: { en: boolean }) {
             onClick={() => selectIdx(i)}
             aria-label={en ? c.name.en : c.name.es}
           >
-            <span
-              className="showcase-progress-beam"
-              style={
-                i === activeIdx && !paused
-                  ? { animationDuration: `${AUTO_MS}ms` }
-                  : i === activeIdx && paused
-                    ? { animationDuration: `${AUTO_MS}ms`, animationPlayState: 'paused' }
-                    : undefined
-              }
-            />
+            {i === activeIdx && (
+              <span
+                key={`beam-${activeIdx}`}
+                className="showcase-progress-beam"
+                style={{
+                  animationDuration: `${AUTO_MS}ms`,
+                  animationPlayState: progressPlayState,
+                }}
+              />
+            )}
           </button>
         ))}
       </div>

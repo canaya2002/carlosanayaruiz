@@ -162,8 +162,8 @@ const NETWORKS: readonly Network[] = [
 interface Ring3D {
   rollDeg: number
   pitchDeg: number
-  orbs: number[]  // phase offsets in degrees
-  speed: number   // deg per second
+  orbs: number[]
+  speed: number
 }
 
 const RINGS: Ring3D[] = [
@@ -172,13 +172,11 @@ const RINGS: Ring3D[] = [
   { rollDeg: 8, pitchDeg: 54, orbs: [150, 330], speed: 22 },
 ]
 
-/* Map flat orb index to network index */
 function getOrbNetworkIndex(ringIdx: number, orbIdxInRing: number): number {
   const map: number[][] = [[0, 1, 2], [3, 4], [5, 6]]
   return map[ringIdx][orbIdxInRing]
 }
 
-/* 3D math helpers */
 function toRad(d: number) { return (d * Math.PI) / 180 }
 
 function rotateY(x: number, y: number, z: number, a: number): [number, number, number] {
@@ -204,7 +202,6 @@ function projectPoint(
   return { x: x3 * s, y: y3 * s, scale: s }
 }
 
-/* Ring point calculator */
 function getRingPoint(
   angleDeg: number, ring: Ring3D,
   radiusX: number, radiusY: number, focal: number
@@ -220,8 +217,13 @@ function getRingPoint(
 }
 
 /* ── Atom Canvas (back + front layers) ── */
-function AtomCanvas({ layer }: { layer: 'back' | 'front' }) {
+function AtomCanvas({ layer, isVisible }: { layer: 'back' | 'front'; isVisible: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const isVisibleRef = useRef(isVisible)
+
+  useEffect(() => {
+    isVisibleRef.current = isVisible
+  }, [isVisible])
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -230,12 +232,12 @@ function AtomCanvas({ layer }: { layer: 'back' | 'front' }) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    let running = true
+    let rafId = 0
     let w = 0, h = 0, dpr = 1
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
-      dpr = Math.min(window.devicePixelRatio || 1, 3)
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2)
       w = rect.width
       h = rect.height
       canvas.width = w * dpr
@@ -253,9 +255,7 @@ function AtomCanvas({ layer }: { layer: 'back' | 'front' }) {
 
     const startTime = performance.now()
 
-    const tick = (now: number) => {
-      if (!running) return
-      const elapsed = (now - startTime) * 0.001
+    const drawFrame = (elapsed: number) => {
       ctx.clearRect(0, 0, w, h)
 
       const cx = w / 2
@@ -268,40 +268,72 @@ function AtomCanvas({ layer }: { layer: 'back' | 'front' }) {
         const ring = RINGS[ri]
         const baseAngle = reducedMotion ? 0 : elapsed * ring.speed
 
-        /* Draw ring path */
+        /* Build all segments */
         const segments: { x: number; y: number; z: number }[] = []
         for (let deg = 0; deg <= 360; deg += 2) {
           const pt = getRingPoint(deg + baseAngle, ring, radiusX, radiusY, focal)
           segments.push({ x: cx + pt.x, y: cy + pt.y, z: pt.z })
         }
 
-        /* Filter segments by layer */
-        ctx.lineWidth = 1.5
-        ctx.lineCap = 'round'
+        /* Batch contiguous runs by layer into subpaths — 2 passes per ring, zero shadowBlur */
+        const frontAlphaBase = layer === 'front' ? 0.35 : 0.12
+        const frontAlphaRange = layer === 'front' ? 0.25 : 0.08
+
+        /* Collect contiguous runs */
+        type Run = { points: { x: number; y: number }[]; alpha: number }
+        const runs: Run[] = []
+        let currentRun: Run | null = null
 
         for (let i = 1; i < segments.length; i++) {
           const prev = segments[i - 1]
           const cur = segments[i]
           const avgZ = (prev.z + cur.z) / 2
           const isBack = avgZ < 0
+          const belongs = (layer === 'back' && isBack) || (layer === 'front' && !isBack)
 
-          if ((layer === 'back' && !isBack) || (layer === 'front' && isBack)) continue
+          if (!belongs) {
+            currentRun = null
+            continue
+          }
 
-          const alpha = layer === 'back'
-            ? 0.12 + 0.08 * (1 - Math.abs(avgZ) / (radiusX * 0.5))
-            : 0.35 + 0.25 * (1 - Math.abs(avgZ) / (radiusX * 0.5))
+          const alpha = frontAlphaBase + frontAlphaRange * (1 - Math.abs(avgZ) / (radiusX * 0.5))
 
-          ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`
-          ctx.shadowColor = `rgba(139, 92, 246, ${alpha * 0.6})`
-          ctx.shadowBlur = layer === 'front' ? 8 : 4
+          if (!currentRun) {
+            currentRun = { points: [{ x: prev.x, y: prev.y }, { x: cur.x, y: cur.y }], alpha }
+            runs.push(currentRun)
+          } else {
+            currentRun.points.push({ x: cur.x, y: cur.y })
+            /* blend alpha toward new value */
+            currentRun.alpha = (currentRun.alpha + alpha) * 0.5
+          }
+        }
+
+        /* Pass 1: wide soft glow stroke */
+        ctx.lineWidth = 4.5
+        ctx.lineCap = 'round'
+        for (const run of runs) {
           ctx.beginPath()
-          ctx.moveTo(prev.x, prev.y)
-          ctx.lineTo(cur.x, cur.y)
+          ctx.moveTo(run.points[0].x, run.points[0].y)
+          for (let p = 1; p < run.points.length; p++) {
+            ctx.lineTo(run.points[p].x, run.points[p].y)
+          }
+          ctx.strokeStyle = `rgba(139, 92, 246, ${run.alpha * 0.25})`
           ctx.stroke()
         }
-        ctx.shadowBlur = 0
 
-        /* Draw comets */
+        /* Pass 2: crisp core stroke */
+        ctx.lineWidth = 1.5
+        for (const run of runs) {
+          ctx.beginPath()
+          ctx.moveTo(run.points[0].x, run.points[0].y)
+          for (let p = 1; p < run.points.length; p++) {
+            ctx.lineTo(run.points[p].x, run.points[p].y)
+          }
+          ctx.strokeStyle = `rgba(139, 92, 246, ${run.alpha})`
+          ctx.stroke()
+        }
+
+        /* Draw comets — zero shadowBlur, 2 concentric circles per comet head */
         if (!reducedMotion) {
           for (let ci = 0; ci < 3; ci++) {
             const cometAngle = cometPhases[ri][ci] + elapsed * ring.speed * 2.5
@@ -312,28 +344,57 @@ function AtomCanvas({ layer }: { layer: 'back' | 'front' }) {
               if ((layer === 'back' && !isBack) || (layer === 'front' && isBack)) continue
 
               const a = (1 - trail / 8) * 0.7 * (layer === 'back' ? 0.4 : 1)
-              const r = trail === 0 ? 2.2 * pt.scale : (1.6 - trail * 0.15) * pt.scale
+              const coreR = Math.max((1.6 - trail * 0.15) * pt.scale, 0.3)
+
+              if (trail === 0) {
+                /* Soft outer halo — 2.2x radius, 0.22x alpha */
+                ctx.beginPath()
+                ctx.arc(cx + pt.x, cy + pt.y, coreR * 2.2, 0, Math.PI * 2)
+                ctx.fillStyle = `rgba(196, 167, 255, ${a * 0.22})`
+                ctx.fill()
+              }
+
+              /* Crisp inner core */
               ctx.beginPath()
-              ctx.arc(cx + pt.x, cy + pt.y, Math.max(r, 0.3), 0, Math.PI * 2)
+              ctx.arc(cx + pt.x, cy + pt.y, coreR, 0, Math.PI * 2)
               ctx.fillStyle = `rgba(196, 167, 255, ${a})`
-              ctx.shadowColor = `rgba(167, 139, 250, ${a * 0.5})`
-              ctx.shadowBlur = 6
               ctx.fill()
             }
           }
-          ctx.shadowBlur = 0
         }
       }
-
-      requestAnimationFrame(tick)
     }
 
-    const raf = requestAnimationFrame(tick)
+    if (reducedMotion) {
+      /* Draw exactly one static frame, no rAF */
+      drawFrame(0)
+      return () => {
+        ro.disconnect()
+      }
+    }
+
+    const tick = (now: number) => {
+      if (!isVisibleRef.current || document.hidden) {
+        /* Paused — reschedule without drawing */
+        rafId = requestAnimationFrame(tick)
+        return
+      }
+      const elapsed = (now - startTime) * 0.001
+      drawFrame(elapsed)
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+
+    const onVisibilityChange = () => {
+      /* Nothing extra needed — tick already checks document.hidden */
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     return () => {
-      running = false
-      cancelAnimationFrame(raf)
+      cancelAnimationFrame(rafId)
       ro.disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [layer])
 
@@ -346,58 +407,112 @@ function AtomCanvas({ layer }: { layer: 'back' | 'front' }) {
   )
 }
 
-/* ── Orbiting 3D Brand Orbs ── */
-function useOrbPositions(containerSize: { w: number; h: number }) {
-  const rafRef = useRef(0)
-  const startRef = useRef(0)
-  const [positions, setPositions] = useState<
-    { x: number; y: number; z: number; scale: number; netIdx: number }[]
-  >([])
-  const reducedMotionRef = useRef(false)
+/* ── Static initial orb positions for SSR / first paint ── */
+function computeStaticOrbPositions(w: number, h: number) {
+  const radiusX = Math.min(w * 0.38, 220)
+  const radiusY = radiusX
+  const focal = 600
+  const result: { x: number; y: number; z: number; scale: number; netIdx: number }[] = []
+  for (let ri = 0; ri < RINGS.length; ri++) {
+    const ring = RINGS[ri]
+    for (let oi = 0; oi < ring.orbs.length; oi++) {
+      const pt = getRingPoint(ring.orbs[oi], ring, radiusX, radiusY, focal)
+      result.push({ x: pt.x, y: pt.y, z: pt.z, scale: pt.scale, netIdx: getOrbNetworkIndex(ri, oi) })
+    }
+  }
+  return result
+}
+
+/* ── Orbiting 3D Brand Orbs — zero setState per frame ── */
+function useOrbAnimation(
+  containerSize: { w: number; h: number },
+  orbRefs: React.MutableRefObject<(HTMLButtonElement | null)[]>,
+  isVisible: boolean,
+  activeRef: React.MutableRefObject<number>
+) {
+  const isVisibleRef = useRef(isVisible)
+  useEffect(() => { isVisibleRef.current = isVisible }, [isVisible])
 
   useEffect(() => {
-    reducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  }, [])
-
-  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (containerSize.w === 0) return
-    startRef.current = performance.now()
 
     const { w, h } = containerSize
     const radiusX = Math.min(w * 0.38, 220)
     const radiusY = radiusX
     const focal = 600
 
+    if (reducedMotion) {
+      /* Apply static positions once */
+      for (let ri = 0; ri < RINGS.length; ri++) {
+        const ring = RINGS[ri]
+        for (let oi = 0; oi < ring.orbs.length; oi++) {
+          const flatIdx = RINGS.slice(0, ri).reduce((s, r) => s + r.orbs.length, 0) + oi
+          const el = orbRefs.current[flatIdx]
+          if (!el) continue
+          const pt = getRingPoint(ring.orbs[oi], ring, radiusX, radiusY, focal)
+          const depthScale = Math.max(0.84, Math.min(1.18, 0.84 + (pt.scale - 0.7) * 0.85))
+          const opacity = pt.z < 0 ? 0.82 : 1
+          const zIdx = pt.z < 0 ? 2 : 8
+          el.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0) scale(${depthScale})`
+          el.style.opacity = String(opacity)
+          el.style.zIndex = String(zIdx)
+          const netIdx = getOrbNetworkIndex(ri, oi)
+          el.dataset.active = netIdx === activeRef.current ? '' : undefined as unknown as string
+          if (netIdx !== activeRef.current) delete el.dataset.active
+        }
+      }
+      return
+    }
+
+    let rafId = 0
+    const startTime = performance.now()
+
     const tick = (now: number) => {
-      const elapsed = (now - startRef.current) * 0.001
-      const result: { x: number; y: number; z: number; scale: number; netIdx: number }[] = []
+      if (!isVisibleRef.current || document.hidden) {
+        rafId = requestAnimationFrame(tick)
+        return
+      }
+
+      const elapsed = (now - startTime) * 0.001
 
       for (let ri = 0; ri < RINGS.length; ri++) {
         const ring = RINGS[ri]
-        const baseAngle = reducedMotionRef.current ? 0 : elapsed * ring.speed
+        const baseAngle = elapsed * ring.speed
 
         for (let oi = 0; oi < ring.orbs.length; oi++) {
+          const flatIdx = RINGS.slice(0, ri).reduce((s, r) => s + r.orbs.length, 0) + oi
+          const el = orbRefs.current[flatIdx]
+          if (!el) continue
+
           const angleDeg = ring.orbs[oi] + baseAngle
           const pt = getRingPoint(angleDeg, ring, radiusX, radiusY, focal)
-          result.push({
-            x: pt.x,
-            y: pt.y,
-            z: pt.z,
-            scale: pt.scale,
-            netIdx: getOrbNetworkIndex(ri, oi),
-          })
+          const depthScale = Math.max(0.84, Math.min(1.18, 0.84 + (pt.scale - 0.7) * 0.85))
+          const opacity = pt.z < 0 ? 0.82 : 1
+          const zIdx = pt.z < 0 ? 2 : 8
+
+          el.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0) scale(${depthScale})`
+          el.style.opacity = String(opacity)
+          el.style.zIndex = String(zIdx)
+
+          const netIdx = getOrbNetworkIndex(ri, oi)
+          if (netIdx === activeRef.current) {
+            el.dataset.active = ''
+          } else {
+            delete el.dataset.active
+          }
         }
       }
 
-      setPositions(result)
-      rafRef.current = requestAnimationFrame(tick)
+      rafId = requestAnimationFrame(tick)
     }
 
-    rafRef.current = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafRef.current)
-  }, [containerSize])
+    rafId = requestAnimationFrame(tick)
 
-  return positions
+    return () => {
+      cancelAnimationFrame(rafId)
+    }
+  }, [containerSize, orbRefs, activeRef])
 }
 
 /* ── Language dot color for GitHub ── */
@@ -412,10 +527,31 @@ export function PublicBuild({ en }: { en: boolean }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const pauseRef = useRef(false)
+  const activeRef = useRef(0)
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const arenaRef = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   const [arenaSize, setArenaSize] = useState({ w: 0, h: 0 })
+  const [isVisible, setIsVisible] = useState(false)
 
+  /* Keep activeRef in sync with active state */
+  useEffect(() => {
+    activeRef.current = active
+  }, [active])
+
+  /* Section-level IntersectionObserver */
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: '150px' }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  /* Arena size observer */
   useEffect(() => {
     const el = arenaRef.current
     if (!el) return
@@ -427,13 +563,18 @@ export function PublicBuild({ en }: { en: boolean }) {
     return () => ro.disconnect()
   }, [])
 
+  /* Auto-cycle — pauses when !isVisible or document.hidden */
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const id = setInterval(() => {
-      if (!pauseRef.current) setActive((p) => (p + 1) % NETWORKS.length)
+      if (!pauseRef.current && isVisible && !document.hidden) {
+        setActive((p) => (p + 1) % NETWORKS.length)
+      }
     }, CYCLE_MS)
+
     return () => clearInterval(id)
-  }, [])
+  }, [isVisible])
 
   const selectNetwork = useCallback((i: number) => {
     setActive(i)
@@ -458,13 +599,46 @@ export function PublicBuild({ en }: { en: boolean }) {
     clearTimeout(resumeTimer.current)
   }, [])
 
-  const orbPositions = useOrbPositions(arenaSize)
-  const net = NETWORKS[active]
+  /* Static initial orb positions for SSR / first paint */
+  const staticOrbPositions = useMemo(() => {
+    if (arenaSize.w === 0) return []
+    return computeStaticOrbPositions(arenaSize.w, arenaSize.h)
+  }, [arenaSize])
 
+  /* Refs for direct DOM mutation — one per orb */
+  const totalOrbs = RINGS.reduce((s, r) => s + r.orbs.length, 0)
+  const orbRefs = useRef<(HTMLButtonElement | null)[]>(Array(totalOrbs).fill(null))
+
+  /* rAF-based orb animation — zero setState */
+  useOrbAnimation(arenaSize, orbRefs, isVisible, activeRef)
+
+  const net = NETWORKS[active]
   const feedItems = useMemo(() => net.feed, [net])
 
+  /* Build flat orb list for rendering */
+  const orbList = useMemo(() => {
+    const list: { netIdx: number; flatIdx: number; initialX: number; initialY: number; initialZ: number; initialScale: number }[] = []
+    let flatIdx = 0
+    for (let ri = 0; ri < RINGS.length; ri++) {
+      const ring = RINGS[ri]
+      for (let oi = 0; oi < ring.orbs.length; oi++) {
+        const sp = staticOrbPositions[flatIdx]
+        list.push({
+          netIdx: getOrbNetworkIndex(ri, oi),
+          flatIdx,
+          initialX: sp?.x ?? 0,
+          initialY: sp?.y ?? 0,
+          initialZ: sp?.z ?? 0,
+          initialScale: sp?.scale ?? 1,
+        })
+        flatIdx++
+      }
+    }
+    return list
+  }, [staticOrbPositions])
+
   return (
-    <section className="trust-public orbit-band" aria-labelledby="publico-title">
+    <section ref={sectionRef} className="trust-public orbit-band" aria-labelledby="publico-title">
       <div className="orbit-top-fade" aria-hidden="true" />
 
       {/* Deep obsidian stage with radial studio lighting */}
@@ -484,10 +658,10 @@ export function PublicBuild({ en }: { en: boolean }) {
 
         <div className="orbit-layout">
           {/* 3D Atom Arena */}
-          <div className="orbit-arena" ref={arenaRef} aria-hidden="true">
-            <AtomCanvas layer="back" />
+          <div className="orbit-arena" ref={arenaRef}>
+            <AtomCanvas layer="back" isVisible={isVisible} />
 
-            <div className="orbit-core" data-orbit-core="true">
+            <div className="orbit-core" data-orbit-core="true" aria-hidden="true">
               <span className="orbit-core-aura" />
               <span className="orbit-core-highlight" />
               <span className="orbit-core-num">
@@ -498,18 +672,18 @@ export function PublicBuild({ en }: { en: boolean }) {
               </span>
             </div>
 
-            <AtomCanvas layer="front" />
+            <AtomCanvas layer="front" isVisible={isVisible} />
 
-            {orbPositions.map((orb, i) => {
+            {orbList.map((orb) => {
               const n = NETWORKS[orb.netIdx]
-              const depthScale = 0.84 + (orb.scale - 0.7) * 0.85
-              const clampedScale = Math.max(0.84, Math.min(1.18, depthScale))
-              const opacity = orb.z < 0 ? 0.82 : 1
-              const zIdx = orb.z < 0 ? 2 : 8
+              const depthScale = Math.max(0.84, Math.min(1.18, 0.84 + (orb.initialScale - 0.7) * 0.85))
+              const opacity = orb.initialZ < 0 ? 0.82 : 1
+              const zIdx = orb.initialZ < 0 ? 2 : 8
 
               return (
                 <button
-                  key={`orb-${i}`}
+                  key={`orb-${orb.flatIdx}`}
+                  ref={(el) => { orbRefs.current[orb.flatIdx] = el }}
                   type="button"
                   className="orbit-node"
                   data-orbit-node="true"
@@ -518,7 +692,7 @@ export function PublicBuild({ en }: { en: boolean }) {
                   onClick={() => selectNetwork(orb.netIdx)}
                   aria-label={n.name}
                   style={{
-                    transform: `translate3d(${orb.x}px, ${orb.y}px, 0) scale(${clampedScale})`,
+                    transform: `translate3d(${orb.initialX}px, ${orb.initialY}px, 0) scale(${depthScale})`,
                     opacity,
                     zIndex: zIdx,
                   }}
