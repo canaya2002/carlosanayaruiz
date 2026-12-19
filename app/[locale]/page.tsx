@@ -235,7 +235,7 @@ export default async function HomePage({ params }: Props) {
               <li>{en ? 'Spanish · English' : 'Español · inglés'}</li>
               <li>{en ? 'Remote, any time zone' : 'Remoto, cualquier zona horaria'}</li>
             </ul>
-            <Link className="pv-link-arrow" href="/sobre-mi">
+            <Link prefetch={false} className="pv-link-arrow" href="/sobre-mi">
               {en ? 'More about me' : 'Más sobre mí'}
               <span aria-hidden="true">→</span>
             </Link>

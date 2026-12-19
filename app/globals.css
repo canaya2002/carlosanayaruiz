@@ -9029,7 +9029,7 @@ main section h2.text-d1 {
 .work-phases li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.75rem; }
 .work-phases span { font-variant-numeric: tabular-nums; color: #2340b5; font-weight: 700; }
 .section-more { margin: 1rem 0 0; }
-.section-more a { color: #2340b5; font-weight: 700; }
+.section-more a { color: #2340b5; font-weight: 700; display: inline-flex; align-items: center; min-height: 28px; padding-block: 4px; }
 .group-count { margin-left: 0.35rem; font-weight: 650; }
 .savings-example { margin-top: 1.5rem; max-width: 46rem; }
 .savings-example h3 { margin: 0.4rem 0 0.5rem; font-size: 1.25rem; }

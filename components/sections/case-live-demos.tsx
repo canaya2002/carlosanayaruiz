@@ -2,6 +2,20 @@
 
 import { useState, useEffect } from 'react'
 
+/* ─── Page-visibility helper ─────────────────────────────────────── */
+function usePageVisible(): boolean {
+  const [pageVisible, setPageVisible] = useState(
+    typeof document !== 'undefined' ? !document.hidden : true
+  )
+  useEffect(() => {
+    const handler = () => setPageVisible(!document.hidden)
+    document.addEventListener('visibilitychange', handler)
+    return () => document.removeEventListener('visibilitychange', handler)
+  }, [])
+  return pageVisible
+}
+
+/* ─── DemoChrome ─────────────────────────────────────────────────── */
 function DemoChrome({
   title,
   en,
@@ -30,48 +44,35 @@ function DemoChrome({
   )
 }
 
-function MesiviaDemo({ en }: { en: boolean }) {
+/* ─── MesiviaDemo ────────────────────────────────────────────────── */
+function MesiviaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
   const branches = ['Roma Norte', 'Polanco', 'Condesa'] as const
   const [branch, setBranch] = useState(0)
   const [tick, setTick] = useState(0)
   const [orderCount, setOrderCount] = useState(12)
+  const pageVisible = usePageVisible()
 
   useEffect(() => {
+    if (!isVisible || !pageVisible) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => setTick((t) => t + 1), 1000)
     return () => clearInterval(id)
-  }, [])
+  }, [isVisible, pageVisible])
 
   const ordersPerBranch = [
     [
       { dish: en ? 'Pastor tacos' : 'Tacos al pastor', base: 194, stage: 0 },
-      {
-        dish: en ? 'Green enchiladas' : 'Enchiladas verdes',
-        base: 402,
-        stage: 1,
-      },
+      { dish: en ? 'Green enchiladas' : 'Enchiladas verdes', base: 402, stage: 1 },
       { dish: 'Chilaquiles', base: 78, stage: 2 },
     ],
     [
       { dish: en ? 'Angus fillet' : 'Filete Angus', base: 312, stage: 1 },
       { dish: 'Risotto', base: 540, stage: 2 },
-      {
-        dish: en ? 'Caesar salad' : 'Ensalada César',
-        base: 156,
-        stage: 0,
-      },
+      { dish: en ? 'Caesar salad' : 'Ensalada César', base: 156, stage: 0 },
     ],
     [
-      {
-        dish: en ? 'Craft burger' : 'Hamburguesa artesanal',
-        base: 245,
-        stage: 1,
-      },
-      {
-        dish: en ? 'Mezcal shrimp' : 'Camarones al mezcal',
-        base: 128,
-        stage: 0,
-      },
+      { dish: en ? 'Craft burger' : 'Hamburguesa artesanal', base: 245, stage: 1 },
+      { dish: en ? 'Mezcal shrimp' : 'Camarones al mezcal', base: 128, stage: 0 },
       { dish: 'Pizza Margherita', base: 467, stage: 2 },
     ],
   ]
@@ -167,17 +168,20 @@ function MesiviaDemo({ en }: { en: boolean }) {
   )
 }
 
-function ObsiviaDemo({ en }: { en: boolean }) {
+/* ─── ObsiviaDemo ────────────────────────────────────────────────── */
+function ObsiviaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
   const [amount, setAmount] = useState(5000)
   const [termIdx, setTermIdx] = useState(1)
   const terms = [14, 30, 60]
   const [pipeStage, setPipeStage] = useState(0)
+  const pageVisible = usePageVisible()
 
   useEffect(() => {
+    if (!isVisible || !pageVisible) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => setPipeStage((p) => (p + 1) % 4), 2200)
     return () => clearInterval(id)
-  }, [])
+  }, [isVisible, pageVisible])
 
   const term = terms[termIdx]
   const dailyRate = 0.003
@@ -200,9 +204,7 @@ function ObsiviaDemo({ en }: { en: boolean }) {
     <DemoChrome title={en ? 'Credit engine' : 'Motor de credito'} en={en}>
       <div className="demo-slider-wrap">
         <div className="demo-slider-head">
-          <span className="demo-ctrl-label">
-            {en ? 'Amount' : 'Monto'}
-          </span>
+          <span className="demo-ctrl-label">{en ? 'Amount' : 'Monto'}</span>
           <span className="demo-slider-val">
             ${amount.toLocaleString()} MXN
           </span>
@@ -249,11 +251,7 @@ function ObsiviaDemo({ en }: { en: boolean }) {
             {total.toLocaleString()} MXN
           </span>
         </div>
-        <svg
-          className="demo-gauge"
-          viewBox="0 0 120 72"
-          aria-hidden="true"
-        >
+        <svg className="demo-gauge" viewBox="0 0 120 72" aria-hidden="true">
           <path
             d="M15,65 A45,45 0 0,0 105,65"
             fill="none"
@@ -310,11 +308,7 @@ function ObsiviaDemo({ en }: { en: boolean }) {
           />
           <span
             className="demo-pipe-pulse"
-            style={
-              {
-                left: `${((pipeStage + 1) / 4) * 100}%`,
-              } as React.CSSProperties
-            }
+            style={{ left: `${((pipeStage + 1) / 4) * 100}%` } as React.CSSProperties}
           />
         </div>
       </div>
@@ -322,7 +316,8 @@ function ObsiviaDemo({ en }: { en: boolean }) {
   )
 }
 
-function IAGuardDemo({ en }: { en: boolean }) {
+/* ─── IAGuardDemo ────────────────────────────────────────────────── */
+function IAGuardDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
   const [switches, setSwitches] = useState([true, true, false])
   const [count, setCount] = useState(47)
   const [feed, setFeed] = useState<{ id: number; type: 'safe' | 'pii' | 'blocked' }[]>([
@@ -331,8 +326,10 @@ function IAGuardDemo({ en }: { en: boolean }) {
     { id: 1, type: 'safe' },
   ])
   const activeCount = switches.filter(Boolean).length
+  const pageVisible = usePageVisible()
 
   useEffect(() => {
+    if (!isVisible || !pageVisible) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => {
       setCount((c) => c + 1)
@@ -348,7 +345,7 @@ function IAGuardDemo({ en }: { en: boolean }) {
       })
     }, 3000)
     return () => clearInterval(id)
-  }, [activeCount])
+  }, [activeCount, isVisible, pageVisible])
 
   const switchLabels = en
     ? ['PII detection', 'Anti-injection', 'Output filter']
@@ -364,16 +361,10 @@ function IAGuardDemo({ en }: { en: boolean }) {
     activeCount === 3 ? 'full' : activeCount > 0 ? 'partial' : 'none'
   const shieldLabel =
     shieldLevel === 'full'
-      ? en
-        ? 'Protected'
-        : 'Protegido'
+      ? en ? 'Protected' : 'Protegido'
       : shieldLevel === 'partial'
-        ? en
-          ? 'Partial'
-          : 'Parcial'
-        : en
-          ? 'Unprotected'
-          : 'Sin proteccion'
+        ? en ? 'Partial' : 'Parcial'
+        : en ? 'Unprotected' : 'Sin proteccion'
 
   return (
     <DemoChrome title={en ? 'AI audit' : 'Auditoria IA'} en={en}>
@@ -384,9 +375,7 @@ function IAGuardDemo({ en }: { en: boolean }) {
               type="checkbox"
               checked={switches[i]}
               onChange={() =>
-                setSwitches((s) =>
-                  s.map((v, j) => (j === i ? !v : v))
-                )
+                setSwitches((s) => s.map((v, j) => (j === i ? !v : v)))
               }
             />
             <span className="demo-toggle-track" />
@@ -398,16 +387,9 @@ function IAGuardDemo({ en }: { en: boolean }) {
       <div className="demo-guard-body">
         <div className="demo-feed">
           {feed.map((item) => (
-            <div
-              key={item.id}
-              className="demo-feed-row"
-              data-type={item.type}
-            >
+            <div key={item.id} className="demo-feed-row" data-type={item.type}>
               <span className="demo-feed-id">#{item.id}</span>
-              <span
-                className="demo-feed-status"
-                data-type={item.type}
-              >
+              <span className="demo-feed-status" data-type={item.type}>
                 {eventLabels[item.type]}
               </span>
             </div>
@@ -433,18 +415,21 @@ function IAGuardDemo({ en }: { en: boolean }) {
   )
 }
 
-function AstrovaDemo({ en }: { en: boolean }) {
+/* ─── AstrovaDemo ────────────────────────────────────────────────── */
+function AstrovaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
   const [unit, setUnit] = useState(0)
   const [pulseNode, setPulseNode] = useState(0)
   const units = en
     ? ['Recruiting', 'Consulting']
     : ['Reclutamiento', 'Consultoria']
+  const pageVisible = usePageVisible()
 
   useEffect(() => {
+    if (!isVisible || !pageVisible) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => setPulseNode((p) => (p + 1) % 4), 1800)
     return () => clearInterval(id)
-  }, [])
+  }, [isVisible, pageVisible])
 
   const nodes = en
     ? ['Sales', 'Operations', 'Finance', 'Automation']
@@ -471,10 +456,7 @@ function AstrovaDemo({ en }: { en: boolean }) {
   const d = data[unit]
 
   return (
-    <DemoChrome
-      title={en ? 'Command center' : 'Centro de mando'}
-      en={en}
-    >
+    <DemoChrome title={en ? 'Command center' : 'Centro de mando'} en={en}>
       <div className="demo-switcher">
         {units.map((u, i) => (
           <button
@@ -502,10 +484,7 @@ function AstrovaDemo({ en }: { en: boolean }) {
         {d.bars.map((pct, i) => (
           <div key={i} className="demo-bar-col">
             <div className="demo-bar-v">
-              <div
-                className="demo-bar-v-fill"
-                style={{ height: `${pct}%` }}
-              />
+              <div className="demo-bar-v-fill" style={{ height: `${pct}%` }} />
             </div>
           </div>
         ))}
@@ -527,21 +506,21 @@ function AstrovaDemo({ en }: { en: boolean }) {
   )
 }
 
-function InmigracionDemo({ en }: { en: boolean }) {
+/* ─── InmigracionDemo ────────────────────────────────────────────── */
+function InmigracionDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
   const [view, setView] = useState(0)
   const views = en
     ? ['Cases', 'Documents', 'Impact']
     : ['Expedientes', 'Documentos', 'Impacto']
   const [trackerStage, setTrackerStage] = useState(0)
+  const pageVisible = usePageVisible()
 
   useEffect(() => {
+    if (!isVisible || !pageVisible) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(
-      () => setTrackerStage((p) => (p + 1) % 4),
-      2400
-    )
+    const id = setInterval(() => setTrackerStage((p) => (p + 1) % 4), 2400)
     return () => clearInterval(id)
-  }, [])
+  }, [isVisible, pageVisible])
 
   const trackerLabels = en
     ? ['Opening', 'Documentation', 'Review', 'Resolution']
@@ -549,10 +528,7 @@ function InmigracionDemo({ en }: { en: boolean }) {
 
   const docCats = [
     { label: en ? 'OCR classified' : 'Clasificados OCR', pct: 72 },
-    {
-      label: en ? 'Template-generated' : 'Generados por plantilla',
-      pct: 58,
-    },
+    { label: en ? 'Template-generated' : 'Generados por plantilla', pct: 58 },
     { label: en ? 'Manual review' : 'Revision manual', pct: 23 },
   ]
 
@@ -580,10 +556,7 @@ function InmigracionDemo({ en }: { en: boolean }) {
   ]
 
   return (
-    <DemoChrome
-      title={en ? 'Document management' : 'Gestion documental'}
-      en={en}
-    >
+    <DemoChrome title={en ? 'Document management' : 'Gestion documental'} en={en}>
       <div className="demo-switcher">
         {views.map((v, i) => (
           <button
@@ -620,9 +593,7 @@ function InmigracionDemo({ en }: { en: boolean }) {
             <div className="demo-tracker-track">
               <div
                 className="demo-tracker-fill"
-                style={{
-                  width: `${((trackerStage + 1) / 4) * 100}%`,
-                }}
+                style={{ width: `${((trackerStage + 1) / 4) * 100}%` }}
               />
             </div>
           </div>
@@ -676,24 +647,27 @@ function InmigracionDemo({ en }: { en: boolean }) {
   )
 }
 
+/* ─── Public export ──────────────────────────────────────────────── */
 export function CaseLiveDemo({
   caseId,
   en,
+  isVisible = true,
 }: {
   caseId: string
   en: boolean
+  isVisible?: boolean
 }) {
   switch (caseId) {
     case 'mesivia':
-      return <MesiviaDemo en={en} />
+      return <MesiviaDemo en={en} isVisible={isVisible} />
     case 'obsivia':
-      return <ObsiviaDemo en={en} />
+      return <ObsiviaDemo en={en} isVisible={isVisible} />
     case 'ia-guard':
-      return <IAGuardDemo en={en} />
+      return <IAGuardDemo en={en} isVisible={isVisible} />
     case 'astrova':
-      return <AstrovaDemo en={en} />
+      return <AstrovaDemo en={en} isVisible={isVisible} />
     case 'inmigracion':
-      return <InmigracionDemo en={en} />
+      return <InmigracionDemo en={en} isVisible={isVisible} />
     default:
       return null
   }

@@ -309,7 +309,6 @@ export function TeamBand({ en }: { en: boolean }) {
                   className="team-card-trigger"
                   type="button"
                   onClick={() => setActiveSlug(person.slug)}
-                  aria-label={`${en ? 'View' : 'Ver'}: ${person.name}`}
                   aria-expanded={isActive}
                 >
                   <Image
