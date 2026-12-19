@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { TEAM, type TeamMember } from '@/data/team'
+import { motion, AnimatePresence } from 'motion/react'
 
 const PHASES: Record<string, { es: string; en: string }> = {
   'carlos-anaya-ruiz': {
@@ -36,64 +37,18 @@ const PILLARS = [
     en: 'Team backup',
     descEs: 'Cuatro personas en la entrega, no una sola agenda.',
     descEn: 'Four people on the delivery, not a single calendar.',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
   },
   {
     es: 'Entregas documentadas',
     en: 'Documented deliveries',
     descEs: 'Cada avance por escrito, cada decisión con contexto.',
     descEn: 'Every milestone in writing, every decision with context.',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-      </svg>
-    ),
   },
   {
     es: '100 % propiedad del cliente',
     en: '100% client ownership',
     descEs: 'Al liquidar, la propiedad intelectual es tuya.',
     descEn: 'Once settled, the intellectual property is yours.',
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-      </svg>
-    ),
   },
 ] as const
 
@@ -263,6 +218,53 @@ function TeamModal({
   )
 }
 
+function PillarGraphicTeam() {
+  return (
+    <svg className="team-pillar-graphic" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="12" cy="36" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="36" cy="36" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="16" x2="12" y2="32" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+      <line x1="24" y1="16" x2="36" y2="32" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+      <line x1="16" y1="36" x2="32" y2="36" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+      <circle className="team-pulse-dot" cx="24" cy="12" r="2" fill="currentColor" />
+    </svg>
+  )
+}
+
+function PillarGraphicDocs() {
+  return (
+    <svg className="team-pillar-graphic" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="10" y="6" width="28" height="36" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <line className="team-doc-line team-doc-line-1" x1="16" y1="16" x2="32" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <line className="team-doc-line team-doc-line-2" x1="16" y1="22" x2="28" y2="22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <line className="team-doc-line team-doc-line-3" x1="16" y1="28" x2="30" y2="28" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <polyline
+        points="16,34 20,38 30,28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="team-doc-check"
+      />
+    </svg>
+  )
+}
+
+function PillarGraphicOwnership() {
+  return (
+    <svg className="team-pillar-graphic" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="18" r="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="17" y="24" width="14" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="24" y1="29" x2="24" y2="34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle className="team-lock-glow" cx="24" cy="31" r="2" fill="currentColor" opacity="0.6" />
+    </svg>
+  )
+}
+
+const PILLAR_GRAPHICS = [PillarGraphicTeam, PillarGraphicDocs, PillarGraphicOwnership]
+
 export function TeamBand({ en }: { en: boolean }) {
   const [activeSlug, setActiveSlug] = useState('carlos-anaya-ruiz')
   const [modalSlug, setModalSlug] = useState<string | null>(null)
@@ -295,11 +297,6 @@ export function TeamBand({ en }: { en: boolean }) {
             const isActive = person.slug === activeSlug
             const isCarlos = person.slug === 'carlos-anaya-ruiz'
             const phase = PHASES[person.slug]
-            const creds = isCarlos
-              ? en
-                ? CARLOS_CREDS.en
-                : CARLOS_CREDS.es
-              : person.background ?? []
 
             return (
               <div
@@ -337,67 +334,68 @@ export function TeamBand({ en }: { en: boolean }) {
                 </button>
 
                 <div className="team-card-panel">
-                  <div>
-                    <div className="team-card-pill">
-                      <span className="team-card-pill-dot" />
-                      {en ? person.role.en : person.role.es}
-                    </div>
+                  <AnimatePresence mode="wait">
+                    {isActive && (
+                      <motion.div
+                        key={person.slug}
+                        initial={{ opacity: 0, x: 12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -12 }}
+                        transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                        className="team-card-panel-inner"
+                      >
+                        <div className="team-card-eyebrow">
+                          <span className="team-card-dot" />
+                          {en ? person.role.en : person.role.es}
+                        </div>
 
-                    <p className="team-card-bio">
-                      {en ? person.bio.en : person.bio.es}
-                    </p>
+                        <p className="team-card-display-name">{person.name}</p>
 
-                    {phase && (
-                      <div className="team-card-phase">
-                        <span className="team-card-phase-label">
-                          {en ? 'Project phase' : 'Fase del proyecto'}
-                        </span>
-                        <span className="team-card-phase-name">
-                          {en ? phase.en : phase.es}
-                        </span>
-                      </div>
-                    )}
+                        <p className="team-card-bio">
+                          {en ? person.bio.en : person.bio.es}
+                        </p>
 
-                    {creds.length > 0 && (
-                      <div className="team-card-creds">
-                        {creds.map((c) => (
-                          <span key={c} className="team-card-cred">
-                            {c}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                        <div className="team-spec-table">
+                          <div className="team-spec-row">
+                            <span className="team-spec-label">
+                              {en ? 'BACKGROUND' : 'TRAYECTORIA'}
+                            </span>
+                            <span className="team-spec-value">
+                              {isCarlos
+                                ? (en ? CARLOS_CREDS.en : CARLOS_CREDS.es).join(' · ')
+                                : (person.background ?? []).join(' · ')}
+                            </span>
+                          </div>
+                          {phase && (
+                            <div className="team-spec-row">
+                              <span className="team-spec-label">
+                                {en ? 'OWNERSHIP' : 'RESPONSABILIDAD'}
+                              </span>
+                              <span className="team-spec-value">
+                                {en ? phase.en : phase.es}
+                                {' · '}
+                                {person.specialties.slice(0, 3).join(' · ')}
+                              </span>
+                            </div>
+                          )}
+                        </div>
 
-                    <div className="team-card-tags">
-                      {person.specialties.map((s, i) => (
-                        <span
-                          key={s}
-                          className="team-tag"
-                          style={
-                            {
-                              '--tag-i': i,
-                            } as React.CSSProperties
-                          }
+                        <button
+                          type="button"
+                          className="team-card-cta"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setModalSlug(person.slug)
+                          }}
                         >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      className="team-card-cta"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setModalSlug(person.slug)
-                      }}
-                    >
-                      {en
-                        ? 'View full CV & background'
-                        : 'Ver CV y trayectoria completa'}
-                      <span aria-hidden="true"> →</span>
-                    </button>
-                  </div>
+                          {en
+                            ? 'View full CV and background'
+                            : 'Ver CV y trayectoria completa'}
+                          <span className="team-cta-arrow" aria-hidden="true">→</span>
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
             )
@@ -410,18 +408,20 @@ export function TeamBand({ en }: { en: boolean }) {
             en ? 'Operational continuity' : 'Continuidad operativa'
           }
         >
-          {PILLARS.map((p) => (
-            <li className="team-pillar" key={p.es}>
-              <span className="team-pillar-icon" aria-hidden="true">
-                {p.icon}
-              </span>
-              <div>
-                <strong>{en ? p.en : p.es}</strong>
-                <span>{en ? p.descEn : p.descEs}</span>
-              </div>
-              <span className="team-pillar-pulse" aria-hidden="true" />
-            </li>
-          ))}
+          {PILLARS.map((p, i) => {
+            const Graphic = PILLAR_GRAPHICS[i]
+            return (
+              <li className="team-pillar" key={p.es}>
+                <span className="team-pillar-graphic-wrap" aria-hidden="true">
+                  <Graphic />
+                </span>
+                <div>
+                  <strong>{en ? p.en : p.es}</strong>
+                  <span>{en ? p.descEn : p.descEs}</span>
+                </div>
+              </li>
+            )
+          })}
         </ul>
 
         <p className="section-more" style={{ marginTop: '1.2rem' }}>

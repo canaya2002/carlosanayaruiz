@@ -12,7 +12,7 @@ function DemoChrome({
   children: React.ReactNode
 }) {
   return (
-    <div className="demo-screen">
+    <div className="demo-screen demo-glass">
       <div className="demo-chrome">
         <div className="demo-chrome-dots" aria-hidden="true">
           <span />
@@ -194,10 +194,10 @@ function ObsiviaDemo({ en }: { en: boolean }) {
 
   const pipeLabels = en
     ? ['Identity', 'Bureau', 'Scoring', 'Disbursement']
-    : ['Identidad', 'Buró', 'Scoring', 'Dispersión']
+    : ['Identidad', 'Buro', 'Scoring', 'Dispersion']
 
   return (
-    <DemoChrome title={en ? 'Credit engine' : 'Motor de crédito'} en={en}>
+    <DemoChrome title={en ? 'Credit engine' : 'Motor de credito'} en={en}>
       <div className="demo-slider-wrap">
         <div className="demo-slider-head">
           <span className="demo-ctrl-label">
@@ -215,7 +215,7 @@ function ObsiviaDemo({ en }: { en: boolean }) {
           step={500}
           value={amount}
           onChange={(e) => setAmount(Number(e.target.value))}
-          aria-label={en ? 'Loan amount' : 'Monto del préstamo'}
+          aria-label={en ? 'Loan amount' : 'Monto del prestamo'}
         />
       </div>
 
@@ -230,7 +230,7 @@ function ObsiviaDemo({ en }: { en: boolean }) {
               data-active={i === termIdx ? '' : undefined}
               onClick={() => setTermIdx(i)}
             >
-              {t} {en ? 'days' : 'días'}
+              {t} {en ? 'days' : 'dias'}
             </button>
           ))}
         </div>
@@ -257,14 +257,14 @@ function ObsiviaDemo({ en }: { en: boolean }) {
           <path
             d="M15,65 A45,45 0 0,0 105,65"
             fill="none"
-            stroke="rgba(226,232,240,1)"
+            stroke="rgba(255,255,255,0.1)"
             strokeWidth="8"
             strokeLinecap="round"
           />
           <path
             d="M15,65 A45,45 0 0,0 105,65"
             fill="none"
-            stroke="#6d28d9"
+            stroke="#a78bfa"
             strokeWidth="8"
             strokeLinecap="round"
             strokeDasharray={`${fillLen} ${arcLen}`}
@@ -276,7 +276,7 @@ function ObsiviaDemo({ en }: { en: boolean }) {
             textAnchor="middle"
             fontSize="17"
             fontWeight="700"
-            fill="#0f172a"
+            fill="#f8fafc"
           >
             {score}
           </text>
@@ -285,7 +285,7 @@ function ObsiviaDemo({ en }: { en: boolean }) {
             y="61"
             textAnchor="middle"
             fontSize="8"
-            fill="#64748b"
+            fill="rgba(255,255,255,0.5)"
           >
             Score
           </text>
@@ -352,12 +352,12 @@ function IAGuardDemo({ en }: { en: boolean }) {
 
   const switchLabels = en
     ? ['PII detection', 'Anti-injection', 'Output filter']
-    : ['Detección PII', 'Anti-inyección', 'Filtro de salida']
+    : ['Deteccion PII', 'Anti-inyeccion', 'Filtro de salida']
 
   const eventLabels: Record<string, string> = {
     safe: en ? 'Safe' : 'Seguro',
     pii: en ? 'PII masked' : 'PII enmascarado',
-    blocked: en ? 'Injection blocked' : 'Inyección bloqueada',
+    blocked: en ? 'Injection blocked' : 'Inyeccion bloqueada',
   }
 
   const shieldLevel =
@@ -373,10 +373,10 @@ function IAGuardDemo({ en }: { en: boolean }) {
           : 'Parcial'
         : en
           ? 'Unprotected'
-          : 'Sin protección'
+          : 'Sin proteccion'
 
   return (
-    <DemoChrome title={en ? 'AI audit' : 'Auditoría IA'} en={en}>
+    <DemoChrome title={en ? 'AI audit' : 'Auditoria IA'} en={en}>
       <div className="demo-switches">
         {switchLabels.map((label, i) => (
           <label key={label} className="demo-toggle">
@@ -438,7 +438,7 @@ function AstrovaDemo({ en }: { en: boolean }) {
   const [pulseNode, setPulseNode] = useState(0)
   const units = en
     ? ['Recruiting', 'Consulting']
-    : ['Reclutamiento', 'Consultoría']
+    : ['Reclutamiento', 'Consultoria']
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -448,7 +448,7 @@ function AstrovaDemo({ en }: { en: boolean }) {
 
   const nodes = en
     ? ['Sales', 'Operations', 'Finance', 'Automation']
-    : ['Ventas', 'Operación', 'Finanzas', 'Automatización']
+    : ['Ventas', 'Operacion', 'Finanzas', 'Automatizacion']
 
   const data = [
     {
@@ -545,7 +545,7 @@ function InmigracionDemo({ en }: { en: boolean }) {
 
   const trackerLabels = en
     ? ['Opening', 'Documentation', 'Review', 'Resolution']
-    : ['Apertura', 'Documentación', 'Revisión', 'Resolución']
+    : ['Apertura', 'Documentacion', 'Revision', 'Resolucion']
 
   const docCats = [
     { label: en ? 'OCR classified' : 'Clasificados OCR', pct: 72 },
@@ -553,13 +553,13 @@ function InmigracionDemo({ en }: { en: boolean }) {
       label: en ? 'Template-generated' : 'Generados por plantilla',
       pct: 58,
     },
-    { label: en ? 'Manual review' : 'Revisión manual', pct: 23 },
+    { label: en ? 'Manual review' : 'Revision manual', pct: 23 },
   ]
 
   const impactMetrics = [
     {
       val: '51%',
-      label: en ? 'Operational reduction' : 'Reducción operativa',
+      label: en ? 'Operational reduction' : 'Reduccion operativa',
       pct: 51,
     },
     {
@@ -581,7 +581,7 @@ function InmigracionDemo({ en }: { en: boolean }) {
 
   return (
     <DemoChrome
-      title={en ? 'Document management' : 'Gestión documental'}
+      title={en ? 'Document management' : 'Gestion documental'}
       en={en}
     >
       <div className="demo-switcher">

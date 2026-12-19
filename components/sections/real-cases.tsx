@@ -4,9 +4,18 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from '@/i18n/navigation'
 import { REAL_CASES, type RealCase } from '@/data/real-cases'
+import { motion, AnimatePresence } from 'motion/react'
 import { CaseLiveDemo } from './case-live-demos'
 
 const AUTO_MS = 8000
+
+const CASE_VISUALS: Record<string, string> = {
+  mesivia: '/visuals/cases/mesivia-studio.webp',
+  obsivia: '/visuals/cases/obsivia-studio.webp',
+  'ia-guard': '/visuals/cases/iaguard-studio.webp',
+  astrova: '/visuals/cases/astrova-studio.webp',
+  inmigracion: '/visuals/cases/legal-studio.webp',
+}
 
 function CaseModal({
   item,
@@ -176,7 +185,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0)
   const [modalId, setModalId] = useState<string | null>(null)
   const [paused, setPaused] = useState(false)
-  const [progress, setProgress] = useState(0)
+  const [, setProgress] = useState(0)
   const count = REAL_CASES.length
   const rafRef = useRef(0)
   const startRef = useRef(0)
@@ -258,66 +267,72 @@ export function RealCaseGrid({ en }: { en: boolean }) {
           >
             {en ? c.name.en : c.name.es}
             {i === activeIdx && (
-              <span
-                className="showcase-tab-progress"
-                style={{ transform: `scaleX(${progress})` }}
-                aria-hidden="true"
+              <motion.span
+                className="showcase-tab-pill"
+                layoutId="case-tab-pill"
+                transition={{ type: 'spring', stiffness: 400, damping: 30 }}
               />
             )}
           </button>
         ))}
       </div>
 
-      <div className="showcase-view">
-        <div className="showcase-demo">
-          <CaseLiveDemo caseId={item.id} en={en} />
-        </div>
+      <div className="showcase-stage">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={`bg-${item.id}`}
+            src={CASE_VISUALS[item.id] ?? ''}
+            alt=""
+            aria-hidden="true"
+            className="showcase-stage-bg"
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1.08 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+          />
+        </AnimatePresence>
+        <div className="showcase-stage-veil" aria-hidden="true" />
 
-        <div className="showcase-info">
-          <span className="showcase-status">
-            {en ? item.statusLabel.en : item.statusLabel.es}
-          </span>
-          <h3 className="showcase-name">{name}</h3>
-          <p className="showcase-summary">
-            {en ? item.cardSummary.en : item.cardSummary.es}
-          </p>
-
-          <ul className="showcase-deliverables">
-            {deliverables.map((m) => (
-              <li key={m.es} className="showcase-deliverable">
-                <svg
-                  className="showcase-check"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>{en ? m.en : m.es}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="showcase-stack">
-            {item.stack.map((s) => (
-              <span key={s} className="showcase-chip">
-                {s}
-              </span>
-            ))}
+        <div className="showcase-view">
+          <div className="showcase-demo">
+            <CaseLiveDemo caseId={item.id} en={en} />
           </div>
 
-          <button
-            type="button"
-            className="showcase-cta"
-            onClick={() => setModalId(item.id)}
-          >
-            {en ? 'View full case' : 'Ver caso completo'}
-            <span aria-hidden="true"> →</span>
-          </button>
+          <div className="showcase-info">
+            <span className="showcase-eyebrow">
+              {en ? item.statusLabel.en : item.statusLabel.es}
+            </span>
+            <h3 className="showcase-name">{name}</h3>
+            <p className="showcase-summary">
+              {en ? item.cardSummary.en : item.cardSummary.es}
+            </p>
+
+            <ul className="showcase-deliverables">
+              {deliverables.map((m) => (
+                <li key={m.es} className="showcase-deliverable">
+                  <span className="showcase-check-mark" aria-hidden="true" />
+                  <span>{en ? m.en : m.es}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="showcase-stack-row">
+              {item.stack.map((s) => (
+                <span key={s} className="showcase-tech">
+                  {s}
+                </span>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="showcase-cta"
+              onClick={() => setModalId(item.id)}
+            >
+              {en ? 'View full case' : 'Ver caso completo'}
+              <span aria-hidden="true"> →</span>
+            </button>
+          </div>
         </div>
       </div>
 

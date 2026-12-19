@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { motion, AnimatePresence } from 'motion/react'
 import { SOCIAL_LINKS } from '@/lib/constants'
 import { AnimatedCount } from '@/components/motion/animated-count'
 
@@ -206,6 +207,157 @@ const NETWORKS: readonly Network[] = [
   },
 ]
 
+interface Star {
+  x: number
+  y: number
+  z: number
+  r: number
+  baseAlpha: number
+  twinkleSpeed: number
+  twinkleOffset: number
+}
+
+interface Comet {
+  angle: number
+  speed: number
+  brightness: number
+}
+
+function StarCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    let w = 0
+    let h = 0
+    let dpr = 1
+    let mouseX = 0.5
+    let mouseY = 0.5
+    let targetMouseX = 0.5
+    let targetMouseY = 0.5
+    let running = true
+
+    const stars: Star[] = Array.from({ length: 50 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: 0.3 + Math.random() * 0.7,
+      r: 0.5 + Math.random() * 1.5,
+      baseAlpha: 0.15 + Math.random() * 0.55,
+      twinkleSpeed: 0.5 + Math.random() * 2,
+      twinkleOffset: Math.random() * Math.PI * 2,
+    }))
+
+    const comets: Comet[] = [
+      { angle: 0, speed: 0.18, brightness: 0.9 },
+      { angle: (Math.PI * 2) / 3, speed: 0.14, brightness: 0.7 },
+      { angle: (Math.PI * 4) / 3, speed: 0.21, brightness: 0.6 },
+    ]
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect()
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      w = rect.width
+      h = rect.height
+      canvas.width = w * dpr
+      canvas.height = h * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
+    resize()
+
+    const handleMouse = (e: MouseEvent) => {
+      targetMouseX = e.clientX / window.innerWidth
+      targetMouseY = e.clientY / window.innerHeight
+    }
+    window.addEventListener('mousemove', handleMouse, { passive: true })
+
+    const tick = (time: number) => {
+      if (!running) return
+      const t = time * 0.001
+
+      mouseX += (targetMouseX - mouseX) * 0.06
+      mouseY += (targetMouseY - mouseY) * 0.06
+
+      ctx.clearRect(0, 0, w, h)
+
+      const cx = w / 2
+      const cy = h / 2
+      const orx = Math.min(w * 0.32, 200)
+      const ory = Math.min(h * 0.3, 120)
+
+      for (const star of stars) {
+        const parallax = (1 - star.z) * 12
+        const px = star.x * w + (mouseX - 0.5) * parallax * 2
+        const py = star.y * h + (mouseY - 0.5) * parallax * 2
+        const twinkle =
+          0.5 +
+          0.5 * Math.sin(t * star.twinkleSpeed + star.twinkleOffset)
+        const alpha = star.baseAlpha * twinkle
+        ctx.beginPath()
+        ctx.arc(px, py, star.r * star.z, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(200, 190, 255, ${alpha})`
+        ctx.fill()
+      }
+
+      ctx.save()
+      ctx.strokeStyle = 'rgba(139, 92, 246, 0.14)'
+      ctx.lineWidth = 1
+      ctx.shadowColor = 'rgba(139, 92, 246, 0.3)'
+      ctx.shadowBlur = 12
+      ctx.beginPath()
+      ctx.ellipse(cx, cy, orx * 1.35, ory * 1.35, 0, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.ellipse(cx, cy, orx * 0.85, ory * 0.85, 0.35, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.restore()
+
+      for (const comet of comets) {
+        comet.angle += comet.speed * 0.016
+        const trailLen = 6
+        for (let j = trailLen; j >= 0; j--) {
+          const a = comet.angle - j * 0.08
+          const px = cx + Math.cos(a) * orx * 1.35
+          const py = cy + Math.sin(a) * ory * 1.35
+          const alpha = comet.brightness * (1 - j / trailLen) * 0.7
+          const r = j === 0 ? 2.5 : 1.5 - j * 0.15
+          ctx.beginPath()
+          ctx.arc(px, py, Math.max(r, 0.4), 0, Math.PI * 2)
+          ctx.fillStyle = `rgba(167, 139, 250, ${alpha})`
+          ctx.fill()
+        }
+      }
+
+      requestAnimationFrame(tick)
+    }
+
+    const raf = requestAnimationFrame(tick)
+
+    return () => {
+      running = false
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      window.removeEventListener('mousemove', handleMouse)
+    }
+  }, [])
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="orbit-canvas"
+      aria-hidden="true"
+    />
+  )
+}
+
 export function PublicBuild({ en }: { en: boolean }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -250,7 +402,21 @@ export function PublicBuild({ en }: { en: boolean }) {
   const topics = en ? net.topics.en : net.topics.es
 
   return (
-    <section className="saas-section orbit-band" aria-labelledby="publico-title">
+    <section
+      className="trust-public orbit-band"
+      aria-labelledby="publico-title"
+    >
+      <div className="orbit-top-fade" aria-hidden="true" />
+
+      <img
+        src="/visuals/orbit-nebula-studio.webp"
+        alt=""
+        aria-hidden="true"
+        className="orbit-nebula-bg"
+      />
+
+      <StarCanvas />
+
       <div className="orbit-stage">
         <div className="orbit-status" aria-hidden="true">
           <span className="orbit-status-dot" />
@@ -269,8 +435,6 @@ export function PublicBuild({ en }: { en: boolean }) {
           <div className="orbit-arena" aria-hidden="true">
             <div className="orbit-ring orbit-ring-outer" />
             <div className="orbit-ring orbit-ring-inner" />
-            <div className="orbit-comet orbit-comet-1" />
-            <div className="orbit-comet orbit-comet-2" />
             <div className="orbit-floor" />
 
             <div className="orbit-core" data-orbit-core="true">
@@ -312,93 +476,112 @@ export function PublicBuild({ en }: { en: boolean }) {
               />
             </div>
 
-            <div className="spotlight-head">
-              <span className="spotlight-badge" data-brand={net.brand}>
-                {net.icon}
-              </span>
-              <div>
-                <div className="spotlight-name-row">
-                  <h3 className="spotlight-name">{net.name}</h3>
-                  <span className="spotlight-active">
-                    {en ? 'Active channel' : 'Canal activo'}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`spot-${active}`}
+                className="spotlight-content"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 300,
+                  damping: 28,
+                  mass: 0.8,
+                }}
+              >
+                <div className="spotlight-head">
+                  <span
+                    className="spotlight-badge"
+                    data-brand={net.brand}
+                  >
+                    {net.icon}
                   </span>
+                  <div>
+                    <div className="spotlight-name-row">
+                      <h3 className="spotlight-name">{net.name}</h3>
+                      <span className="spotlight-active">
+                        {en ? 'Active channel' : 'Canal activo'}
+                      </span>
+                    </div>
+                    <p className="spotlight-handle">{net.handle}</p>
+                  </div>
                 </div>
-                <p className="spotlight-handle">{net.handle}</p>
-              </div>
-            </div>
 
-            <p className="spotlight-desc">
-              {en ? net.desc.en : net.desc.es}
-            </p>
+                <p className="spotlight-desc">
+                  {en ? net.desc.en : net.desc.es}
+                </p>
 
-            <div className="spotlight-chips">
-              {topics.map((t) => (
-                <span key={t} className="spotlight-chip">
-                  {t}
-                </span>
-              ))}
-            </div>
+                <div className="spotlight-chips">
+                  {topics.map((t) => (
+                    <span key={t} className="spotlight-chip">
+                      {t}
+                    </span>
+                  ))}
+                </div>
 
-            <div className="spotlight-preview" key={`preview-${active}`}>
-              <div className="spotlight-preview-bar" />
-              <p className="spotlight-preview-text">
-                {en ? net.preview.en : net.preview.es}
-              </p>
-              <div className="spotlight-preview-shimmer" />
-            </div>
+                <div className="spotlight-preview">
+                  <div className="spotlight-preview-bar" />
+                  <p className="spotlight-preview-text">
+                    {en ? net.preview.en : net.preview.es}
+                  </p>
+                  <div className="spotlight-preview-shimmer" />
+                </div>
 
-            <div className="spotlight-controls">
-              <a
-                href={net.href}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="spotlight-cta"
-              >
-                {en ? net.cta.en : net.cta.es}
-                <span aria-hidden="true"> →</span>
-              </a>
-              <button
-                type="button"
-                className="spotlight-pause"
-                onClick={togglePause}
-                aria-label={
-                  paused
-                    ? en
-                      ? 'Resume'
-                      : 'Reanudar'
-                    : en
-                      ? 'Pause'
-                      : 'Pausar'
-                }
-              >
-                {paused ? (
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
+                <div className="spotlight-controls">
+                  <a
+                    href={net.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="spotlight-cta"
                   >
-                    <path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.841Z" />
-                  </svg>
-                ) : (
-                  <svg
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
+                    {en ? net.cta.en : net.cta.es}
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                  <button
+                    type="button"
+                    className="spotlight-pause"
+                    onClick={togglePause}
+                    aria-label={
+                      paused
+                        ? en
+                          ? 'Resume'
+                          : 'Reanudar'
+                        : en
+                          ? 'Pause'
+                          : 'Pausar'
+                    }
                   >
-                    <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z" />
-                  </svg>
-                )}
-                <span>
-                  {paused
-                    ? en
-                      ? 'Resume'
-                      : 'Reanudar'
-                    : en
-                      ? 'Pause'
-                      : 'Pausar'}
-                </span>
-              </button>
-            </div>
+                    {paused ? (
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.841Z" />
+                      </svg>
+                    ) : (
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z" />
+                      </svg>
+                    )}
+                    <span>
+                      {paused
+                        ? en
+                          ? 'Resume'
+                          : 'Reanudar'
+                        : en
+                          ? 'Pause'
+                          : 'Pausar'}
+                    </span>
+                  </button>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
@@ -418,6 +601,17 @@ export function PublicBuild({ en }: { en: boolean }) {
               data-brand={n.brand}
               onClick={() => selectNetwork(i)}
             >
+              {i === active && (
+                <motion.span
+                  className="dock-pill-active"
+                  layoutId="social-dock-active"
+                  transition={{
+                    type: 'spring',
+                    stiffness: 400,
+                    damping: 30,
+                  }}
+                />
+              )}
               <span className="dock-icon" data-brand={n.brand}>
                 {n.icon}
               </span>
@@ -426,6 +620,8 @@ export function PublicBuild({ en }: { en: boolean }) {
           ))}
         </div>
       </div>
+
+      <div className="orbit-bottom-fade" aria-hidden="true" />
     </section>
   )
 }
