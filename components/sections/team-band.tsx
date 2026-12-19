@@ -6,6 +6,30 @@ import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { TEAM, type TeamMember } from '@/data/team'
 
+const PHASES: Record<string, { es: string; en: string }> = {
+  'carlos-anaya-ruiz': {
+    es: 'Arquitectura y Entrega',
+    en: 'Architecture & Delivery',
+  },
+  'juan-pablo-mendoza-alcazar': {
+    es: 'Ingeniería e IA',
+    en: 'Engineering & AI',
+  },
+  'ximena-fernanda-valdes-robles': {
+    es: 'Crecimiento y Producto',
+    en: 'Growth & Product',
+  },
+  'jorge-alejandro-cardenas-villasenor': {
+    es: 'Consultoría y Operación',
+    en: 'Consulting & Operations',
+  },
+}
+
+const CARLOS_CREDS = {
+  es: ['PMP', 'Scrum Master', '+40 proyectos', 'Desde mayo 2024'],
+  en: ['PMP', 'Scrum Master', '+40 projects', 'Since May 2024'],
+}
+
 const PILLARS = [
   {
     es: 'Respaldo del equipo',
@@ -13,7 +37,15 @@ const PILLARS = [
     descEs: 'Cuatro personas en la entrega, no una sola agenda.',
     descEn: 'Four people on the delivery, not a single calendar.',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
         <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -27,7 +59,15 @@ const PILLARS = [
     descEs: 'Cada avance por escrito, cada decisión con contexto.',
     descEn: 'Every milestone in writing, every decision with context.',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
         <polyline points="14 2 14 8 20 8" />
         <line x1="16" y1="13" x2="8" y2="13" />
@@ -41,7 +81,15 @@ const PILLARS = [
     descEs: 'Al liquidar, la propiedad intelectual es tuya.',
     descEn: 'Once settled, the intellectual property is yours.',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
       </svg>
@@ -90,7 +138,13 @@ function TeamModal({
           aria-label={en ? 'Close' : 'Cerrar'}
           type="button"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
@@ -134,7 +188,9 @@ function TeamModal({
               <h3>{en ? 'Certifications' : 'Certificaciones'}</h3>
               <p className="trust-modal-tags">
                 {person.certs.map((c) => (
-                  <span key={c} className="trust-modal-tag">{c}</span>
+                  <span key={c} className="trust-modal-tag">
+                    {c}
+                  </span>
                 ))}
               </p>
             </div>
@@ -156,22 +212,28 @@ function TeamModal({
             </div>
           )}
 
-          {!isCarlos && person.background && person.background.length > 0 && (
-            <div className="trust-modal-section">
-              <h3>{en ? 'Background' : 'Trayectoria'}</h3>
-              <p className="trust-modal-tags">
-                {person.background.map((b) => (
-                  <span key={b} className="trust-modal-tag">{b}</span>
-                ))}
-              </p>
-            </div>
-          )}
+          {!isCarlos &&
+            person.background &&
+            person.background.length > 0 && (
+              <div className="trust-modal-section">
+                <h3>{en ? 'Background' : 'Trayectoria'}</h3>
+                <p className="trust-modal-tags">
+                  {person.background.map((b) => (
+                    <span key={b} className="trust-modal-tag">
+                      {b}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            )}
 
           <div className="trust-modal-section">
             <h3>{en ? 'Specialties' : 'Especialidades'}</h3>
             <p className="trust-modal-tags">
               {person.specialties.map((s) => (
-                <span key={s} className="trust-modal-tag">{s}</span>
+                <span key={s} className="trust-modal-tag">
+                  {s}
+                </span>
               ))}
             </p>
           </div>
@@ -181,7 +243,9 @@ function TeamModal({
               <h3>{en ? 'Domain' : 'Dominio'}</h3>
               <p className="trust-modal-tags">
                 {person.domain.map((d) => (
-                  <span key={d} className="trust-modal-tag">{d}</span>
+                  <span key={d} className="trust-modal-tag">
+                    {d}
+                  </span>
                 ))}
               </p>
             </div>
@@ -214,9 +278,7 @@ export function TeamBand({ en }: { en: boolean }) {
       aria-labelledby="equipo-title"
     >
       <div className="team-stage">
-        <p className="team-kicker">
-          {en ? 'The team' : 'El equipo'}
-        </p>
+        <p className="team-kicker">{en ? 'The team' : 'El equipo'}</p>
         <h2 id="equipo-title">
           {en
             ? 'Carlos leads every project. The directors keep it moving.'
@@ -225,13 +287,19 @@ export function TeamBand({ en }: { en: boolean }) {
         <p className="team-lead">
           {en
             ? 'Carlos personally leads every engagement, backed by engineering, growth, and operations. The work does not sit on a single calendar: each director owns a part of the delivery, so the project continues.'
-            : 'Carlos dirige personalmente cada proyecto, respaldado por ingenieria, crecimiento y operacion. El trabajo no depende de una sola agenda: cada director tiene una parte de la entrega, y el proyecto sigue.'}
+            : 'Carlos dirige personalmente cada proyecto, respaldado por ingeniería, crecimiento y operación. El trabajo no depende de una sola agenda: cada director tiene una parte de la entrega, y el proyecto sigue.'}
         </p>
 
         <div className="team-gallery">
           {TEAM.map((person) => {
             const isActive = person.slug === activeSlug
             const isCarlos = person.slug === 'carlos-anaya-ruiz'
+            const phase = PHASES[person.slug]
+            const creds = isCarlos
+              ? en
+                ? CARLOS_CREDS.en
+                : CARLOS_CREDS.es
+              : person.background ?? []
 
             return (
               <div
@@ -270,23 +338,52 @@ export function TeamBand({ en }: { en: boolean }) {
 
                 <div className="team-card-panel">
                   <div>
-                    <p className="team-card-focus">
-                      {en ? person.focus.en : person.focus.es}
+                    <div className="team-card-pill">
+                      <span className="team-card-pill-dot" />
+                      {en ? person.role.en : person.role.es}
+                    </div>
+
+                    <p className="team-card-bio">
+                      {en ? person.bio.en : person.bio.es}
                     </p>
-                    {!isCarlos &&
-                      person.background &&
-                      person.background.length > 0 && (
-                        <p className="team-card-companies">
-                          {person.background.join(' · ')}
-                        </p>
-                      )}
+
+                    {phase && (
+                      <div className="team-card-phase">
+                        <span className="team-card-phase-label">
+                          {en ? 'Project phase' : 'Fase del proyecto'}
+                        </span>
+                        <span className="team-card-phase-name">
+                          {en ? phase.en : phase.es}
+                        </span>
+                      </div>
+                    )}
+
+                    {creds.length > 0 && (
+                      <div className="team-card-creds">
+                        {creds.map((c) => (
+                          <span key={c} className="team-card-cred">
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
                     <div className="team-card-tags">
-                      {person.specialties.map((s) => (
-                        <span key={s} className="team-tag">
+                      {person.specialties.map((s, i) => (
+                        <span
+                          key={s}
+                          className="team-tag"
+                          style={
+                            {
+                              '--tag-i': i,
+                            } as React.CSSProperties
+                          }
+                        >
                           {s}
                         </span>
                       ))}
                     </div>
+
                     <button
                       type="button"
                       className="team-card-cta"
@@ -295,7 +392,9 @@ export function TeamBand({ en }: { en: boolean }) {
                         setModalSlug(person.slug)
                       }}
                     >
-                      {en ? 'View full CV' : 'Ver CV completo'}
+                      {en
+                        ? 'View full CV & background'
+                        : 'Ver CV y trayectoria completa'}
                       <span aria-hidden="true"> →</span>
                     </button>
                   </div>

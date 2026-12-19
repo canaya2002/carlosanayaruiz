@@ -2,31 +2,108 @@
 
 import { useState, useEffect } from 'react'
 
+function DemoChrome({
+  title,
+  en,
+  children,
+}: {
+  title: string
+  en: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <div className="demo-screen">
+      <div className="demo-chrome">
+        <div className="demo-chrome-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <span className="demo-chrome-title">{title}</span>
+        <span className="demo-chrome-live">
+          <span className="demo-chrome-live-dot" />
+          {en ? 'LIVE' : 'EN VIVO'}
+        </span>
+      </div>
+      {children}
+    </div>
+  )
+}
+
 function MesiviaDemo({ en }: { en: boolean }) {
   const branches = ['Roma Norte', 'Polanco', 'Condesa'] as const
   const [branch, setBranch] = useState(0)
-  const [stages, setStages] = useState([2, 1, 0])
+  const [tick, setTick] = useState(0)
+  const [orderCount, setOrderCount] = useState(12)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => {
-      setStages((p) => p.map((s) => (s + 1) % 3))
-    }, 2600)
+    const id = setInterval(() => setTick((t) => t + 1), 1000)
     return () => clearInterval(id)
   }, [])
 
-  const stageLabels = en
-    ? ['Received', 'Kitchen', 'Ready']
-    : ['Recibido', 'Cocina', 'Listo']
-  const data = [
+  const ordersPerBranch = [
+    [
+      { dish: en ? 'Pastor tacos' : 'Tacos al pastor', base: 194, stage: 0 },
+      {
+        dish: en ? 'Green enchiladas' : 'Enchiladas verdes',
+        base: 402,
+        stage: 1,
+      },
+      { dish: 'Chilaquiles', base: 78, stage: 2 },
+    ],
+    [
+      { dish: en ? 'Angus fillet' : 'Filete Angus', base: 312, stage: 1 },
+      { dish: 'Risotto', base: 540, stage: 2 },
+      {
+        dish: en ? 'Caesar salad' : 'Ensalada César',
+        base: 156,
+        stage: 0,
+      },
+    ],
+    [
+      {
+        dish: en ? 'Craft burger' : 'Hamburguesa artesanal',
+        base: 245,
+        stage: 1,
+      },
+      {
+        dish: en ? 'Mezcal shrimp' : 'Camarones al mezcal',
+        base: 128,
+        stage: 0,
+      },
+      { dish: 'Pizza Margherita', base: 467, stage: 2 },
+    ],
+  ]
+
+  const tablesPerBranch = [
+    [1, 0, 2, 1, 0, 1],
+    [1, 0, 1, 2, 1, 0],
+    [1, 1, 0, 1, 2, 1],
+  ]
+
+  const kpi = [
     { tables: 24, occ: 79, ticket: '$385' },
     { tables: 18, occ: 61, ticket: '$520' },
     { tables: 32, occ: 88, ticket: '$310' },
   ]
-  const d = data[branch]
+
+  const stageLabels = en
+    ? ['Received', 'Preparing', 'Ready']
+    : ['Recibido', 'Preparando', 'Listo']
+  const tableLabels = en
+    ? ['Free', 'Busy', 'Bill']
+    : ['Libre', 'Ocupada', 'Cuenta']
+
+  const fmtTime = (base: number) => {
+    const t = base + tick
+    return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`
+  }
+
+  const d = kpi[branch]
 
   return (
-    <div className="demo-screen">
+    <DemoChrome title={`KDS · ${branches[branch]}`} en={en}>
       <div className="demo-switcher">
         {branches.map((b, i) => (
           <button
@@ -40,34 +117,37 @@ function MesiviaDemo({ en }: { en: boolean }) {
           </button>
         ))}
       </div>
+
       <div className="demo-kds">
-        {stages.map((s, i) => (
-          <div key={i} className="demo-order" data-stage={s}>
-            <span className="demo-order-id">
-              #{i + 1 + branch * 100}
-            </span>
-            <span className="demo-order-stage">{stageLabels[s]}</span>
-            <div className="demo-bar">
-              <div
-                className="demo-bar-fill"
-                style={{ width: `${((s + 1) / 3) * 100}%` }}
-              />
+        {ordersPerBranch[branch].map((o, i) => (
+          <div key={i} className="demo-order" data-stage={o.stage}>
+            <div className="demo-order-head">
+              <span className="demo-order-id">
+                #{orderCount + i + branch * 100}
+              </span>
+              <span className="demo-order-timer">{fmtTime(o.base)}</span>
             </div>
+            <span className="demo-order-dish">{o.dish}</span>
+            <span className="demo-order-badge" data-stage={o.stage}>
+              {stageLabels[o.stage]}
+            </span>
           </div>
         ))}
       </div>
-      <div className="demo-row">
+
+      <div className="demo-table-map">
+        {tablesPerBranch[branch].map((state, i) => (
+          <div key={i} className="demo-table-cell" data-state={state}>
+            <span className="demo-table-num">{i + 1}</span>
+            <span className="demo-table-label">{tableLabels[state]}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="demo-mesivia-foot">
         <div className="demo-metric">
           <span className="demo-val">{d.tables}</span>
-          <span className="demo-label">
-            {en ? 'Tables' : 'Mesas'}
-          </span>
-          <div className="demo-bar">
-            <div
-              className="demo-bar-fill demo-bar-animated"
-              style={{ width: `${d.occ}%` }}
-            />
-          </div>
+          <span className="demo-label">{en ? 'Tables' : 'Mesas'}</span>
         </div>
         <div className="demo-metric">
           <span className="demo-val">{d.ticket}</span>
@@ -75,92 +155,143 @@ function MesiviaDemo({ en }: { en: boolean }) {
             {en ? 'Avg ticket' : 'Ticket prom.'}
           </span>
         </div>
+        <button
+          type="button"
+          className="demo-action"
+          onClick={() => setOrderCount((c) => c + 1)}
+        >
+          + {en ? 'New order' : 'Nueva comanda'}
+        </button>
       </div>
-      <button
-        type="button"
-        className="demo-action"
-        onClick={() =>
-          setStages((p) => [(p[0] + 1) % 3, (p[1] + 1) % 3, (p[2] + 1) % 3])
-        }
-      >
-        {en ? 'New order' : 'Nueva comanda'}
-      </button>
-    </div>
+    </DemoChrome>
   )
 }
 
 function ObsiviaDemo({ en }: { en: boolean }) {
-  const amounts = [15000, 35000, 60000] as const
-  const terms = [12, 24] as const
-  const [ai, setAi] = useState(0)
-  const [ti, setTi] = useState(0)
+  const [amount, setAmount] = useState(5000)
+  const [termIdx, setTermIdx] = useState(1)
+  const terms = [14, 30, 60]
   const [pipeStage, setPipeStage] = useState(0)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => setPipeStage((p) => (p + 1) % 3), 2200)
+    const id = setInterval(() => setPipeStage((p) => (p + 1) % 4), 2200)
     return () => clearInterval(id)
   }, [])
 
-  const amount = amounts[ai]
-  const term = terms[ti]
-  const rate = 0.024
-  const monthly = Math.round(
-    (amount * rate * Math.pow(1 + rate, term)) /
-      (Math.pow(1 + rate, term) - 1)
+  const term = terms[termIdx]
+  const dailyRate = 0.003
+  const interest = Math.round(amount * dailyRate * term)
+  const total = amount + interest
+  const payment = Math.round(total / term)
+  const score = Math.min(
+    850,
+    Math.round(550 + (10000 - amount) / 100 + term * 2)
   )
+  const scoreNorm = ((score - 300) / 550) * 100
+  const arcLen = Math.PI * 45
+  const fillLen = (scoreNorm / 100) * arcLen
+
   const pipeLabels = en
-    ? ['Identity', 'Capacity', 'Table']
-    : ['Identidad', 'Capacidad', 'Tabla']
+    ? ['Identity', 'Bureau', 'Scoring', 'Disbursement']
+    : ['Identidad', 'Buró', 'Scoring', 'Dispersión']
 
   return (
-    <div className="demo-screen">
-      <div className="demo-controls">
-        <div className="demo-ctrl-group">
+    <DemoChrome title={en ? 'Credit engine' : 'Motor de crédito'} en={en}>
+      <div className="demo-slider-wrap">
+        <div className="demo-slider-head">
           <span className="demo-ctrl-label">
             {en ? 'Amount' : 'Monto'}
           </span>
-          <div className="demo-switcher">
-            {amounts.map((a, i) => (
-              <button
-                key={a}
-                type="button"
-                className="demo-sw"
-                data-active={i === ai ? '' : undefined}
-                onClick={() => setAi(i)}
-              >
-                ${(a / 1000).toLocaleString()}K
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="demo-ctrl-group">
-          <span className="demo-ctrl-label">
-            {en ? 'Term' : 'Plazo'}
+          <span className="demo-slider-val">
+            ${amount.toLocaleString()} MXN
           </span>
-          <div className="demo-switcher">
-            {terms.map((t, i) => (
-              <button
-                key={t}
-                type="button"
-                className="demo-sw"
-                data-active={i === ti ? '' : undefined}
-                onClick={() => setTi(i)}
-              >
-                {t}m
-              </button>
-            ))}
-          </div>
+        </div>
+        <input
+          type="range"
+          className="demo-slider"
+          min={1000}
+          max={10000}
+          step={500}
+          value={amount}
+          onChange={(e) => setAmount(Number(e.target.value))}
+          aria-label={en ? 'Loan amount' : 'Monto del préstamo'}
+        />
+      </div>
+
+      <div className="demo-term-row">
+        <span className="demo-ctrl-label">{en ? 'Term' : 'Plazo'}</span>
+        <div className="demo-switcher demo-switcher-sm">
+          {terms.map((t, i) => (
+            <button
+              key={t}
+              type="button"
+              className="demo-sw"
+              data-active={i === termIdx ? '' : undefined}
+              onClick={() => setTermIdx(i)}
+            >
+              {t} {en ? 'days' : 'días'}
+            </button>
+          ))}
         </div>
       </div>
-      <div className="demo-result">
-        <span className="demo-result-label">
-          {en ? 'Est. monthly' : 'Mensualidad est.'}
-        </span>
-        <span className="demo-result-val">
-          ${monthly.toLocaleString()}
-        </span>
+
+      <div className="demo-obsivia-results">
+        <div className="demo-result">
+          <span className="demo-result-label">
+            {en ? 'Est. daily payment' : 'Pago diario est.'}
+          </span>
+          <span className="demo-result-val">
+            ${payment.toLocaleString()}
+          </span>
+          <span className="demo-result-sub">
+            {term} {en ? 'payments' : 'pagos'} · Total: $
+            {total.toLocaleString()} MXN
+          </span>
+        </div>
+        <svg
+          className="demo-gauge"
+          viewBox="0 0 120 72"
+          aria-hidden="true"
+        >
+          <path
+            d="M15,65 A45,45 0 0,0 105,65"
+            fill="none"
+            stroke="rgba(226,232,240,1)"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M15,65 A45,45 0 0,0 105,65"
+            fill="none"
+            stroke="#6d28d9"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeDasharray={`${fillLen} ${arcLen}`}
+            style={{ transition: 'stroke-dasharray 0.6s ease' }}
+          />
+          <text
+            x="60"
+            y="48"
+            textAnchor="middle"
+            fontSize="17"
+            fontWeight="700"
+            fill="#0f172a"
+          >
+            {score}
+          </text>
+          <text
+            x="60"
+            y="61"
+            textAnchor="middle"
+            fontSize="8"
+            fill="#64748b"
+          >
+            Score
+          </text>
+        </svg>
       </div>
+
       <div className="demo-pipeline">
         {pipeLabels.map((label, i) => (
           <div
@@ -175,110 +306,158 @@ function ObsiviaDemo({ en }: { en: boolean }) {
         <div className="demo-pipe-track">
           <div
             className="demo-pipe-fill"
-            style={{ width: `${((pipeStage + 1) / 3) * 100}%` }}
+            style={{ width: `${((pipeStage + 1) / 4) * 100}%` }}
+          />
+          <span
+            className="demo-pipe-pulse"
+            style={
+              {
+                left: `${((pipeStage + 1) / 4) * 100}%`,
+              } as React.CSSProperties
+            }
           />
         </div>
       </div>
-    </div>
+    </DemoChrome>
   )
 }
 
 function IAGuardDemo({ en }: { en: boolean }) {
-  const [policy, setPolicy] = useState(0)
+  const [switches, setSwitches] = useState([true, true, false])
   const [count, setCount] = useState(47)
-  const [feed, setFeed] = useState([
-    { id: 1, ok: true },
-    { id: 2, ok: true },
-    { id: 3, ok: false },
+  const [feed, setFeed] = useState<{ id: number; type: 'safe' | 'pii' | 'blocked' }[]>([
+    { id: 3, type: 'blocked' },
+    { id: 2, type: 'pii' },
+    { id: 1, type: 'safe' },
   ])
+  const activeCount = switches.filter(Boolean).length
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => {
       setCount((c) => c + 1)
       setFeed((f) => {
-        const next = [
-          { id: f[0].id + 3, ok: policy === 1 || Math.random() > 0.35 },
-          ...f.slice(0, 2),
-        ]
-        return next
+        const types: ('safe' | 'pii' | 'blocked')[] =
+          activeCount === 3
+            ? ['safe', 'safe', 'pii']
+            : activeCount === 0
+              ? ['blocked', 'blocked', 'blocked']
+              : ['safe', 'pii', 'blocked']
+        const nextType = types[Math.floor(Math.random() * types.length)]
+        return [{ id: f[0].id + 1, type: nextType }, ...f.slice(0, 2)]
       })
     }, 3000)
     return () => clearInterval(id)
-  }, [policy])
+  }, [activeCount])
 
-  const policies = en
-    ? ['Strict', 'Balanced']
-    : ['Estricto', 'Balanceado']
-  const statusOk = en ? 'Allowed' : 'Permitido'
-  const statusBlocked = en ? 'Blocked' : 'Bloqueado'
+  const switchLabels = en
+    ? ['PII detection', 'Anti-injection', 'Output filter']
+    : ['Detección PII', 'Anti-inyección', 'Filtro de salida']
+
+  const eventLabels: Record<string, string> = {
+    safe: en ? 'Safe' : 'Seguro',
+    pii: en ? 'PII masked' : 'PII enmascarado',
+    blocked: en ? 'Injection blocked' : 'Inyección bloqueada',
+  }
+
+  const shieldLevel =
+    activeCount === 3 ? 'full' : activeCount > 0 ? 'partial' : 'none'
+  const shieldLabel =
+    shieldLevel === 'full'
+      ? en
+        ? 'Protected'
+        : 'Protegido'
+      : shieldLevel === 'partial'
+        ? en
+          ? 'Partial'
+          : 'Parcial'
+        : en
+          ? 'Unprotected'
+          : 'Sin protección'
 
   return (
-    <div className="demo-screen">
-      <div className="demo-switcher">
-        {policies.map((p, i) => (
-          <button
-            key={p}
-            type="button"
-            className="demo-sw"
-            data-active={i === policy ? '' : undefined}
-            onClick={() => setPolicy(i)}
-          >
-            {p}
-          </button>
+    <DemoChrome title={en ? 'AI audit' : 'Auditoría IA'} en={en}>
+      <div className="demo-switches">
+        {switchLabels.map((label, i) => (
+          <label key={label} className="demo-toggle">
+            <input
+              type="checkbox"
+              checked={switches[i]}
+              onChange={() =>
+                setSwitches((s) =>
+                  s.map((v, j) => (j === i ? !v : v))
+                )
+              }
+            />
+            <span className="demo-toggle-track" />
+            <span>{label}</span>
+          </label>
         ))}
       </div>
-      <div className="demo-feed">
-        {feed.map((item) => (
-          <div
-            key={item.id}
-            className="demo-feed-row"
-            data-ok={item.ok ? '' : undefined}
-          >
-            <span className="demo-feed-id">
-              {en ? 'Prompt' : 'Prompt'} #{item.id}
-            </span>
-            <span
-              className="demo-feed-status"
-              data-ok={item.ok ? '' : undefined}
+
+      <div className="demo-guard-body">
+        <div className="demo-feed">
+          {feed.map((item) => (
+            <div
+              key={item.id}
+              className="demo-feed-row"
+              data-type={item.type}
             >
-              {item.ok ? statusOk : statusBlocked}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="demo-row">
-        <div className="demo-metric">
-          <span className="demo-val demo-val-pulse">{count}</span>
-          <span className="demo-label">
-            {en ? 'Detections' : 'Detecciones'}
-          </span>
+              <span className="demo-feed-id">#{item.id}</span>
+              <span
+                className="demo-feed-status"
+                data-type={item.type}
+              >
+                {eventLabels[item.type]}
+              </span>
+            </div>
+          ))}
         </div>
-        <div className="demo-metric">
-          <span className="demo-val">3</span>
-          <span className="demo-label">
-            {en ? 'Active routes' : 'Rutas activas'}
-          </span>
+
+        <div className="demo-shield" data-level={shieldLevel}>
+          <span className="demo-shield-ring" />
+          <span className="demo-shield-ring demo-shield-ring-2" />
+          <svg
+            className="demo-shield-icon"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+          </svg>
+          <span className="demo-shield-label">{shieldLabel}</span>
+          <span className="demo-shield-count">{count}</span>
         </div>
       </div>
-    </div>
+    </DemoChrome>
   )
 }
 
 function AstrovaDemo({ en }: { en: boolean }) {
   const [unit, setUnit] = useState(0)
+  const [pulseNode, setPulseNode] = useState(0)
   const units = en
     ? ['Recruiting', 'Consulting']
     : ['Reclutamiento', 'Consultoría']
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setPulseNode((p) => (p + 1) % 4), 1800)
+    return () => clearInterval(id)
+  }, [])
+
+  const nodes = en
+    ? ['Sales', 'Operations', 'Finance', 'Automation']
+    : ['Ventas', 'Operación', 'Finanzas', 'Automatización']
 
   const data = [
     {
       metrics: [
         { label: en ? 'Open roles' : 'Vacantes', val: '14' },
-        { label: en ? 'Pipeline' : 'Pipeline', val: '38' },
+        { label: 'Pipeline', val: '38' },
         { label: en ? 'Placed' : 'Colocados', val: '7' },
       ],
-      sparkPoints: '0,28 8,22 16,30 24,18 32,24 40,12 48,20 56,8',
+      bars: [65, 42, 88, 71],
     },
     {
       metrics: [
@@ -286,13 +465,16 @@ function AstrovaDemo({ en }: { en: boolean }) {
         { label: en ? 'Projects' : 'Proyectos', val: '23' },
         { label: en ? 'Revenue' : 'Ingresos', val: '$420K' },
       ],
-      sparkPoints: '0,24 8,20 16,26 24,14 32,22 40,10 48,16 56,6',
+      bars: [78, 55, 92, 60],
     },
   ]
   const d = data[unit]
 
   return (
-    <div className="demo-screen">
+    <DemoChrome
+      title={en ? 'Command center' : 'Centro de mando'}
+      en={en}
+    >
       <div className="demo-switcher">
         {units.map((u, i) => (
           <button
@@ -306,6 +488,7 @@ function AstrovaDemo({ en }: { en: boolean }) {
           </button>
         ))}
       </div>
+
       <div className="demo-telemetry">
         {d.metrics.map((m) => (
           <div key={m.label} className="demo-metric">
@@ -314,51 +497,93 @@ function AstrovaDemo({ en }: { en: boolean }) {
           </div>
         ))}
       </div>
-      <div className="demo-spark-wrap">
-        <svg
-          className="demo-sparkline"
-          viewBox="0 0 56 32"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <polyline
-            points={d.sparkPoints}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+
+      <div className="demo-bars-row">
+        {d.bars.map((pct, i) => (
+          <div key={i} className="demo-bar-col">
+            <div className="demo-bar-v">
+              <div
+                className="demo-bar-v-fill"
+                style={{ height: `${pct}%` }}
+              />
+            </div>
+          </div>
+        ))}
       </div>
-      <div className="demo-sync">
-        <span className="demo-sync-dot" />
-        <span>
-          {en ? 'Synced' : 'Sincronizado'} — {en ? 'Live' : 'En vivo'}
-        </span>
+
+      <div className="demo-sync-grid">
+        {nodes.map((name, i) => (
+          <div
+            key={name}
+            className="demo-sync-node"
+            data-active={i === pulseNode ? '' : undefined}
+          >
+            <span className="demo-sync-dot" />
+            <span>{name}</span>
+          </div>
+        ))}
       </div>
-    </div>
+    </DemoChrome>
   )
 }
 
 function InmigracionDemo({ en }: { en: boolean }) {
   const [view, setView] = useState(0)
   const views = en
-    ? ['Cases', 'Documents']
-    : ['Expedientes', 'Documentos']
+    ? ['Cases', 'Documents', 'Impact']
+    : ['Expedientes', 'Documentos', 'Impacto']
+  const [trackerStage, setTrackerStage] = useState(0)
 
-  const metricsA = [
-    { val: '51%', label: en ? 'Operational reduction' : 'Reduccion operativa', pct: 51 },
-    { val: '117', label: en ? 'Matters managed' : 'Expedientes gestionados', pct: 78 },
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(
+      () => setTrackerStage((p) => (p + 1) % 4),
+      2400
+    )
+    return () => clearInterval(id)
+  }, [])
+
+  const trackerLabels = en
+    ? ['Opening', 'Documentation', 'Review', 'Resolution']
+    : ['Apertura', 'Documentación', 'Revisión', 'Resolución']
+
+  const docCats = [
+    { label: en ? 'OCR classified' : 'Clasificados OCR', pct: 72 },
+    {
+      label: en ? 'Template-generated' : 'Generados por plantilla',
+      pct: 58,
+    },
+    { label: en ? 'Manual review' : 'Revisión manual', pct: 23 },
   ]
-  const metricsB = [
-    { val: '44%', label: en ? 'Document efficiency' : 'Eficiencia documental', pct: 44 },
-    { val: '500', label: en ? 'Documents processed' : 'Documentos procesados', pct: 92 },
+
+  const impactMetrics = [
+    {
+      val: '51%',
+      label: en ? 'Operational reduction' : 'Reducción operativa',
+      pct: 51,
+    },
+    {
+      val: '44%',
+      label: en ? 'Document efficiency' : 'Eficiencia documental',
+      pct: 44,
+    },
+    {
+      val: '117',
+      label: en ? 'Matters managed' : 'Expedientes gestionados',
+      pct: 78,
+    },
+    {
+      val: '500',
+      label: en ? 'Documents processed' : 'Documentos procesados',
+      pct: 92,
+    },
   ]
-  const metrics = view === 0 ? metricsA : metricsB
 
   return (
-    <div className="demo-screen">
+    <DemoChrome
+      title={en ? 'Document management' : 'Gestión documental'}
+      en={en}
+    >
       <div className="demo-switcher">
         {views.map((v, i) => (
           <button
@@ -372,23 +597,82 @@ function InmigracionDemo({ en }: { en: boolean }) {
           </button>
         ))}
       </div>
-      <div className="demo-verified-metrics">
-        {metrics.map((m) => (
-          <div key={m.label} className="demo-verified">
-            <div className="demo-verified-head">
-              <span className="demo-val">{m.val}</span>
-              <span className="demo-label">{m.label}</span>
-            </div>
-            <div className="demo-bar demo-bar-lg">
+
+      {view === 0 && (
+        <div className="demo-view-body">
+          <div className="demo-metric-hero">
+            <span className="demo-val-hero">117</span>
+            <span className="demo-label">
+              {en ? 'Matters managed' : 'Expedientes gestionados'}
+            </span>
+          </div>
+          <div className="demo-tracker">
+            {trackerLabels.map((label, i) => (
               <div
-                className="demo-bar-fill demo-bar-animated"
-                style={{ width: `${m.pct}%` }}
+                key={label}
+                className="demo-tracker-stage"
+                data-active={i <= trackerStage ? '' : undefined}
+              >
+                <span className="demo-tracker-dot" />
+                <span>{label}</span>
+              </div>
+            ))}
+            <div className="demo-tracker-track">
+              <div
+                className="demo-tracker-fill"
+                style={{
+                  width: `${((trackerStage + 1) / 4) * 100}%`,
+                }}
               />
             </div>
           </div>
-        ))}
-      </div>
-    </div>
+        </div>
+      )}
+
+      {view === 1 && (
+        <div className="demo-view-body">
+          <div className="demo-metric-hero">
+            <span className="demo-val-hero">500</span>
+            <span className="demo-label">
+              {en ? 'Documents processed' : 'Documentos procesados'}
+            </span>
+          </div>
+          {docCats.map((cat) => (
+            <div key={cat.label} className="demo-doc-row">
+              <div className="demo-doc-head">
+                <span>{cat.label}</span>
+                <span className="demo-doc-pct">{cat.pct}%</span>
+              </div>
+              <div className="demo-bar">
+                <div
+                  className="demo-bar-fill demo-bar-animated"
+                  style={{ width: `${cat.pct}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {view === 2 && (
+        <div className="demo-view-body">
+          <div className="demo-impact-grid">
+            {impactMetrics.map((m) => (
+              <div key={m.label} className="demo-impact-cell">
+                <span className="demo-val">{m.val}</span>
+                <span className="demo-label">{m.label}</span>
+                <div className="demo-bar">
+                  <div
+                    className="demo-bar-fill demo-bar-animated"
+                    style={{ width: `${m.pct}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </DemoChrome>
   )
 }
 

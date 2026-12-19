@@ -7,16 +7,39 @@ import { AnimatedCount } from '@/components/motion/animated-count'
 const CYCLE_MS = 4200
 const RESUME_MS = 8000
 
-const NETWORKS = [
+interface Network {
+  id: string
+  href: string
+  name: string
+  handle: string
+  brand: string
+  dockLabel: { es: string; en: string }
+  desc: { es: string; en: string }
+  topics: { es: readonly string[]; en: readonly string[] }
+  preview: { es: string; en: string }
+  cta: { es: string; en: string }
+  icon: React.ReactNode
+}
+
+const NETWORKS: readonly Network[] = [
   {
     id: 'instagram',
     href: SOCIAL_LINKS.instagram,
     name: 'Instagram',
     handle: '@carlosanayadev',
     brand: 'instagram',
+    dockLabel: { es: 'Instagram', en: 'Instagram' },
     desc: {
-      es: 'Detrás de cámaras de cada proyecto en video corto.',
-      en: 'Behind the scenes of every project in short video.',
+      es: 'Detrás de cámaras de cada proyecto: flujos reales de código, arquitectura en producción y demos en video corto.',
+      en: 'Behind the scenes of every project: real code flows, production architecture, and short video demos.',
+    },
+    topics: {
+      es: ['Arquitectura en producción', 'Demos en video', 'Código real'],
+      en: ['Production architecture', 'Video demos', 'Real code'],
+    },
+    preview: {
+      es: 'Implementando KDS en tiempo real con Supabase y WebSockets',
+      en: 'Implementing real-time KDS with Supabase and WebSockets',
     },
     cta: { es: 'Seguir en Instagram', en: 'Follow on Instagram' },
     icon: (
@@ -31,9 +54,18 @@ const NETWORKS = [
     name: 'LinkedIn',
     handle: 'Carlos Anaya Ruiz',
     brand: 'linkedin',
+    dockLabel: { es: 'LinkedIn', en: 'LinkedIn' },
     desc: {
-      es: 'Artículos profesionales de arquitectura e ingeniería.',
-      en: 'Professional articles on architecture and engineering.',
+      es: 'Artículos sobre arquitectura de software, automatización con IA y lecciones de proyectos reales en producción.',
+      en: 'Articles on software architecture, AI automation, and lessons from real production projects.',
+    },
+    topics: {
+      es: ['SEO técnico', 'Gestión de proyectos', 'Casos reales'],
+      en: ['Technical SEO', 'Project management', 'Real cases'],
+    },
+    preview: {
+      es: '5 patrones de arquitectura que redujeron el LCP un 60 %',
+      en: '5 architecture patterns that reduced LCP by 60%',
     },
     cta: { es: 'Conectar en LinkedIn', en: 'Connect on LinkedIn' },
     icon: (
@@ -46,11 +78,20 @@ const NETWORKS = [
     id: 'linkedin-co',
     href: SOCIAL_LINKS.linkedinCompany,
     name: 'LinkedIn',
-    handle: 'Carlos Anaya Ruiz',
-    brand: 'linkedin',
+    handle: 'Consultora Carlos Anaya Ruiz',
+    brand: 'linkedin-co',
+    dockLabel: { es: 'LinkedIn Empresa', en: 'LinkedIn Company' },
     desc: {
-      es: 'Novedades de la consultoría y del equipo.',
-      en: 'Updates from the consultancy and the team.',
+      es: 'Novedades de la consultoría, logros del equipo y oportunidades de colaboración con la firma.',
+      en: 'Consultancy updates, team achievements, and collaboration opportunities with the firm.',
+    },
+    topics: {
+      es: ['Equipo', 'Novedades', 'Colaboración'],
+      en: ['Team', 'Updates', 'Collaboration'],
+    },
+    preview: {
+      es: 'Bienvenida al equipo: nueva directora de crecimiento y marketing',
+      en: 'Welcome aboard: new Head of Growth and Marketing',
     },
     cta: { es: 'Seguir empresa', en: 'Follow company' },
     icon: (
@@ -65,9 +106,18 @@ const NETWORKS = [
     name: 'TikTok',
     handle: '@carlosanayaruiz',
     brand: 'tiktok',
+    dockLabel: { es: 'TikTok', en: 'TikTok' },
     desc: {
-      es: 'Tips rápidos y demos de tecnología en 60 segundos.',
-      en: 'Quick tech tips and demos in 60 seconds.',
+      es: 'Tips rápidos de tecnología, demos de IA en 60 segundos y tendencias de desarrollo que importan.',
+      en: 'Quick tech tips, 60-second AI demos, and development trends that matter.',
+    },
+    topics: {
+      es: ['Tips de código', 'Demos de IA', 'Tendencias'],
+      en: ['Code tips', 'AI demos', 'Trends'],
+    },
+    preview: {
+      es: 'Automatiza tu deploy en 60 segundos con Vercel',
+      en: 'Automate your deploy in 60 seconds with Vercel',
     },
     cta: { es: 'Seguir en TikTok', en: 'Follow on TikTok' },
     icon: (
@@ -82,9 +132,18 @@ const NETWORKS = [
     name: 'X',
     handle: '@CarlosAnayaRuiz',
     brand: 'x',
+    dockLabel: { es: 'X', en: 'X' },
     desc: {
-      es: 'Comentarios en tiempo real sobre web e IA.',
-      en: 'Real-time commentary on web and AI.',
+      es: 'Comentarios en tiempo real sobre web, inteligencia artificial, Next.js y herramientas de desarrollo.',
+      en: 'Real-time commentary on web, artificial intelligence, Next.js, and developer tooling.',
+    },
+    topics: {
+      es: ['Web en vivo', 'Next.js', 'IA aplicada'],
+      en: ['Live web', 'Next.js', 'Applied AI'],
+    },
+    preview: {
+      es: 'El futuro de los Core Web Vitals después de INP',
+      en: 'The future of Core Web Vitals after INP',
     },
     cta: { es: 'Seguir en X', en: 'Follow on X' },
     icon: (
@@ -99,9 +158,18 @@ const NETWORKS = [
     name: 'Facebook',
     handle: 'carlosanayasr',
     brand: 'facebook',
+    dockLabel: { es: 'Facebook', en: 'Facebook' },
     desc: {
-      es: 'Publicaciones más extensas y novedades de la comunidad.',
-      en: 'Longer posts and community updates.',
+      es: 'Publicaciones más extensas sobre casos de estudio, novedades tecnológicas y la comunidad.',
+      en: 'Longer posts about case studies, tech news, and the community.',
+    },
+    topics: {
+      es: ['Casos de estudio', 'Comunidad', 'Tecnología'],
+      en: ['Case studies', 'Community', 'Technology'],
+    },
+    preview: {
+      es: 'Cómo elegimos el stack para un despacho de inmigración',
+      en: 'How we chose the stack for an immigration firm',
     },
     cta: { es: 'Seguir en Facebook', en: 'Follow on Facebook' },
     icon: (
@@ -116,24 +184,35 @@ const NETWORKS = [
     name: 'GitHub',
     handle: 'canaya2002',
     brand: 'github',
+    dockLabel: { es: 'GitHub', en: 'GitHub' },
     desc: {
-      es: 'Código abierto y experimentos.',
-      en: 'Open source code and experiments.',
+      es: 'Código abierto, herramientas internas liberadas y proyectos experimentales de IA y automatización.',
+      en: 'Open source, released internal tools, and experimental AI and automation projects.',
     },
-    cta: { es: 'Ver en GitHub', en: 'View on GitHub' },
+    topics: {
+      es: ['Código abierto', 'Herramientas', 'Experimentos'],
+      en: ['Open source', 'Tools', 'Experiments'],
+    },
+    preview: {
+      es: 'Nuevo repo: plantilla Next.js con SEO técnico integrado',
+      en: 'New repo: Next.js template with built-in technical SEO',
+    },
+    cta: { es: 'Explorar GitHub', en: 'Explore GitHub' },
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
       </svg>
     ),
   },
-] as const
+]
 
 export function PublicBuild({ en }: { en: boolean }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const pauseRef = useRef(false)
-  const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  )
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -156,25 +235,46 @@ export function PublicBuild({ en }: { en: boolean }) {
     }, RESUME_MS)
   }, [])
 
+  const togglePause = useCallback(() => {
+    clearTimeout(resumeTimer.current)
+    if (pauseRef.current) {
+      pauseRef.current = false
+      setPaused(false)
+    } else {
+      pauseRef.current = true
+      setPaused(true)
+    }
+  }, [])
+
   const net = NETWORKS[active]
+  const topics = en ? net.topics.en : net.topics.es
 
   return (
-    <section
-      className="saas-section orbit-band"
-      aria-labelledby="publico-title"
-    >
+    <section className="saas-section orbit-band" aria-labelledby="publico-title">
       <div className="orbit-stage">
-        <p className="orbit-kicker" id="publico-title">
-          {en ? 'Building in public' : 'Construimos en publico'}
-        </p>
+        <div className="orbit-status" aria-hidden="true">
+          <span className="orbit-status-dot" />
+          <span>
+            {en
+              ? 'Building in public · 7 channels'
+              : 'Construyendo en público · 7 canales'}
+          </span>
+        </div>
+
+        <h2 className="orbit-title" id="publico-title">
+          {en ? 'Building in public' : 'Construimos en público'}
+        </h2>
 
         <div className="orbit-layout">
           <div className="orbit-arena" aria-hidden="true">
-            <div className="orbit-track orbit-track-outer" />
-            <div className="orbit-track orbit-track-inner" />
-            <div className="orbit-glow" />
+            <div className="orbit-ring orbit-ring-outer" />
+            <div className="orbit-ring orbit-ring-inner" />
+            <div className="orbit-comet orbit-comet-1" />
+            <div className="orbit-comet orbit-comet-2" />
+            <div className="orbit-floor" />
 
-            <div className="orbit-core">
+            <div className="orbit-core" data-orbit-core="true">
+              <span className="orbit-core-aura" />
               <span className="orbit-core-num">
                 <AnimatedCount target={25000} suffix="+" />
               </span>
@@ -203,37 +303,102 @@ export function PublicBuild({ en }: { en: boolean }) {
           </div>
 
           <div className="spotlight" aria-live="polite">
-            <div className="spotlight-progress" key={active}>
+            <div className="spotlight-progress" key={`bar-${active}`}>
               <div
                 className="spotlight-bar"
                 style={
-                  paused
-                    ? { animationPlayState: 'paused' }
-                    : undefined
+                  paused ? { animationPlayState: 'paused' } : undefined
                 }
               />
             </div>
+
             <div className="spotlight-head">
               <span className="spotlight-badge" data-brand={net.brand}>
                 {net.icon}
               </span>
               <div>
-                <h3 className="spotlight-name">{net.name}</h3>
+                <div className="spotlight-name-row">
+                  <h3 className="spotlight-name">{net.name}</h3>
+                  <span className="spotlight-active">
+                    {en ? 'Active channel' : 'Canal activo'}
+                  </span>
+                </div>
                 <p className="spotlight-handle">{net.handle}</p>
               </div>
             </div>
+
             <p className="spotlight-desc">
               {en ? net.desc.en : net.desc.es}
             </p>
-            <a
-              href={net.href}
-              target="_blank"
-              rel="me noopener noreferrer"
-              className="spotlight-cta"
-            >
-              {en ? net.cta.en : net.cta.es}
-              <span aria-hidden="true"> →</span>
-            </a>
+
+            <div className="spotlight-chips">
+              {topics.map((t) => (
+                <span key={t} className="spotlight-chip">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <div className="spotlight-preview" key={`preview-${active}`}>
+              <div className="spotlight-preview-bar" />
+              <p className="spotlight-preview-text">
+                {en ? net.preview.en : net.preview.es}
+              </p>
+              <div className="spotlight-preview-shimmer" />
+            </div>
+
+            <div className="spotlight-controls">
+              <a
+                href={net.href}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="spotlight-cta"
+              >
+                {en ? net.cta.en : net.cta.es}
+                <span aria-hidden="true"> →</span>
+              </a>
+              <button
+                type="button"
+                className="spotlight-pause"
+                onClick={togglePause}
+                aria-label={
+                  paused
+                    ? en
+                      ? 'Resume'
+                      : 'Reanudar'
+                    : en
+                      ? 'Pause'
+                      : 'Pausar'
+                }
+              >
+                {paused ? (
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.841Z" />
+                  </svg>
+                ) : (
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z" />
+                  </svg>
+                )}
+                <span>
+                  {paused
+                    ? en
+                      ? 'Resume'
+                      : 'Reanudar'
+                    : en
+                      ? 'Pause'
+                      : 'Pausar'}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -256,7 +421,7 @@ export function PublicBuild({ en }: { en: boolean }) {
               <span className="dock-icon" data-brand={n.brand}>
                 {n.icon}
               </span>
-              <span>{n.name}</span>
+              <span>{en ? n.dockLabel.en : n.dockLabel.es}</span>
             </button>
           ))}
         </div>
