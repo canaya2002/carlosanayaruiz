@@ -184,6 +184,10 @@ main details.r7-faq > summary { list-style: none; }
 .r7-journey-step { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1rem 1.1rem; border-radius: 1rem; background: rgb(255 255 255 / 0.7); border: 1px solid rgb(79 70 229 / 0.12); width: 100%; text-align: left; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
 .r7-journey-step:hover { border-color: rgb(79 70 229 / 0.35); background: #fff; }
 .r7-journey-step[data-active="1"] { background: #fff; border-color: #4f46e5; box-shadow: 0 14px 32px -18px rgb(79 70 229 / 0.35); transform: translateX(4px); }
+/* Móvil: el paso activo ocupa todo el ancho; el desplazamiento de 4 px provocaba barra horizontal en páginas internas. */
+@media (max-width: 899.98px) {
+  .r7-journey-step[data-active="1"] { transform: none; }
+}
 .r7-journey-num { font-weight: 800; font-size: 1.4rem; background: var(--r7-grad, linear-gradient(100deg, #2563eb, #7c3aed)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .r7-journey-day { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4f46e5; font-weight: 700; margin: 0; }
 .r7-journey-step h3 { margin: 0.15rem 0 0.3rem; font-size: 1.2rem; font-weight: 750; }
