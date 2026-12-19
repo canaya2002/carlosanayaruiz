@@ -65,19 +65,19 @@
 
 /* ── Orbit arena ── */
 .orbit-arena {
-  --orx: 110px;
-  --ory: 55px;
+  --orx: 118px;
+  --ory: 80px;
   position: relative;
-  width: 280px;
-  height: 200px;
+  width: 300px;
+  height: 244px;
   flex-shrink: 0;
 }
 @media (min-width: 768px) {
   .orbit-arena {
-    --orx: 160px;
-    --ory: 80px;
-    width: 400px;
-    height: 280px;
+    --orx: 168px;
+    --ory: 96px;
+    width: 420px;
+    height: 304px;
   }
 }
 
@@ -88,7 +88,8 @@
   left: 50%;
   translate: -50% -50%;
   border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(167 139 250 / 0.22);
+  box-shadow: 0 0 24px rgb(109 40 217 / 0.14);
   pointer-events: none;
 }
 .orbit-ring-outer {
@@ -758,7 +759,7 @@
   .team-gallery {
     flex-direction: row;
     gap: 0.75rem;
-    height: 470px;
+    height: 540px;
   }
   .team-card {
     flex: 0.85;
@@ -805,7 +806,7 @@
   }
   .team-card[data-expanded='true'] .team-card-panel {
     flex: 0 0 44%;
-    padding: 1.5rem;
+    padding: 1.25rem 1.35rem;
     opacity: 1;
     overflow-y: auto;
   }
@@ -1173,21 +1174,37 @@
 .demo-chrome-dots span:nth-child(1) { background: #ef4444; }
 .demo-chrome-dots span:nth-child(2) { background: #eab308; }
 .demo-chrome-dots span:nth-child(3) { background: #22c55e; }
+.showcase-demo .demo-chrome span.demo-chrome-title,
 .demo-chrome-title {
   flex: 1;
-  font-size: 0.68rem;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #64748b;
-  letter-spacing: 0.02em;
+  color: #475569;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.showcase-demo .demo-chrome span.demo-chrome-live,
 .demo-chrome-live {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.6rem;
+  gap: 0.32rem;
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(34 197 94 / 0.12);
+  font-size: 0.62rem;
   font-weight: 700;
-  color: #22c55e;
-  letter-spacing: 0.08em;
+  color: #15803d;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 .demo-chrome-live-dot {
   width: 5px;
