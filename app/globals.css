@@ -6645,8 +6645,6 @@ h1.hero-offer {
 .scene span { font-variant-numeric: tabular-nums; color: #2340b5; font-size: 0.75rem; }
 .scene strong { font-size: 0.95rem; letter-spacing: -0.02em; }
 .scene i { width: 2.4rem; height: 0.35rem; border-radius: 99px; background: linear-gradient(90deg, #2340b5, transparent); transform-origin: left; }
-.trust-band { padding-top: 2rem; }
-
 /* ══ v7. One ink, one violet, every page. ══ */
 body { background: #f6f5f2; color: #0b0b14; }
 h1.hero-offer {
@@ -6838,7 +6836,6 @@ h1.hero-offer {
   .kanban-card, .toast-card, .stage-cursor, .hero-word { animation: none; }
 }
 @media (min-width: 960px) {
-  .trust-band { padding-top: 2.5rem; }
   .scene { grid-template-columns: 1fr 1fr; }
   .scene-services, .scene-about { grid-template-columns: 1fr 1fr; }
 }

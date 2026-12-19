@@ -306,7 +306,7 @@ header.site-header { background: rgb(244 241 235 / 0.94); }
   }
   .pv-story .pv-eyebrow { color: #d9d3c7; }
   .pv-story-words { font-size: clamp(2.6rem, 0.8rem + 3vw, 4.1rem); }
-  .pv-story-words span { color: rgb(244 241 235 / 0.42) !important; translate: none !important; }
+  .pv-story-words span { color: rgb(244 241 235 / 0.58) !important; translate: none !important; }
   .pv-story[data-step="0"] .pv-story-words [data-i="0"],
   .pv-story[data-step="1"] .pv-story-words [data-i="1"],
   .pv-story[data-step="2"] .pv-story-words [data-i="2"],
