@@ -142,6 +142,16 @@ export async function GET(request: Request) {
     return Response.json({ ok: false, error: 'no autorizado' }, { status: 401 })
   }
 
+  // Pausa por Plan Maestro (19-dic-2026, punto 2.7): no publicar cola ni enviar avisos hasta 4.5.
+  const pausaPlanMaestro = true
+  if (pausaPlanMaestro) {
+    return Response.json({
+      ok: true,
+      paused: true,
+      reason: 'Pausa por Plan Maestro 19-dic-2026 punto 2.7',
+    })
+  }
+
   const ahora = Date.now()
 
   /* Lo que ya salió dentro de la ventana de recuperación. Del más antiguo al
