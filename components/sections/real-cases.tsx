@@ -2,52 +2,12 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
-import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import {
   REAL_CASES,
-  CASE_CATEGORIES,
   type RealCase,
-  type CaseCategory,
 } from '@/data/real-cases'
-import { TiltCard } from '@/components/ui/tilt-card'
-
-function CaseFigure({ item, en }: { item: RealCase; en: boolean }) {
-  if (item.image) {
-    const url = item.href ? new URL(item.href).hostname : undefined
-    return (
-      <figure className="case-browser" data-url={url}>
-        <div className="case-browser-bar" aria-hidden="true">
-          <span className="case-browser-dots">
-            <span />
-          </span>
-          {url && <span className="case-browser-url">{url}</span>}
-        </div>
-        <Image
-          src={item.image.src}
-          alt={en ? item.image.alt.en : item.image.alt.es}
-          width={item.image.width}
-          height={item.image.height}
-          sizes="(min-width: 1100px) 560px, 96vw"
-        />
-      </figure>
-    )
-  }
-
-  return (
-    <ul
-      className="trust-metrics"
-      aria-label={en ? 'Approved figures' : 'Cifras aprobadas'}
-    >
-      {item.metrics?.map((metric) => (
-        <li key={metric.value + metric.label.es}>
-          <strong>{metric.value}</strong>
-          <span>{en ? metric.label.en : metric.label.es}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
+import { CaseLiveDemo } from './case-live-demos'
 
 function CaseModal({
   item,
@@ -88,8 +48,9 @@ function CaseModal({
           className="trust-modal-close"
           onClick={onClose}
           aria-label={en ? 'Close' : 'Cerrar'}
+          type="button"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
@@ -102,7 +63,6 @@ function CaseModal({
             {item.href ? (
               <a href={item.href} target="_blank" rel="noopener noreferrer">
                 {name}
-                <span aria-hidden="true"> ↗</span>
               </a>
             ) : (
               name
@@ -115,12 +75,12 @@ function CaseModal({
           </div>
 
           <div className="trust-modal-section">
-            <h3>{en ? 'Solution' : 'Solución'}</h3>
+            <h3>{en ? 'Solution' : 'Solucion'}</h3>
             <p>{en ? item.solution.en : item.solution.es}</p>
           </div>
 
           <div className="trust-modal-section">
-            <h3>{en ? 'Modules' : 'Módulos'}</h3>
+            <h3>{en ? 'Modules' : 'Modulos'}</h3>
             <ul className="trust-modal-modules">
               {item.modules.map((m) => (
                 <li key={m.es}>{en ? m.en : m.es}</li>
@@ -130,7 +90,9 @@ function CaseModal({
 
           {item.metrics && item.metrics.length > 0 && (
             <div className="trust-modal-section">
-              <h3>{en ? 'Verified metrics' : 'Métricas verificadas'}</h3>
+              <h3>
+                {en ? 'Verified metrics' : 'Metricas verificadas'}
+              </h3>
               <ul className="trust-modal-metrics">
                 {item.metrics.map((metric) => (
                   <li key={metric.value}>
@@ -163,7 +125,7 @@ function CaseModal({
             <Link href="/agenda" className="trust-modal-cta">
               {en
                 ? 'Book a diagnostic for a similar project'
-                : 'Agendar diagnóstico para un proyecto similar'}
+                : 'Agendar diagnostico para un proyecto similar'}
               <span aria-hidden="true"> →</span>
             </Link>
           </div>
@@ -184,81 +146,149 @@ export function RealCaseCard({
 }) {
   const name = en ? item.name.en : item.name.es
   return (
-    <TiltCard as="article" maxTilt={4} className="case-card trust-case" id={`caso-${item.id}`}>
+    <article className="showcase-quick-card" id={`caso-${item.id}`}>
       <button
-        className="case-trigger"
-        data-case-trigger={item.id}
+        className="showcase-quick-trigger"
         onClick={onClick}
         type="button"
         aria-label={`${en ? 'Explore case' : 'Explorar caso'}: ${name}`}
       >
-        <CaseFigure item={item} en={en} />
-        <div className="case-trigger-body">
-          <p className="case-meta">
-            <span>{en ? item.statusLabel.en : item.statusLabel.es}</span>
-          </p>
-          <h3>{name}</h3>
-          <p className="case-trigger-summary">
-            {en ? item.cardSummary.en : item.cardSummary.es}
-          </p>
-          <span className="case-trigger-cta" aria-hidden="true">
-            {en ? 'Explore case' : 'Explorar caso'}
-            <span> →</span>
-          </span>
-        </div>
+        <span className="showcase-quick-meta">
+          {en ? item.statusLabel.en : item.statusLabel.es}
+        </span>
+        <h3>{name}</h3>
+        <p>{en ? item.cardSummary.en : item.cardSummary.es}</p>
       </button>
-    </TiltCard>
+    </article>
   )
 }
 
 export function RealCaseGrid({ en }: { en: boolean }) {
-  const [filter, setFilter] = useState<CaseCategory | 'all'>('all')
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [modalId, setModalId] = useState<string | null>(null)
+  const count = REAL_CASES.length
 
-  const filtered =
-    filter === 'all'
-      ? REAL_CASES
-      : REAL_CASES.filter((c) => c.category === filter)
-
-  const openCase = openId
-    ? REAL_CASES.find((c) => c.id === openId) ?? null
+  const modalCase = modalId
+    ? REAL_CASES.find((c) => c.id === modalId) ?? null
     : null
+  const handleClose = useCallback(() => setModalId(null), [])
 
-  const handleClose = useCallback(() => setOpenId(null), [])
+  const item = REAL_CASES[activeIdx]
+  const name = en ? item.name.en : item.name.es
+
+  const goPrev = useCallback(
+    () => setActiveIdx((p) => (p - 1 + count) % count),
+    [count]
+  )
+  const goNext = useCallback(
+    () => setActiveIdx((p) => (p + 1) % count),
+    [count]
+  )
 
   return (
-    <>
-      <div className="case-filter-bar" role="tablist" aria-label={en ? 'Filter by category' : 'Filtrar por categoría'}>
-        {CASE_CATEGORIES.map((cat) => (
+    <div className="showcase-wrap">
+      <div
+        className="showcase-tabs"
+        role="tablist"
+        aria-label={en ? 'Projects' : 'Proyectos'}
+      >
+        {REAL_CASES.map((c, i) => (
           <button
-            key={cat.key}
+            key={c.id}
             role="tab"
-            aria-selected={filter === cat.key}
-            className="case-filter-pill"
-            data-active={filter === cat.key ? '' : undefined}
-            onClick={() => setFilter(cat.key)}
+            aria-selected={i === activeIdx}
+            className="showcase-tab"
+            data-active={i === activeIdx ? '' : undefined}
+            onClick={() => setActiveIdx(i)}
             type="button"
           >
-            {en ? cat.label.en : cat.label.es}
+            {en ? c.name.en : c.name.es}
           </button>
         ))}
+        <span
+          className="showcase-tab-rail"
+          aria-hidden="true"
+          style={
+            {
+              '--active': activeIdx,
+              '--count': count,
+            } as React.CSSProperties
+          }
+        />
       </div>
-      <div className="case-grid case-grid-full">
-        {filtered.map((item) => (
-          <RealCaseCard
-            key={item.id}
-            item={item}
-            en={en}
-            onClick={() => setOpenId(item.id)}
-          />
-        ))}
+
+      <div className="showcase-view">
+        <div className="showcase-demo">
+          <CaseLiveDemo caseId={item.id} en={en} />
+        </div>
+
+        <div className="showcase-info">
+          <span className="showcase-status">
+            {en ? item.statusLabel.en : item.statusLabel.es}
+          </span>
+          <h3 className="showcase-name">{name}</h3>
+          <p className="showcase-summary">
+            {en ? item.cardSummary.en : item.cardSummary.es}
+          </p>
+          <div className="showcase-stack">
+            {item.stack.map((s) => (
+              <span key={s} className="showcase-chip">
+                {s}
+              </span>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="showcase-cta"
+            onClick={() => setModalId(item.id)}
+          >
+            {en ? 'View full case' : 'Ver caso completo'}
+            <span aria-hidden="true"> →</span>
+          </button>
+        </div>
       </div>
-      {openCase &&
+
+      <div className="showcase-nav">
+        <button
+          type="button"
+          className="showcase-arrow"
+          onClick={goPrev}
+          aria-label={en ? 'Previous project' : 'Proyecto anterior'}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div className="showcase-dots">
+          {REAL_CASES.map((c, i) => (
+            <button
+              key={c.id}
+              type="button"
+              className="showcase-dot"
+              data-active={i === activeIdx ? '' : undefined}
+              onClick={() => setActiveIdx(i)}
+              aria-label={en ? c.name.en : c.name.es}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          className="showcase-arrow"
+          onClick={goNext}
+          aria-label={en ? 'Next project' : 'Siguiente proyecto'}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      {modalCase &&
         typeof document !== 'undefined' &&
         createPortal(
-          <CaseModal item={openCase} en={en} onClose={handleClose} />,
+          <CaseModal item={modalCase} en={en} onClose={handleClose} />,
           document.body
         )}
-    </>
+    </div>
   )
 }
