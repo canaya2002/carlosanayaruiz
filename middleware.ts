@@ -56,7 +56,15 @@ export default function middleware(request: NextRequest) {
       return NextResponse.redirect(url, 308)
     }
   }
-  return handleI18n(request)
+  const response = handleI18n(request)
+  if (response.status === 307) {
+    const location = response.headers.get('location')
+    if (location) {
+      const redirectUrl = new URL(location, request.url)
+      return NextResponse.redirect(redirectUrl, 308)
+    }
+  }
+  return response
 }
 
 /**

@@ -387,15 +387,16 @@ export function PublicBuild({ en }: { en: boolean }) {
     }, RESUME_MS)
   }, [])
 
-  const togglePause = useCallback(() => {
+  const hoverPause = useCallback(() => {
+    pauseRef.current = true
+    setPaused(true)
     clearTimeout(resumeTimer.current)
-    if (pauseRef.current) {
-      pauseRef.current = false
-      setPaused(false)
-    } else {
-      pauseRef.current = true
-      setPaused(true)
-    }
+  }, [])
+
+  const hoverResume = useCallback(() => {
+    pauseRef.current = false
+    setPaused(false)
+    clearTimeout(resumeTimer.current)
   }, [])
 
   const net = NETWORKS[active]
@@ -466,7 +467,14 @@ export function PublicBuild({ en }: { en: boolean }) {
             ))}
           </div>
 
-          <div className="spotlight" aria-live="polite">
+          <div
+            className="spotlight"
+            aria-live="polite"
+            onMouseEnter={hoverPause}
+            onMouseLeave={hoverResume}
+            onFocus={hoverPause}
+            onBlur={hoverResume}
+          >
             <div className="spotlight-progress" key={`bar-${active}`}>
               <div
                 className="spotlight-bar"
@@ -480,15 +488,10 @@ export function PublicBuild({ en }: { en: boolean }) {
               <motion.div
                 key={`spot-${active}`}
                 className="spotlight-content"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 300,
-                  damping: 28,
-                  mass: 0.8,
-                }}
+                initial={{ opacity: 0, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, filter: 'blur(8px)' }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
               >
                 <div className="spotlight-head">
                   <span
@@ -538,47 +541,6 @@ export function PublicBuild({ en }: { en: boolean }) {
                     {en ? net.cta.en : net.cta.es}
                     <span aria-hidden="true"> →</span>
                   </a>
-                  <button
-                    type="button"
-                    className="spotlight-pause"
-                    onClick={togglePause}
-                    aria-label={
-                      paused
-                        ? en
-                          ? 'Resume'
-                          : 'Reanudar'
-                        : en
-                          ? 'Pause'
-                          : 'Pausar'
-                    }
-                  >
-                    {paused ? (
-                      <svg
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M6.3 2.84A1.5 1.5 0 0 0 4 4.11v11.78a1.5 1.5 0 0 0 2.3 1.27l9.344-5.891a1.5 1.5 0 0 0 0-2.538L6.3 2.841Z" />
-                      </svg>
-                    ) : (
-                      <svg
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z" />
-                      </svg>
-                    )}
-                    <span>
-                      {paused
-                        ? en
-                          ? 'Resume'
-                          : 'Reanudar'
-                        : en
-                          ? 'Pause'
-                          : 'Pausar'}
-                    </span>
-                  </button>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -596,15 +558,15 @@ export function PublicBuild({ en }: { en: boolean }) {
               type="button"
               role="tab"
               aria-selected={i === active}
-              className="dock-pill"
+              className="dock-medallion"
               data-active={i === active ? '' : undefined}
               data-brand={n.brand}
               onClick={() => selectNetwork(i)}
             >
               {i === active && (
                 <motion.span
-                  className="dock-pill-active"
-                  layoutId="social-dock-active"
+                  className="dock-medallion-glow"
+                  layoutId="social-dock-glow"
                   transition={{
                     type: 'spring',
                     stiffness: 400,
@@ -612,10 +574,12 @@ export function PublicBuild({ en }: { en: boolean }) {
                   }}
                 />
               )}
-              <span className="dock-icon" data-brand={n.brand}>
+              <span className="dock-medallion-icon" data-brand={n.brand}>
                 {n.icon}
               </span>
-              <span>{en ? n.dockLabel.en : n.dockLabel.es}</span>
+              <span className="dock-medallion-label">
+                {en ? n.dockLabel.en : n.dockLabel.es}
+              </span>
             </button>
           ))}
         </div>

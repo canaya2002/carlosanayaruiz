@@ -338,10 +338,10 @@ export function TeamBand({ en }: { en: boolean }) {
                     {isActive && (
                       <motion.div
                         key={person.slug}
-                        initial={{ opacity: 0, x: 12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -12 }}
-                        transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+                        initial={{ opacity: 0, filter: 'blur(6px)', x: 12 }}
+                        animate={{ opacity: 1, filter: 'blur(0px)', x: 0 }}
+                        exit={{ opacity: 0, filter: 'blur(6px)', x: -12 }}
+                        transition={{ duration: 0.4, ease: 'easeOut' }}
                         className="team-card-panel-inner"
                       >
                         <div className="team-card-eyebrow">

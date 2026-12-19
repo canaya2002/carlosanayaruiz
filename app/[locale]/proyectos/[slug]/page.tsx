@@ -156,6 +156,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     ...base,
+    ...(company.kind === 'demo' ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical,
       languages: {
@@ -164,8 +165,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         'x-default': projectUrl('es', slug),
       },
     },
-    // El openGraph se rearma en lugar de mutarse: `base.openGraph` trae la URL
-    // del listado, que es justo lo que no puede quedarse aquí.
     openGraph: {
       type: 'website',
       locale: config.ogLocale,

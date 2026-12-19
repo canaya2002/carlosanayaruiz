@@ -238,15 +238,14 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const name = en ? item.name.en : item.name.es
   const deliverables = item.modules.slice(0, 3)
 
-  const goPrev = useCallback(() => {
-    setActiveIdx((p) => (p - 1 + count) % count)
-    resetTimer()
-  }, [count, resetTimer])
+  const hoverPause = useCallback(() => {
+    setPaused(true)
+  }, [])
 
-  const goNext = useCallback(() => {
-    setActiveIdx((p) => (p + 1) % count)
+  const hoverResume = useCallback(() => {
+    setPaused(false)
     resetTimer()
-  }, [count, resetTimer])
+  }, [resetTimer])
 
   return (
     <div className="showcase-wrap">
@@ -277,7 +276,13 @@ export function RealCaseGrid({ en }: { en: boolean }) {
         ))}
       </div>
 
-      <div className="showcase-stage">
+      <div
+        className="showcase-stage"
+        onMouseEnter={hoverPause}
+        onMouseLeave={hoverResume}
+        onFocus={hoverPause}
+        onBlur={hoverResume}
+      >
         <AnimatePresence mode="wait">
           <motion.img
             key={`bg-${item.id}`}
@@ -285,10 +290,10 @@ export function RealCaseGrid({ en }: { en: boolean }) {
             alt=""
             aria-hidden="true"
             className="showcase-stage-bg"
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1.08 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            initial={{ opacity: 0, scale: 1.04, filter: 'blur(12px)' }}
+            animate={{ opacity: 1, scale: 1.08, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, filter: 'blur(12px)' }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
           />
         </AnimatePresence>
         <div className="showcase-stage-veil" aria-hidden="true" />
@@ -336,81 +341,29 @@ export function RealCaseGrid({ en }: { en: boolean }) {
         </div>
       </div>
 
-      <div className="showcase-nav">
-        <button
-          type="button"
-          className="showcase-arrow"
-          onClick={goPrev}
-          aria-label={en ? 'Previous project' : 'Proyecto anterior'}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
+      <div className="showcase-progress-strip">
+        {REAL_CASES.map((c, i) => (
+          <button
+            key={c.id}
+            type="button"
+            className="showcase-progress-track"
+            data-active={i === activeIdx ? '' : undefined}
+            data-past={i < activeIdx ? '' : undefined}
+            onClick={() => selectIdx(i)}
+            aria-label={en ? c.name.en : c.name.es}
           >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-
-        <div className="showcase-dots">
-          {REAL_CASES.map((c, i) => (
-            <button
-              key={c.id}
-              type="button"
-              className="showcase-dot"
-              data-active={i === activeIdx ? '' : undefined}
-              onClick={() => selectIdx(i)}
-              aria-label={en ? c.name.en : c.name.es}
+            <span
+              className="showcase-progress-beam"
+              style={
+                i === activeIdx && !paused
+                  ? { animationDuration: `${AUTO_MS}ms` }
+                  : i === activeIdx && paused
+                    ? { animationDuration: `${AUTO_MS}ms`, animationPlayState: 'paused' }
+                    : undefined
+              }
             />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className="showcase-pause"
-          onClick={() => {
-            setPaused((p) => !p)
-            if (paused) resetTimer()
-          }}
-          aria-label={paused ? (en ? 'Play' : 'Reanudar') : (en ? 'Pause' : 'Pausar')}
-        >
-          {paused ? (
-            <svg
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.344-5.891a1.5 1.5 0 000-2.538L6.3 2.841z" />
-            </svg>
-          ) : (
-            <svg
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z" />
-            </svg>
-          )}
-        </button>
-
-        <button
-          type="button"
-          className="showcase-arrow"
-          onClick={goNext}
-          aria-label={en ? 'Next project' : 'Siguiente proyecto'}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
+          </button>
+        ))}
       </div>
 
       {modalCase &&

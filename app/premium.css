@@ -543,7 +543,7 @@
   }
   .pv-story-copy { margin: 0; align-content: center; }
   .pv-story-words { display: grid; gap: 0.05em; font-size: clamp(2.4rem, 0.6rem + 2.7vw, 3.5rem); }
-  .pv-story-words span { color: #c9c6d6; transition: color 0.45s var(--pv-ease), transform 0.45s var(--pv-ease); transform-origin: left; }
+  .pv-story-words span { color: #8b869e; transition: color 0.45s var(--pv-ease), transform 0.45s var(--pv-ease); transform-origin: left; }
   .pv-story[data-step="0"] .pv-story-words [data-i="0"],
   .pv-story[data-step="1"] .pv-story-words [data-i="1"],
   .pv-story[data-step="2"] .pv-story-words [data-i="2"],
