@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { TEAM, type TeamMember } from '@/data/team'
@@ -290,9 +291,12 @@ export function TeamBand({ en }: { en: boolean }) {
         </p>
       </div>
 
-      {openPerson && (
-        <TeamModal person={openPerson} en={en} onClose={handleClose} />
-      )}
+      {openPerson &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <TeamModal person={openPerson} en={en} onClose={handleClose} />,
+          document.body
+        )}
     </section>
   )
 }

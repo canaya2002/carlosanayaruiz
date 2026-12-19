@@ -39,8 +39,8 @@ export const TEAM: readonly TeamMember[] = [
     since: { es: 'Desde mayo de 2024', en: 'Since May 2024' },
     place: { es: 'Ciudad de México', en: 'Mexico City' },
     focus: {
-      es: 'Lidera personalmente arquitectura, alcance y entrega.',
-      en: 'Personally leads architecture, scope, and delivery.',
+      es: 'Arquitectura, alcance y entrega de cada proyecto.',
+      en: 'Architecture, scope, and delivery on every project.',
     },
     bio: {
       es: 'Lidera personalmente arquitectura, alcance y entrega. 40 proyectos, 25 empresas, más de USD 150K facturados.',
@@ -102,8 +102,8 @@ export const TEAM: readonly TeamMember[] = [
     since: { es: 'Desde enero de 2025', en: 'Since January 2025' },
     place: { es: 'Ciudad de México · híbrido', en: 'Mexico City · hybrid' },
     focus: {
-      es: 'Estrategia de ingeniería, arquitectura cloud, desarrollo de software e IA.',
-      en: 'Engineering strategy, cloud architecture, software development, and AI.',
+      es: 'Ingeniería, arquitectura cloud e IA aplicada.',
+      en: 'Engineering, cloud architecture, and applied AI.',
     },
     bio: {
       es: 'Estrategia de ingeniería, arquitectura cloud, desarrollo de software e inteligencia artificial de los proyectos.',
@@ -135,8 +135,8 @@ export const TEAM: readonly TeamMember[] = [
     since: { es: 'Desde febrero de 2025', en: 'Since February 2025' },
     place: { es: 'Ciudad de México · híbrido', en: 'Mexico City · hybrid' },
     focus: {
-      es: 'SEO, GEO, crecimiento, campañas, investigación de mercado y reputación.',
-      en: 'SEO, GEO, growth, campaigns, market research, and reputation.',
+      es: 'SEO técnico, GEO, crecimiento y analítica.',
+      en: 'Technical SEO, GEO, growth, and analytics.',
     },
     bio: {
       es: 'SEO, GEO, crecimiento, campañas, investigación de mercado y reputación.',
@@ -168,8 +168,8 @@ export const TEAM: readonly TeamMember[] = [
     since: { es: 'Desde marzo de 2025', en: 'Since March 2025' },
     place: { es: 'Monterrey · híbrido', en: 'Monterrey · hybrid' },
     focus: {
-      es: 'Transformación digital, ciberseguridad, gestión de proyectos y gobierno de TI.',
-      en: 'Digital transformation, cybersecurity, project management, and IT governance.',
+      es: 'Transformación digital, ciberseguridad y gobierno TI.',
+      en: 'Digital transformation, cybersecurity, and IT governance.',
     },
     bio: {
       es: 'Transformación digital, ciberseguridad, gestión de proyectos y gobierno de TI.',

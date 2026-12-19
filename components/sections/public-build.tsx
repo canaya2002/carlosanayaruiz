@@ -74,6 +74,7 @@ const NETWORKS = [
   },
 ] as const
 
+
 export function PublicBuild({ en }: { en: boolean }) {
   return (
     <section className="saas-section trust-band" aria-labelledby="publico-title">
@@ -82,50 +83,47 @@ export function PublicBuild({ en }: { en: boolean }) {
           <p className="trust-kicker">
             {en ? 'Building in public' : 'Construimos en público'}
           </p>
-          <p className="trust-count">
-            <AnimatedCount target={25000} suffix="+" />
-          </p>
-          <h2 id="publico-title">
-            {en
-              ? 'Founders and executives follow weekly how we ship custom software and AI in production.'
-              : 'Directores y fundadores siguen cada semana cómo construimos software e IA en producción.'}
-          </h2>
-          <p className="trust-proof">
-            {en
-              ? 'Real code, architecture, and results — no fluff.'
-              : 'Código real, arquitectura y resultados — sin humo.'}
+          <p className="trust-count" id="publico-title">
+            <AnimatedCount target={25000} suffix="+" />{' '}
+            <span className="trust-count-desc">
+              {en
+                ? 'followers watching real software & AI.'
+                : 'seguidores viendo software e IA real.'}
+            </span>
           </p>
         </div>
-        <nav
+        <ul
           className="trust-nets"
           aria-label={en ? 'Social networks' : 'Redes sociales'}
         >
           {NETWORKS.map((n) => {
-            const handle =
+            const sub =
               typeof n.handle === 'string'
-                ? n.handle
+                ? undefined
                 : en
                   ? n.handle.en
                   : n.handle.es
             return (
-              <a
-                key={n.href}
-                className="trust-net"
-                href={n.href}
-                target="_blank"
-                rel="me noopener noreferrer"
-              >
-                <span className="trust-net-icon">{n.icon}</span>
-                <span className="trust-net-label">
-                  <strong>{n.name}</strong> {handle}
-                </span>
-                <span className="trust-net-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
+              <li key={n.href}>
+                <a
+                  className="trust-net"
+                  href={n.href}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                >
+                  <span className="trust-net-icon">{n.icon}</span>
+                  <span className="trust-net-label">
+                    <strong>{n.name}</strong>
+                    {sub && ` ${sub}`}
+                  </span>
+                  <span className="trust-net-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
             )
           })}
-        </nav>
+        </ul>
       </div>
     </section>
   )

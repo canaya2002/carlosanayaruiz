@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import {
@@ -197,7 +198,7 @@ export function RealCaseCard({
           </p>
           <h3>{name}</h3>
           <p className="case-trigger-summary">
-            {en ? item.summary.en : item.summary.es}
+            {en ? item.cardSummary.en : item.cardSummary.es}
           </p>
           <span className="case-trigger-cta" aria-hidden="true">
             {en ? 'Explore case' : 'Explorar caso'}
@@ -251,7 +252,12 @@ export function RealCaseGrid({ en }: { en: boolean }) {
           />
         ))}
       </div>
-      {openCase && <CaseModal item={openCase} en={en} onClose={handleClose} />}
+      {openCase &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <CaseModal item={openCase} en={en} onClose={handleClose} />,
+          document.body
+        )}
     </>
   )
 }

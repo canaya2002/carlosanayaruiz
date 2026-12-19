@@ -31,6 +31,7 @@ export interface RealCase {
   statusLabel: { es: string; en: string }
   category: CaseCategory
   summary: { es: string; en: string }
+  cardSummary: { es: string; en: string }
   challenge: { es: string; en: string }
   solution: { es: string; en: string }
   modules: readonly CaseModule[]
@@ -78,6 +79,10 @@ export const REAL_CASES: readonly RealCase[] = [
     summary: {
       es: 'Operación de restaurantes. El análisis cubre la carta digital, los códigos QR por mesa, el comandero, la pantalla de cocina, el inventario por receta y el panel de ventas. No es una implementación documentada y no publicamos métricas de impacto.',
       en: 'Restaurant operations. The analysis covers the digital menu, per-table QR codes, the order pad, the kitchen display, recipe-level inventory, and the sales panel. It is not a documented implementation, and no impact metrics are published.',
+    },
+    cardSummary: {
+      es: 'Carta digital con QR por mesa, comandero conectado a pantalla de cocina (KDS) e inventario por receta.',
+      en: 'Digital menu with per-table QR, order pad connected to kitchen display (KDS), and recipe-level inventory.',
     },
     challenge: {
       es: 'La carta en PDF obliga al mesero a copiar órdenes manualmente y el menú cambia en servicio.',
@@ -134,6 +139,10 @@ export const REAL_CASES: readonly RealCase[] = [
       es: 'Plataforma financiera de Carlos Anaya Ruiz, no un cliente externo. El análisis cubre el sitio informativo, la calculadora, la tabla de amortización y las guías. No se publican métricas de impacto.',
       en: 'A financial platform owned by Carlos Anaya Ruiz, not an outside client. The analysis covers the informational site, the calculator, the amortization table, and the guides. No impact metrics are published.',
     },
+    cardSummary: {
+      es: 'Plataforma financiera propia con calculadora interactiva de préstamos, tabla de amortización y guías.',
+      en: 'Own financial platform with interactive loan calculator, amortization table, and educational guides.',
+    },
     challenge: {
       es: 'Evaluar un préstamo personal con transparencia real sobre monto, pagos y tabla de amortización.',
       en: 'Evaluate a personal loan with real transparency on amount, payments, and amortization table.',
@@ -185,6 +194,10 @@ export const REAL_CASES: readonly RealCase[] = [
     summary: {
       es: 'Escuela de inteligencia artificial y ciberseguridad. El trabajo de desarrollo y diseño cubre el sitio público, el catálogo de carreras, el panel del estudiante, el pago y el verificador de certificados. No se publican métricas de impacto.',
       en: 'A school for artificial intelligence and cybersecurity. The development and design work covers the public site, the course catalogue, the student panel, checkout, and the certificate checker. No impact metrics are published.',
+    },
+    cardSummary: {
+      es: 'Escuela de IA y ciberseguridad con catálogo de carreras, panel de 26 semanas, pagos y verificación de certificados.',
+      en: 'AI and cybersecurity school with course catalog, 26-week panel, payments, and certificate verification.',
     },
     challenge: {
       es: 'Comparar programas técnicos antes de inscribirse y retomar el curso semana a semana sin fricción.',
@@ -239,6 +252,10 @@ export const REAL_CASES: readonly RealCase[] = [
     summary: {
       es: 'Diseño de una solución de CRM y de seguimiento para un grupo que combina reclutamiento y consultoría de tecnología. Es una propuesta de diseño, no una implementación documentada, y no tiene métricas.',
       en: 'Design of a CRM and follow-up solution for a group that combines recruiting and technology consulting. It is a design proposal, not a documented implementation, and it has no metrics.',
+    },
+    cardSummary: {
+      es: 'Arquitectura web dual de reclutamiento y consultoría con propuesta de CRM y seguimiento comercial.',
+      en: 'Dual web architecture for recruiting and consulting with CRM and sales tracking proposal.',
     },
     challenge: {
       es: 'Unificar reclutamiento especializado y consultoría tecnológica en una sola experiencia clara con seguimiento comercial.',
@@ -298,6 +315,10 @@ export const REAL_CASES: readonly RealCase[] = [
     summary: {
       es: 'Implementación para un despacho, publicada sin el nombre de la firma. Las únicas cifras son las que Carlos aprobó.',
       en: 'An implementation for a firm, published without the firm’s name. The only figures are the ones Carlos approved.',
+    },
+    cardSummary: {
+      es: 'Captación bilingüe, portal jurídico con generación documental automatizada y gestión de expedientes.',
+      en: 'Bilingual acquisition, legal portal with automated document generation, and case management.',
     },
     challenge: {
       es: 'Alto volumen de consultas bilingües, expedientes jurídicos y redacción documental repetitiva.',
