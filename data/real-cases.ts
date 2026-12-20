@@ -116,7 +116,7 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'Product and architecture analysis; not a documented implementation and no impact metrics are published.',
     },
     image: {
-      src: '/casos/mesivia-inicio.webp',
+      src: '/visuals/cases/real-mesivia.webp',
       width: 1600,
       height: 1000,
       alt: {
@@ -175,7 +175,7 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'An own product by Carlos Anaya Ruiz, not an outside client; no impact metrics are published.',
     },
     image: {
-      src: '/casos/obsivia-portada.webp',
+      src: '/visuals/cases/real-obsivia.webp',
       width: 1600,
       height: 1000,
       alt: {
@@ -234,7 +234,7 @@ export const REAL_CASES: readonly RealCase[] = [
       'Stripe Checkout',
     ],
     image: {
-      src: '/casos/ia-guard-portada.webp',
+      src: '/visuals/cases/real-ia-guard.webp',
       width: 1600,
       height: 1000,
       alt: {
@@ -294,9 +294,9 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'Solution design proposal; not a documented implementation and no metrics are published.',
     },
     image: {
-      src: '/casos/astrova-crm.webp',
+      src: '/visuals/cases/real-astrova.webp',
       width: 1600,
-      height: 663,
+      height: 1000,
       alt: {
         es: 'Propuesta de CRM y seguimiento para Astrova Group',
         en: 'CRM and follow-up proposal for Astrova Group',
@@ -353,6 +353,15 @@ export const REAL_CASES: readonly RealCase[] = [
       'PostgreSQL',
       'Automatización documental e IA',
     ],
+    image: {
+      src: '/visuals/cases/real-inmigracion.webp',
+      width: 1600,
+      height: 1000,
+      alt: {
+        es: 'Portal jurídico bilingüe del despacho de inmigración',
+        en: 'Bilingual legal portal for the immigration law firm',
+      },
+    },
     metrics: [
       {
         value: '51%',

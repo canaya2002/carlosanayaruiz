@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { REAL_CASES, type RealCase } from '@/data/real-cases'
 import { motion, AnimatePresence } from 'motion/react'
@@ -183,8 +184,41 @@ export function RealCaseCard({
   )
 }
 
+function BrowserFrame({ item, en }: { item: RealCase; en: boolean }) {
+  if (!item.image) return null
+  const alt = en ? item.image.alt.en : item.image.alt.es
+  return (
+    <div className="browser-frame">
+      <div className="browser-chrome">
+        <div className="browser-dots" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+        <div className="browser-bar">
+          {item.href ? (
+            <span className="browser-url">{item.href.replace('https://', '')}</span>
+          ) : (
+            <span className="browser-url">{en ? item.name.en : item.name.es}</span>
+          )}
+        </div>
+      </div>
+      <div className="browser-viewport">
+        <Image
+          src={item.image.src}
+          alt={alt}
+          width={item.image.width}
+          height={item.image.height}
+          sizes="(min-width: 768px) 540px, 90vw"
+          loading="lazy"
+          unoptimized
+        />
+      </div>
+    </div>
+  )
+}
+
 export function RealCaseGrid({ en }: { en: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0)
+  const [viewMode, setViewMode] = useState<'real' | 'demo'>('real')
   const [modalId, setModalId] = useState<string | null>(null)
   const [paused, setPaused] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -232,6 +266,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
 
   const selectIdx = useCallback((i: number) => {
     setActiveIdx(i)
+    setViewMode('real')
   }, [])
 
   // Lightweight setInterval auto-advance — only when conditions are met
@@ -310,11 +345,33 @@ export function RealCaseGrid({ en }: { en: boolean }) {
 
         <div className="showcase-view">
           <div className="showcase-demo">
-            <CaseLiveDemo
-              caseId={item.id}
-              en={en}
-              isVisible={isVisible && !modalId}
-            />
+            <div className="showcase-view-switch">
+              <button
+                type="button"
+                className="view-sw"
+                data-active={viewMode === 'real' ? '' : undefined}
+                onClick={() => setViewMode('real')}
+              >
+                {en ? 'Live site' : 'Vista real'}
+              </button>
+              <button
+                type="button"
+                className="view-sw"
+                data-active={viewMode === 'demo' ? '' : undefined}
+                onClick={() => setViewMode('demo')}
+              >
+                {en ? 'Interactive demo' : 'Demo interactiva'}
+              </button>
+            </div>
+            {viewMode === 'real' ? (
+              <BrowserFrame item={item} en={en} />
+            ) : (
+              <CaseLiveDemo
+                caseId={item.id}
+                en={en}
+                isVisible={isVisible && !modalId}
+              />
+            )}
           </div>
 
           <motion.div

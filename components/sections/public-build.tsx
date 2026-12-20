@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'motion/react'
 import { SOCIAL_LINKS } from '@/lib/constants'
-import { AnimatedCount } from '@/components/motion/animated-count'
 
 const CYCLE_MS = 4200
 const RESUME_MS = 8000
@@ -48,7 +47,14 @@ const NETWORKS: readonly Network[] = [
     cta: { es: 'Abrir perfil →', en: 'Open profile →' },
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6" />
+        <defs>
+          <linearGradient id="ig-brand-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FD5949" />
+            <stop offset="45%" stopColor="#D6249F" />
+            <stop offset="100%" stopColor="#285AEB" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#ig-brand-grad)" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6" />
       </svg>
     ),
   },
@@ -59,7 +65,7 @@ const NETWORKS: readonly Network[] = [
     handle: 'Carlos Anaya Ruiz',
     brand: 'linkedin',
     brandColor: '#0A66C2',
-    dockLabel: { es: 'LinkedIn', en: 'LinkedIn' },
+    dockLabel: { es: 'LinkedIn Personal', en: 'LinkedIn Personal' },
     feed: [
       { title: { es: 'Integración con SAP Business One: opciones, tiempos y costos', en: 'SAP Business One integration: options, timelines & costs' }, meta: { es: 'Arquitectura · Dic 2026', en: 'Architecture · Dec 2026' }, href: '/es/blog/integracion-sap-business-one', cover: '/blog/integracion-sap-business-one-portada-carlos-anaya-ruiz.webp' },
       { title: { es: '¿ERP o software a la medida? Cómo decidir según tu operación', en: 'ERP vs custom software: how to decide for your operation' }, meta: { es: 'Consultoría · Dic 2026', en: 'Consultancy · Dec 2026' }, href: '/es/blog/erp-o-software-a-la-medida', cover: '/blog/erp-o-software-a-la-medida-portada-carlos-anaya-ruiz.webp' },
@@ -83,10 +89,10 @@ const NETWORKS: readonly Network[] = [
       { title: { es: 'Cómo elegir una empresa de desarrollo de software en México', en: 'How to choose a custom software consultancy in Mexico' }, meta: { es: 'Guía · Dic 2026', en: 'Guide · Dec 2026' }, href: '/es/blog/como-elegir-empresa-desarrollo-software', cover: '/blog/como-elegir-empresa-desarrollo-software-portada-carlos-anaya-ruiz.webp' },
       { title: { es: 'Portal de proveedores: qué es, módulos y cuánto cuesta', en: 'Supplier portals: modules, architecture & real cost' }, meta: { es: 'Portales · Dic 2026', en: 'Portals · Dec 2026' }, href: '/es/blog/portal-de-proveedores', cover: '/blog/portal-de-proveedores-portada-carlos-anaya-ruiz.webp' },
     ],
-    cta: { es: 'Abrir perfil →', en: 'Open profile →' },
+    cta: { es: 'Abrir página →', en: 'Open page →' },
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+        <path fill="#0A66C2" d="M12 2L3 6v15h6v-5h6v5h6V6l-9-4zm-4 11H6v-2h2v2zm0-4H6V7h2v2zm5 4h-2v-2h2v2zm0-4h-2V7h2v2zm5 4h-2v-2h2v2zm0-4h-2V7h2v2z" />
       </svg>
     ),
   },
@@ -105,7 +111,9 @@ const NETWORKS: readonly Network[] = [
     cta: { es: 'Abrir perfil →', en: 'Open profile →' },
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
+        <path fill="#25F4EE" d="M15.8 5.2a4.3 4.3 0 0 1-1.06-2.8h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.06c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V8.41a7.35 7.35 0 0 0 4.3 1.38V6.7s-1.88.09-3.24-1.5Z" />
+        <path fill="#FE2C55" d="M17.2 6.4a4.3 4.3 0 0 1-1.06-2.8h-3.09V16a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48v-3.16c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.61a7.35 7.35 0 0 0 4.3 1.38V7.9s-1.88.09-3.24-1.5Z" />
+        <path fill="#0F172A" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" />
       </svg>
     ),
   },
@@ -271,220 +279,237 @@ export function PublicBuild({ en }: { en: boolean }) {
   const feedItems = useMemo(() => net.feed, [net])
 
   return (
-    <section ref={sectionRef} className="trust-public orbit-band" aria-labelledby="publico-title">
-      <div className="orbit-top-fade" aria-hidden="true" />
-
-      <div className="orbit-stage">
-        <div className="orbit-status" aria-hidden="true">
-          <span className="orbit-status-dot" />
-          <span>
-            {en ? 'Building in public · 9 channels' : 'Construyendo en público · 9 canales'}
-          </span>
-        </div>
-
-        <h2 className="orbit-title" id="publico-title">
-          {en ? 'Building in public' : 'Construimos en público'}
-        </h2>
-
-        <div className="orbit-layout">
-          <div className="orbit-portrait-col">
-            <figure className="orbit-portrait">
-              <Image
-                src="/carlos-anaya-ruiz-retrato-fondo-negro-640.webp"
-                alt={en ? 'Carlos Anaya Ruiz, founder' : 'Carlos Anaya Ruiz, fundador'}
-                width={640}
-                height={851}
-                sizes="(min-width: 768px) 320px, min(280px, 72vw)"
-                loading="lazy"
-                unoptimized
-              />
-            </figure>
-            <div className="orbit-counter">
-              <span className="orbit-counter-num" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                <AnimatedCount target={25000} suffix="+" />
-              </span>
-              <span className="orbit-counter-label">
-                {en ? 'followers across platforms' : 'seguidores en todas las plataformas'}
-              </span>
-            </div>
+    <section
+      ref={sectionRef}
+      className="trust-public social-band"
+      aria-labelledby="publico-title"
+    >
+      <div className="social-stage">
+        {/* ── Header ── */}
+        <div className="social-header">
+          <div className="social-status" aria-hidden="true">
+            <span className="social-status-dot" />
+            <span>
+              {en
+                ? 'Building in public · 9 channels'
+                : 'Construyendo en público · 9 canales'}
+            </span>
           </div>
 
-          <div
-            className="orbit-hub"
-            onMouseEnter={hoverPause}
-            onMouseLeave={hoverResume}
-            onFocus={hoverPause}
-            onBlur={hoverResume}
-          >
-            <div
-              className="orbit-dock"
-              role="tablist"
-              aria-label={en ? 'Social networks' : 'Redes sociales'}
+          <h2 className="social-title" id="publico-title">
+            {en ? 'Building in public' : 'Construimos en público'}
+          </h2>
+
+          <div className="social-counter">
+            <span
+              className="social-counter-num"
+              style={{ fontVariantNumeric: 'tabular-nums' }}
             >
-              {NETWORKS.map((n, i) => (
-                <button
-                  key={n.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  className="dock-btn"
-                  data-active={i === active ? '' : undefined}
-                  data-brand={n.brand}
-                  onClick={() => selectNetwork(i)}
-                  aria-label={en ? n.dockLabel.en : n.dockLabel.es}
-                >
-                  {i === active && (
-                    <motion.span
-                      className="dock-pill"
-                      layoutId="social-dock-pill"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="dock-btn-icon" data-brand={n.brand}>
-                    {n.icon}
-                  </span>
-                </button>
-              ))}
-            </div>
+              25,000+
+            </span>
+            <span className="social-counter-label">
+              {en
+                ? 'followers across platforms'
+                : 'seguidores en todas las plataformas'}
+            </span>
+          </div>
+        </div>
 
-            <div className="orbit-progress" key={`bar-${active}`}>
-              <div
-                className="orbit-progress-fill"
-                style={paused ? { animationPlayState: 'paused' } : undefined}
-              />
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`feed-${active}`}
-                className="spotlight"
-                aria-live="polite"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+        {/* ── Interactive hub ── */}
+        <div
+          className="social-hub"
+          onMouseEnter={hoverPause}
+          onMouseLeave={hoverResume}
+          onFocus={hoverPause}
+          onBlur={hoverResume}
+        >
+          {/* ── Icon dock (3×3 grid) ── */}
+          <div
+            className="social-dock"
+            role="tablist"
+            aria-label={en ? 'Social networks' : 'Redes sociales'}
+          >
+            {NETWORKS.map((n, i) => (
+              <button
+                key={n.id}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                className="social-icon-btn"
+                data-active={i === active ? '' : undefined}
+                data-brand={n.brand}
+                onClick={() => selectNetwork(i)}
+                aria-label={en ? n.dockLabel.en : n.dockLabel.es}
               >
-                <div className="spotlight-head">
-                  <span className="spotlight-badge" data-brand={net.brand}>
-                    {net.icon}
-                  </span>
-                  <div className="spotlight-head-info">
-                    <div className="spotlight-name-row">
-                      <h3 className="spotlight-name">{net.name}</h3>
-                      <span className="spotlight-handle">{net.handle}</span>
-                    </div>
-                    <a
-                      href={net.href}
-                      target="_blank"
-                      rel="me noopener noreferrer"
-                      className="spotlight-open-btn"
-                    >
-                      {en ? net.cta.en : net.cta.es}
-                    </a>
-                  </div>
-                </div>
+                {i === active && (
+                  <motion.span
+                    className="social-active-ring"
+                    layoutId="social-active-ring"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 400,
+                      damping: 30,
+                    }}
+                  />
+                )}
+                <span className="social-icon-svg" data-brand={n.brand}>
+                  {n.icon}
+                </span>
+                <span className="social-icon-label">
+                  {en ? n.dockLabel.en : n.dockLabel.es}
+                </span>
+              </button>
+            ))}
+          </div>
 
-                <div className="spotlight-feed">
-                  {feedItems.map((item, idx) => {
-                    const isExt = item.external
-                    return (
-                      <a
-                        key={idx}
-                        href={item.href}
-                        {...(isExt ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="spotlight-card"
-                      >
-                        {item.cover && (
-                          <span className="spotlight-card-thumb">
-                            <Image
-                              src={item.cover}
-                              alt=""
-                              width={80}
-                              height={45}
-                              sizes="80px"
-                              loading="lazy"
-                              unoptimized
-                            />
+          {/* ── Cycle progress ── */}
+          <div className="social-progress" key={`bar-${active}`}>
+            <div
+              className="social-progress-fill"
+              style={
+                paused ? { animationPlayState: 'paused' } : undefined
+              }
+            />
+          </div>
+
+          {/* ── Spotlight panel ── */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`feed-${active}`}
+              className="social-spotlight"
+              aria-live="polite"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="social-spotlight-head">
+                <span className="social-spotlight-badge" data-brand={net.brand}>
+                  {net.icon}
+                </span>
+                <div className="social-spotlight-info">
+                  <div className="social-spotlight-name-row">
+                    <h3 className="social-spotlight-name">{net.name}</h3>
+                    <span className="social-spotlight-handle">
+                      {net.handle}
+                    </span>
+                  </div>
+                  <a
+                    href={net.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="social-spotlight-cta"
+                  >
+                    {en ? net.cta.en : net.cta.es}
+                  </a>
+                </div>
+              </div>
+
+              <div className="social-spotlight-feed">
+                {feedItems.map((item, idx) => {
+                  const isExt = item.external
+                  return (
+                    <a
+                      key={idx}
+                      href={item.href}
+                      {...(isExt
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="social-feed-card"
+                    >
+                      {item.cover && (
+                        <span className="social-feed-thumb">
+                          <Image
+                            src={item.cover}
+                            alt=""
+                            width={96}
+                            height={54}
+                            sizes="96px"
+                            loading="lazy"
+                            unoptimized
+                          />
+                        </span>
+                      )}
+                      <span className="social-feed-body">
+                        {item.repoName && (
+                          <span className="social-feed-repo">
+                            <svg
+                              viewBox="0 0 16 16"
+                              width="14"
+                              height="14"
+                              aria-hidden="true"
+                              fill="currentColor"
+                            >
+                              <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" />
+                            </svg>
+                            {item.repoName}
                           </span>
                         )}
-                        <span className="spotlight-card-body">
-                          {item.repoName && (
-                            <span className="spotlight-card-repo">
-                              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
-                                <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" />
-                              </svg>
-                              {item.repoName}
+                        <span className="social-feed-title">
+                          {en ? item.title.en : item.title.es}
+                        </span>
+                        <span className="social-feed-meta">
+                          {item.lang && (
+                            <span className="social-feed-lang">
+                              <span
+                                className="social-lang-dot"
+                                style={{ background: langColor(item.lang) }}
+                              />
+                              {item.lang}
                             </span>
                           )}
-                          <span className="spotlight-card-title">
-                            {en ? item.title.en : item.title.es}
-                          </span>
-                          <span className="spotlight-card-meta">
-                            {item.lang && (
-                              <span className="spotlight-card-lang">
-                                <span className="spotlight-lang-dot" style={{ background: langColor(item.lang) }} />
-                                {item.lang}
-                              </span>
-                            )}
-                            {!item.lang && (en ? item.meta.en : item.meta.es)}
-                            {isExt && (
-                              <svg className="spotlight-card-ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
-                                <path d="M3.5 1h7.5v7.5m0-7.5L3 9" stroke="currentColor" strokeWidth="1.3" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                            )}
-                          </span>
+                          {!item.lang && (en ? item.meta.en : item.meta.es)}
+                          {isExt && (
+                            <svg
+                              className="social-feed-ext"
+                              viewBox="0 0 12 12"
+                              width="11"
+                              height="11"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3.5 1h7.5v7.5m0-7.5L3 9"
+                                stroke="currentColor"
+                                strokeWidth="1.3"
+                                fill="none"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          )}
                         </span>
-                      </a>
-                    )
-                  })}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="orbit-founder-strip">
-              <span className="orbit-founder-name">Carlos Anaya Ruiz</span>
-              <span className="orbit-founder-role">
-                {en
-                  ? 'Tech Entrepreneur · Engineer · Influencer'
-                  : 'Emprendedor tech · Ingeniero · Influencer'}
-              </span>
-              <span className="orbit-founder-stats">
-                <span style={{ fontVariantNumeric: 'tabular-nums' }}>
-                  <AnimatedCount target={40} suffix="+" />
-                </span>{' '}
-                {en ? 'projects' : 'proyectos'}
-                <span aria-hidden="true"> · </span>
-                <span style={{ fontVariantNumeric: 'tabular-nums' }}>
-                  <AnimatedCount target={25} />
-                </span>{' '}
-                {en ? 'companies' : 'empresas'}
-                <span aria-hidden="true"> · </span>
-                {en ? 'First version in 5 days' : 'Primera versión en 5 días'}
-              </span>
-            </div>
-          </div>
+                      </span>
+                    </a>
+                  )
+                })}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        <div className="orbit-all-links">
-          {NETWORKS.map((n) => (
-            <a
-              key={n.id}
-              href={n.href}
-              target="_blank"
-              rel="me noopener noreferrer"
-              className="orbit-link-pill"
-              data-brand={n.brand}
-            >
-              <span className="orbit-link-icon" data-brand={n.brand}>{n.icon}</span>
-              <span>{n.name === 'LinkedIn' && n.id === 'linkedin-co'
-                ? (en ? 'LinkedIn Co.' : 'LinkedIn Emp.')
-                : n.name}</span>
-            </a>
-          ))}
+        {/* ── Founder strip ── */}
+        <div className="social-founder-strip">
+          <span className="social-founder-name">Carlos Anaya Ruiz</span>
+          <span className="social-founder-role">
+            {en
+              ? 'Tech Entrepreneur · Engineer · Influencer'
+              : 'Emprendedor tech · Ingeniero · Influencer'}
+          </span>
+          <span className="social-founder-stats">
+            <span style={{ fontVariantNumeric: 'tabular-nums' }}>
+              40+
+            </span>{' '}
+            {en ? 'projects' : 'proyectos'}
+            <span aria-hidden="true"> · </span>
+            <span style={{ fontVariantNumeric: 'tabular-nums' }}>
+              25
+            </span>{' '}
+            {en ? 'companies' : 'empresas'}
+            <span aria-hidden="true"> · </span>
+            {en ? 'First version in 5 days' : 'Primera versión en 5 días'}
+          </span>
         </div>
       </div>
-
-      <div className="orbit-bottom-fade" aria-hidden="true" />
     </section>
   )
 }
