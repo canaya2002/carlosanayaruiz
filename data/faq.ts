@@ -72,7 +72,7 @@ const siteFaqData: Localized<FaqItem[]> = {
     {
       question: 'Do you work alone or are you a company with a team?',
       answer:
-        'We are a software engineering firm backed by a development team and shared technical leadership, not a solo freelancer. Carlos Anaya Ruiz is personally involved as Founder & CEO in every project, supported by a team that ensures operational continuity and capacity for mission-critical systems.',
+        'We are a software engineering firm backed by a development team and shared technical leadership, not a one-person operation. Carlos Anaya Ruiz is personally involved as Founder & CEO in every project, supported by a team that ensures operational continuity and capacity for mission-critical systems.',
     },
     {
       question: 'Who handles my project day to day?',
