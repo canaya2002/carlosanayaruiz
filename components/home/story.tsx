@@ -57,22 +57,21 @@ export function Story({ en }: { en: boolean }) {
     const node = ref.current
     if (!node) return
 
-    const pinned = window.matchMedia('(prefers-reduced-motion: no-preference)')
+    const pinned = window.matchMedia('(min-width: 1100px) and (prefers-reduced-motion: no-preference)')
     let frame = 0
     let lastStep = -1
 
     const update = () => {
       if (!pinned.matches) return
+      if (window.innerWidth < 1100) return
 
       const box = node.getBoundingClientRect()
 
-      // Only do work when the section is near / inside the viewport
       if (box.bottom <= 0 || box.top >= window.innerHeight) return
 
       const total = node.offsetHeight - window.innerHeight
       const progress = total <= 0 ? 1 : Math.min(1, Math.max(0, -box.top / total))
 
-      // Update only the progress bar span via transform — no CSS custom props on section
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${progress.toFixed(3)})`
       }
@@ -80,7 +79,6 @@ export function Story({ en }: { en: boolean }) {
       const raw = progress * STEPS.length * 0.999
       const n = Math.min(STEPS.length - 1, Math.floor(raw))
 
-      // Only touch the DOM when the discrete step actually changes
       if (n !== lastStep) {
         lastStep = n
         node.dataset.step = String(n)
@@ -112,21 +110,31 @@ export function Story({ en }: { en: boolean }) {
    * Clicking a word scrolls smoothly to the position inside the story section
    * that corresponds to that step's progress fraction.
    */
+  const setStep = (node: HTMLElement, stepIndex: number) => {
+    node.dataset.step = String(stepIndex)
+    node.querySelectorAll<HTMLElement>('.pv-story-scene').forEach((scene, i) => {
+      scene.dataset.state = i < stepIndex ? 'past' : i === stepIndex ? 'now' : 'next'
+    })
+  }
+
   const handleWordClick = (stepIndex: number) => {
     const node = ref.current
     if (!node) return
+
+    if (window.innerWidth < 1100) {
+      setStep(node, stepIndex)
+      return
+    }
 
     const reduced = !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
     const total = node.offsetHeight - window.innerHeight
 
     if (total <= 0 || reduced) {
-      // Not pinned / reduced motion: just scroll the scene into view
       const scene = node.querySelectorAll<HTMLElement>('.pv-story-scene')[stepIndex]
       scene?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
 
-    // Calculate the scroll position that puts this step at the start of its range
     const fraction = stepIndex / STEPS.length
     const targetScrollY = node.offsetTop + fraction * total
     window.scrollTo({ top: targetScrollY, behavior: 'smooth' })

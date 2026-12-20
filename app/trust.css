@@ -1140,6 +1140,7 @@
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.25rem;
 }
 .showcase-tabs::-webkit-scrollbar { display: none; }
 .showcase-tab {
@@ -1176,8 +1177,9 @@
 .showcase-stage {
   position: relative !important;
   top: auto !important;
-  margin-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
   border-radius: 1rem;
   overflow: hidden;
   background: #0d0c1d;
@@ -1961,7 +1963,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.3rem 0.5rem;
+  gap: 1.25rem;
+  padding: 0.4rem 0.65rem;
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 0.3rem;
@@ -1969,8 +1972,8 @@
 }
 .demo-feed-row[data-type='blocked'] { border-color: #fca5a5; background: #fef2f2; }
 .demo-feed-row[data-type='pii'] { border-color: #fed7aa; background: #fffbeb; }
-.demo-feed-id { color: #64748b; font-variant-numeric: tabular-nums; }
-.demo-feed-status { font-weight: 620; }
+.demo-feed-id { color: #64748b; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.demo-feed-status { font-weight: 620; text-align: right; flex-shrink: 0; }
 .demo-feed-status[data-type='safe'] { color: #22c55e; }
 .demo-feed-status[data-type='pii'] { color: #f59e0b; }
 .demo-feed-status[data-type='blocked'] { color: #ef4444; }
@@ -2520,6 +2523,10 @@
 /* ───────────────────────────────────────────────────────────────
    RESPONSIVE
    ─────────────────────────────────────────────────────────────── */
+@media (max-width: 47.99rem) {
+  .showcase-stage { padding-bottom: 4.5rem; }
+}
+
 @media (max-width: 639px) {
   .team-modal-photo { width: 4rem; height: 4rem; }
   .demo-kds { grid-template-columns: 1fr; gap: 0.3rem; }
@@ -2749,6 +2756,215 @@
 .policy-quote figcaption strong {
   color: #0f172a;
   font-weight: 650;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+   FOUNDER CONSOLE — the redesigned ServicePolicies section.
+   Dark obsidian band with interactive quote selection.
+   Uses the original Papel Ahumado material palette as scoped props.
+   ─────────────────────────────────────────────────────────────── */
+.founder-band {
+  --fb-bg: #12100e;
+  --fb-surf: #1e1b17;
+  --fb-text: #ebe6d9;
+  --fb-muted: #8c877a;
+  --fb-rule: rgba(235, 230, 217, 0.1);
+  background: var(--fb-bg);
+  color: var(--fb-text);
+  padding: clamp(3rem, 2rem + 4vw, 5rem) 0;
+}
+.founder-stage {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+.founder-kicker {
+  margin: 0 0 0.5rem;
+  color: var(--fb-muted);
+  font-family: var(--face-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.founder-heading {
+  margin: 0 0 2.5rem;
+  color: var(--fb-text);
+  font-family: var(--face-display, system-ui);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.founder-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .founder-body {
+    grid-template-columns: minmax(0, 20rem) 1fr;
+    gap: 3rem;
+  }
+}
+.founder-tabs {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+}
+@media (min-width: 768px) {
+  .founder-tabs {
+    flex-direction: column;
+  }
+}
+.founder-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-top: 1px solid var(--fb-rule);
+  background: transparent;
+  color: var(--fb-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.3s, background 0.3s;
+  font-family: inherit;
+}
+.founder-tab:last-child {
+  border-bottom: 1px solid var(--fb-rule);
+}
+.founder-tab:hover {
+  color: var(--fb-text);
+  background: rgba(235, 230, 217, 0.03);
+}
+.founder-tab:focus-visible {
+  outline: 2px solid var(--fb-text);
+  outline-offset: -2px;
+}
+.founder-tab[data-active] {
+  color: var(--fb-text);
+  background: rgba(235, 230, 217, 0.04);
+}
+.founder-tab-num {
+  font-family: var(--face-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.founder-tab[data-active] .founder-tab-num {
+  opacity: 1;
+}
+.founder-tab-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 767px) {
+  .founder-tab-title {
+    display: none;
+  }
+  .founder-tab-num {
+    font-size: 0.82rem;
+    text-align: center;
+  }
+}
+.founder-tab-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--fb-text);
+  animation: founder-fill 8s linear forwards;
+}
+@keyframes founder-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Panel & crossfade */
+.founder-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 14rem;
+}
+.founder-slides {
+  display: grid;
+}
+.founder-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.founder-slide[data-active] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.founder-blockquote {
+  margin: 0 0 1.25rem;
+}
+.founder-blockquote p {
+  margin: 0;
+  font-family: var(--face-human, Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 0.85rem + 0.9vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--fb-text);
+}
+.founder-detail {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--fb-muted);
+}
+
+/* Attribution */
+.founder-attr {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--fb-rule);
+}
+.founder-portrait {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  filter: grayscale(0.3) sepia(0.1);
+}
+.founder-attr strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--fb-text);
+}
+.founder-attr span {
+  display: block;
+  font-family: var(--face-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  color: var(--fb-muted);
+  letter-spacing: 0.03em;
+}
+
+/* Reduced motion: no auto-rotation, no crossfade */
+@media (prefers-reduced-motion: reduce) {
+  .founder-slide {
+    transition: none;
+  }
+  .founder-tab-progress {
+    display: none;
+  }
 }
 
 

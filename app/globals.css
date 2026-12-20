@@ -7566,6 +7566,7 @@ body, .vibe-root { background: #f6f5f2; }
 }
 @media (max-width: 700px) {
   .app-pane { grid-template-columns: 6.4rem minmax(0, 1fr); }
+  .ink-band, .page-ink { min-height: auto; padding-block: 2.5rem; }
   .ink-band h2, .page-ink h2, .page-ink p.ink-line { font-size: clamp(2rem, 1.3rem + 3vw, 2.7rem); }
   .page-ink { margin-inline: 0; }
 }
