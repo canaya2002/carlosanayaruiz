@@ -3045,3 +3045,16 @@
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
+
+/* Mobile compact padding for .ink-band / .page-ink (overrides r5-r11) */
+@media (max-width: 700px) {
+  .saas-page section.ink-band,
+  section.ink-band,
+  .page-ink {
+    min-height: auto !important;
+    height: auto !important;
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+    align-items: center !important;
+  }
+}
