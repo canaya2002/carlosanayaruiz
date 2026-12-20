@@ -2,7 +2,14 @@
 
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import Image from 'next/image'
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react'
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValue,
+} from 'motion/react'
 import { SOCIAL_LINKS } from '@/lib/constants'
 
 const CYCLE_MS = 4200
@@ -239,6 +246,62 @@ function langColor(lang: string) {
   return '#888'
 }
 
+function useDockMagnification() {
+  const mouseX = useMotionValue(-1000)
+  const dockRef = useRef<HTMLDivElement>(null)
+
+  const handleMove = useCallback(
+    (e: React.PointerEvent) => {
+      const rect = dockRef.current?.getBoundingClientRect()
+      if (!rect) return
+      mouseX.set(e.clientX - rect.left)
+    },
+    [mouseX]
+  )
+
+  const handleLeave = useCallback(() => {
+    mouseX.set(-1000)
+  }, [mouseX])
+
+  return { mouseX, dockRef, handleMove, handleLeave }
+}
+
+function DockIcon({
+  mouseX,
+  children,
+  ...buttonProps
+}: {
+  mouseX: ReturnType<typeof useMotionValue<number>>
+  children: React.ReactNode
+} & Omit<React.ComponentProps<typeof motion.button>, 'style'> & { style?: React.CSSProperties }) {
+  const ref = useRef<HTMLButtonElement>(null)
+
+  const distance = useTransform(mouseX, (val: number) => {
+    const el = ref.current
+    if (!el) return 200
+    const rect = el.getBoundingClientRect()
+    const parent = el.parentElement?.getBoundingClientRect()
+    if (!parent) return 200
+    const center = rect.left - parent.left + rect.width / 2
+    return Math.abs(val - center)
+  })
+
+  const scale = useTransform(distance, [0, 80, 180], [1.3, 1.08, 1])
+  const y = useTransform(distance, [0, 80, 180], [-6, -2, 0])
+  const springScale = useSpring(scale, { stiffness: 300, damping: 24 })
+  const springY = useSpring(y, { stiffness: 300, damping: 24 })
+
+  return (
+    <motion.button
+      ref={ref}
+      {...buttonProps}
+      style={{ ...buttonProps.style, scale: springScale, y: springY }}
+    >
+      {children}
+    </motion.button>
+  )
+}
+
 export function PublicBuild({ en }: { en: boolean }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -246,6 +309,7 @@ export function PublicBuild({ en }: { en: boolean }) {
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const sectionRef = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
+  const { mouseX, dockRef, handleMove, handleLeave } = useDockMagnification()
 
   useEffect(() => {
     const el = sectionRef.current
@@ -318,6 +382,28 @@ export function PublicBuild({ en }: { en: boolean }) {
       aria-labelledby="publico-title"
       style={sectionStyle}
     >
+      {/* Aurora atmosphere */}
+      <div className="v5-social-aurora" aria-hidden="true">
+        <span
+          style={{
+            width: 400,
+            height: 400,
+            top: '-10%',
+            right: '5%',
+            background: `rgba(${hexToRgb(net.brandColor === '#000000' || net.brandColor === '#181717' ? '#475569' : net.brandColor)}, 0.2)`,
+          }}
+        />
+        <span
+          style={{
+            width: 300,
+            height: 300,
+            bottom: '5%',
+            left: '-5%',
+            background: `rgba(${hexToRgb(net.brandColor === '#000000' || net.brandColor === '#181717' ? '#475569' : net.brandColor)}, 0.14)`,
+          }}
+        />
+      </div>
+
       <motion.div
         className="social-stage"
         style={{ y: entranceY, opacity: entranceOpacity }}
@@ -362,13 +448,17 @@ export function PublicBuild({ en }: { en: boolean }) {
         >
           {/* ── Icon dock (3×3 grid) ── */}
           <div
+            ref={dockRef}
             className="social-dock"
             role="tablist"
             aria-label={en ? 'Social networks' : 'Redes sociales'}
+            onPointerMove={handleMove}
+            onPointerLeave={handleLeave}
           >
             {NETWORKS.map((n, i) => (
-              <button
+              <DockIcon
                 key={n.id}
+                mouseX={mouseX}
                 type="button"
                 role="tab"
                 aria-selected={i === active}
@@ -381,7 +471,7 @@ export function PublicBuild({ en }: { en: boolean }) {
               >
                 {i === active && (
                   <motion.span
-                    className="social-active-ring"
+                    className="social-active-ring v5-ring"
                     layoutId="social-active-ring"
                     transition={{
                       type: 'spring',
@@ -396,7 +486,7 @@ export function PublicBuild({ en }: { en: boolean }) {
                 <span className="social-icon-label">
                   {en ? n.dockLabel.en : n.dockLabel.es}
                 </span>
-              </button>
+              </DockIcon>
             ))}
           </div>
 
@@ -421,6 +511,13 @@ export function PublicBuild({ en }: { en: boolean }) {
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 300, damping: 26, mass: 0.8 }}
             >
+              <div
+                className="v5-spot-glare"
+                aria-hidden="true"
+                style={{
+                  background: `radial-gradient(circle at 30% 20%, rgba(${hexToRgb(net.brandColor === '#000000' || net.brandColor === '#181717' ? '#475569' : net.brandColor)}, 0.06) 0%, transparent 60%)`,
+                }}
+              />
               <div className="social-spotlight-head">
                 <span className="social-spotlight-badge" data-brand={net.brand}>
                   {net.icon}
