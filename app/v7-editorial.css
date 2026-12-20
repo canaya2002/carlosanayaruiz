@@ -62,3 +62,61 @@
 /* 2e. Caption contrast — WCAG AA >6:1 on #fafafa background */
 .vis-cap,
 .r9-hv-cap { color: #475569 !important; }
+
+/* ═══════════════════════════════════════════════════════════
+   3. PURPLE HALO ON INTERIOR HERO SECTIONS
+   Sources: r7.css radial-gradient on section.hero-in,
+   r7.css conic-gradient on ::before with blur(24px),
+   r8.css .v8-hv-orb-a/.v8-hv-orb-b (blue/purple blobs),
+   r10.css .r10-back (purple border, shadow, ::before bars).
+   Result: clean #fafafa editorial background, card kept.
+   ═══════════════════════════════════════════════════════════ */
+main .hero-in,
+main .agenda-wrap {
+  background: #fafafa !important;
+}
+main .hero-in::before,
+main .hero-in::after,
+main .agenda-wrap::before,
+main .agenda-wrap::after {
+  content: none !important;
+}
+.v8-hv-orb,
+.r10-back { display: none !important; }
+
+/* ═══════════════════════════════════════════════════════════
+   4. HOME DARK BANDS — macOS dots & dark floating cards
+   .pv-mock-dots: macOS 3-dot chrome in mock window bars
+   .pv-float-toast: dark notification cards with neon border
+   Earlier pass hid .vis-dots/.r9-dots/.r9-memory/.r9-picker
+   but missed these.
+   ═══════════════════════════════════════════════════════════ */
+.pv-mock-dots { display: none !important; }
+.pv-story .pv-float { display: none !important; }
+.pv-story .pv-mock-stack:has(> .pv-float) {
+  padding-bottom: 1rem !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. PV-STORY MOBILE/TABLET — remove the dark dead strip at the end
+   Below 1100px (motion allowed) the four scenes share one grid cell
+   (r7.css, grid-area 1/1); the hidden scenes, above all the tall
+   dashboard mock, stretch that cell, leaving ~280px of empty dark
+   space under the shorter visible scene. Taking the non-active scenes
+   out of flow lets the visible scene size the cell. Reduced-motion
+   stacked layout is untouched.
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+  .pv-story .pv-story-scene {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+  }
+  .pv-story[data-step="0"] .pv-story-scene[data-i="0"],
+  .pv-story[data-step="1"] .pv-story-scene[data-i="1"],
+  .pv-story[data-step="2"] .pv-story-scene[data-i="2"],
+  .pv-story[data-step="3"] .pv-story-scene[data-i="3"],
+  .pv-story:not([data-step]) .pv-story-scene[data-i="0"] {
+    position: relative !important;
+    inset: auto !important;
+  }
+}
