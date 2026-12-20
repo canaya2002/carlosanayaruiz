@@ -394,7 +394,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           note: en ? 'SMBs & large operations' : 'Pymes y empresas en operación real',
         },
         {
-          value: '5 días',
+          value: en ? '5 days' : '5 días',
           label: en ? 'working first version' : 'primera versión funcional',
           note: en ? 'Tested with your sample data' : 'Probada con tus datos de muestra',
         },
@@ -580,7 +580,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           note: en ? 'Direct CEO + dedicated team' : 'CEO involucrado + equipo de ingeniería',
         },
         {
-          value: '5 días',
+          value: en ? '5 days' : '5 días',
           label: en ? 'first working prototype' : 'primera versión funcional',
           note: en ? 'Built with your costing rules' : 'Con tus reglas de costeo reales',
         },
@@ -758,12 +758,12 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
     serviceType: 'Software Prototyping & Custom Development',
     proofMetrics: [
       {
-        value: '5 días',
+        value: en ? '5 days' : '5 días',
         label: en ? 'business days to live demo' : 'hábiles a demo en vivo',
         note: en ? 'With your own sample data' : 'Con tus propios datos de muestra',
       },
       {
-        value: '3 / mes',
+        value: en ? '3/mo' : '3 / mes',
         label: en ? 'strict monthly slots' : 'cupos estrictos al mes',
         note: en ? 'Protected engineering capacity' : 'Capacidad real de nuestro equipo',
       },

@@ -85,14 +85,17 @@ header.site-header .btn-primary.btn-compact {
 .btn-primary:hover .btn-arrow { transform: translateX(3px); }
 a.btn-secondary.wa-cta {
   border-radius: 0.375rem;
-  border-color: var(--ed-line);
-  background: transparent;
+  border-color: #cfe9da;
+  background: #fff;
   box-shadow: none;
-  color: var(--ed-ink);
+  color: #0b5b31;
+  font-weight: 640;
 }
-a.btn-secondary.wa-cta:hover { border-color: var(--ed-ink); background: transparent; box-shadow: none; }
-a.btn-secondary.wa-cta.wa-cta-ink { border-color: rgb(244 241 235 / 0.35); background: transparent; color: var(--ed-paper); }
-a.btn-secondary.wa-cta.wa-cta-ink:hover { border-color: var(--ed-paper); }
+a.btn-secondary.wa-cta .wa-glyph { color: #25d366; }
+a.btn-secondary.wa-cta:hover { border-color: #25d366; background: #f3fcf6; box-shadow: none; }
+a.btn-secondary.wa-cta.wa-cta-ink { border-color: #25d366; background: #25d366; color: #fff; }
+a.btn-secondary.wa-cta.wa-cta-ink .wa-glyph { color: #fff; }
+a.btn-secondary.wa-cta.wa-cta-ink:hover { border-color: #22c55e; background: #22c55e; }
 
 /* Nav: sin píldora violeta en el enlace activo. */
 header.site-header { background: rgb(244 241 235 / 0.94); }

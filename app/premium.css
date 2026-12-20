@@ -981,9 +981,9 @@ a.btn-secondary.wa-cta {
 a.btn-secondary.wa-cta .wa-glyph { color: #25d366; }
 a.btn-secondary.wa-cta:hover { border-color: #25d366; background: #f3fcf6; box-shadow: 0 8px 22px -8px rgb(18 140 75 / 0.45); }
 a.btn-secondary.wa-cta:active { transform: translateY(1px); }
-a.btn-secondary.wa-cta.wa-cta-ink { border-color: rgb(255 255 255 / 0.22); background: rgb(255 255 255 / 0.08); color: #fff; }
-a.btn-secondary.wa-cta.wa-cta-ink .wa-glyph { color: #4ade80; }
-a.btn-secondary.wa-cta.wa-cta-ink:hover { background: rgb(255 255 255 / 0.14); border-color: #4ade80; }
+a.btn-secondary.wa-cta.wa-cta-ink { border-color: #25d366; background: #25d366; color: #fff; }
+a.btn-secondary.wa-cta.wa-cta-ink .wa-glyph { color: #fff; }
+a.btn-secondary.wa-cta.wa-cta-ink:hover { background: #22c55e; border-color: #22c55e; }
 a.wa-sticky {
   display: inline-grid;
   place-items: center;

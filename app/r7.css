@@ -61,12 +61,10 @@ header.site-header .btn-primary.btn-compact {
 /* ══ Ronda 7 — la secuencia fijada de la portada también en móvil y tableta,
    como en el antes (7e9137b): al bajar, la escena cambia sola. ══ */
 @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
-  .pv-story { height: 260vh; }
   .pv-story-pin {
-    position: sticky; top: 0;
     display: grid; grid-template-rows: auto minmax(0, 1fr);
     gap: 1rem; align-content: start;
-    min-height: 100dvh; height: auto; overflow: visible;
+    overflow: visible;
     padding: 4.25rem 1rem 1.75rem;
     isolation: isolate;
     background: var(--ed-night, #0f0e0c); color: var(--ed-paper, #f4f1eb);
@@ -86,13 +84,12 @@ header.site-header .btn-primary.btn-compact {
   .pv-story-copy { margin: 0; color: #f4f1eb; }
   .pv-story-copy .pv-eyebrow { color: #cfc7b9; }
   .pv-story-words { display: flex; flex-wrap: wrap; gap: 0 0.4em; font-size: clamp(1.9rem, 1rem + 4vw, 3rem); }
-  .pv-story-words span { color: rgb(244 241 235 / 0.38) !important; transition: color 0.45s ease; }
+  .pv-story-words button { color: rgb(244 241 235 / 0.38) !important; transition: color 0.45s ease; }
   .pv-story[data-step="0"] .pv-story-words [data-i="0"],
   .pv-story[data-step="1"] .pv-story-words [data-i="1"],
   .pv-story[data-step="2"] .pv-story-words [data-i="2"],
   .pv-story[data-step="3"] .pv-story-words [data-i="3"] { color: #fff !important; }
-  .pv-story-progress { display: block; height: 3px; max-width: 22rem; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / 0.2); margin-top: 0.75rem; }
-  .pv-story-progress span { display: block; height: 100%; background: linear-gradient(90deg, #4f46e5, #7c3aed) !important; transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .pv-story-progress { display: none; }
   .pv-story-lines { display: grid; margin: 0.6rem 0 0; padding: 0; list-style: none; min-height: 1.6em; }
   .pv-story-lines li { grid-area: 1 / 1; color: #e6e0d4; font-size: 1.05rem; opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.4s ease; }
   .pv-story[data-step="0"] .pv-story-lines [data-i="0"],
@@ -107,6 +104,9 @@ header.site-header .btn-primary.btn-compact {
   .pv-story[data-step="1"] .pv-story-scene[data-i="1"],
   .pv-story[data-step="2"] .pv-story-scene[data-i="2"],
   .pv-story[data-step="3"] .pv-story-scene[data-i="3"] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .pv-story-pin { padding-top: 3.75rem; padding-bottom: 1rem; }
 }
 
 /* ══ Ronda 7 — indicadores que ya no son botones (las demos cambian solas) ══ */

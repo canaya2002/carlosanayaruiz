@@ -198,10 +198,10 @@ function ObsiviaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
 
   const pipeLabels = en
     ? ['Identity', 'Bureau', 'Scoring', 'Disbursement']
-    : ['Identidad', 'Buro', 'Scoring', 'Dispersion']
+    : ['Identidad', 'Buró', 'Scoring', 'Dispersión']
 
   return (
-    <DemoChrome title={en ? 'Credit engine' : 'Motor de credito'} en={en}>
+    <DemoChrome title={en ? 'Credit engine' : 'Motor de crédito'} en={en}>
       <div className="demo-slider-wrap">
         <div className="demo-slider-head">
           <span className="demo-ctrl-label">{en ? 'Amount' : 'Monto'}</span>
@@ -217,7 +217,7 @@ function ObsiviaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
           step={500}
           value={amount}
           onChange={(e) => setAmount(Number(e.target.value))}
-          aria-label={en ? 'Loan amount' : 'Monto del prestamo'}
+          aria-label={en ? 'Loan amount' : 'Monto del préstamo'}
         />
       </div>
 
@@ -232,7 +232,7 @@ function ObsiviaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
               data-active={i === termIdx ? '' : undefined}
               onClick={() => setTermIdx(i)}
             >
-              {t} {en ? 'days' : 'dias'}
+              {t} {en ? 'days' : 'días'}
             </button>
           ))}
         </div>
@@ -349,12 +349,12 @@ function IAGuardDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
 
   const switchLabels = en
     ? ['PII detection', 'Anti-injection', 'Output filter']
-    : ['Deteccion PII', 'Anti-inyeccion', 'Filtro de salida']
+    : ['Detección PII', 'Anti-inyección', 'Filtro de salida']
 
   const eventLabels: Record<string, string> = {
     safe: en ? 'Safe' : 'Seguro',
     pii: en ? 'PII masked' : 'PII enmascarado',
-    blocked: en ? 'Injection blocked' : 'Inyeccion bloqueada',
+    blocked: en ? 'Injection blocked' : 'Inyección bloqueada',
   }
 
   const shieldLevel =
@@ -364,10 +364,10 @@ function IAGuardDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
       ? en ? 'Protected' : 'Protegido'
       : shieldLevel === 'partial'
         ? en ? 'Partial' : 'Parcial'
-        : en ? 'Unprotected' : 'Sin proteccion'
+        : en ? 'Unprotected' : 'Sin protección'
 
   return (
-    <DemoChrome title={en ? 'AI audit' : 'Auditoria IA'} en={en}>
+    <DemoChrome title={en ? 'AI audit' : 'Auditoría IA'} en={en}>
       <div className="demo-switches">
         {switchLabels.map((label, i) => (
           <label key={label} className="demo-toggle">
@@ -421,7 +421,7 @@ function AstrovaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
   const [pulseNode, setPulseNode] = useState(0)
   const units = en
     ? ['Recruiting', 'Consulting']
-    : ['Reclutamiento', 'Consultoria']
+    : ['Reclutamiento', 'Consultoría']
   const pageVisible = usePageVisible()
 
   useEffect(() => {
@@ -433,7 +433,7 @@ function AstrovaDemo({ en, isVisible }: { en: boolean; isVisible: boolean }) {
 
   const nodes = en
     ? ['Sales', 'Operations', 'Finance', 'Automation']
-    : ['Ventas', 'Operacion', 'Finanzas', 'Automatizacion']
+    : ['Ventas', 'Operación', 'Finanzas', 'Automatización']
 
   const data = [
     {
@@ -524,18 +524,18 @@ function InmigracionDemo({ en, isVisible }: { en: boolean; isVisible: boolean })
 
   const trackerLabels = en
     ? ['Opening', 'Documentation', 'Review', 'Resolution']
-    : ['Apertura', 'Documentacion', 'Revision', 'Resolucion']
+    : ['Apertura', 'Documentación', 'Revisión', 'Resolución']
 
   const docCats = [
     { label: en ? 'OCR classified' : 'Clasificados OCR', pct: 72 },
     { label: en ? 'Template-generated' : 'Generados por plantilla', pct: 58 },
-    { label: en ? 'Manual review' : 'Revision manual', pct: 23 },
+    { label: en ? 'Manual review' : 'Revisión manual', pct: 23 },
   ]
 
   const impactMetrics = [
     {
       val: '51%',
-      label: en ? 'Operational reduction' : 'Reduccion operativa',
+      label: en ? 'Operational reduction' : 'Reducción operativa',
       pct: 51,
     },
     {
@@ -556,7 +556,7 @@ function InmigracionDemo({ en, isVisible }: { en: boolean; isVisible: boolean })
   ]
 
   return (
-    <DemoChrome title={en ? 'Document management' : 'Gestion documental'} en={en}>
+    <DemoChrome title={en ? 'Document management' : 'Gestión documental'} en={en}>
       <div className="demo-switcher">
         {views.map((v, i) => (
           <button

@@ -33,6 +33,7 @@ export async function croLandingMetadata(
     route: spec.routeKey,
     title: spec.metaTitle,
     description: spec.metaDescription,
+    absoluteTitle: true,
   })
 }
 
@@ -301,7 +302,6 @@ export async function CroLandingView({
 
           <CroHeroPortrait
             id={id}
-            en={en}
             alt={en ? 'Carlos Anaya Ruiz, founder and CEO' : 'Carlos Anaya Ruiz, fundador y director general'}
           />
         </div>
