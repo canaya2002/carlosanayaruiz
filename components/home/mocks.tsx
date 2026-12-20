@@ -36,7 +36,7 @@ function Spark({ values, tone = 'brand' }: { values: number[]; tone?: 'brand' | 
 }
 
 function Caption({ lang }: { lang: Lang }) {
-  return <p className="pv-illustrative">{lang === 'en' ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</p>
+  return <p className="pv-illustrative">{lang === 'en' ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</p>
 }
 
 function Chrome({ title, badge }: { title: string; badge?: string }) {
@@ -357,7 +357,7 @@ export function PortalMock({ lang }: { lang: Lang }) {
             <div className="pv-portal-head">
               <span className="pv-avatar r9-pv-logo" aria-hidden="true"><AcmeMark size={34} /></span>
               <div>
-                <strong>{en ? 'Hi, Acme Industrial' : 'Hola, Acme Industrial'}</strong>
+                <strong>{en ? 'Hi, Distribuidora del Bajío' : 'Hola, Distribuidora del Bajío'}</strong>
                 <span>{en ? '4 active orders · 2 new documents' : '4 pedidos activos · 2 documentos nuevos'}</span>
               </div>
             </div>
@@ -390,7 +390,7 @@ export function PortalMock({ lang }: { lang: Lang }) {
           <Av id="sofia" size={30} className="r9-pv-toast-av" />
           <div>
             <strong>{en ? 'Order #4821 shipped' : 'Pedido #4821 enviado'}</strong>
-            <span>{en ? 'Sofía notified Acme by email' : 'Sofía avisó a Acme por correo'}</span>
+            <span>{en ? 'Sofía notified the client by email' : 'Sofía avisó al cliente por correo'}</span>
           </div>
         </div>
       </div>

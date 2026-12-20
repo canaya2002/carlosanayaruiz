@@ -5,7 +5,7 @@ import { enviarMensaje, type EnvioEstado } from '@/app/[locale]/lead-action'
 import { track } from '@/lib/measure'
 import { Link } from '@/i18n/navigation'
 import { pushDataLayer } from '@/lib/datalayer'
-import { attributionLabel } from '@/components/analytics/attribution'
+import { attributionLabel, getAttribution } from '@/components/analytics/attribution'
 
 /**
  * Five rows. Validation is inline and localized: the native bubble is
@@ -90,6 +90,11 @@ export function LeadForm({
     const data = new FormData(form)
     const attr = attributionLabel()
     if (attr) data.set('origen', `${origen} · ${attr}`)
+    const a = getAttribution()
+    if (a.utm_source) data.set('utm_source', a.utm_source)
+    if (a.utm_medium) data.set('utm_medium', a.utm_medium)
+    if (a.utm_campaign) data.set('utm_campaign', a.utm_campaign)
+    if (a.landing) data.set('landing_page', a.landing)
     const next: Record<string, string> = {}
     const nombre = String(data.get('nombre') ?? '').trim()
     const email = String(data.get('email') ?? '').trim()

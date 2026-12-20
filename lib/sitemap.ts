@@ -48,7 +48,7 @@ import { LANDING_SLUGS, LANDING_PATH, LANDINGS } from '@/components/sections/seo
  * Fecha de contenido de las páginas que no traen una fecha propia.
  * No es la fecha del build. Se mueve cuando la copia cambia de verdad.
  */
-const CONTENT_UPDATED = '2026-12-13'
+const CONTENT_UPDATED = '2026-12-19'
 
 /** YYYY-MM-DD a partir de una fecha de ficha (año, año-mes o completa). */
 function contentDate(value: string | null | undefined): string | undefined {
@@ -157,6 +157,10 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   /* Tiene entrada porque la tabla es exhaustiva, pero NO se emite: ver
      FUERA_DEL_SITEMAP. */
   revisionFichaGracias: { changeFrequency: 'yearly', priority: 0.1 },
+  solucionDespachos: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
+  solucionDistribuidoras: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
+  solucionManufactura: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
+  primeraVersion: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
 }
 
 /**

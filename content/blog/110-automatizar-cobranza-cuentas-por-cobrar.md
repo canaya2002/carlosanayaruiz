@@ -71,11 +71,11 @@ La conexión con tu ERP o sistema contable está explicada en [integraciones de 
 - **Decisiones fiscales.** Si no está claro cómo documentar un pago (compensaciones, anticipos, pagos en otra moneda), lo decide tu contador. El sistema ejecuta la decisión.
 - **Volumen muy bajo.** Con diez facturas al mes, una hoja bien llevada y un recordatorio en tu calendario alcanzan.
 
-### Ejemplo ilustrativo: Acme Distribuciones
+### Ejemplo ilustrativo: Distribuidora del Bajío
 
 *Ejemplo hipotético, con números inventados para mostrar la mecánica.*
 
-Acme Distribuciones vende a crédito a 30 días. Una persona de cobranza dedica unas 25 horas a la semana a armar la antigüedad de saldos, llamar, revisar el estado de cuenta y hacer complementos de pago. Supongamos que, con el flujo automatizado, 15 de esas horas se liberan:
+Distribuidora del Bajío vende a crédito a 30 días. Una persona de cobranza dedica unas 25 horas a la semana a armar la antigüedad de saldos, llamar, revisar el estado de cuenta y hacer complementos de pago. Supongamos que, con el flujo automatizado, 15 de esas horas se liberan:
 
 - 15 horas por semana × 52 semanas = **780 horas al año**.
 - Con un costo de $150 MXN por hora, son **$117,000 MXN al año** de capacidad liberada.

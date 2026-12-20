@@ -93,6 +93,22 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   },
   salud: { es: 'Salud', en: 'Healthcare' },
   enlaces: { es: 'Enlaces', en: 'Links' },
+  solucionDespachos: {
+    es: 'Automatización para Despachos Contables y Fiscales (desde $25,000 MXN; caso real: 117 expedientes, 500 docs, 51% menos tiempo)',
+    en: 'Automation for Accounting & Tax Firms (from $25,000 MXN; verified case: 117 files, 500 docs, 51% less time)',
+  },
+  solucionDistribuidoras: {
+    es: 'Portal de Pedidos B2B y Cobranza para Distribuidoras sin cambiar de ERP CONTPAQi/Aspel/SAP B1 (desde $45,000 MXN)',
+    en: 'B2B Order Portal & Collections for Distributors without changing ERP (from $45,000 MXN)',
+  },
+  solucionManufactura: {
+    es: 'Cotizador Técnico y Control de Producción para Manufactura en México (desde $50,000 MXN)',
+    en: 'Technical Quoting & Production Control for Manufacturing in Mexico (from $50,000 MXN)',
+  },
+  primeraVersion: {
+    es: 'Primera Versión Funcional en 5 Días Hábiles sin costo (máximo 3 cupos/mes, carta de alcance de 1 página, 100% IP del cliente, pagos 30/40/30)',
+    en: 'Working First Version in 5 Business Days at $0 (3 monthly slots, 1-page scope letter, 100% client IP, 30/40/30 milestones)',
+  },
 }
 
 export function buildDocument(detail = false): string {

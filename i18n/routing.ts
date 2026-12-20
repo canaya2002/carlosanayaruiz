@@ -130,6 +130,24 @@ export const routing = defineRouting({
       es: '/revision-ficha-google/gracias',
       en: '/google-profile-review/thanks',
     },
+
+    // Soluciones comerciales B2B México y oferta de primera versión en 5 días
+    '/soluciones/automatizacion-despachos-contables': {
+      es: '/soluciones/automatizacion-despachos-contables',
+      en: '/solutions/accounting-firm-automation',
+    },
+    '/soluciones/portal-pedidos-cobranza-distribuidoras': {
+      es: '/soluciones/portal-pedidos-cobranza-distribuidoras',
+      en: '/solutions/b2b-orders-collections-distributors',
+    },
+    '/soluciones/cotizador-produccion-manufactura': {
+      es: '/soluciones/cotizador-produccion-manufactura',
+      en: '/solutions/manufacturing-quoting-production',
+    },
+    '/primera-version-5-dias': {
+      es: '/primera-version-5-dias',
+      en: '/first-version-5-days',
+    },
   },
 })
 

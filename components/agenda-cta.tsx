@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation'
 import { pushDataLayer } from '@/lib/datalayer'
 import { track } from '@/lib/measure'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { getAttribution } from '@/components/analytics/attribution'
 
 /**
  * El único CTA de conversión. Apunta a `/agenda`, la página con el calendario.
@@ -26,10 +27,27 @@ export function AgendaCta({
 }) {
   const pathname = usePathname()
 
+  const syncUtms = (el: HTMLAnchorElement) => {
+    const a = getAttribution()
+    const params = new URLSearchParams()
+    if (a.utm_source) params.set('utm_source', a.utm_source)
+    if (a.utm_medium) params.set('utm_medium', a.utm_medium)
+    if (a.utm_campaign) params.set('utm_campaign', a.utm_campaign)
+    if (a.utm_term) params.set('utm_term', a.utm_term)
+    if (a.utm_content) params.set('utm_content', a.utm_content)
+    if (a.gclid) params.set('gclid', a.gclid)
+    const qs = params.toString()
+    if (qs && !el.href.includes('utm_source=')) {
+      el.href = `${el.href.split('?')[0]}?${qs}`
+    }
+  }
+
   return (
     <Link
       className={className}
       href="/agenda"
+      onMouseEnter={(e) => syncUtms(e.currentTarget)}
+      onFocus={(e) => syncUtms(e.currentTarget)}
       data-agenda-cta=""
       data-cta-location={location}
       onClick={() => {
@@ -58,8 +76,8 @@ export function StickyAgenda({
   useEffect(() => {
     const hero = document.querySelector('main h1')?.closest('section, header') ?? document.querySelector('main h1')
     if (!hero) {
-      setPastHero(true)
-      return
+      const id = requestAnimationFrame(() => setPastHero(true))
+      return () => cancelAnimationFrame(id)
     }
     let raf = 0
     const check = () => {
@@ -69,7 +87,7 @@ export function StickyAgenda({
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check)
     }
-    check()
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {

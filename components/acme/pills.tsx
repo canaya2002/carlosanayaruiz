@@ -59,7 +59,7 @@ export function PillStack({ en, title, className = '' }: { en: boolean; title: s
   const items: Pill[] = [
     { id: 'a', label: en ? 'Model A' : 'Modelo A', mark: 'ring' },
     { id: 'b', label: en ? 'Model B' : 'Modelo B', mark: 'spark' },
-    { id: 'acme', label: en ? 'Acme assistant' : 'Asistente Acme', mark: 'acme' },
+    { id: 'acme', label: en ? 'Ops assistant' : 'Asistente operativo', mark: 'acme' },
     { id: 'c', label: en ? 'Model C' : 'Modelo C', mark: 'hex' },
     { id: 'd', label: en ? 'Voice model' : 'Modelo de voz', mark: 'wave' },
   ]

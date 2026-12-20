@@ -67,7 +67,7 @@ function Frame({
   compact?: boolean
   children: ReactNode
 }) {
-  // Ronda 9: cada interfaz es de «Acme Industrial» (empresa de ejemplo), con
+  // Ronda 9: cada interfaz es de «Distribuidora del Bajío» (empresa de ejemplo), con
   // su equipo en la barra, una capa desenfocada detrás (profundidad), borde
   // con luz y un aviso que entra solo.
   const x = sceneExtras(kind, en)
@@ -78,7 +78,7 @@ function Frame({
         <span className="r10-live" aria-hidden="true">
           <AvStack ids={x.team.slice(0, 2)} size={16} />
           <i />
-          {en ? 'Acme · live' : 'Acme · en vivo'}
+          {en ? 'Operación B2B · en vivo' : 'Operación B2B · en vivo'}
         </span>
       ) : null}
       <div className={'vis-win' + (compact ? '' : ' r9-has-toast')} aria-hidden="true">
@@ -96,7 +96,7 @@ function Frame({
         <div className="vis-body">{children}</div>
         {compact ? null : <Toast t={x.toast} className="r9-toast-in" delay={1.6} />}
       </div>
-      <figcaption className="vis-cap">{en ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</figcaption>
+      <figcaption className="vis-cap">{en ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</figcaption>
     </figure>
   )
 }
@@ -251,7 +251,7 @@ function Portal({ en, orders, compact }: { en: boolean; orders?: boolean; compac
       {compact ? null : (
         <p className="v-bubble v-in r9-bubble" style={d(5)}>
           <Av id="sofia" size={26} className="r9-bubble-av" />
-          <b>{en ? 'Sofía · Acme' : 'Sofía · Acme'}</b>
+          <b>{en ? 'Sofía · Operaciones' : 'Sofía · Operaciones'}</b>
           <span>{c.note}</span>
           <time>09:42</time>
         </p>
@@ -489,7 +489,7 @@ function Chat({ en }: { en: boolean }) {
       <div className="v-chat">
         <p className="v-msg is-me v-in r9-msg" style={d(0)}>
           <Av id="sofia" size={22} className="r9-msg-av" />
-          <span>{en ? 'When does Acme order 4471 ship?' : '¿Cuándo sale el pedido 4471 de Acme?'}</span>
+          <span>{en ? 'When does order 4471 ship?' : '¿Cuándo sale el pedido 4471?'}</span>
         </p>
         <div className="v-msg is-bot v-in" style={d(1)}>
           <p>
@@ -507,7 +507,7 @@ function Chat({ en }: { en: boolean }) {
           <span>{en ? 'Draft an email to let them know.' : 'Prepara un correo para avisarle.'}</span>
         </p>
         <div className="v-msg is-bot is-typing v-in" style={d(3)}>
-          <Typing label={en ? 'Acme assistant is drafting' : 'El asistente de Acme está redactando'} />
+          <Typing label={en ? 'Operations assistant is drafting' : 'El asistente operativo está redactando'} />
         </div>
       </div>
       <div className="v-input v-in" style={d(4)}>
@@ -1518,7 +1518,7 @@ export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {
       ) : (
         <ProfilePicker ids={x.picker} en={en} title={x.pickerTitle} className="r9-hv-picker" />
       )}
-      <p className="r9-hv-cap">{en ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</p>
+      <p className="r9-hv-cap">{en ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</p>
     </div>
   )
 }

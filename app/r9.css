@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   RONDA 9 — «Acme Industrial»: retratos, marca, avisos, memoria, selector
+   RONDA 9 — «Distribuidora del Bajío»: retratos, marca, avisos, memoria, selector
    apilado, luz que sigue al cursor y bordes con brillo sobre TODAS las
    interfaces de ejemplo. Solo transform/opacity en bucles; todo bucle bajo
    prefers-reduced-motion: no-preference.
@@ -224,7 +224,7 @@
 }
 @keyframes r9-count { from { --r9n: 0; } }
 
-/* demos interactivas: marca Acme y equipo en línea */
+/* demos interactivas: marca de ejemplo y equipo en línea */
 .r9-demo-tag { display: inline-flex; align-items: center; gap: 0.35rem; }
 .r9-demo-live { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; flex: none; }
 .r9-demo-live small { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.6875rem; color: #5b6578; white-space: nowrap; }

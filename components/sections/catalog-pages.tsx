@@ -9,6 +9,8 @@ import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
 import { Photo } from '@/components/visuals/photo'
 import type { PhotoKey } from '@/data/photos'
 import { AgendaCta } from '@/components/agenda-cta'
+import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { CroHubStrip } from '@/components/sections/cro-hub-strip'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { routing } from '@/i18n/routing'
 import type { Locale } from '@/data/types'
@@ -282,11 +284,15 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
                     ? 'Five starting prices, in MXN, before VAT. The scope is written before anyone starts.'
                     : 'Cinco precios de entrada, en MXN, antes de IVA. El alcance se escribe antes de empezar.'}
                 </p>
-                <p className="mt-10">
+                <p className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <AgendaCta location="pricing" className="btn-primary">
-                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                    {en ? 'Book 15 min on Cal.com' : 'Agendar 15 min en Cal.com'}
                     <span className="btn-arrow" aria-hidden="true">→</span>
                   </AgendaCta>
+                  <WhatsAppCta
+                    placement="pricing-hero"
+                    message="Hola Carlos, vengo de /es/precios y quiero revisar un proyecto y la primera versión sin costo en 5 días."
+                  />
                 </p>
               </div>
               <aside className="margin margin-sticky">
@@ -307,6 +313,8 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
               ))}
             </dl>
           </section>
+
+          <CroHubStrip en={en} />
 
           <section className="border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10">
             <h2 className="max-w-[18ch] text-d1 text-ink">

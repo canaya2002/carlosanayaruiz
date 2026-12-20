@@ -48,22 +48,22 @@ const LANDING_DEMO: Record<LandingSlug, { kind: DemoKind; title: string; lead: s
   'desarrollo-de-software-cdmx': {
     kind: 'track:matters',
     title: 'Expedientes con estado visible',
-    lead: 'Filtra por etapa y mueve un expediente: tu cliente ve dónde está sin escribirle a nadie. Datos de ejemplo de Acme.',
+    lead: 'Filtra por etapa y mueve un expediente: tu cliente ve dónde está sin escribirle a nadie. Datos ilustrativos de ejemplo.',
   },
   'desarrollo-de-software-monterrey': {
     kind: 'board:oee',
     title: 'La línea, contra su meta',
-    lead: 'Eficiencia por turno, por día o por mes, con la meta marcada. Pasa el puntero, toca una barra o usa las flechas. Datos de ejemplo de Acme.',
+    lead: 'Eficiencia por turno, por día o por mes, con la meta marcada. Pasa el puntero, toca una barra o usa las flechas. Datos ilustrativos de ejemplo.',
   },
   'desarrollo-de-software-guadalajara': {
     kind: 'stock:distributor',
     title: 'Existencias que avisan solas',
-    lead: 'Busca un SKU, registra salidas y mira cómo aparece la alerta de reorden cuando un producto cruza su mínimo. Datos de ejemplo de Acme.',
+    lead: 'Busca un SKU, registra salidas y mira cómo aparece la alerta de reorden cuando un producto cruza su mínimo. Datos ilustrativos de ejemplo.',
   },
   'desarrollo-de-software-queretaro': {
     kind: 'track:shipments',
     title: 'Cada embarque, con su estado',
-    lead: 'Avanza un envío y el destinatario recibe el aviso. Nadie llama para preguntar dónde va. Datos de ejemplo de Acme.',
+    lead: 'Avanza un envío y el destinatario recibe el aviso. Nadie llama para preguntar dónde va. Datos ilustrativos de ejemplo.',
   },
 }
 

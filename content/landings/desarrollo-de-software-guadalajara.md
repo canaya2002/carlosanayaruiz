@@ -25,7 +25,7 @@ En la parte industrial manda la electrónica. Según el boletín de análisis ec
 
 **Agroindustria, alimentos y bebidas.** El dolor: el acopio con productores se anota en libreta, los lotes no se pueden rastrear rápido y la auditoría se vuelve una semana de buscar papeles. Construyo captura móvil de recepciones, trazabilidad de lote a cliente y reportes listos para auditoría. Servicio: [desarrollo en Python](/es/desarrollador-python) y [automatización](/es/automatizacion-ia).
 
-*Ejemplo ilustrativo (hipotético):* «Acme Muebles de Occidente» vende a 300 mueblerías de la región. Sus 12 vendedores mandan pedidos por WhatsApp y una persona los captura en CONTPAQi al día siguiente. En la versión inicial armaría un cotizador para 3 vendedores reales, con la lista de precios de sus clientes y la existencia leída del ERP. Si les funciona, el alcance cerrado sumaría a todos los vendedores y la creación automática del pedido. Acme es inventada; el ejemplo solo muestra cómo se ve una primera entrega acotada.
+*Ejemplo ilustrativo (hipotético):* «Muebles y Acabados de Occidente» vende a 300 mueblerías de la región. Sus 12 vendedores mandan pedidos por WhatsApp y una persona los captura en CONTPAQi al día siguiente. En la versión inicial armaría un cotizador para 3 vendedores reales, con la lista de precios de sus clientes y la existencia leída del ERP. Si les funciona, el alcance cerrado sumaría a todos los vendedores y la creación automática del pedido. la empresa de ejemplo es inventada; el ejemplo solo muestra cómo se ve una primera entrega acotada.
 
 ## Cómo trabajo con equipos de Guadalajara desde CDMX
 
@@ -102,4 +102,4 @@ Nada. Te quedas con lo que viste, no pagas nada y no hay compromiso.
 [2] ITESO, Escuela de Negocios, «Boletín de Análisis Económico» n.º 36 (junio de 2026): https://www.iteso.mx/documents/d/deam/n36-boletin-de-analisis-economico-escuela-de-negocios-iteso-q2-junio-2026 — participación del subsector electrónico en las exportaciones de Jalisco (79.0 %, 1T 2026).
 [3] IIEG Jalisco, «Estudio del Sector TIC de Jalisco 2023»: https://iieg.gob.mx/ns/wp-content/uploads/2023/09/Estudio-Sector-TIC-2023-20230925.pdf — unidades económicas del sector TIC (1,853 en 2018; 632 nuevas de 2018 a 2022).
 
-Precios y plazos: /es/precios. Los ejemplos con «Acme» son hipotéticos.
+Precios y plazos: /es/precios. Los ejemplos de empresa son ilustrativos e hipotéticos.

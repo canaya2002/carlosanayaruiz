@@ -372,13 +372,13 @@ ${extra}
 </div>
 <figure class="scene" aria-hidden="true">
 <div class="win">
-<div class="wbar"><i></i><i></i><i></i><span class="mk"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#14132b"/><path d="M6 18 11 6h2l-4.5 12z" fill="#ff8a4c"/><path d="M13 6h2l3 12h-2.2z" fill="#c084fc"/><circle cx="18.5" cy="6" r="1.8" fill="#e5488a"/></svg></span><b>${en ? 'Search · Acme' : 'Buscador · Acme'}</b><span class="avs"><img src="/acme/ana.webp" alt=""><img src="/acme/diego.webp" alt=""><img src="/acme/valeria.webp" alt=""></span></div>
+<div class="wbar"><i></i><i></i><i></i><span class="mk"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#14132b"/><path d="M6 18 11 6h2l-4.5 12z" fill="#ff8a4c"/><path d="M13 6h2l3 12h-2.2z" fill="#c084fc"/><circle cx="18.5" cy="6" r="1.8" fill="#e5488a"/></svg></span><b>${en ? 'Search · Operación B2B' : 'Buscador · Operación B2B'}</b><span class="avs"><img src="/acme/ana.webp" alt=""><img src="/acme/diego.webp" alt=""><img src="/acme/valeria.webp" alt=""></span></div>
 <div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><code>${esc(asked)}</code><em>${en ? '0 results' : '0 resultados'}</em></div>
 <ul class="res">${sceneRows}</ul>
 <div class="spark"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:88%"></i><i style="--h:100%"></i></div>
 </div>
-<div class="toast"><img src="/acme/ana.webp" alt=""><span><b>${en ? 'Link reported' : 'Enlace reportado'}</b><small>Acme Industrial · ${en ? 'example' : 'ejemplo'}</small></span><i></i></div>
-<figcaption>${en ? 'Example interface · Acme Industrial' : 'Interfaz de ejemplo · Acme Industrial'}</figcaption>
+<div class="toast"><img src="/acme/ana.webp" alt=""><span><b>${en ? 'Link reported' : 'Enlace reportado'}</b><small>Distribuidora del Bajío · ${en ? 'example' : 'ejemplo'}</small></span><i></i></div>
+<figcaption>${en ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</figcaption>
 </figure>
 ${guessHtml}
 ${servicesHtml}

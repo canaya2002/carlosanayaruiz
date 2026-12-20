@@ -104,9 +104,9 @@ Las licencias del ERP no están incluidas: las cobra el fabricante o su partner.
 - **Si el problema es de datos sucios.** Un sistema nuevo sobre un catálogo de clientes con errores solo mueve el error de lugar.
 - **Si buscas ahorrar la licencia del ERP construyendo uno propio.** Casi nunca sale más barato a mediano plazo.
 
-### Ejemplo hipotético: Acme Industrial
+### Ejemplo hipotético: Distribuidora del Bajío
 
-*Ejemplo ilustrativo; la empresa y los datos son ficticios.* Acme Industrial usa un ERP para facturar e inventario. Sus vendedores cotizan en Excel con reglas de descuento por volumen y por familia de producto. Cada cotización aprobada se recaptura en el ERP.
+*Ejemplo ilustrativo; la empresa y los datos son ficticios.* Distribuidora del Bajío usa un ERP para facturar e inventario. Sus vendedores cotizan en Excel con reglas de descuento por volumen y por familia de producto. Cada cotización aprobada se recaptura en el ERP.
 
 Opciones: (a) cambiar de ERP buscando uno con cotizador, (b) programar todo a la medida, (c) un cotizador a la medida que lee precios y existencias del ERP y, al aprobarse, crea el pedido ahí. La (c) conserva lo fiscal donde está, elimina la recaptura y se puede probar con una versión inicial antes de comprometer nada.
 
