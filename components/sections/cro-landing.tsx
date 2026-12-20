@@ -348,7 +348,7 @@ export async function CroLandingView({
 
           {/* Before/After grid */}
           <div className="cxr-ba-grid">
-            <SpotlightTiltCard className="cxr-ba-card cxr-ba-before">
+            <SpotlightTiltCard dark className="cxr-ba-card cxr-ba-before">
               <p className="cxr-ba-label">{en ? 'Before · Today' : 'Antes · Hoy'}</p>
               <ul className="cxr-ba-list">
                 {spec.pains.map((p) => (
@@ -359,7 +359,7 @@ export async function CroLandingView({
                 ))}
               </ul>
             </SpotlightTiltCard>
-            <SpotlightTiltCard className="cxr-ba-card cxr-ba-after">
+            <SpotlightTiltCard dark className="cxr-ba-card cxr-ba-after">
               <p className="cxr-ba-label">{en ? 'After · Your system' : 'Después · Tu sistema'}</p>
               <ul className="cxr-ba-list">
                 {spec.deliverables.map((d) => (

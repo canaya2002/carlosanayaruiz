@@ -1183,7 +1183,7 @@ main:has(.cro-page) > .route-finish { display: none; }
   margin-bottom: 1.35rem;
 }
 .cxr-stage-vessel {
-  background: radial-gradient(circle at 50% 40%, rgb(59 91 255 / 0.28) 0%, rgb(124 58 237 / 0.18) 38%, #090712 78%);
+  background: radial-gradient(circle at 50% 42%, rgb(59 91 255 / 0.18) 0%, rgb(124 58 237 / 0.12) 38%, #08070f 74%), #08070f;
   border: 1px solid rgb(124 58 237 / 0.34);
   box-shadow:
     0 24px 64px -20px rgb(12 10 20 / 0.55),
@@ -1197,4 +1197,13 @@ main:has(.cro-page) > .route-finish { display: none; }
   .cxr-stage-canvas {
     min-height: 270px !important;
   }
+}
+
+.cxr-stage-vessel::before,
+.cxr-stage-vessel::after {
+  opacity: 0.35;
+}
+.cxr-ba-card {
+  background: rgba(16, 13, 28, 0.88) !important;
+  color: #f4f2ff;
 }
