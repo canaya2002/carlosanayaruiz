@@ -29,6 +29,21 @@ const siteFaqData: Localized<FaqItem[]> = {
       answer:
         'Si seguimos, el resto es un alcance cerrado y un precio fijo, por escrito, antes de empezar. Las tarifas son públicas y parten de un «desde»: la primera versión es sin costo, y el detalle está en la página de precios.',
     },
+    {
+      question: '¿Trabajas solo o son una empresa con equipo?',
+      answer:
+        'Somos una firma de ingeniería de software con equipo de desarrollo y dirección técnica compartida, no una operación unipersonal. Carlos Anaya Ruiz se involucra personalmente como CEO en cada proyecto, respaldado por un equipo completo que garantiza continuidad operativa y capacidad para proyectos críticos.',
+    },
+    {
+      question: '¿Quién atiende mi proyecto día a día?',
+      answer:
+        'Cada cliente cuenta con un Ejecutivo de Cuenta humano dedicado para comunicación directa, avances claros y resolución ágil, además de línea directa con Carlos Anaya Ruiz como CEO. Sin chatbots, sin tickets sin dueño ni filtros burocráticos.',
+    },
+    {
+      question: '¿Trabajan con pymes y grandes empresas?',
+      answer:
+        'Sí. Para nosotros no hay clientes chicos ni grandes: una empresa de 20 personas y una corporación reciben exactamente la misma ingeniería, arquitectura, documentación, control de calidad y entrega en producción.',
+    },
   ],
   en: [
     {
@@ -53,6 +68,21 @@ const siteFaqData: Localized<FaqItem[]> = {
       question: 'What does it cost after that?',
       answer:
         'If we continue, the rest is a closed scope and a fixed price, in writing, before we start. Rates are public and start from a floor: the first version is free, and the detail is on the pricing page.',
+    },
+    {
+      question: 'Do you work alone or are you a company with a team?',
+      answer:
+        'We are a software engineering firm backed by a development team and shared technical leadership, not a solo freelancer. Carlos Anaya Ruiz is personally involved as Founder & CEO in every project, supported by a team that ensures operational continuity and capacity for mission-critical systems.',
+    },
+    {
+      question: 'Who handles my project day to day?',
+      answer:
+        'Every client has a dedicated human Account Executive for direct communication, clear progress updates, and agile resolution — plus a direct line to Carlos Anaya Ruiz as CEO. No chatbots, no unowned support tickets, and no slow bureaucracy.',
+    },
+    {
+      question: 'Do you work with both SMBs and large enterprises?',
+      answer:
+        'Yes. To us there are no small or big clients: a 20-person company and a large enterprise receive the exact same engineering, architecture, documentation, quality control, and production delivery.',
     },
   ],
 }

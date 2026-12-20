@@ -390,6 +390,17 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Alias /es/nosotros y /nosotros -> /es/sobre-mi (página oficial de la firma y equipo)
+      {
+        source: '/es/nosotros',
+        destination: '/es/sobre-mi',
+        permanent: true,
+      },
+      {
+        source: '/nosotros',
+        destination: '/es/sobre-mi',
+        permanent: true,
+      },
       // Ronda 7: la landing de Python deja «freelance» en la URL. 301 permanente.
       {
         source: '/es/desarrollador-python-freelance',

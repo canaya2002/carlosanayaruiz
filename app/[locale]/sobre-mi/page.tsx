@@ -16,6 +16,7 @@ import { getAwards } from '@/data/awards'
 import { NAP, SEO_IMAGES, SOCIAL_LINKS } from '@/lib/constants'
 import { AgendaCta } from '@/components/agenda-cta'
 import { TeamBand } from '@/components/sections/team-band'
+import { ServicePolicies } from '@/components/sections/service-policies'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateProfilePageGraph } from '@/lib/schema'
 import { formatShortDate } from '@/lib/utils'
@@ -304,6 +305,7 @@ export default async function AboutPage({ params }: Props) {
           </section>
 
           <TeamBand en={en} />
+          <ServicePolicies en={en} />
 
           {/* ═══ HECHOS DE PERFIL ════════════════════════════════
               Cuatro tarjetas en rejilla 2×2. El retrato ya aparece en el
