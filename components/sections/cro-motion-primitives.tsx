@@ -126,7 +126,7 @@ export function SpotlightTiltCard({
       <div
         className={className}
         style={{
-          backgroundColor: dark ? '#0c0a14' : '#ffffff',
+          backgroundColor: dark ? 'rgba(255, 255, 255, 0.06)' : '#ffffff',
           position: 'relative',
           overflow: 'hidden',
           ...style,
@@ -145,7 +145,7 @@ export function SpotlightTiltCard({
         rotateX: springX,
         rotateY: springY,
         transformStyle: 'preserve-3d',
-        backgroundColor: dark ? '#0c0a14' : '#ffffff',
+        backgroundColor: dark ? 'rgba(255, 255, 255, 0.06)' : '#ffffff',
         position: 'relative',
         overflow: 'hidden',
         ...style,

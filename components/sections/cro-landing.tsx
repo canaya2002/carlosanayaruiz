@@ -18,8 +18,7 @@ import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { TEAM } from '@/data/team'
 import { BlurReveal, SpotlightTiltCard, ParallaxAura, SprintTimeline, AnimatedFaq } from './cro-motion-primitives'
-
-import { Cro3DStage } from './cro-3d-stage-client'
+import { CroHeroPortrait } from './cro-hero-portrait'
 
 export async function croLandingMetadata(
   paramsPromise: Promise<{ locale: string }>,
@@ -162,6 +161,27 @@ const NICHE: Record<
   },
 }
 
+/* El titular parte en frase + remate; remate lleva el degradado de la portada.
+   lead + ' ' + accent reproduce EXACTO spec.title (un solo h1 indexable). */
+const H1_SPLIT: Record<CroSolutionId, [Bi, Bi]> = {
+  despachos: [
+    { es: 'Tu despacho pierde horas persiguiendo documentos y', en: 'Stop chasing client documents and' },
+    { es: 'conciliando CFDIs a mano.', en: 'reconciling CFDIs by hand.' },
+  ],
+  distribuidoras: [
+    { es: 'Tus clientes hacen pedidos por WhatsApp y', en: 'Your customers order on WhatsApp and' },
+    { es: 'tu equipo los recaptura en CONTPAQi o Aspel.', en: 'your team re-types every line into CONTPAQi or Aspel.' },
+  ],
+  manufactura: [
+    { es: 'Cotiza en minutos, no en días, y', en: 'Quote in minutes, not days—and' },
+    { es: 've tu planta en tiempo real.', en: 'see your plant floor live.' },
+  ],
+  'primera-version': [
+    { es: 'Primera versión funcional de tu proceso en 5 días hábiles,', en: 'A working first version of your process in 5 business days,' },
+    { es: 'sin costo.', en: 'at $0.' },
+  ],
+}
+
 const TEAM_PHOTOS: Record<string, { photo: string; short: string }> = {
   'juan-pablo-mendoza-alcazar': { photo: '/equipo/juan-pablo-mendoza.webp', short: 'Juan Pablo Mendoza' },
   'ximena-fernanda-valdes-robles': { photo: '/equipo/ximena-valdes.webp', short: 'Ximena Valdés' },
@@ -231,18 +251,7 @@ export async function CroLandingView({
   const otherLinks = RELATED_LINKS.filter((item) => item.id !== id)
   const directors = TEAM.filter((m) => m.slug !== 'carlos-anaya-ruiz')
   const isVerifiedCase = id === 'despachos'
-  // La línea de condiciones del héroe: corta, para que quepa en un renglón.
-  const heroPrice =
-    id === 'primera-version'
-      ? en
-        ? '$0 · Phase 1 from $25,000 MXN'
-        : '$0 · Fase 1 desde $25,000 MXN'
-      : spec.priceBadge.replace(/^Proyectos /, '')
-  const terms = [
-    heroPrice,
-    en ? '3 slots / month' : '3 cupos al mes',
-    en ? 'No fit, no fee' : 'Si no te sirve, no pagas',
-  ]
+  const [h1Lead, h1Accent] = H1_SPLIT[id].map(L)
 
   return (
     <div className="cro-page cx">
@@ -251,25 +260,28 @@ export async function CroLandingView({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
       />
 
-      {/* ── HÉROE: copia a la izquierda, escenario 3D a la derecha ── */}
-      <section className="cxr-hero cx-hero" aria-labelledby="cro-hero-title">
-        <ParallaxAura />
-        <div className="cx-wrap cxr-hero-grid">
-          {/* Left: copy */}
+      {/* ── HÉROE v5: hermana gemela de la portada ── */}
+      <section className="cx-hero cp-hero" aria-labelledby="cro-hero-title">
+        <div className="cp-hero-aura" aria-hidden="true">
+          <ParallaxAura className="cp-aura-fill" />
+        </div>
+        <div className="cx-wrap cp-hero-grid">
           <div className="cx-hero-copy">
-            <p className="cxr-eyebrow-pill cx-in">{spec.eyebrow}</p>
-            <BlurReveal hero delay={0.05}>
-              <h1 id="cro-hero-title" className="cx-h1 cxr-h1-gradient">
-                {spec.title}
-              </h1>
+            <p className="cx-eyebrow cx-in">{spec.eyebrow}</p>
+            <h1 id="cro-hero-title" className="cx-h1 cp-h1">
+              {h1Lead}{' '}
+              <em className="cp-accent">{h1Accent}</em>
+            </h1>
+            <BlurReveal hero delay={0.1}>
+              <p className="cx-lead">{spec.subtitle}</p>
             </BlurReveal>
-            <BlurReveal hero delay={0.14}>
-              <p className="cx-lead">
-                {spec.subtitle}
-              </p>
-            </BlurReveal>
-            <div className="cx-cta-row cx-in" style={{ '--d': '160ms' } as React.CSSProperties}>
-              <AgendaCta className="btn-primary cxr-btn-primary" location={`cro-hero-${id}`}>
+            <ul className="cp-promise cx-in" style={{ '--d': '120ms' } as React.CSSProperties} aria-label={en ? 'How it works' : 'Cómo funciona'}>
+              <li>{en ? 'Free first version' : 'Primera versión sin costo'}</li>
+              <li>{en ? '5 business days' : '5 días hábiles'}</li>
+              <li>{en ? 'Closed price, only if you like it' : 'Precio cerrado solo si te gusta'}</li>
+            </ul>
+            <div className="cx-cta-row cx-in" style={{ '--d': '180ms' } as React.CSSProperties}>
+              <AgendaCta className="btn-primary" location={`cro-hero-${id}`}>
                 {en ? 'Get your free first version' : 'Pide tu primera versión sin costo'}
                 <span className="btn-arrow" aria-hidden="true">→</span>
               </AgendaCta>
@@ -279,27 +291,19 @@ export async function CroLandingView({
                 message={spec.whatsappMessage}
               />
             </div>
-            <p className="cx-terms cx-in" style={{ '--d': '240ms' } as React.CSSProperties}>
-              {terms.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
+            <p className="cp-trust cx-in" style={{ '--d': '240ms' } as React.CSSProperties}>
+              <span>{en ? '40 projects' : '40 proyectos'}</span>
+              <span>{en ? '25 companies' : '25 empresas'}</span>
+              <span>USD 150K</span>
+              <span>{en ? '+25,000 followers' : '+25,000 seguidores'}</span>
             </p>
           </div>
 
-          {/* Right: 3D stage vessel */}
-          <BlurReveal hero delay={0.18} className="cxr-stage-reveal">
-          <div className="cxr-stage-vessel" aria-hidden="true">
-            <Cro3DStage variant={id} className="cxr-stage-canvas" />
-            <div className="cxr-metric-pills" aria-hidden="true">
-              {spec.proofMetrics.slice(0, 3).map((m) => (
-                <div key={m.label} className="cxr-metric-pill">
-                  <strong>{m.value}</strong>
-                  <span>{m.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          </BlurReveal>
+          <CroHeroPortrait
+            id={id}
+            en={en}
+            alt={en ? 'Carlos Anaya Ruiz, founder and CEO' : 'Carlos Anaya Ruiz, fundador y director general'}
+          />
         </div>
       </section>
 
@@ -336,7 +340,9 @@ export async function CroLandingView({
 
       {/* ── BANDA OBSIDIANA: ANTES / DESPUÉS + FLUJO + INTEGRACIONES ── */}
       <section className="cxr-obsidian-band" aria-labelledby="cro-pain-title">
-        <div className="cx-wrap">
+        <div className="cxr-obsidian-card">
+        <div className="cxr-obsidian-glow" aria-hidden="true" />
+        <div className="cx-wrap cxr-obsidian-inner">
           <div className="cxr-obsidian-head cx-reveal">
             <p className="cxr-kicker-dark">{en ? 'Before vs. after' : 'Antes vs. después'}</p>
             <h2 id="cro-pain-title" className="cxr-h2-dark">
@@ -372,17 +378,18 @@ export async function CroLandingView({
             </SpotlightTiltCard>
           </div>
 
-          {/* Architecture flow */}
-          <div className="cxr-flow-strip">
+          {/* Architecture flow: tres nodos píldora unidos por una línea viva */}
+          <ol className="cxr-flow" aria-label={en ? 'Architecture' : 'Arquitectura'}>
             {niche.flow.map((node, k) => (
-              <div key={node.es} className="cxr-flow-step">
-                <span className="cxr-flow-num">{String(k + 1).padStart(2, '0')}</span>
-                <strong>{L(node)}</strong>
-                <span>{L(niche.flowNote[k])}</span>
-                {k < 2 && <span className="cxr-flow-arrow" aria-hidden="true">→</span>}
-              </div>
+              <li key={node.es} className="cxr-flow-node">
+                <span className="cxr-flow-num" aria-hidden="true">{k + 1}</span>
+                <span className="cxr-flow-text">
+                  <strong>{L(node)}</strong>
+                  <span>{L(niche.flowNote[k])}</span>
+                </span>
+              </li>
             ))}
-          </div>
+          </ol>
 
           {/* Integration pills */}
           <div
@@ -393,6 +400,7 @@ export async function CroLandingView({
               <span key={name} className="cxr-int-pill">{name}</span>
             ))}
           </div>
+        </div>
         </div>
       </section>
 
@@ -661,6 +669,7 @@ export async function CroLandingView({
 
       {/* ── CIERRE OSCURO ── */}
       <section className="cxr-dark-close" aria-labelledby="cro-close-title">
+        <div className="cxr-dark-close-card">
         <div className="cxr-dark-close-aura" aria-hidden="true" />
         <div className="cx-wrap cxr-dark-close-inner">
           <div>
@@ -681,6 +690,7 @@ export async function CroLandingView({
               message={spec.whatsappMessage}
             />
           </div>
+        </div>
         </div>
       </section>
     </div>
