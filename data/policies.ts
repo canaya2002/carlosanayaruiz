@@ -25,7 +25,7 @@ export const SERVICE_POLICIES: readonly ServicePolicy[] = [
     number: '01',
     title: {
       es: 'Firma con equipo, no operación unipersonal',
-      en: 'Engineering firm with a team, not a solo freelancer',
+      en: 'Engineering firm with a team, not a one-person operation',
     },
     detail: {
       es: 'Respaldo técnico y continuidad operativa con equipo de desarrollo y dirección técnica compartida, para ejecutar proyectos críticos sin depender de una sola persona.',

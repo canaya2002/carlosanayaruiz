@@ -39,6 +39,23 @@ const POST_ROUTE = '/blog/[slug]'
 
 type LinkHref = ComponentProps<typeof Link>['href']
 
+/**
+ * Landings SEO que existen SOLO en español (canonical y hreflang es-MX +
+ * x-default, sin en-US). Su variante /en/<slug> responde 308 de vuelta a
+ * /es/<slug>, así que desde ellas el interruptor lleva a la portada en inglés
+ * (/en) en lugar de a una URL que rebota al español. El hreflang de la página
+ * no cambia: lo emite `landingMetadata` en components/sections/seo-landing.tsx.
+ */
+const SPANISH_ONLY_ROUTES: readonly string[] = [
+  '/desarrollador-python',
+  '/portal-de-clientes',
+  '/integraciones-api-erp',
+  '/desarrollo-de-software-cdmx',
+  '/desarrollo-de-software-monterrey',
+  '/desarrollo-de-software-guadalajara',
+  '/desarrollo-de-software-queretaro',
+]
+
 function caseSlug(pathname: string, param: string | undefined) {
   if (!pathname.startsWith('/casos/')) return param
   const segment = pathname.slice('/casos/'.length)
@@ -69,7 +86,9 @@ export function LanguageSwitcher() {
    * `useParams`, que es donde sí está.
    */
   const href: LinkHref =
-    pathname === POST_ROUTE || pathname === '/blog'
+    targetLocale === 'en' && SPANISH_ONLY_ROUTES.includes(pathname)
+      ? '/'
+      : pathname === POST_ROUTE || pathname === '/blog'
       ? '/blog'
       : pathname === PROJECT_ROUTE && params.slug
         ? { pathname: PROJECT_ROUTE, params: { slug: params.slug } }
