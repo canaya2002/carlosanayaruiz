@@ -2752,30 +2752,15 @@
 }
 
 
-/* ═══ CRO LANDINGS (4 páginas comerciales B2B México) ══════════════════ */
-.cro-page { overflow-x: clip; }
+/* ═══ CRO — clases que sigue usando la tira de soluciones (cro-hub-strip.tsx).
+   Las landings usan app/cro.css. ═══ */
+
 .cro-wrap {
   max-width: 72rem;
   margin-inline: auto;
   padding-inline: clamp(1.125rem, 4vw, 2.5rem);
 }
-.cro-hero {
-  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(3rem, 5vw, 4.5rem);
-  border-bottom: 1px solid var(--line);
-}
-.cro-crumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-  margin-bottom: 1.5rem;
-}
-.cro-crumb a { color: var(--ink-muted); text-decoration: none; }
-.cro-crumb a:hover { color: var(--ink); text-decoration: underline; }
-.cro-eyebrow,
+
 .cro-kicker {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -2784,14 +2769,7 @@
   color: var(--brand);
   margin: 0 0 0.85rem;
 }
-.cro-h1 {
-  font-size: clamp(2rem, 4.6vw, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  max-width: 24ch;
-  margin: 0;
-}
+
 .cro-h2 {
   font-size: clamp(1.5rem, 3vw, 2.35rem);
   line-height: 1.15;
@@ -2800,220 +2778,14 @@
   max-width: 28ch;
   margin: 0 0 1rem;
 }
-.cro-lead {
-  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
-  line-height: 1.6;
-  color: var(--ink-muted);
-  max-width: 62ch;
-  margin: 1.25rem 0 0;
-}
-.cro-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1.5rem;
-}
-.cro-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.3;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-}
-.cro-badge-price {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-.cro-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem 1.25rem;
-  margin-top: 2rem;
-}
-.cro-trust-line {
-  margin: 1.5rem 0 0;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--ink-muted);
-  max-width: 68ch;
-}
-.cro-band {
-  padding-block: clamp(3rem, 6vw, 4.75rem);
-  border-bottom: 1px solid var(--line);
-}
-.cro-band-surface {
-  background: var(--surface);
-}
-.cro-metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1rem;
-  margin-top: 1.75rem;
-}
-.cro-metric-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 1.35rem;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-.cro-metric-val {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  line-height: 1.05;
-  color: var(--ink);
-}
-.cro-metric-label {
-  font-weight: 600;
-  color: var(--ink);
-  font-size: 0.95rem;
-}
-.cro-metric-note {
-  color: var(--ink-muted);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-.cro-two-col {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1.5rem 2.25rem;
-  margin-top: 1.5rem;
-}
-.cro-card-list {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.9rem;
-}
-.cro-card {
-  padding: 1.25rem 1.35rem;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-.cro-card-accent {
-  border-color: color-mix(in srgb, var(--brand) 38%, var(--line));
-}
-.cro-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
-  line-height: 1.3;
-  color: var(--ink);
-}
-.cro-card p {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
-.cro-bullet-list {
-  margin: 0.85rem 0 0;
-  padding-left: 1.15rem;
-  display: grid;
-  gap: 0.6rem;
-  color: var(--ink-muted);
-  font-size: 0.94rem;
-  line-height: 1.5;
-}
-.cro-steps-grid {
-  list-style: none;
-  margin: 1.75rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1rem;
-}
-.cro-step-card {
-  padding: 1.35rem;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-.cro-step-num {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--brand);
-  margin-bottom: 0.55rem;
-}
-.cro-step-card h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.02rem;
-  color: var(--ink);
-}
-.cro-step-card p {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--ink-muted);
-}
-.cro-table-scroll {
-  margin-top: 1.75rem;
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper);
-}
-.cro-table {
-  width: 100%;
-  min-width: 42rem;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-  text-align: left;
-}
-.cro-table th,
-.cro-table td {
-  padding: 0.95rem 1rem;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-  line-height: 1.45;
-  color: var(--ink-muted);
-}
-.cro-table thead th {
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  background: var(--surface);
-}
-.cro-table tbody th {
-  color: var(--ink);
-  font-weight: 600;
-}
-.cro-table .cro-col-ours {
-  color: var(--ink);
-  font-weight: 600;
-  background: color-mix(in srgb, var(--brand) 7%, var(--paper));
-}
-.cro-guarantees {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1.5rem;
-}
-.cro-guarantees span {
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  font-size: 0.85rem;
-  color: var(--ink);
-}
+
 .cro-related-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
+
 .cro-related-card {
   display: flex;
   flex-direction: column;
@@ -3021,37 +2793,34 @@
   padding: 1.35rem;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--surface);
   text-decoration: none;
   color: var(--ink);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
+
 .cro-related-card:hover {
   border-color: var(--brand);
   transform: translateY(-2px);
 }
+
 .cro-related-card small {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--brand);
 }
+
 .cro-related-card strong {
   font-size: 1.02rem;
   line-height: 1.3;
 }
+
 .cro-related-card span {
   margin-top: auto;
   padding-top: 0.5rem;
   font-size: 0.86rem;
   color: var(--ink-muted);
 }
-.cro-close {
-  padding-block: clamp(3.5rem, 7vw, 5.5rem);
-  background: var(--soot, #12100e);
-  color: var(--paper, #f7f4ec);
-}
-.cro-close .cro-h2 { color: var(--paper, #f7f4ec); }
-.cro-close .cro-lead { color: color-mix(in srgb, var(--paper, #f7f4ec) 78%, transparent); }
 
 /* Bloque compacto de soluciones B2B para /es, /es/servicios y /es/precios */
 .cro-hub-strip {

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { PRICES, priceLabel, type PriceId } from '@/data/offers'
-import { AcmeMark, AvStack, Av, MemoryCard, Toast, Typing, type PersonId, type ToastSpec } from '@/components/acme/acme'
+import { AcmeMark, AvStack, Av, MemoryCard, Toast, Typing, type PersonId } from '@/components/acme/acme'
 import { ProfilePicker } from '@/components/acme/picker'
 import { PillStack } from '@/components/acme/pills'
 import { sceneExtras } from '@/components/acme/scene-extras'

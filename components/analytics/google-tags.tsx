@@ -16,6 +16,10 @@ import { isDryRun, measurementAllowed } from '@/lib/measure-gate'
 export function GoogleTags({ gtmId, gaId }: { gtmId: string; gaId: string }) {
   const [on, setOn] = useState(false)
   useEffect(() => {
+    // Montaje solo en cliente a propósito: measurementAllowed() lee
+    // navigator/location, que no existen en el servidor. El render extra
+    // ocurre una sola vez tras hidratar y no es una cascada.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (measurementAllowed() && !isDryRun()) setOn(true)
   }, [])
   if (!on) return null
