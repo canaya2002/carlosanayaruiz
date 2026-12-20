@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
@@ -14,23 +14,6 @@ const TILT_SPRING = { stiffness: 150, damping: 20 }
 const TILT_IN = [-0.5, 0.5]
 const TILT_RX = [4, -4]
 const TILT_RY = [-6, 6]
-
-function hexToRgb(hex: string) {
-  const h = hex.replace('#', '')
-  return `${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}`
-}
-
-function accentVars(hex: string): React.CSSProperties {
-  const rgb = hexToRgb(hex)
-  return {
-    '--case-accent': hex,
-    '--case-accent-rgb': rgb,
-    '--case-accent-light': `rgba(${rgb}, 0.65)`,
-    '--case-accent-muted': `rgba(${rgb}, 0.25)`,
-    '--case-glow': `rgba(${rgb}, 0.07)`,
-    '--case-glow-b': `rgba(${rgb}, 0.04)`,
-  } as React.CSSProperties
-}
 
 function CaseModal({
   item,
@@ -200,44 +183,6 @@ export function RealCaseCard({
   )
 }
 
-function BrowserFrame({ item, en }: { item: RealCase; en: boolean }) {
-  if (!item.image) return null
-  const alt = en ? item.image.alt.en : item.image.alt.es
-  return (
-    <div className="browser-frame">
-      <div className="browser-chrome">
-        <div className="browser-dots" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="browser-bar">
-          {item.href ? (
-            <span className="browser-url">
-              {item.href.replace('https://', '')}
-            </span>
-          ) : (
-            <span className="browser-url">
-              {en ? item.name.en : item.name.es}
-            </span>
-          )}
-        </div>
-      </div>
-      <div className="browser-viewport">
-        <Image
-          src={item.image.src}
-          alt={alt}
-          width={item.image.width}
-          height={item.image.height}
-          sizes="(min-width: 768px) 540px, 90vw"
-          loading="eager"
-          unoptimized
-        />
-      </div>
-    </div>
-  )
-}
-
 export function RealCaseGrid({ en }: { en: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0)
   const [viewMode, setViewMode] = useState<'real' | 'demo'>('real')
@@ -247,7 +192,6 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const count = REAL_CASES.length
   const sectionRef = useRef<HTMLDivElement>(null)
   const intervalRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const glareRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useRef(false)
 
   const tiltX = useMotionValue(0)
@@ -337,12 +281,6 @@ export function RealCaseGrid({ en }: { en: boolean }) {
       const rect = e.currentTarget.getBoundingClientRect()
       tiltX.set((e.clientX - rect.left) / rect.width - 0.5)
       tiltY.set((e.clientY - rect.top) / rect.height - 0.5)
-      if (glareRef.current) {
-        const px = ((e.clientX - rect.left) / rect.width) * 100
-        const py = ((e.clientY - rect.top) / rect.height) * 100
-        glareRef.current.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.25), transparent 60%)`
-        glareRef.current.style.opacity = '1'
-      }
     },
     [tiltX, tiltY]
   )
@@ -350,72 +288,69 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const handleTiltLeave = useCallback(() => {
     tiltX.set(0)
     tiltY.set(0)
-    if (glareRef.current) {
-      glareRef.current.style.opacity = '0'
-    }
   }, [tiltX, tiltY])
 
-  const sectionVars = useMemo(() => accentVars(item.accent), [item.accent])
-
   return (
-    <div className="v5-cases-section" ref={sectionRef} style={sectionVars}>
-      {/* Aurora atmosphere */}
-      <div className="v5-atmo" aria-hidden="true">
-        <div
-          className="v5-orb v5-orb-a"
-          style={{ background: item.accent }}
-        />
-        <div
-          className="v5-orb v5-orb-b"
-          style={{ background: item.accent, opacity: 0.18 }}
-        />
-        <div
-          className="v5-orb v5-orb-c"
-          style={{ background: item.accent, opacity: 0.14 }}
-        />
-      </div>
-
-      {/* Architectural grid */}
-      <div className="v5-grid" aria-hidden="true" />
-
-      {/* Content */}
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          padding: 'clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem)',
-        }}
-      >
-        {/* Tab pills */}
-        <div
-          className="v5-tabs"
-          role="tablist"
-          aria-label={en ? 'Projects' : 'Proyectos'}
-        >
-          {REAL_CASES.map((c, i) => (
-            <button
-              key={c.id}
-              role="tab"
-              aria-selected={i === activeIdx}
-              className="v5-tab"
-              data-active={i === activeIdx ? '' : undefined}
-              onClick={() => selectIdx(i)}
-              type="button"
+    <div className="v5-cases-section" ref={sectionRef}>
+      <div className="v5-cases-content">
+        {/* Tab row */}
+        <div className="v5-tabs-row">
+          <div
+            className="v5-tabs"
+            role="tablist"
+            aria-label={en ? 'Projects' : 'Proyectos'}
+          >
+            {REAL_CASES.map((c, i) => (
+              <button
+                key={c.id}
+                role="tab"
+                aria-selected={i === activeIdx}
+                className="v5-tab"
+                data-active={i === activeIdx ? '' : undefined}
+                onClick={() => selectIdx(i)}
+                type="button"
+              >
+                {en ? c.name.en : c.name.es}
+                {i === activeIdx && (
+                  <motion.span
+                    className="v5-tab-line"
+                    layoutId="v5-tab-line"
+                    style={{ background: c.accent }}
+                    transition={{ type: 'spring', ...SPRING }}
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+          <div className="v5-tabs-nav">
+            <span
+              className="v5-tab-idx"
+              style={{ color: item.accent }}
             >
-              {en ? c.name.en : c.name.es}
-              {i === activeIdx && (
-                <motion.span
-                  className="v5-tab-glow"
-                  layoutId="v5-tab-glow"
-                  style={{ background: item.accent }}
-                  transition={{ type: 'spring', ...SPRING }}
-                />
-              )}
+              {String(activeIdx + 1).padStart(2, '0')}
+              {' / '}
+              {String(count).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              className="v5-nav-btn"
+              onClick={() => selectIdx((activeIdx - 1 + count) % count)}
+              aria-label={en ? 'Previous' : 'Anterior'}
+            >
+              ←
             </button>
-          ))}
+            <button
+              type="button"
+              className="v5-nav-btn"
+              onClick={() => selectIdx((activeIdx + 1) % count)}
+              aria-label={en ? 'Next' : 'Siguiente'}
+            >
+              →
+            </button>
+          </div>
         </div>
 
-        {/* Stage with shimmer border */}
+        {/* Stage */}
         <div
           className="v5-stage"
           onMouseEnter={hoverPause}
@@ -423,7 +358,6 @@ export function RealCaseGrid({ en }: { en: boolean }) {
           onFocus={hoverPause}
           onBlur={hoverResume}
         >
-          <div className="v5-shimmer" aria-hidden="true" />
           <div className="v5-inner">
             <AnimatePresence mode="wait">
               <motion.div
@@ -483,8 +417,19 @@ export function RealCaseGrid({ en }: { en: boolean }) {
                       onMouseMove={handleTiltMove}
                       onMouseLeave={handleTiltLeave}
                     >
-                      <BrowserFrame item={item} en={en} />
-                      <div ref={glareRef} className="v5-glare" />
+                      {item.image && (
+                        <div className="v5-viewport">
+                          <Image
+                            src={item.image.src}
+                            alt={en ? item.image.alt.en : item.image.alt.es}
+                            width={item.image.width}
+                            height={item.image.height}
+                            sizes="(min-width: 768px) 540px, 90vw"
+                            loading="eager"
+                            unoptimized
+                          />
+                        </div>
+                      )}
                     </motion.div>
                   ) : (
                     <CaseLiveDemo
@@ -494,7 +439,6 @@ export function RealCaseGrid({ en }: { en: boolean }) {
                     />
                   )}
 
-                  {/* Metric dock BELOW the viewport — fixed overlap */}
                   {item.metrics && item.metrics.length > 0 && (
                     <div className="v5-dock">
                       {item.metrics.slice(0, 4).map((m, i) => (
@@ -520,85 +464,38 @@ export function RealCaseGrid({ en }: { en: boolean }) {
 
                 {/* Right: editorial */}
                 <div className="v5-right">
-                  <div className="v5-info-top">
-                    <span className="v5-idx">
-                      {String(activeIdx + 1).padStart(2, '0')} /{' '}
-                      {String(count).padStart(2, '0')}
-                    </span>
-                    <span className="v5-status">
-                      <span
-                        className="v5-dot"
-                        style={{ background: item.accent }}
-                      />
-                      {en ? item.statusLabel.en : item.statusLabel.es}
-                    </span>
-                  </div>
+                  <span className="v5-status">
+                    {en ? item.statusLabel.en : item.statusLabel.es}
+                  </span>
 
                   <h3 className="v5-title">{name}</h3>
                   <p className="v5-summary">
                     {en ? item.cardSummary.en : item.cardSummary.es}
                   </p>
 
-                  {/* Deliverables micro-cards */}
-                  <div className="v5-modules">
-                    {deliverables.map((m, i) => (
-                      <motion.div
-                        key={m.es}
+                  {/* Deliverables */}
+                  <ul className="v5-modules">
+                    {deliverables.map((m, idx) => (
+                      <motion.li
+                        key={`${item.id}-${m.es}`}
                         className="v5-mod"
-                        initial={{ opacity: 0, x: -8 }}
-                        animate={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{
-                          type: 'spring',
-                          stiffness: 300,
-                          damping: 26,
-                          delay: 0.15 + i * 0.06,
+                          duration: 0.2,
+                          delay: idx * 0.03,
+                          ease: [0.22, 1, 0.36, 1],
                         }}
                       >
-                        <span
-                          className="v5-mod-dot"
-                          style={{ background: item.accent }}
-                        />
-                        <span>{en ? m.en : m.es}</span>
-                      </motion.div>
+                        {en ? m.en : m.es}
+                      </motion.li>
                     ))}
-                  </div>
+                  </ul>
 
-                  {/* Stack pills */}
-                  <div className="v5-techs">
-                    {item.stack.map((s, i) => (
-                      <motion.span
-                        key={s}
-                        className="v5-tech"
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{
-                          type: 'spring',
-                          stiffness: 300,
-                          damping: 26,
-                          delay: 0.25 + i * 0.04,
-                        }}
-                      >
-                        {s}
-                      </motion.span>
-                    ))}
-                  </div>
+                  {/* Stack as text */}
+                  <p className="v5-stack-text">{item.stack.join(' · ')}</p>
 
-                  {/* Scope block */}
-                  <div className="v5-scope">
-                    <span className="v5-scope-label">
-                      {en ? 'Architecture' : 'Arquitectura'}
-                    </span>
-                    <div className="v5-scope-item">
-                      <strong>{item.modules.length}</strong>
-                      <span>{en ? 'modules' : 'módulos'}</span>
-                    </div>
-                    <div className="v5-scope-item">
-                      <strong>{item.stack.length}</strong>
-                      <span>{en ? 'technologies' : 'tecnologías'}</span>
-                    </div>
-                  </div>
-
-                  {/* CTA button */}
+                  {/* CTA */}
                   <button
                     type="button"
                     className="v5-cta-btn"
@@ -608,7 +505,6 @@ export function RealCaseGrid({ en }: { en: boolean }) {
                     <span className="v5-cta-arrow" aria-hidden="true">
                       →
                     </span>
-                    <span className="v5-cta-shine" aria-hidden="true" />
                   </button>
                 </div>
               </motion.div>

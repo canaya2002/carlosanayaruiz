@@ -5,34 +5,14 @@ import Image from 'next/image'
 import {
   motion,
   AnimatePresence,
-  useScroll,
-  useTransform,
-  useSpring,
   useMotionValue,
+  useSpring,
+  useTransform,
 } from 'motion/react'
 import { SOCIAL_LINKS } from '@/lib/constants'
 
 const CYCLE_MS = 4200
 const RESUME_MS = 8000
-
-function glowVars(hex: string) {
-  const dark = hex === '#000000' || hex === '#181717' || hex === '#0F172A'
-  const c = dark ? '100,116,139' : hexToRgb(hex)
-  return {
-    '--social-accent': hex === '#000000' || hex === '#181717' ? '#475569' : hex,
-    '--social-glow': `rgba(${c},0.16)`,
-    '--social-glow-b': `rgba(${c},0.10)`,
-    '--social-glow-c': `rgba(${c},0.11)`,
-    '--social-halo': `rgba(${c},0.22)`,
-    '--social-shadow': `rgba(${c},0.18)`,
-  } as React.CSSProperties
-}
-
-function hexToRgb(hex: string) {
-  const h = hex.replace('#', '')
-  const n = parseInt(h, 16)
-  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`
-}
 
 interface FeedItem {
   title: { es: string; en: string }
@@ -304,7 +284,6 @@ function DockIcon({
 
 export function PublicBuild({ en }: { en: boolean }) {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
   const pauseRef = useRef(false)
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const sectionRef = useRef<HTMLElement>(null)
@@ -338,107 +317,45 @@ export function PublicBuild({ en }: { en: boolean }) {
   const selectNetwork = useCallback((i: number) => {
     setActive(i)
     pauseRef.current = true
-    setPaused(true)
     clearTimeout(resumeTimer.current)
     resumeTimer.current = setTimeout(() => {
       pauseRef.current = false
-      setPaused(false)
     }, RESUME_MS)
   }, [])
 
   const hoverPause = useCallback(() => {
     pauseRef.current = true
-    setPaused(true)
     clearTimeout(resumeTimer.current)
   }, [])
 
   const hoverResume = useCallback(() => {
     pauseRef.current = false
-    setPaused(false)
     clearTimeout(resumeTimer.current)
   }, [])
 
   const net = NETWORKS[active]
   const feedItems = useMemo(() => net.feed, [net])
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  })
-  const rawY = useTransform(scrollYProgress, [0, 0.3], [40, 0])
-  const rawOpacity = useTransform(scrollYProgress, [0, 0.25], [0, 1])
-  const entranceY = useSpring(rawY, { stiffness: 120, damping: 20 })
-  const entranceOpacity = useSpring(rawOpacity, { stiffness: 120, damping: 20 })
-
-  const sectionStyle = useMemo(
-    () => glowVars(net.brandColor),
-    [net.brandColor]
-  )
-
   return (
     <section
       ref={sectionRef}
       className="trust-public social-band"
       aria-labelledby="publico-title"
-      style={sectionStyle}
     >
-      {/* Aurora atmosphere */}
-      <div className="v5-social-aurora" aria-hidden="true">
-        <span
-          style={{
-            width: 400,
-            height: 400,
-            top: '-10%',
-            right: '5%',
-            background: `rgba(${hexToRgb(net.brandColor === '#000000' || net.brandColor === '#181717' ? '#475569' : net.brandColor)}, 0.2)`,
-          }}
-        />
-        <span
-          style={{
-            width: 300,
-            height: 300,
-            bottom: '5%',
-            left: '-5%',
-            background: `rgba(${hexToRgb(net.brandColor === '#000000' || net.brandColor === '#181717' ? '#475569' : net.brandColor)}, 0.14)`,
-          }}
-        />
-      </div>
-
-      <motion.div
-        className="social-stage"
-        style={{ y: entranceY, opacity: entranceOpacity }}
-      >
-        {/* ── Header ── */}
+      <div className="social-stage">
+        {/* Header */}
         <div className="social-header">
-          <div className="social-status" aria-hidden="true">
-            <span className="social-status-dot" />
-            <span>
-              {en
-                ? 'Building in public · 9 channels'
-                : 'Construyendo en público · 9 canales'}
-            </span>
-          </div>
-
           <h2 className="social-title" id="publico-title">
             {en ? 'Building in public' : 'Construimos en público'}
           </h2>
 
-          <div className="social-counter">
-            <span
-              className="social-counter-num"
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              25,000+
-            </span>
-            <span className="social-counter-label">
-              {en
-                ? 'followers across platforms'
-                : 'seguidores en todas las plataformas'}
-            </span>
-          </div>
+          <p className="social-subtitle">
+            <span className="social-count-num">25,000+</span>{' '}
+            {en ? 'followers · 9 channels' : 'seguidores · 9 canales'}
+          </p>
         </div>
 
-        {/* ── Interactive hub ── */}
+        {/* Interactive hub */}
         <div
           className="social-hub"
           onMouseEnter={hoverPause}
@@ -446,7 +363,7 @@ export function PublicBuild({ en }: { en: boolean }) {
           onFocus={hoverPause}
           onBlur={hoverResume}
         >
-          {/* ── Icon dock (3×3 grid) ── */}
+          {/* Icon dock */}
           <div
             ref={dockRef}
             className="social-dock"
@@ -467,12 +384,20 @@ export function PublicBuild({ en }: { en: boolean }) {
                 data-brand={n.brand}
                 onClick={() => selectNetwork(i)}
                 aria-label={en ? n.dockLabel.en : n.dockLabel.es}
-                style={{ '--i': i } as React.CSSProperties}
               >
+                <span className="social-icon-wrap">
+                  <span className="social-icon-svg" data-brand={n.brand}>
+                    {n.icon}
+                  </span>
+                </span>
+                <span className="social-icon-label">
+                  {en ? n.dockLabel.en : n.dockLabel.es}
+                </span>
                 {i === active && (
                   <motion.span
-                    className="social-active-ring v5-ring"
-                    layoutId="social-active-ring"
+                    className="social-active-line"
+                    layoutId="social-active-line"
+                    style={{ background: n.brandColor === '#000000' ? '#0f172a' : n.brandColor }}
                     transition={{
                       type: 'spring',
                       stiffness: 400,
@@ -480,48 +405,25 @@ export function PublicBuild({ en }: { en: boolean }) {
                     }}
                   />
                 )}
-                <span className="social-icon-svg" data-brand={n.brand}>
-                  {n.icon}
-                </span>
-                <span className="social-icon-label">
-                  {en ? n.dockLabel.en : n.dockLabel.es}
-                </span>
               </DockIcon>
             ))}
           </div>
 
-          {/* ── Cycle progress ── */}
-          <div className="social-progress" key={`bar-${active}`}>
-            <div
-              className="social-progress-fill"
-              style={
-                paused ? { animationPlayState: 'paused' } : undefined
-              }
-            />
-          </div>
-
-          {/* ── Spotlight panel ── */}
+          {/* Spotlight panel — solid, no glass */}
           <AnimatePresence mode="wait">
             <motion.div
               key={`feed-${active}`}
               className="social-spotlight"
               aria-live="polite"
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 26, mass: 0.8 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{
+                duration: 0.24,
+                ease: [0.23, 1, 0.32, 1],
+              }}
             >
-              <div
-                className="v5-spot-glare"
-                aria-hidden="true"
-                style={{
-                  background: `radial-gradient(circle at 30% 20%, rgba(${hexToRgb(net.brandColor === '#000000' || net.brandColor === '#181717' ? '#475569' : net.brandColor)}, 0.06) 0%, transparent 60%)`,
-                }}
-              />
               <div className="social-spotlight-head">
-                <span className="social-spotlight-badge" data-brand={net.brand}>
-                  {net.icon}
-                </span>
                 <div className="social-spotlight-info">
                   <div className="social-spotlight-name-row">
                     <h3 className="social-spotlight-name">{net.name}</h3>
@@ -619,7 +521,6 @@ export function PublicBuild({ en }: { en: boolean }) {
                           )}
                         </span>
                       </span>
-                      <span className="social-feed-arrow" aria-hidden="true">→</span>
                     </a>
                   )
                 })}
@@ -628,7 +529,7 @@ export function PublicBuild({ en }: { en: boolean }) {
           </AnimatePresence>
         </div>
 
-        {/* ── Founder strip ── */}
+        {/* Founder strip */}
         <div className="social-founder-strip">
           <span className="social-founder-name">Carlos Anaya Ruiz</span>
           <span className="social-founder-role">
@@ -638,7 +539,7 @@ export function PublicBuild({ en }: { en: boolean }) {
           </span>
           <span className="social-founder-stats">
             <span style={{ fontVariantNumeric: 'tabular-nums' }}>
-              40+
+              40
             </span>{' '}
             {en ? 'projects' : 'proyectos'}
             <span aria-hidden="true"> · </span>
@@ -650,7 +551,7 @@ export function PublicBuild({ en }: { en: boolean }) {
             {en ? 'First version in 5 days' : 'Primera versión en 5 días'}
           </span>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
