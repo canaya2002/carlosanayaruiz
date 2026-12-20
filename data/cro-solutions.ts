@@ -169,8 +169,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
       pathname: '/soluciones/automatizacion-despachos-contables',
       nicheLabel: en ? 'Accounting & Tax Firms' : 'Despachos Contables y Fiscales',
       eyebrow: en
-        ? 'Solution for accounting, tax & legal firms · Mexico'
-        : 'Solución para despachos contables, fiscales y legales · México',
+        ? 'Accounting, tax & legal firms · Mexico'
+        : 'Despachos contables, fiscales y legales · México',
       title: en
         ? 'Stop chasing client documents and reconciling CFDIs by hand.'
         : 'Tu despacho pierde horas persiguiendo documentos y conciliando CFDIs a mano.',
@@ -181,8 +181,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         ? 'Client document portal, automated case files, bulk CFDI & 69-B reconciliation, and fee reminders. Verified case: 117 files, 500 docs, 51% less time. From $25,000 MXN.'
         : 'Portal de recepción de documentos, expedientes automáticos, conciliación masiva de CFDI con alertas 69-B y cobranza de honorarios. Caso real: 117 expedientes, 500 docs, 51% menos tiempo. Desde $25,000 MXN.',
       subtitle: en
-        ? 'We automate your firm’s exact workflow—client document intake, case files, CFDI reconciliation, and fee reminders—without generic templates. Working first version in 5 business days at $0.'
-        : 'Automatizamos el flujo completo de tu despacho —recepción de documentos, expedientes, descarga/conciliación CFDI con alertas 69-B y cobro de honorarios— hecho a tu medida. Primera versión funcional en 5 días hábiles, sin costo.',
+        ? 'Document intake, case files, CFDI reconciliation with 69-B alerts, and fee reminders—built around your firm. Working first version in 5 business days, at $0.'
+        : 'Recepción de documentos, expedientes, conciliación CFDI con alertas 69-B y cobro de honorarios, hecho a la medida de tu despacho. Primera versión funcional en 5 días hábiles, sin costo.',
       priceBadge: en ? 'Phase 1 from $25,000 MXN' : 'Proyectos Fase 1 desde $25,000 MXN',
       priceRangeDetail: en
         ? 'Phase 1 entry module: $25,000–$45,000 MXN · Full firm suite: $80,000–$180,000 MXN · Optional monthly stewardship: $5,000–$9,000 MXN/mo. Milestone payments 30/40/30 + formal CFDI invoice.'
@@ -355,8 +355,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
       pathname: '/soluciones/portal-pedidos-cobranza-distribuidoras',
       nicheLabel: en ? 'B2B Distributors & Wholesalers' : 'Distribuidoras y Mayoristas B2B',
       eyebrow: en
-        ? 'Solution for B2B distributors & wholesalers (20–200 employees) · Mexico'
-        : 'Solución para distribuidoras y mayoristas B2B (20–200 empleados) · México',
+        ? 'B2B distributors & wholesalers · 20–200 employees · Mexico'
+        : 'Distribuidoras y mayoristas B2B · 20–200 empleados · México',
       title: en
         ? 'Your customers order on WhatsApp and your team re-types every line into CONTPAQi or Aspel.'
         : 'Tus clientes hacen pedidos por WhatsApp y tu equipo los recaptura en CONTPAQi o Aspel.',
@@ -367,8 +367,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         ? 'B2B order portal with per-client pricing, credit validation, automated collections, and CONTPAQi / Aspel SAE / SAP B1 integration. First version in 5 days at $0. From $45,000 MXN.'
         : 'Portal B2B de pedidos con precios por cliente, validación de crédito, cobranza automatizada e integración con CONTPAQi, Aspel SAE o SAP B1 sin cambiar de ERP. Primera versión en 5 días sin costo. Desde $45,000 MXN.',
       subtitle: en
-        ? 'We build your own B2B order & collections portal connected to CONTPAQi, Aspel SAE, or SAP Business One—without migrating your ERP or paying perpetual per-seat fees. Working first version in 5 business days, $0.'
-        : 'Lo resolvemos sin cambiar de ERP: portal B2B de pedidos 24/7 con listas de precios por cliente, validación de crédito y cobranza automatizada conectado a CONTPAQi, Aspel SAE o SAP B1. Primera versión funcional en 5 días hábiles, sin costo.',
+        ? 'Your own 24/7 B2B order and collections portal, connected to CONTPAQi, Aspel SAE, or SAP B1—no ERP migration, no per-seat fees. Working first version in 5 business days, $0.'
+        : 'Portal B2B de pedidos 24/7 con precios por cliente, validación de crédito y cobranza automatizada, conectado a CONTPAQi, Aspel SAE o SAP B1 sin cambiar de ERP. Primera versión en 5 días hábiles, sin costo.',
       priceBadge: en ? 'Phase 1 from $45,000 MXN' : 'Proyectos Fase 1 desde $45,000 MXN',
       priceRangeDetail: en
         ? 'Phase 1 entry module: $45,000–$70,000 MXN · Full B2B portal + collections + ERP sync: $120,000–$300,000 MXN · Optional monthly stewardship: $7,000–$12,000 MXN/mo. Milestone payments 30/40/30 + CFDI.'
@@ -541,11 +541,11 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
       pathname: '/soluciones/cotizador-produccion-manufactura',
       nicheLabel: en ? 'Light & Industrial Manufacturing' : 'Manufactura Ligera e Industrial',
       eyebrow: en
-        ? 'Solution for manufacturing & industrial plants (Bajío, Monterrey, Querétaro, Puebla) · Mexico'
-        : 'Solución para manufactura ligera e industrial (Bajío, Monterrey, Querétaro, Puebla) · México',
+        ? 'Light & industrial manufacturing · Bajío, Monterrey, Querétaro, Puebla'
+        : 'Manufactura ligera e industrial · Bajío, Monterrey, Querétaro, Puebla',
       title: en
-        ? 'Quoting takes days because it lives in one person’s Excel—and leadership cannot see plant status.'
-        : 'Cotizar te toma días porque depende de un Excel que solo entiende una persona, y dirección no ve el estatus de producción.',
+        ? 'Quote in minutes, not days—and see your plant floor live.'
+        : 'Cotiza en minutos, no en días, y ve tu planta en tiempo real.',
       metaTitle: en
         ? 'Technical Quoting & Production Visibility for Manufacturing in Mexico'
         : 'Cotizador Técnico y Control de Producción para Manufactura en México',
@@ -553,8 +553,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         ? 'Custom technical quoting with costing rules, work orders, and live plant dashboard for Mexican manufacturers. No Excel bottlenecks. First version in 5 days at $0. From $50,000 MXN.'
         : 'Cotizador técnico a la medida con reglas de costeo, órdenes de producción y tablero de planta para dirección en México. Sin depender de Excel. Primera versión en 5 días sin costo. Desde $50,000 MXN.',
       subtitle: en
-        ? 'Turn complex costing spreadsheets into a fast technical quoting tool linked to production orders and an executive plant dashboard. Working first version in 5 business days at $0.'
-        : 'Convertimos tus hojas de costeo en un cotizador técnico web con márgenes controlados, conversión directa a orden de producción y tablero de avance en planta para dirección. Primera versión funcional en 5 días hábiles, sin costo.',
+        ? 'Your costing Excel becomes a web quoting tool with controlled margins, one-click work orders, and a live plant dashboard. Working first version in 5 business days, at $0.'
+        : 'Tu Excel de costeo se vuelve un cotizador web con márgenes controlados, orden de producción en un clic y tablero de planta para dirección. Primera versión en 5 días hábiles, sin costo.',
       priceBadge: en ? 'Phase 1 from $50,000 MXN' : 'Proyectos Fase 1 desde $50,000 MXN',
       priceRangeDetail: en
         ? 'Phase 1 technical quoter or plant visibility module: $50,000–$80,000 MXN · Full quoting + work orders + ERP integration: $150,000–$350,000 MXN. Milestone payments 30/40/30 + CFDI.'
@@ -727,8 +727,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
     pathname: '/primera-version-5-dias',
     nicheLabel: en ? '5-Day First Version Offer' : 'Primera Versión en 5 Días',
     eyebrow: en
-      ? 'Zero-risk software validation · Carlos Anaya Ruiz'
-      : 'Validación sin riesgo · Oferta de la firma Carlos Anaya Ruiz',
+      ? 'Zero-risk validation · 3 slots per month'
+      : 'Validación sin riesgo · 3 cupos al mes',
     title: en
       ? 'A working first version of your process in 5 business days, at $0.'
       : 'Primera versión funcional de tu proceso en 5 días hábiles, sin costo.',
@@ -739,8 +739,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
       ? 'See your real business workflow running before paying a peso. 3 monthly slots, 1-page scope letter, 100% client IP ownership, and 30/40/30 milestone payments.'
       : 'Ves tu propio proceso funcionando antes de pagar un solo peso. Máximo 3 cupos al mes, carta de alcance de 1 página, 100% IP del cliente y pagos por hitos 30/40/30.',
     subtitle: en
-      ? 'Instead of charging you for a discovery deck or asking you to sign a 3-month blind contract, we build one critical workflow with your sample data in 5 business days. You decide with real software in front of you.'
-      : 'En lugar de cobrarte un diagnóstico o pedirte firmar un contrato a ciegas por 3 meses, construimos un flujo crítico con tus datos de muestra en 5 días hábiles. Decides con el software funcionando enfrente.',
+      ? 'No paid discovery deck, no blind 3-month contract: we build one critical workflow with your sample data in 5 business days. You decide with real software in front of you.'
+      : 'Sin diagnóstico cobrado ni contrato a ciegas: construimos un flujo crítico con tus datos de muestra en 5 días hábiles. Decides con el software funcionando enfrente.',
     priceBadge: en
       ? '$0 for the 5-day first version · Phase 1 from $25,000–$50,000 MXN'
       : '$0 por la primera versión · Fase 1 desde $25,000–$50,000 MXN según nicho',

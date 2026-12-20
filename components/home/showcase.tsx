@@ -95,7 +95,7 @@ export function Showcase({ en }: { en: boolean }) {
   const [visible, setVisible] = useState(false)
   const [reduce, setReduce] = useState(false)
   const [drag, setDrag] = useState(0)
-  const [stopped, setStopped] = useState(false)
+  const [stopped] = useState(false)
   const [moveMs, setMoveMs] = useState(MOVE_MS)
   const busy = useRef(false)
   const posRef = useRef(1)

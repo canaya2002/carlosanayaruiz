@@ -179,10 +179,6 @@ function getOrbNetworkIndex(ringIdx: number, orbIdxInRing: number): number {
 
 function toRad(d: number) { return (d * Math.PI) / 180 }
 
-function rotateY(x: number, y: number, z: number, a: number): [number, number, number] {
-  const c = Math.cos(a), s = Math.sin(a)
-  return [x * c + z * s, y, -x * s + z * c]
-}
 
 function rotateX(x: number, y: number, z: number, a: number): [number, number, number] {
   const c = Math.cos(a), s = Math.sin(a)
@@ -408,7 +404,7 @@ function AtomCanvas({ layer, isVisible }: { layer: 'back' | 'front'; isVisible: 
 }
 
 /* ── Static initial orb positions for SSR / first paint ── */
-function computeStaticOrbPositions(w: number, h: number) {
+function computeStaticOrbPositions(w: number) {
   const radiusX = Math.min(w * 0.38, 220)
   const radiusY = radiusX
   const focal = 600
@@ -426,7 +422,7 @@ function computeStaticOrbPositions(w: number, h: number) {
 /* ── Orbiting 3D Brand Orbs — zero setState per frame ── */
 function useOrbAnimation(
   containerSize: { w: number; h: number },
-  orbRefs: React.MutableRefObject<(HTMLButtonElement | null)[]>,
+  orbsRef: React.MutableRefObject<(HTMLButtonElement | null)[]>,
   isVisible: boolean,
   activeRef: React.MutableRefObject<number>
 ) {
@@ -437,7 +433,7 @@ function useOrbAnimation(
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (containerSize.w === 0) return
 
-    const { w, h } = containerSize
+    const { w } = containerSize
     const radiusX = Math.min(w * 0.38, 220)
     const radiusY = radiusX
     const focal = 600
@@ -448,7 +444,7 @@ function useOrbAnimation(
         const ring = RINGS[ri]
         for (let oi = 0; oi < ring.orbs.length; oi++) {
           const flatIdx = RINGS.slice(0, ri).reduce((s, r) => s + r.orbs.length, 0) + oi
-          const el = orbRefs.current[flatIdx]
+          const el = orbsRef.current[flatIdx]
           if (!el) continue
           const pt = getRingPoint(ring.orbs[oi], ring, radiusX, radiusY, focal)
           const depthScale = Math.max(0.84, Math.min(1.18, 0.84 + (pt.scale - 0.7) * 0.85))
@@ -482,7 +478,7 @@ function useOrbAnimation(
 
         for (let oi = 0; oi < ring.orbs.length; oi++) {
           const flatIdx = RINGS.slice(0, ri).reduce((s, r) => s + r.orbs.length, 0) + oi
-          const el = orbRefs.current[flatIdx]
+          const el = orbsRef.current[flatIdx]
           if (!el) continue
 
           const angleDeg = ring.orbs[oi] + baseAngle
@@ -512,7 +508,7 @@ function useOrbAnimation(
     return () => {
       cancelAnimationFrame(rafId)
     }
-  }, [containerSize, orbRefs, activeRef])
+  }, [containerSize, orbsRef, activeRef])
 }
 
 /* ── Language dot color for GitHub ── */
@@ -602,7 +598,7 @@ export function PublicBuild({ en }: { en: boolean }) {
   /* Static initial orb positions for SSR / first paint */
   const staticOrbPositions = useMemo(() => {
     if (arenaSize.w === 0) return []
-    return computeStaticOrbPositions(arenaSize.w, arenaSize.h)
+    return computeStaticOrbPositions(arenaSize.w)
   }, [arenaSize])
 
   /* Refs for direct DOM mutation — one per orb */
