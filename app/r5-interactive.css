@@ -486,9 +486,12 @@ tr[data-status="low"] .r5-meter i, tr[data-status="out"] .r5-meter i { backgroun
 .r5-tabpanel[hidden] { display: none; }
 .r5-tabs-nojs .r5-tabpanel + .r5-tabpanel { border-top: 1px solid var(--ed-line); margin-top: 2.5rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .r5-tabs:not(.r5-tabs-nojs) .r5-tabpanel:not([hidden]) { animation: r5-panel 0.45s var(--ed-ease) both; }
+  .r5-tabs:not(.r5-tabs-nojs) .r5-tabpanel:not([hidden]) { animation: r5-panel 0.4s cubic-bezier(0.23, 1, 0.32, 1) both; }
 }
-@keyframes r5-panel { from { transform: translateY(12px); } to { transform: none; } }
+@keyframes r5-panel {
+  from { clip-path: inset(0 0 100% 0); opacity: 0; }
+  to   { clip-path: inset(0); opacity: 1; }
+}
 
 /* Panel de servicio en /servicios y en el laboratorio de la portada. */
 .r5-svc { display: grid; gap: 2.5rem; }

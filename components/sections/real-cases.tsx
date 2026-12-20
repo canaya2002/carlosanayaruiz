@@ -9,14 +9,6 @@ import { CaseLiveDemo } from './case-live-demos'
 
 const AUTO_MS = 8000
 
-const CASE_VISUALS: Record<string, string> = {
-  mesivia: '/visuals/cases/mesivia-studio.webp',
-  obsivia: '/visuals/cases/obsivia-studio.webp',
-  'ia-guard': '/visuals/cases/iaguard-studio.webp',
-  astrova: '/visuals/cases/astrova-studio.webp',
-  inmigracion: '/visuals/cases/legal-studio.webp',
-}
-
 function CaseModal({
   item,
   en,
@@ -42,7 +34,7 @@ function CaseModal({
   const name = en ? item.name.en : item.name.es
 
   return (
-    <div
+    <motion.div
       className="trust-modal-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
@@ -50,8 +42,18 @@ function CaseModal({
       role="dialog"
       aria-modal="true"
       aria-label={name}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="trust-modal">
+      <motion.div
+        className="trust-modal"
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ type: 'spring', duration: 0.4, bounce: 0 }}
+      >
         <button
           className="trust-modal-close"
           onClick={onClose}
@@ -148,8 +150,8 @@ function CaseModal({
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }
 
@@ -304,19 +306,6 @@ export function RealCaseGrid({ en }: { en: boolean }) {
         onFocus={hoverPause}
         onBlur={hoverResume}
       >
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={`bg-${item.id}`}
-            src={CASE_VISUALS[item.id] ?? ''}
-            alt=""
-            aria-hidden="true"
-            className="showcase-stage-bg"
-            initial={{ opacity: 0, scale: 1.04, filter: 'blur(12px)' }}
-            animate={{ opacity: 1, scale: 1.08, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, filter: 'blur(12px)' }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-          />
-        </AnimatePresence>
         <div className="showcase-stage-veil" aria-hidden="true" />
 
         <div className="showcase-view">
@@ -328,7 +317,13 @@ export function RealCaseGrid({ en }: { en: boolean }) {
             />
           </div>
 
-          <div className="showcase-info">
+          <motion.div
+            className="showcase-info"
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+          >
             <span className="showcase-eyebrow">
               {en ? item.statusLabel.en : item.statusLabel.es}
             </span>
@@ -362,7 +357,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
               {en ? 'View full case' : 'Ver caso completo'}
               <span aria-hidden="true"> →</span>
             </button>
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -391,10 +386,13 @@ export function RealCaseGrid({ en }: { en: boolean }) {
         ))}
       </div>
 
-      {modalCase &&
-        typeof document !== 'undefined' &&
+      {typeof document !== 'undefined' &&
         createPortal(
-          <CaseModal item={modalCase} en={en} onClose={handleClose} />,
+          <AnimatePresence>
+            {modalCase && (
+              <CaseModal item={modalCase} en={en} onClose={handleClose} />
+            )}
+          </AnimatePresence>,
           document.body
         )}
     </div>

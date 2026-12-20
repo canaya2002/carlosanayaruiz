@@ -39,7 +39,7 @@ export function AnimatedCount({
     const duration = 1600
     const t0 = performance.now()
     const step = (now: number) => {
-      const p = Math.min((now - t0) / duration, 1)
+      const p = Math.max(0, Math.min((now - t0) / duration, 1))
       const eased = 1 - Math.pow(1 - p, 3)
       el.textContent =
         Math.round(eased * target).toLocaleString('en-US') + suffix
