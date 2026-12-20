@@ -1163,3 +1163,38 @@ main:has(.cro-page) > .route-finish { display: none; }
   .cxr-metric-pill,
   .cxr-stage-vessel { transition: none !important; }
 }
+
+
+/* ── FLAGSHIP POLISH: ABOVE-THE-FOLD HERO + RICH 3D VESSEL GLOW ── */
+.cx-hero.cxr-hero {
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.cxr-hero-grid {
+  padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 2.75rem);
+  align-items: center;
+}
+.cxr-hero .cx-h1 {
+  font-size: clamp(2.05rem, 3.5vw, 3.15rem);
+  line-height: 1.06;
+  margin-block: 0.75rem 0.9rem;
+}
+.cxr-hero .cx-lead {
+  margin-bottom: 1.35rem;
+}
+.cxr-stage-vessel {
+  background: radial-gradient(circle at 50% 40%, rgb(59 91 255 / 0.28) 0%, rgb(124 58 237 / 0.18) 38%, #090712 78%);
+  border: 1px solid rgb(124 58 237 / 0.34);
+  box-shadow:
+    0 24px 64px -20px rgb(12 10 20 / 0.55),
+    0 0 80px -18px rgb(99 102 241 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+.cxr-stage-canvas {
+  min-height: 360px !important;
+}
+@media (max-width: 59.99rem) {
+  .cxr-stage-canvas {
+    min-height: 270px !important;
+  }
+}
