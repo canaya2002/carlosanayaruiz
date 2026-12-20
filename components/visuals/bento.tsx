@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { Av } from '@/components/acme/acme'
+import { isCroLandingPath } from '@/lib/cro-paths'
 
 function Visual({ kind }: { kind: string }) {
   if (kind === 'bars') {
@@ -95,5 +96,6 @@ export function BentoGrid({ en }: { en: boolean }) {
 export function PageBento() {
   const path = usePathname() || '/'
   if (path === '/es' || path === '/en' || path === '/') return null
+  if (isCroLandingPath(path)) return null
   return <BentoGrid en={path.startsWith('/en')} />
 }

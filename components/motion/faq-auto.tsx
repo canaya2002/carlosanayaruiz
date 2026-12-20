@@ -14,7 +14,7 @@ export function FaqAutoOpen() {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const items = [...document.querySelectorAll<HTMLDetailsElement>('main details:not(.menu-fold)')]
+    const items = [...document.querySelectorAll<HTMLDetailsElement>('main details:not(.menu-fold):not([data-manual])')]
     if (!items.length) return
     const closedByUser = new WeakSet<HTMLDetailsElement>()
     const onToggle = (event: Event) => {
