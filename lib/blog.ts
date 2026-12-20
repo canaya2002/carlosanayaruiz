@@ -41,21 +41,13 @@ import { SITE_CONFIG, type RouteKey } from '@/lib/constants'
  * ════════════════════════════════════════════════════════════════
  */
 
-/**
- * Pausa de publicación por Plan Maestro (19-dic-2026, punto 2.7):
- * congela la salida de artículos en la foto del 19-dic-2026 sin borrar,
- * mover ni cambiar fechas. Revertir restaurando Date.now().
- */
-const BLOG_PAUSE_CUTOFF_MS = Date.parse('2026-12-19T23:59:59Z')
-const pausedNow = () => Math.min(Date.now(), BLOG_PAUSE_CUTOFF_MS)
-
 /** ¿Ya salió? Comparación en UTC, sin excepciones. */
-export function isPublished(post: BlogPost, now: number = pausedNow()): boolean {
+export function isPublished(post: BlogPost, now: number = Date.now()): boolean {
   return publicadoEn(post, now)
 }
 
 /** Los publicados, del más reciente al más antiguo. */
-export function getPublishedPosts(now: number = pausedNow()): BlogPost[] {
+export function getPublishedPosts(now: number = Date.now()): BlogPost[] {
   return publishedIn(BLOG_POSTS, now)
 }
 
@@ -74,7 +66,7 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
  * El índice lo anuncia: un blog que dice cuándo es la próxima entrega da una
  * razón para volver, y el dato ya existe — no hay que inventarlo.
  */
-export function getNextPost(now: number = pausedNow()): BlogPost | undefined {
+export function getNextPost(now: number = Date.now()): BlogPost | undefined {
   return nextIn(BLOG_POSTS, now)
 }
 
@@ -108,7 +100,7 @@ export async function loadArticle(post: BlogPost): Promise<RenderedArticle> {
  *   2. Los enlaces quedan en un bloque identificable al final, que es donde
  *      un lector los busca y donde un crawler los lee como relacionados.
  */
-export function getRelated(post: BlogPost, now: number = pausedNow()) {
+export function getRelated(post: BlogPost, now: number = Date.now()) {
   const published = getPublishedPosts(now).filter((p) => p.n !== post.n)
 
   const pillar =
@@ -302,7 +294,7 @@ export function pathForPost(
  * pero un artículo con fecha propia (n > 100, lunes o jueves) cae entre dos de
  * la serie. Ver `lib/blog-order.ts`.
  */
-export function getNeighbours(post: BlogPost, now: number = pausedNow()) {
+export function getNeighbours(post: BlogPost, now: number = Date.now()) {
   return neighboursIn(BLOG_POSTS, post, now)
 }
 

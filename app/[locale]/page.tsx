@@ -17,6 +17,7 @@ import { RecentPosts } from '@/components/sections/recent-posts'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { PublicBuild } from '@/components/sections/public-build'
 import { TeamBand } from '@/components/sections/team-band'
+import { ServicePolicies } from '@/components/sections/service-policies'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
@@ -198,6 +199,7 @@ export default async function HomePage({ params }: Props) {
 
       <HydrateNear target="#equipo">
         <TeamBand en={en} />
+        <ServicePolicies en={en} />
       </HydrateNear>
 
       <HydrateNear target='.pv-profile'>

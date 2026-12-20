@@ -16,6 +16,7 @@ import { generateServicesHubGraph } from '@/lib/schema'
 import type { Locale, Localized } from '@/data/types'
 import { LandingLinksSection } from '@/components/sections/seo-landing'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
+import { ServicePolicies } from '@/components/sections/service-policies'
 import { PageInk } from '@/components/visuals/page-ink'
 import { HeroVisual } from '@/components/visuals/scenes'
 import { PriceLine } from '@/components/sections/catalog-pages'
@@ -640,6 +641,8 @@ export default async function ServicesHubPage({ params }: Props) {
               ))}
             </ol>
           </section>
+
+          <ServicePolicies en={en} />
 
           {/* ── DEL REGISTRO ──
               El hub de servicios enlaza a los artículos que tratan de los

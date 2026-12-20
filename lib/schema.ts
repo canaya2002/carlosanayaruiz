@@ -498,8 +498,8 @@ function generatePersonImageSchema(locale: Locale): JsonLdNode {
 export function generatePersonSchema(locale: Locale): JsonLdNode {
   const jobTitle =
     locale === 'en'
-      ? 'Founder, Carlos Anaya Ruiz software consultancy'
-      : 'Fundador, Carlos Anaya Ruiz consultora de software'
+      ? 'Founder & CEO, Carlos Anaya Ruiz software engineering firm'
+      : 'Fundador y Director General (CEO), Carlos Anaya Ruiz firma de ingeniería de software'
 
   return {
     '@type': 'Person',
@@ -513,8 +513,8 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
     jobTitle,
     description:
       locale === 'en'
-        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder of Carlos Anaya Ruiz, a software consultancy in Mexico City working with clients in any country: custom software, client portals, and automation for small and mid-size businesses. He personally leads every project. The first version is free, built on the client\'s own process in 5 business days. PMP and Scrum Master; Python is his strongest language. 40 projects for 25 companies across portals, dashboards, automation, integrations and applied AI.'
-        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador de Carlos Anaya Ruiz, consultora de software en Ciudad de México con clientes de cualquier país: software a la medida, portales de clientes y automatización para pymes. Dirige personalmente cada proyecto. La primera versión, sin costo, sobre el proceso del cliente en 5 días hábiles. PMP y Scrum Master; Python es su lenguaje principal. 40 proyectos para 25 empresas en portales, tableros, automatización, integraciones e IA aplicada.',
+        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder & CEO of Carlos Anaya Ruiz, a software engineering firm with a multidisciplinary team (not a solo freelancer) based in Mexico City serving SMBs and large enterprises worldwide. He stays personally involved from diagnosis to production alongside a dedicated human Account Executive for every client (no chatbots or bureaucracy), applying the exact same enterprise engineering standard to 20-person companies and large corporations. First version free in 5 business days. PMP and Scrum Master; Python specialist. 40 projects for 25 companies.'
+        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador y Director General (CEO) de Carlos Anaya Ruiz, firma de ingeniería de software con equipo multidisciplinario (no operación unipersonal) en Ciudad de México que atiende a pymes y grandes empresas en cualquier país. Se involucra personalmente desde el diagnóstico hasta producción junto a un Ejecutivo de Cuenta humano dedicado por cliente (sin chatbots ni burocracia), con el mismo estándar de ingeniería para empresas de 20 personas y corporaciones. Primera versión sin costo en 5 días hábiles. PMP y Scrum Master; Python es su lenguaje principal. 40 proyectos para 25 empresas.',
     email: `mailto:${NAP.email}`,
     nationality: { '@type': 'Country', name: 'Mexico' },
     knowsLanguage: KNOWS_LANGUAGE,
@@ -637,27 +637,32 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
  */
 export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
   return {
-    '@type': 'ProfessionalService',
+    '@type': ['ProfessionalService', 'Organization'],
     '@id': ID.business,
     name: SITE_CONFIG.name,
     alternateName: [
       locale === 'en'
         ? 'Carlos Anaya Ruiz | Technology consultancy'
         : 'Carlos Anaya Ruiz | Consultoría Tecnológica',
+      locale === 'en' ? 'Software engineering firm' : 'Firma de ingeniería de software',
       locale === 'en' ? 'Software consultancy' : 'Consultora de software',
     ],
     foundingDate: SITE_CONFIG.practiceFounded,
     logo: { '@id': `${BASE_URL}/#logo` },
     slogan:
       locale === 'en'
-        ? 'Carlos personally leads every project.'
-        : 'Cada proyecto lo dirige Carlos personalmente.',
+        ? 'An engineering firm backed by a full team, with direct CEO involvement and a dedicated human Account Executive on every project.'
+        : 'Firma de ingeniería con equipo detrás, involucramiento directo del CEO y Ejecutivo de Cuenta humano dedicado en cada proyecto.',
     url: BASE_URL,
     image: { '@id': `${BASE_URL}/#logo` },
     description:
       locale === 'en'
-        ? 'Software consultancy in Mexico City, serving clients in any country: custom software, client and employee portals, internal tools, and AI automation for small and mid-size businesses. Carlos Anaya Ruiz, the founder, personally leads every project. The first version is free, built on the client\'s own process in 5 business days; a fixed price only if they like it.'
-        : 'Consultora de software en Ciudad de México, para clientes de cualquier país: software a la medida, portales de clientes y de empleados, herramientas internas y automatización con IA para pymes. Carlos Anaya Ruiz, el fundador, dirige personalmente cada proyecto. La primera versión, sin costo, sobre el proceso del cliente en 5 días hábiles; precio cerrado solo si le gusta.',
+        ? 'Software engineering firm with a multidisciplinary team (not a solo freelancer) in Mexico City, serving SMBs and large enterprises worldwide: custom software, client and employee portals, dashboards, integrations, technical SEO, and applied AI automation. Founder & CEO Carlos Anaya Ruiz is personally involved from diagnosis to production, and every client works with a dedicated human Account Executive (no chatbots, no bureaucracy), receiving the same enterprise engineering standard regardless of company size. First version free in 5 business days; fixed price only if you like it.'
+        : 'Firma de ingeniería de software con equipo multidisciplinario (no operación unipersonal) en Ciudad de México, para pymes y grandes empresas en cualquier país: software a la medida, portales de clientes y empleados, tableros, integraciones, SEO técnico y automatización con IA aplicada. El Fundador y CEO Carlos Anaya Ruiz se involucra personalmente desde el diagnóstico hasta producción, y cada cliente cuenta con un Ejecutivo de Cuenta humano dedicado (sin chatbots ni burocracia), recibiendo el mismo estándar de ingeniería sin importar el tamaño de la empresa. Primera versión sin costo en 5 días hábiles; precio cerrado solo si le gusta.',
+    numberOfEmployees: {
+      '@type': 'QuantitativeValue',
+      minValue: 1 + DIRECTORS.length,
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: locale === 'en' ? 'Mexico City' : 'Ciudad de México',
@@ -686,7 +691,9 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType:
-        locale === 'en' ? 'Sales enquiries' : 'Consultas de negocio',
+        locale === 'en'
+          ? 'Dedicated Account Executive & CEO direct line (human attention, no chatbots)'
+          : 'Ejecutivo de Cuenta dedicado y línea directa con el CEO (atención humana, sin chatbots)',
       telephone: NAP.phoneDisplay,
       email: `mailto:${NAP.email}`,
       url: routeUrl('contacto', locale),
