@@ -564,7 +564,7 @@
 @media (min-width: 64rem) {
   /* Las flotantes cuelgan BAJO la ventana: el relleno inferior de .cxv y
      el de .cxv-body reservan su altura, así nunca tapan una cifra. */
-  .cxv { padding: 2.5rem 0 3rem 1.75rem; }
+  .cxv { padding: 4.25rem 0 3rem 1.75rem; }
   .cxv-tall { padding-bottom: 6.25rem; }
   .cxv .cxv-body { padding-bottom: 2rem; }
   .cxv-photo {
@@ -584,7 +584,7 @@
   .cxv-win { margin-top: 0.75rem; }
   .cxv-float { position: absolute; margin: 0; max-width: 16rem; }
   .cxv-float-a { left: 0; bottom: 0.5rem; }
-  .cxv-float-b { right: -0.75rem; top: 0.25rem; }
+  .cxv-float-b { right: -0.5rem; top: 0; }
   .cxv-float-wide { max-width: 17rem; left: 0; bottom: 0; }
 }
 
