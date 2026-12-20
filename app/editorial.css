@@ -1175,3 +1175,164 @@ iframe.agenda-frame { background: #fbf9f5 !important; border: 1px solid var(--ed
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PASADA 2 — Limpieza anti-IA v6: quitar auroras, cristales,
+   píldoras neón, puntos pulsantes y tarjetas oscuras repetitivas
+   de TODAS las páginas CRO e interiores.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Aurora blobs del retrato del héroe CRO */
+.cp-aura,
+.cp-beam,
+.cp-pedestal { display: none !important; }
+
+/* Glow de la banda obsidiana y del cierre oscuro */
+.cxr-obsidian-glow,
+.cxr-dark-close-aura { display: none !important; }
+
+/* Aurora del héroe CRO (componente ParallaxAura) */
+.cp-aura-fill,
+.cp-hero-aura { display: none !important; }
+
+/* Tarjetas de cristal con blur: fondo sólido, radio editorial */
+.cp-fc-body {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-radius: 0.5rem !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Tarjeta obsidiana: radio reducido, sin glow */
+.cxr-obsidian-card {
+  border-radius: 1rem !important;
+  box-shadow: none !important;
+}
+.cxr-ba-card {
+  border-radius: 0.75rem !important;
+}
+.cxr-ba-after {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.1) inset !important;
+}
+
+/* Bolitas macOS del browser frame */
+.browser-dots { display: none !important; }
+
+/* Punto verde pulsante del equipo */
+.team-card-dot { display: none !important; }
+
+/* Punto verde pulsante en demos */
+.demo-chrome-live-dot { animation: none !important; }
+
+/* Ghost blur detrás de los visuales (r9) */
+.r9-ghost { display: none !important; }
+
+/* Borde gradiente r9 sobre los visuales */
+.r9-vis .vis-win::before,
+.r9-vis .vis-win::after { display: none !important; }
+
+/* Gradientes de texto azul→violeta en CRO */
+.cx-figure-val {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: var(--ed-ink, #16140f) !important;
+}
+
+/* Número del flujo: quitar gradiente, dejar sólido */
+.cxr-flow-num {
+  background: var(--ed-ink, #16140f) !important;
+}
+
+/* Toast oscuro con borde neón */
+.cp-toast {
+  background: rgba(0, 0, 0, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+}
+
+/* Glow ambiental de la sección de casos */
+.showcase-wrap::before { display: none !important; }
+.showcase-stage-veil { display: none !important; }
+
+/* Chips flotantes en casos — quitar blur y flotación */
+.showcase-chip {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+}
+
+/* Tilt 3D engine — anular la inclinación */
+.tilt-3d::before,
+.tilt-3d::after { display: none !important; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 2 — Hero móvil 390×844: H1 + CTAs above the fold.
+   El retrato + tarjetas flotantes + toast empujan el texto
+   fuera del primer viewport. Reducir la sección del retrato
+   en móvil y compactar el espaciado.
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 47.49rem) {
+  .cp-hero {
+    padding-block: 0.5rem 1.5rem !important;
+  }
+  .cp-hero-grid {
+    gap: 1rem !important;
+  }
+  .cp-h1 {
+    margin-block: 0 0.65rem !important;
+  }
+  .cp-hero .cx-lead {
+    font-size: 0.9375rem !important;
+    line-height: 1.4 !important;
+  }
+  .cp-promise {
+    margin-top: 0.65rem !important;
+    font-size: 0.8125rem !important;
+  }
+  .cp-hero .cx-cta-row {
+    margin-top: 0.85rem !important;
+  }
+  .cp-trust {
+    margin-top: 0.6rem !important;
+  }
+  /* Retrato: más compacto para que quepa */
+  .cp-wrap {
+    max-width: 16rem !important;
+    margin-block: 0 !important;
+  }
+  .cp-fcs {
+    gap: 0.4rem !important;
+    margin-top: 0.6rem !important;
+  }
+  .cp-toast {
+    margin-top: 0.4rem !important;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FIX 3 — Contraste dark-on-dark en tarjetas r9 (1.02:1 → ≥4.5:1).
+   Las etiquetas dentro de .r9-memory y .r9-picker sobre fondo
+   #0d0c1f heredaban color oscuro en vez de texto claro.
+   ═══════════════════════════════════════════════════════════════ */
+.r9-memory,
+.r9-picker {
+  color: #fff !important;
+}
+.r9-memory small,
+.r9-picker-title {
+  color: rgb(255 255 255 / 0.65) !important;
+}
+.r9-picker-row b,
+.r9-picker-row small {
+  color: rgb(255 255 255 / 0.85) !important;
+}
+.r9-picker-row small {
+  color: rgb(255 255 255 / 0.65) !important;
+}

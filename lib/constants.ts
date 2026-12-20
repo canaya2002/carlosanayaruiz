@@ -91,6 +91,7 @@ export const SOCIAL_LINKS = {
   googleBusiness: 'https://www.google.com/maps?cid=6998104330342863896',
   crunchbase: 'https://www.crunchbase.com/organization/carlos-anaya-ruiz-eeb2',
   github: 'https://github.com/canaya2002',
+  youtube: 'https://www.youtube.com/@carlosanayaruiz',
   email: NAP.email,
   phone: NAP.phone,
   certsDrive:
@@ -326,8 +327,8 @@ export const ROUTES = {
   sobreMi: { es: '/sobre-mi', en: '/about' },
   contacto: { es: '/contacto', en: '/contact' },
   agenda: { es: '/agenda', en: '/agenda' },
-  /** Link in bio: reemplaza el linktree aparte. Mismo segmento en los dos idiomas. */
-  enlaces: { es: '/enlaces', en: '/enlaces' },
+  /** Link in bio: reemplaza el linktree aparte. /en es /links. */
+  enlaces: { es: '/enlaces', en: '/links' },
   libros: { es: '/recursos', en: '/resources' },
   casos: { es: '/casos', en: '/cases' },
   proyectos: { es: '/proyectos', en: '/projects' },

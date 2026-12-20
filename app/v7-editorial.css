@@ -1,0 +1,64 @@
+/* v7-editorial.css — Imported LAST in layout.tsx for maximum cascade priority.
+   Fixes P0 issues from v7 Playwright audit: hero mobile layout and
+   AI-cliché cleanup on interior pages. */
+
+/* ═══════════════════════════════════════════════════════════
+   1. HOME HERO MOBILE — text + CTAs above the fold (390×844)
+   Below 760px the grid is single-column; swap order so the
+   text/CTAs render FIRST and the portrait goes below.
+   At ≥760px coherence.css already has "copy studio" (two-col,
+   text left), so this override stops at 759px to avoid
+   conflicting grid-template-columns.
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 759px) {
+  .hero-screen .home-hero {
+    grid-template-areas: "copy" "studio" !important;
+    padding-block: 0.5rem 1rem !important;
+    gap: 0.75rem !important;
+  }
+  .home-hero .hero-studio {
+    max-width: 15rem !important;
+    margin-inline: auto !important;
+    margin-bottom: 1.5rem !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2. ERADICATE AI CLICHÉS — interior page heroes & mockups
+   ═══════════════════════════════════════════════════════════ */
+
+/* 2a. Aurora / ghost blobs — every remaining source */
+.r9-ghost,
+.v8-scene-glow,
+.v8-sec-orb { display: none !important; }
+
+.v8-scene {
+  background: #fafafa !important;
+}
+
+/* 2b. Vis windows: flat editorial — no tilt, no purple glow */
+.v8-scene-ui {
+  transform: none !important;
+}
+
+.r9-vis .vis-win {
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04) !important;
+}
+
+.r9-vis .vis-win::before,
+.r9-vis .vis-win::after { display: none !important; }
+
+/* 2c. macOS 3-dot chrome — gone everywhere */
+.vis-dots,
+.r9-dots { display: none !important; }
+
+/* 2d. Dark floating cards with neon border — hidden completely.
+   Removes the cliché AND the 1.02:1 contrast bug at root. */
+.r9-memory,
+.r9-picker,
+.r10-pills { display: none !important; }
+
+/* 2e. Caption contrast — WCAG AA >6:1 on #fafafa background */
+.vis-cap,
+.r9-hv-cap { color: #475569 !important; }

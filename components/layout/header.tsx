@@ -1254,10 +1254,10 @@ function MobileLink({
       onClick={onNavigate}
       aria-current={current ? 'page' : undefined}
       className={clsx(
-        'press flex min-h-12 items-center justify-between gap-3 rounded-xl px-2 text-base',
+        'press flex min-h-12 items-center justify-between gap-3 px-2 text-base',
         current
           ? 'font-semibold text-ink'
-          : 'text-ink-muted hover:bg-brand-wash/60 hover:text-ink'
+          : 'text-ink-muted hover:text-ink'
       )}
     >
       {label}

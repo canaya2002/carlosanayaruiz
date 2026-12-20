@@ -15,6 +15,7 @@ import './r10.css'
 import './r11.css'
 import './trust.css'
 import './cro.css'
+import './v7-editorial.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return children

@@ -205,8 +205,8 @@ const IMMUTABLE_ASSETS = [
   '/carlos-anaya-ruiz-estudio-hombros-640.avif',
   '/carlos-anaya-ruiz-estudio-hombros-851.avif',
   '/carlos-anaya-ruiz-estudio-hd.avif',
-  '/blog/:slug*',
-  '/credenciales/:slug*',
+  '/blog/:slug+',
+  '/credenciales/:slug+',
 ]
 
 const nextConfig: NextConfig = {
@@ -483,6 +483,35 @@ const nextConfig: NextConfig = {
         destination: '/:locale/projects',
         permanent: true,
       },
+      // /links universal (bio links en todas las redes) → /es/enlaces
+      {
+        source: '/links',
+        destination: '/es/enlaces',
+        permanent: true,
+      },
+      // /en/enlaces viejo → /en/links (nuevo segmento EN)
+      {
+        source: '/en/enlaces',
+        destination: '/en/links',
+        permanent: true,
+      },
+      // Alias fundador → sobre-mi
+      {
+        source: '/es/fundador',
+        destination: '/es/sobre-mi',
+        permanent: true,
+      },
+      {
+        source: '/en/founder',
+        destination: '/en/about',
+        permanent: true,
+      },
+      // Alias trayectoria → cv
+      {
+        source: '/es/trayectoria',
+        destination: '/es/cv',
+        permanent: true,
+      },
       {
         source: '/es/libros',
         destination: '/es/recursos',
@@ -525,12 +554,20 @@ const nextConfig: NextConfig = {
     return [
       {
         // Cubre /idea, /idea/ y cualquier archivo debajo. No casa con /ideas.
-        source: '/idea/:path*',
+        source: '/idea/:path+',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
         // Imágenes de publicaciones en redes (alojadas aquí para Postiz). No indexar.
-        source: '/redes/:path*',
+        source: '/redes/:path+',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/:path(demo-[^/]+)',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/:locale(es|en)/:path(demo-[^/]+)',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {

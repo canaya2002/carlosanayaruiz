@@ -79,13 +79,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  min-width: 0;
-  min-height: 52px;
+  min-width: 44px;
+  min-height: 44px;
   border: none;
   border-radius: 0.75rem;
   background: none;
   cursor: pointer;
-  padding: 0.4rem 0.5rem;
+  padding: 0.5rem;
   isolation: isolate;
   transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -3788,7 +3788,7 @@ section.cases-preview {
   font: inherit;
   font-size: 0.82rem;
   font-weight: 560;
-  color: #94a3b8;
+  color: #475569;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.2s cubic-bezier(0.23, 1, 0.32, 1);
@@ -3857,7 +3857,7 @@ section.cases-preview {
   font: inherit;
   font-size: 0.72rem;
   font-weight: 560;
-  color: #94a3b8;
+  color: #475569;
   cursor: pointer;
   transition: color 0.2s;
   isolation: isolate;
@@ -3938,7 +3938,7 @@ section.cases-preview {
 .v5-status {
   font-size: 0.68rem;
   font-weight: 600;
-  color: #64748b;
+  color: #475569;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -3980,7 +3980,7 @@ section.cases-preview {
   margin: 0;
   font-size: 0.72rem;
   font-weight: 500;
-  color: #94a3b8;
+  color: #64748b;
   line-height: 1.5;
 }
 
