@@ -2,11 +2,30 @@
 
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'motion/react'
 import { SOCIAL_LINKS } from '@/lib/constants'
 
 const CYCLE_MS = 4200
 const RESUME_MS = 8000
+
+function glowVars(hex: string) {
+  const dark = hex === '#000000' || hex === '#181717' || hex === '#0F172A'
+  const c = dark ? '100,116,139' : hexToRgb(hex)
+  return {
+    '--social-accent': hex === '#000000' || hex === '#181717' ? '#475569' : hex,
+    '--social-glow': `rgba(${c},0.16)`,
+    '--social-glow-b': `rgba(${c},0.10)`,
+    '--social-glow-c': `rgba(${c},0.11)`,
+    '--social-halo': `rgba(${c},0.22)`,
+    '--social-shadow': `rgba(${c},0.18)`,
+  } as React.CSSProperties
+}
+
+function hexToRgb(hex: string) {
+  const h = hex.replace('#', '')
+  const n = parseInt(h, 16)
+  return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`
+}
 
 interface FeedItem {
   title: { es: string; en: string }
@@ -278,13 +297,31 @@ export function PublicBuild({ en }: { en: boolean }) {
   const net = NETWORKS[active]
   const feedItems = useMemo(() => net.feed, [net])
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  const rawY = useTransform(scrollYProgress, [0, 0.3], [40, 0])
+  const rawOpacity = useTransform(scrollYProgress, [0, 0.25], [0, 1])
+  const entranceY = useSpring(rawY, { stiffness: 120, damping: 20 })
+  const entranceOpacity = useSpring(rawOpacity, { stiffness: 120, damping: 20 })
+
+  const sectionStyle = useMemo(
+    () => glowVars(net.brandColor),
+    [net.brandColor]
+  )
+
   return (
     <section
       ref={sectionRef}
       className="trust-public social-band"
       aria-labelledby="publico-title"
+      style={sectionStyle}
     >
-      <div className="social-stage">
+      <motion.div
+        className="social-stage"
+        style={{ y: entranceY, opacity: entranceOpacity }}
+      >
         {/* ── Header ── */}
         <div className="social-header">
           <div className="social-status" aria-hidden="true">
@@ -340,6 +377,7 @@ export function PublicBuild({ en }: { en: boolean }) {
                 data-brand={n.brand}
                 onClick={() => selectNetwork(i)}
                 aria-label={en ? n.dockLabel.en : n.dockLabel.es}
+                style={{ '--i': i } as React.CSSProperties}
               >
                 {i === active && (
                   <motion.span
@@ -378,10 +416,10 @@ export function PublicBuild({ en }: { en: boolean }) {
               key={`feed-${active}`}
               className="social-spotlight"
               aria-live="polite"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 26, mass: 0.8 }}
             >
               <div className="social-spotlight-head">
                 <span className="social-spotlight-badge" data-brand={net.brand}>
@@ -422,9 +460,9 @@ export function PublicBuild({ en }: { en: boolean }) {
                           <Image
                             src={item.cover}
                             alt=""
-                            width={96}
-                            height={54}
-                            sizes="96px"
+                            width={480}
+                            height={270}
+                            sizes="(min-width: 640px) 240px, 90vw"
                             loading="lazy"
                             unoptimized
                           />
@@ -445,6 +483,11 @@ export function PublicBuild({ en }: { en: boolean }) {
                             {item.repoName}
                           </span>
                         )}
+                        <span className="social-feed-pill">
+                          {item.lang
+                            ? item.lang
+                            : (en ? item.meta.en : item.meta.es)}
+                        </span>
                         <span className="social-feed-title">
                           {en ? item.title.en : item.title.es}
                         </span>
@@ -458,7 +501,7 @@ export function PublicBuild({ en }: { en: boolean }) {
                               {item.lang}
                             </span>
                           )}
-                          {!item.lang && (en ? item.meta.en : item.meta.es)}
+                          {!item.lang && (en ? 'Read article' : 'Leer artículo')}
                           {isExt && (
                             <svg
                               className="social-feed-ext"
@@ -479,6 +522,7 @@ export function PublicBuild({ en }: { en: boolean }) {
                           )}
                         </span>
                       </span>
+                      <span className="social-feed-arrow" aria-hidden="true">→</span>
                     </a>
                   )
                 })}
@@ -509,7 +553,7 @@ export function PublicBuild({ en }: { en: boolean }) {
             {en ? 'First version in 5 days' : 'Primera versión en 5 días'}
           </span>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

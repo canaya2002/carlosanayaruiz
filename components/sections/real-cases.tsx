@@ -10,6 +10,92 @@ import { CaseLiveDemo } from './case-live-demos'
 
 const AUTO_MS = 8000
 
+function hexToRgb(hex: string) {
+  const h = hex.replace('#', '')
+  return `${parseInt(h.slice(0, 2), 16)}, ${parseInt(h.slice(2, 4), 16)}, ${parseInt(h.slice(4, 6), 16)}`
+}
+
+function accentVars(hex: string): React.CSSProperties {
+  const rgb = hexToRgb(hex)
+  return {
+    '--case-accent': hex,
+    '--case-accent-rgb': rgb,
+    '--case-accent-light': `rgba(${rgb}, 0.65)`,
+    '--case-accent-muted': `rgba(${rgb}, 0.25)`,
+    '--case-glow': `rgba(${rgb}, 0.07)`,
+    '--case-glow-b': `rgba(${rgb}, 0.04)`,
+  } as React.CSSProperties
+}
+
+function useTilt(enabled: boolean) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !enabled) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if ('ontouchstart' in window) return
+
+    const handleMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect()
+      const x = (e.clientX - rect.left) / rect.width - 0.5
+      const y = (e.clientY - rect.top) / rect.height - 0.5
+      el.style.transform =
+        `perspective(800px) rotateY(${x * 6}deg) rotateX(${y * -4}deg)`
+    }
+
+    const handleLeave = () => {
+      el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)'
+      el.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)'
+      const clear = () => { el.style.transition = '' }
+      el.addEventListener('transitionend', clear, { once: true })
+    }
+
+    el.addEventListener('mousemove', handleMove)
+    el.addEventListener('mouseleave', handleLeave)
+    return () => {
+      el.removeEventListener('mousemove', handleMove)
+      el.removeEventListener('mouseleave', handleLeave)
+    }
+  }, [enabled])
+
+  return ref
+}
+
+function MetricChips({
+  metrics,
+  en,
+}: {
+  metrics: RealCase['metrics']
+  en: boolean
+}) {
+  if (!metrics || metrics.length === 0) return null
+  const show = metrics.slice(0, 2)
+  return (
+    <div className="showcase-chips" aria-hidden="true">
+      {show.map((m, i) => (
+        <motion.div
+          key={m.value}
+          className="showcase-chip"
+          data-pos={i}
+          initial={{ opacity: 0, y: 12, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.95 }}
+          transition={{
+            type: 'spring',
+            stiffness: 320,
+            damping: 28,
+            delay: 0.3 + i * 0.12,
+          }}
+        >
+          <strong>{m.value}</strong>
+          <span>{en ? m.label.en : m.label.es}</span>
+        </motion.div>
+      ))}
+    </div>
+  )
+}
+
 function CaseModal({
   item,
   en,
@@ -208,7 +294,7 @@ function BrowserFrame({ item, en }: { item: RealCase; en: boolean }) {
           width={item.image.width}
           height={item.image.height}
           sizes="(min-width: 768px) 540px, 90vw"
-          loading="lazy"
+          loading="eager"
           unoptimized
         />
       </div>
@@ -225,6 +311,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const count = REAL_CASES.length
   const sectionRef = useRef<HTMLDivElement>(null)
   const intervalRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const tiltRef = useTilt(isVisible && viewMode === 'real')
 
   const modalCase = modalId
     ? REAL_CASES.find((c) => c.id === modalId) ?? null
@@ -306,7 +393,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const progressPlayState = animationShouldRun ? 'running' : 'paused'
 
   return (
-    <div className="showcase-wrap" ref={sectionRef}>
+    <div className="showcase-wrap" ref={sectionRef} style={accentVars(item.accent)}>
       <div
         className="showcase-tabs"
         role="tablist"
@@ -336,6 +423,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
 
       <div
         className="showcase-stage"
+        style={accentVars(item.accent)}
         onMouseEnter={hoverPause}
         onMouseLeave={hoverResume}
         onFocus={hoverPause}
@@ -344,7 +432,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
         <div className="showcase-stage-veil" aria-hidden="true" />
 
         <div className="showcase-view">
-          <div className="showcase-demo">
+          <div className="showcase-demo" ref={tiltRef}>
             <div className="showcase-view-switch">
               <button
                 type="button"
@@ -364,57 +452,72 @@ export function RealCaseGrid({ en }: { en: boolean }) {
               </button>
             </div>
             {viewMode === 'real' ? (
-              <BrowserFrame item={item} en={en} />
+              <motion.div
+                key={`real-${item.id}`}
+                initial={{ opacity: 0, y: 10, scale: 0.985, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <BrowserFrame item={item} en={en} />
+                <MetricChips metrics={item.metrics} en={en} />
+              </motion.div>
             ) : (
-              <CaseLiveDemo
-                caseId={item.id}
-                en={en}
-                isVisible={isVisible && !modalId}
-              />
+              <motion.div
+                key={`demo-${item.id}`}
+                initial={{ opacity: 0, y: 10, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <CaseLiveDemo
+                  caseId={item.id}
+                  en={en}
+                  isVisible={isVisible && !modalId}
+                />
+              </motion.div>
             )}
           </div>
 
           <motion.div
+            key={`info-${item.id}`}
             className="showcase-info"
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="showcase-eyebrow">
-              {en ? item.statusLabel.en : item.statusLabel.es}
-            </span>
-            <h3 className="showcase-name">{name}</h3>
-            <p className="showcase-summary">
-              {en ? item.cardSummary.en : item.cardSummary.es}
-            </p>
+              <span className="showcase-eyebrow">
+                {en ? item.statusLabel.en : item.statusLabel.es}
+              </span>
+              <h3 className="showcase-name">{name}</h3>
+              <p className="showcase-summary">
+                {en ? item.cardSummary.en : item.cardSummary.es}
+              </p>
 
-            <ul className="showcase-deliverables">
-              {deliverables.map((m) => (
-                <li key={m.es} className="showcase-deliverable">
-                  <span className="showcase-check-mark" aria-hidden="true" />
-                  <span>{en ? m.en : m.es}</span>
-                </li>
-              ))}
-            </ul>
+              <ul className="showcase-deliverables">
+                {deliverables.map((m) => (
+                  <li key={m.es} className="showcase-deliverable">
+                    <span className="showcase-check-mark" aria-hidden="true" />
+                    <span>{en ? m.en : m.es}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <div className="showcase-stack-row">
-              {item.stack.map((s) => (
-                <span key={s} className="showcase-tech">
-                  {s}
-                </span>
-              ))}
-            </div>
+              <div className="showcase-stack-row">
+                {item.stack.map((s) => (
+                  <span key={s} className="showcase-tech">
+                    {s}
+                  </span>
+                ))}
+              </div>
 
-            <button
-              type="button"
-              className="showcase-cta"
-              onClick={() => setModalId(item.id)}
-            >
-              {en ? 'View full case' : 'Ver caso completo'}
-              <span aria-hidden="true"> →</span>
-            </button>
-          </motion.div>
+              <button
+                type="button"
+                className="showcase-cta"
+                onClick={() => setModalId(item.id)}
+              >
+                {en ? 'View full case' : 'Ver caso completo'}
+                <span aria-hidden="true"> →</span>
+              </button>
+            </motion.div>
         </div>
       </div>
 

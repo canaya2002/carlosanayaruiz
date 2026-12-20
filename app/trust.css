@@ -3400,9 +3400,11 @@
   transform: scale(0.95);
 }
 .social-band .social-active-ring {
-  border-radius: 1rem;
-  background: #ffffff;
-  box-shadow: 0 10px 28px rgb(15 23 42 / 0.08), 0 0 0 1px rgb(15 23 42 / 0.06);
+  border-radius: 50%;
+  inset: -8px;
+  background: radial-gradient(circle at center, var(--social-halo, rgba(99,102,241,0.18)) 0%, transparent 70%);
+  box-shadow: none;
+  border: none;
 }
 .social-band .social-icon-svg {
   width: 40px;
@@ -3440,4 +3442,476 @@
 .social-band .social-icon-btn[data-active] .social-icon-label {
   color: #0F172A;
   font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   V4: Apple Keynote × ClickUp — Alive, Luminous, Kinetic
+   Ambient glows, floating icons, brand halos, luminous canvas
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── SOCIAL SECTION: Ambient Glow + Floating Icons + Brand Halo ── */
+
+.social-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 20%, var(--social-glow, rgba(99,102,241,0.16)), transparent 70%),
+    radial-gradient(ellipse 55% 65% at 20% 80%, var(--social-glow-b, rgba(99,102,241,0.10)), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 80% 60%, var(--social-glow-c, rgba(99,102,241,0.11)), transparent 65%);
+  transition: background 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.social-band .social-stage { position: relative; z-index: 1; }
+
+/* Floating motion — staggered per icon via --i */
+@keyframes social-float {
+  0%, 100% { transform: translateY(0); }
+  33% { transform: translateY(-5px); }
+  66% { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .social-band .social-icon-btn {
+    animation: social-float 4s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.4s);
+  }
+  .social-band .social-icon-btn:hover,
+  .social-band .social-icon-btn[data-active] {
+    animation-play-state: paused;
+  }
+}
+
+/* Brand-colored radial halo behind active icon — NO white square */
+.social-band .social-active-ring {
+  background: radial-gradient(
+    circle at center,
+    var(--social-halo, rgba(99,102,241,0.22)) 0%,
+    var(--social-halo, rgba(99,102,241,0.08)) 45%,
+    transparent 70%
+  );
+  box-shadow: none;
+  border: none;
+}
+
+/* Hover lift with spring scale */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .social-band .social-icon-btn:hover {
+    transform: translateY(-5px) scale(1.1);
+  }
+}
+
+/* Counter shimmer sweep */
+.social-band .social-counter-num {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #0f172a 0%, #0f172a 35%,
+    var(--social-accent, #6366f1) 50%,
+    #0f172a 65%, #0f172a 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .social-band .social-counter-num {
+    animation: counter-shimmer 5s ease-in-out infinite;
+  }
+}
+
+@keyframes counter-shimmer {
+  0%, 20% { background-position: 100% center; }
+  50%, 70% { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-band .social-counter-num {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: #0f172a;
+  }
+  .social-band .social-icon-btn {
+    animation: none !important;
+  }
+}
+
+/* Spotlight glassmorphic with brand tint */
+.social-band .social-spotlight {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow:
+    0 4px 24px rgba(0,0,0,0.04),
+    0 1px 2px rgba(0,0,0,0.02),
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    0 0 0 1px var(--social-glow-c, rgba(99,102,241,0.06));
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+
+/* Spotlight CTA — vibrant brand pill */
+.social-band .social-spotlight-cta {
+  background: var(--social-accent, #6366f1);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 12px var(--social-shadow, rgba(99,102,241,0.18));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.18s, filter 0.18s;
+}
+.social-band .social-spotlight-cta:hover {
+  background: var(--social-accent, #6366f1);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px var(--social-shadow, rgba(99,102,241,0.24));
+  filter: brightness(1.08);
+}
+.social-band .social-spotlight-cta:active { transform: scale(0.97); }
+
+/* Feed: 2-column showcase card grid */
+.social-band .social-spotlight-feed {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (max-width: 640px) {
+  .social-band .social-spotlight-feed { grid-template-columns: 1fr; }
+}
+
+/* Vertical cards with large 16:9 thumbnails on top */
+.social-band .social-feed-card {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s, border-color 0.22s;
+}
+.social-band .social-feed-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+  border-color: rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.85);
+}
+
+.social-band .social-feed-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+.social-band .social-feed-thumb img {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-band .social-feed-card:hover .social-feed-thumb img {
+  transform: scale(1.04);
+}
+
+.social-band .social-feed-body {
+  padding: 0.65rem 0.75rem 0.75rem;
+  gap: 0.25rem;
+}
+
+/* Category pill badge */
+.social-feed-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  background: var(--social-glow, rgba(99,102,241,0.08));
+  color: var(--social-accent, #6366f1);
+  line-height: 1.4;
+}
+
+.social-band .social-feed-title {
+  font-size: 0.88rem;
+  font-weight: 640;
+  color: #0f172a;
+  -webkit-line-clamp: 3;
+}
+
+/* Hover arrow */
+.social-feed-arrow {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--social-accent, #6366f1);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.social-band .social-feed-card:hover .social-feed-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── CASES SECTION: Luminous Apple Keynote Canvas ── */
+
+/* Full-bleed luminous section background */
+section.cases-preview {
+  position: relative;
+  z-index: 1;
+  background: #ffffff !important;
+  /* Full-bleed: .saas-page has overflow-x: clip, so shadows/clip-path cannot
+     escape the 1120px column. Widen the section itself instead. */
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: max(1rem, calc((100% - 1120px) / 2)) !important;
+  overflow: visible;
+}
+
+/* Ambient accent glow on the wrapper (receives --case-accent from JS) */
+.showcase-wrap {
+  position: relative;
+}
+.showcase-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -4rem -2rem;
+  background:
+    radial-gradient(ellipse 70% 50% at 60% 20%, var(--case-glow, rgba(124,58,237,0.10)), transparent 65%),
+    radial-gradient(ellipse 55% 65% at 25% 80%, var(--case-glow-b, rgba(124,58,237,0.07)), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 55%, var(--case-glow, rgba(124,58,237,0.06)), transparent 55%);
+  transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Replace dark stage with luminous pearl */
+.showcase-wrap .showcase-stage,
+.showcase-stage {
+  background: rgba(250,251,253,0.85) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.03),
+    0 8px 32px rgba(0,0,0,0.04) !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Accent-reactive inner veil */
+.showcase-stage-veil {
+  background:
+    radial-gradient(ellipse 70% 50% at 65% 25%, var(--case-glow, rgba(124,58,237,0.09)), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 25% 75%, var(--case-glow-b, rgba(124,58,237,0.06)), transparent 60%) !important;
+  transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Text colors for light surface */
+.showcase-eyebrow { color: var(--case-accent, #6d28d9) !important; }
+.showcase-name { color: #0f172a !important; }
+.showcase-summary { color: #475569 !important; }
+.showcase-deliverable { color: #334155 !important; }
+
+.showcase-check-mark {
+  background: rgba(34,197,94,0.12) !important;
+}
+.showcase-check-mark::after {
+  border-color: #16a34a !important;
+}
+
+.showcase-tech {
+  color: #475569 !important;
+  background: rgba(0,0,0,0.04) !important;
+  border-color: rgba(0,0,0,0.08) !important;
+}
+
+.showcase-cta {
+  color: #0f172a !important;
+  border-color: rgba(0,0,0,0.12) !important;
+  background: rgba(0,0,0,0.04) !important;
+}
+.showcase-cta:hover {
+  background: rgba(0,0,0,0.08) !important;
+  border-color: rgba(0,0,0,0.18) !important;
+}
+.showcase-cta:focus-visible {
+  outline: 2px solid var(--case-accent, #6d28d9) !important;
+  outline-offset: 2px;
+}
+
+/* View switch for light surface */
+.showcase-view-switch {
+  background: rgba(0,0,0,0.04) !important;
+}
+.view-sw {
+  color: #64748b !important;
+}
+.view-sw[data-active] {
+  background: #fff !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important;
+}
+
+/* Ultra-clean browser frame */
+.browser-frame {
+  border-radius: 1rem !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  background: #fff !important;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.04),
+    0 8px 32px rgba(0,0,0,0.06),
+    0 24px 56px rgba(0,0,0,0.07) !important;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .browser-frame:hover {
+    box-shadow:
+      0 4px 16px rgba(0,0,0,0.06),
+      0 16px 48px rgba(0,0,0,0.09),
+      0 32px 72px rgba(0,0,0,0.1) !important;
+    transform: translateY(-3px) !important;
+  }
+}
+.browser-chrome {
+  background: rgba(255,255,255,0.95) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+  padding: 0.4rem 0.75rem !important;
+}
+.browser-dots span {
+  width: 8px !important;
+  height: 8px !important;
+}
+
+/* Progress strip for light surface */
+.showcase-progress-track {
+  background: rgba(0,0,0,0.06) !important;
+}
+.showcase-progress-track:hover {
+  background: rgba(0,0,0,0.1) !important;
+}
+.showcase-progress-track[data-past] {
+  background: var(--case-accent-muted, rgba(124,58,237,0.25)) !important;
+}
+.showcase-progress-beam {
+  background: linear-gradient(90deg, var(--case-accent, #7c3aed), var(--case-accent-light, #a78bfa)) !important;
+}
+
+/* Showcase tabs accent */
+.showcase-tab[data-active] {
+  background: var(--case-accent, #0f172a) !important;
+  border-color: var(--case-accent, #0f172a) !important;
+}
+.showcase-tab-pill {
+  background: var(--case-accent, #0f172a) !important;
+}
+
+/* ── Floating metric chips ── */
+.showcase-chips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.showcase-chip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.85rem;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.06),
+    0 1px 2px rgba(0,0,0,0.03);
+  pointer-events: auto;
+}
+
+.showcase-chip strong {
+  font-size: 1.1rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--case-accent, #6d28d9);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.showcase-chip > span {
+  font-size: 0.62rem;
+  font-weight: 540;
+  color: #64748b;
+  line-height: 1.2;
+  max-width: 10rem;
+}
+
+.showcase-chip[data-pos='0'] {
+  top: 12%;
+  right: -1rem;
+}
+
+.showcase-chip[data-pos='1'] {
+  bottom: 18%;
+  right: -0.5rem;
+}
+
+@media (max-width: 768px) {
+  .showcase-chips { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-chip {
+    animation: chip-float 5s ease-in-out infinite;
+  }
+  .showcase-chip[data-pos='1'] {
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Demo screens inside light stage keep their own glass modifier */
+.showcase-demo .demo-glass {
+  border-radius: 0.75rem;
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.08),
+    0 12px 40px rgba(0,0,0,0.1);
+}
+
+/* ── Reduced motion overrides for v4 ── */
+@media (prefers-reduced-motion: reduce) {
+  .showcase-chip { animation: none !important; }
+  .social-band::before { transition: none !important; }
+  .showcase-stage-veil { transition: none !important; }
+  .showcase-wrap::before { transition: none !important; }
+  .social-feed-arrow { display: none !important; }
+}
+
+/* ── Perf: contain new layers ── */
+.social-band::before,
+.showcase-stage-veil {
+  contain: strict;
+}
+
+/* Showcase demo area needs relative for chip positioning */
+.showcase-demo {
+  position: relative;
 }
