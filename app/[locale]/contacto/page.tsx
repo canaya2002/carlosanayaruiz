@@ -279,6 +279,20 @@ export default async function ContactPage({ params }: Props) {
                   </a>
                 </p>
 
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <AgendaCta className="btn-primary" location="contact-hero">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
+                  </AgendaCta>
+                  <WhatsAppCta
+                    placement="contact-hero"
+                    label={en ? 'WhatsApp' : 'WhatsApp'}
+                    message={en
+                      ? 'Hi Carlos — I found you through your contact page. I want to talk about '
+                      : 'Hola Carlos, te escribo desde tu página de contacto. Quiero hablar de '}
+                  />
+                </div>
+
                 <p className="stamp mt-8">{t('responseTime')}</p>
                 <p className="mt-3 max-w-[54ch] text-sm text-ink-subtle">
                   {en

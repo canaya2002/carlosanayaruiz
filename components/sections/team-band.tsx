@@ -77,7 +77,7 @@ function TeamModal({
   const isCarlos = person.slug === 'carlos-anaya-ruiz'
 
   return (
-    <div
+    <motion.div
       className="trust-modal-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
@@ -85,8 +85,18 @@ function TeamModal({
       role="dialog"
       aria-modal="true"
       aria-label={person.name}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="trust-modal">
+      <motion.div
+        className="trust-modal"
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ type: 'spring', duration: 0.4, bounce: 0 }}
+      >
         <button
           className="trust-modal-close"
           onClick={onClose}
@@ -213,8 +223,8 @@ function TeamModal({
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }
 
@@ -431,14 +441,17 @@ export function TeamBand({ en }: { en: boolean }) {
         </p>
       </div>
 
-      {modalPerson &&
-        typeof document !== 'undefined' &&
+      {typeof document !== 'undefined' &&
         createPortal(
-          <TeamModal
-            person={modalPerson}
-            en={en}
-            onClose={handleClose}
-          />,
+          <AnimatePresence>
+            {modalPerson && (
+              <TeamModal
+                person={modalPerson}
+                en={en}
+                onClose={handleClose}
+              />
+            )}
+          </AnimatePresence>,
           document.body
         )}
     </section>

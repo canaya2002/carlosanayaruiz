@@ -7,6 +7,7 @@ import {
   type FeaturedCase,
 } from '@/data/cases'
 import { RealCaseGrid } from '@/components/sections/real-cases'
+import { CasesProofLine } from '@/components/sections/cases-proof-line'
 
 /**
  * Una foto de AMBIENTE por giro (Pexels, ver public/photos/CREDITS.md). No
@@ -69,15 +70,11 @@ export function CasesPreview({ en }: { en: boolean }) {
             ? 'Five engagements published with the label the work actually has: product analysis, development and design, a design proposal, or an implementation. No invented impact figures, and no client reviews.'
             : 'Cinco trabajos publicados con la etiqueta que de verdad tienen: análisis de producto, desarrollo y diseño, propuesta, o implementación. Sin cifras de impacto inventadas y sin reseñas de clientes.'}
         </p>
-        <p className="proof-line">
-          <strong>
-            {CASE_PROJECTS.length} {en ? 'projects' : 'proyectos'}
-          </strong>
-          <span aria-hidden="true"> · </span>
-          <strong>
-            {COMPANY_COUNT} {en ? 'companies' : 'empresas'}
-          </strong>
-        </p>
+        <CasesProofLine
+          projectCount={CASE_PROJECTS.length}
+          companyCount={COMPANY_COUNT}
+          en={en}
+        />
       </div>
       <RealCaseGrid en={en} />
       <p className="section-more">

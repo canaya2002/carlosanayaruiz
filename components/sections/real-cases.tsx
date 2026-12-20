@@ -2,20 +2,18 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { REAL_CASES, type RealCase } from '@/data/real-cases'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'motion/react'
 import { CaseLiveDemo } from './case-live-demos'
 
-const AUTO_MS = 8000
-
-const CASE_VISUALS: Record<string, string> = {
-  mesivia: '/visuals/cases/mesivia-studio.webp',
-  obsivia: '/visuals/cases/obsivia-studio.webp',
-  'ia-guard': '/visuals/cases/iaguard-studio.webp',
-  astrova: '/visuals/cases/astrova-studio.webp',
-  inmigracion: '/visuals/cases/legal-studio.webp',
-}
+const AUTO_MS = 7500
+const SPRING = { stiffness: 400, damping: 30 }
+const TILT_SPRING = { stiffness: 150, damping: 20 }
+const TILT_IN = [-0.5, 0.5]
+const TILT_RX = [4, -4]
+const TILT_RY = [-6, 6]
 
 function CaseModal({
   item,
@@ -42,7 +40,7 @@ function CaseModal({
   const name = en ? item.name.en : item.name.es
 
   return (
-    <div
+    <motion.div
       className="trust-modal-overlay"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
@@ -50,8 +48,18 @@ function CaseModal({
       role="dialog"
       aria-modal="true"
       aria-label={name}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="trust-modal">
+      <motion.div
+        className="trust-modal"
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ type: 'spring', duration: 0.4, bounce: 0 }}
+      >
         <button
           className="trust-modal-close"
           onClick={onClose}
@@ -75,11 +83,7 @@ function CaseModal({
           </p>
           <h2 className="trust-modal-title">
             {item.href ? (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
                 {name}
               </a>
             ) : (
@@ -108,9 +112,7 @@ function CaseModal({
 
           {item.metrics && item.metrics.length > 0 && (
             <div className="trust-modal-section">
-              <h3>
-                {en ? 'Verified metrics' : 'Metricas verificadas'}
-              </h3>
+              <h3>{en ? 'Verified metrics' : 'Metricas verificadas'}</h3>
               <ul className="trust-modal-metrics">
                 {item.metrics.map((metric) => (
                   <li key={metric.value}>
@@ -148,8 +150,8 @@ function CaseModal({
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }
 
@@ -183,45 +185,56 @@ export function RealCaseCard({
 
 export function RealCaseGrid({ en }: { en: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0)
+  const [viewMode, setViewMode] = useState<'real' | 'demo'>('real')
   const [modalId, setModalId] = useState<string | null>(null)
   const [paused, setPaused] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const count = REAL_CASES.length
   const sectionRef = useRef<HTMLDivElement>(null)
   const intervalRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const reducedMotion = useRef(false)
+
+  const tiltX = useMotionValue(0)
+  const tiltY = useMotionValue(0)
+  const rawRotateX = useTransform(tiltY, TILT_IN, TILT_RX)
+  const rawRotateY = useTransform(tiltX, TILT_IN, TILT_RY)
+  const rotateX = useSpring(rawRotateX, TILT_SPRING)
+  const rotateY = useSpring(rawRotateY, TILT_SPRING)
 
   const modalCase = modalId
     ? REAL_CASES.find((c) => c.id === modalId) ?? null
     : null
   const handleClose = useCallback(() => setModalId(null), [])
 
-  // IntersectionObserver + visibilitychange to track isVisible
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    reducedMotion.current =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  }, [])
+
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting && document.visibilityState === 'visible')
+        setIsVisible(
+          entry.isIntersecting && document.visibilityState === 'visible'
+        )
       },
       { rootMargin: '150px' }
     )
     observer.observe(el)
-
     const handleVisibility = () => {
       if (document.visibilityState === 'hidden') {
         setIsVisible(false)
       } else {
-        // Re-check intersection when tab becomes visible again
         const rect = el.getBoundingClientRect()
-        const inView =
-          rect.bottom >= -150 &&
-          rect.top <= window.innerHeight + 150
-        setIsVisible(inView)
+        setIsVisible(
+          rect.bottom >= -150 && rect.top <= window.innerHeight + 150
+        )
       }
     }
     document.addEventListener('visibilitychange', handleVisibility)
-
     return () => {
       observer.disconnect()
       document.removeEventListener('visibilitychange', handleVisibility)
@@ -230,26 +243,20 @@ export function RealCaseGrid({ en }: { en: boolean }) {
 
   const selectIdx = useCallback((i: number) => {
     setActiveIdx(i)
+    setViewMode('real')
   }, [])
 
-  // Lightweight setInterval auto-advance — only when conditions are met
   useEffect(() => {
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (!isVisible || paused || !!modalId || reducedMotion) {
+    if (!isVisible || paused || !!modalId || reducedMotion.current) {
       if (intervalRef.current !== null) {
         clearInterval(intervalRef.current)
         intervalRef.current = null
       }
       return
     }
-
     intervalRef.current = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % count)
     }, AUTO_MS)
-
     return () => {
       if (intervalRef.current !== null) {
         clearInterval(intervalRef.current)
@@ -260,7 +267,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
 
   const item = REAL_CASES[activeIdx]
   const name = en ? item.name.en : item.name.es
-  const deliverables = item.modules.slice(0, 3)
+  const deliverables = item.modules.slice(0, 4)
 
   const hoverPause = useCallback(() => setPaused(true), [])
   const hoverResume = useCallback(() => setPaused(false), [])
@@ -268,133 +275,278 @@ export function RealCaseGrid({ en }: { en: boolean }) {
   const animationShouldRun = isVisible && !paused && !modalId
   const progressPlayState = animationShouldRun ? 'running' : 'paused'
 
+  const handleTiltMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (reducedMotion.current || 'ontouchstart' in window) return
+      const rect = e.currentTarget.getBoundingClientRect()
+      tiltX.set((e.clientX - rect.left) / rect.width - 0.5)
+      tiltY.set((e.clientY - rect.top) / rect.height - 0.5)
+    },
+    [tiltX, tiltY]
+  )
+
+  const handleTiltLeave = useCallback(() => {
+    tiltX.set(0)
+    tiltY.set(0)
+  }, [tiltX, tiltY])
+
   return (
-    <div className="showcase-wrap" ref={sectionRef}>
-      <div
-        className="showcase-tabs"
-        role="tablist"
-        aria-label={en ? 'Projects' : 'Proyectos'}
-      >
-        {REAL_CASES.map((c, i) => (
-          <button
-            key={c.id}
-            role="tab"
-            aria-selected={i === activeIdx}
-            className="showcase-tab"
-            data-active={i === activeIdx ? '' : undefined}
-            onClick={() => selectIdx(i)}
-            type="button"
+    <div className="v5-cases-section" ref={sectionRef}>
+      <div className="v5-cases-content">
+        {/* Tab row */}
+        <div className="v5-tabs-row">
+          <div
+            className="v5-tabs"
+            role="tablist"
+            aria-label={en ? 'Projects' : 'Proyectos'}
           >
-            {en ? c.name.en : c.name.es}
-            {i === activeIdx && (
-              <motion.span
-                className="showcase-tab-pill"
-                layoutId="case-tab-pill"
-                transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-              />
-            )}
-          </button>
-        ))}
-      </div>
-
-      <div
-        className="showcase-stage"
-        onMouseEnter={hoverPause}
-        onMouseLeave={hoverResume}
-        onFocus={hoverPause}
-        onBlur={hoverResume}
-      >
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={`bg-${item.id}`}
-            src={CASE_VISUALS[item.id] ?? ''}
-            alt=""
-            aria-hidden="true"
-            className="showcase-stage-bg"
-            initial={{ opacity: 0, scale: 1.04, filter: 'blur(12px)' }}
-            animate={{ opacity: 1, scale: 1.08, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, filter: 'blur(12px)' }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-          />
-        </AnimatePresence>
-        <div className="showcase-stage-veil" aria-hidden="true" />
-
-        <div className="showcase-view">
-          <div className="showcase-demo">
-            <CaseLiveDemo
-              caseId={item.id}
-              en={en}
-              isVisible={isVisible && !modalId}
-            />
+            {REAL_CASES.map((c, i) => (
+              <button
+                key={c.id}
+                role="tab"
+                aria-selected={i === activeIdx}
+                className="v5-tab"
+                data-active={i === activeIdx ? '' : undefined}
+                onClick={() => selectIdx(i)}
+                type="button"
+              >
+                {en ? c.name.en : c.name.es}
+                {i === activeIdx && (
+                  <motion.span
+                    className="v5-tab-line"
+                    layoutId="v5-tab-line"
+                    style={{ background: c.accent }}
+                    transition={{ type: 'spring', ...SPRING }}
+                  />
+                )}
+              </button>
+            ))}
           </div>
-
-          <div className="showcase-info">
-            <span className="showcase-eyebrow">
-              {en ? item.statusLabel.en : item.statusLabel.es}
+          <div className="v5-tabs-nav">
+            <span
+              className="v5-tab-idx"
+              style={{ color: item.accent }}
+            >
+              {String(activeIdx + 1).padStart(2, '0')}
+              {' / '}
+              {String(count).padStart(2, '0')}
             </span>
-            <h3 className="showcase-name">{name}</h3>
-            <p className="showcase-summary">
-              {en ? item.cardSummary.en : item.cardSummary.es}
-            </p>
-
-            <ul className="showcase-deliverables">
-              {deliverables.map((m) => (
-                <li key={m.es} className="showcase-deliverable">
-                  <span className="showcase-check-mark" aria-hidden="true" />
-                  <span>{en ? m.en : m.es}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="showcase-stack-row">
-              {item.stack.map((s) => (
-                <span key={s} className="showcase-tech">
-                  {s}
-                </span>
-              ))}
-            </div>
-
             <button
               type="button"
-              className="showcase-cta"
-              onClick={() => setModalId(item.id)}
+              className="v5-nav-btn"
+              onClick={() => selectIdx((activeIdx - 1 + count) % count)}
+              aria-label={en ? 'Previous' : 'Anterior'}
             >
-              {en ? 'View full case' : 'Ver caso completo'}
-              <span aria-hidden="true"> →</span>
+              ←
+            </button>
+            <button
+              type="button"
+              className="v5-nav-btn"
+              onClick={() => selectIdx((activeIdx + 1) % count)}
+              aria-label={en ? 'Next' : 'Siguiente'}
+            >
+              →
             </button>
           </div>
         </div>
-      </div>
 
-      <div className="showcase-progress-strip">
-        {REAL_CASES.map((c, i) => (
-          <button
-            key={c.id}
-            type="button"
-            className="showcase-progress-track"
-            data-active={i === activeIdx ? '' : undefined}
-            data-past={i < activeIdx ? '' : undefined}
-            onClick={() => selectIdx(i)}
-            aria-label={en ? c.name.en : c.name.es}
-          >
-            {i === activeIdx && (
-              <span
-                key={`beam-${activeIdx}`}
-                className="showcase-progress-beam"
-                style={{
-                  animationDuration: `${AUTO_MS}ms`,
-                  animationPlayState: progressPlayState,
+        {/* Stage */}
+        <div
+          className="v5-stage"
+          onMouseEnter={hoverPause}
+          onMouseLeave={hoverResume}
+          onFocus={hoverPause}
+          onBlur={hoverResume}
+        >
+          <div className="v5-inner">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`case-${item.id}`}
+                className="v5-content"
+                initial={{ opacity: 0, x: 20, scale: 0.985 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -20, scale: 0.98 }}
+                transition={{
+                  duration: 0.32,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-              />
-            )}
-          </button>
-        ))}
+              >
+                {/* Left: visual */}
+                <div className="v5-left">
+                  <div className="v5-switch">
+                    <button
+                      type="button"
+                      className="v5-sw-btn"
+                      data-active={viewMode === 'real' ? '' : undefined}
+                      onClick={() => setViewMode('real')}
+                    >
+                      {en ? 'Live site' : 'Vista real'}
+                      {viewMode === 'real' && (
+                        <motion.span
+                          className="v5-sw-pill"
+                          layoutId="v5-sw-pill"
+                          transition={{ type: 'spring', ...SPRING }}
+                        />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      className="v5-sw-btn"
+                      data-active={viewMode === 'demo' ? '' : undefined}
+                      onClick={() => setViewMode('demo')}
+                    >
+                      {en ? 'Interactive demo' : 'Demo interactiva'}
+                      {viewMode === 'demo' && (
+                        <motion.span
+                          className="v5-sw-pill"
+                          layoutId="v5-sw-pill"
+                          transition={{ type: 'spring', ...SPRING }}
+                        />
+                      )}
+                    </button>
+                  </div>
+
+                  {viewMode === 'real' ? (
+                    <motion.div
+                      className="v5-frame"
+                      style={{
+                        rotateX,
+                        rotateY,
+                        transformPerspective: 800,
+                      }}
+                      onMouseMove={handleTiltMove}
+                      onMouseLeave={handleTiltLeave}
+                    >
+                      {item.image && (
+                        <div className="v5-viewport">
+                          <Image
+                            src={item.image.src}
+                            alt={en ? item.image.alt.en : item.image.alt.es}
+                            width={item.image.width}
+                            height={item.image.height}
+                            sizes="(min-width: 768px) 540px, 90vw"
+                            loading="eager"
+                            unoptimized
+                          />
+                        </div>
+                      )}
+                    </motion.div>
+                  ) : (
+                    <CaseLiveDemo
+                      caseId={item.id}
+                      en={en}
+                      isVisible={isVisible && !modalId}
+                    />
+                  )}
+
+                  {item.metrics && item.metrics.length > 0 && (
+                    <div className="v5-dock">
+                      {item.metrics.slice(0, 4).map((m, i) => (
+                        <motion.div
+                          key={`${item.id}-${m.value}`}
+                          className="v5-chip"
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 300,
+                            damping: 26,
+                            delay: 0.2 + i * 0.08,
+                          }}
+                        >
+                          <strong>{m.value}</strong>
+                          <span>{en ? m.label.en : m.label.es}</span>
+                        </motion.div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Right: editorial */}
+                <div className="v5-right">
+                  <span className="v5-status">
+                    {en ? item.statusLabel.en : item.statusLabel.es}
+                  </span>
+
+                  <h3 className="v5-title">{name}</h3>
+                  <p className="v5-summary">
+                    {en ? item.cardSummary.en : item.cardSummary.es}
+                  </p>
+
+                  {/* Deliverables */}
+                  <ul className="v5-modules">
+                    {deliverables.map((m, idx) => (
+                      <motion.li
+                        key={`${item.id}-${m.es}`}
+                        className="v5-mod"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.2,
+                          delay: idx * 0.03,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      >
+                        {en ? m.en : m.es}
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  {/* Stack as text */}
+                  <p className="v5-stack-text">{item.stack.join(' · ')}</p>
+
+                  {/* CTA */}
+                  <button
+                    type="button"
+                    className="v5-cta-btn"
+                    onClick={() => setModalId(item.id)}
+                  >
+                    {en ? 'View full case' : 'Ver caso completo'}
+                    <span className="v5-cta-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Progress strip */}
+        <div className="v5-progress">
+          {REAL_CASES.map((c, i) => (
+            <button
+              key={c.id}
+              type="button"
+              className="v5-track"
+              data-active={i === activeIdx ? '' : undefined}
+              data-past={i < activeIdx ? '' : undefined}
+              onClick={() => selectIdx(i)}
+              aria-label={en ? c.name.en : c.name.es}
+            >
+              {i === activeIdx && (
+                <span
+                  key={`beam-${activeIdx}`}
+                  className="v5-beam"
+                  style={{
+                    animationDuration: `${AUTO_MS}ms`,
+                    animationPlayState: progressPlayState,
+                  }}
+                />
+              )}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {modalCase &&
-        typeof document !== 'undefined' &&
+      {/* Modal */}
+      {typeof document !== 'undefined' &&
         createPortal(
-          <CaseModal item={modalCase} en={en} onClose={handleClose} />,
+          <AnimatePresence>
+            {modalCase && (
+              <CaseModal item={modalCase} en={en} onClose={handleClose} />
+            )}
+          </AnimatePresence>,
           document.body
         )}
     </div>

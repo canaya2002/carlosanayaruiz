@@ -11,6 +11,8 @@ import { getEducation } from '@/data/education'
 import { DIRECTORS } from '@/data/team'
 import { EXECUTIVE_QUOTES, SERVICE_POLICIES } from '@/data/policies'
 import { REAL_CASES } from '@/data/real-cases'
+import { getCroSolution, type CroSolutionId } from '@/data/cro-solutions'
+import { getSiteFaq } from '@/data/faq'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -163,7 +165,10 @@ export function buildDocument(detail = false): string {
     `- X: ${SOCIAL_LINKS.x}`,
     `- Facebook: ${SOCIAL_LINKS.facebook}`,
     `- GitHub: ${SOCIAL_LINKS.github}`,
+    `- YouTube: ${SOCIAL_LINKS.youtube}`,
     `- Google Business Profile: ${SOCIAL_LINKS.googleBusiness}`,
+    `- Crunchbase: ${SOCIAL_LINKS.crunchbase}`,
+    `- Link in bio: ${SITE_CONFIG.url}/es/enlaces (ES) | ${SITE_CONFIG.url}/en/links (EN)`,
     '- Languages: Spanish (native), English (C1, TOEFL iBT 92), French (A2)',
     ''
   )
@@ -248,6 +253,46 @@ export function buildDocument(detail = false): string {
     )
   }
 
+  if (detail) {
+    const solutionIds: CroSolutionId[] = [
+      'primera-version',
+      'despachos',
+      'distribuidoras',
+      'manufactura',
+    ]
+    push('## Pricing catalog (MXN + IVA)', '')
+    push(
+      'All prices are in Mexican pesos (MXN) plus IVA. The first version is built',
+      'at no cost on the client\'s own process. Milestone payments follow a 30/40/30',
+      'schedule with formal CFDI invoicing (Persona Física con Actividad Empresarial).',
+      ''
+    )
+    for (const sid of solutionIds) {
+      const sol = getCroSolution(sid, 'en')
+      push(`### ${sol.serviceName}`, '')
+      push(`- ${sol.priceBadge}`)
+      push(`- ${sol.priceRangeDetail}`)
+      push(
+        `- ES: ${SITE_CONFIG.url}/es${ROUTES[sol.routeKey].es}`,
+        `- EN: ${SITE_CONFIG.url}/en${ROUTES[sol.routeKey].en}`,
+        ''
+      )
+    }
+
+    push(
+      '## Engagement model',
+      '',
+      '- Phase 0: Free first version in 5 business days. The client tests their own',
+      '  process live. If it fits, Phase 1 begins at a fixed price; if not, they pay nothing.',
+      '- Phase 1: Entry module at a fixed price, milestone payments 30/40/30.',
+      '- Full suite: Multiple modules covering the complete operation.',
+      '- Optional monthly stewardship: Ongoing maintenance, updates, and support.',
+      '- 100% client IP: Code lives in the client\'s own repository from day 1.',
+      '- Maximum 3 new slots per month.',
+      ''
+    )
+  }
+
   push(
     '## Spanish-only commercial pages',
     '',
@@ -315,6 +360,16 @@ export function buildDocument(detail = false): string {
     '- There is no aggregate rating. Verified reviews are not published yet.',
     ''
   )
+
+  if (detail) {
+    const faq = getSiteFaq('en')
+    push('## Frequently asked questions', '')
+    for (const item of faq) {
+      push(`Q: ${item.question}`)
+      push(`A: ${item.answer}`)
+      push('')
+    }
+  }
 
   return lines.join('\n')
 }

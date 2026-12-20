@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
-import { SOCIAL_LINKS } from '@/lib/constants'
+import { SOCIAL_LINKS, routeUrl } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/schema'
 import type { Locale } from '@/data/types'
@@ -51,6 +51,7 @@ export default async function AgendaPage({ params }: Props) {
         'Si vale la pena seguir, con un alcance cerrado.',
       ]
 
+  const pageUrl = routeUrl('agenda', locale)
   const agendaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -60,7 +61,8 @@ export default async function AgendaPage({ params }: Props) {
           { name: en ? 'Home' : 'Inicio', route: 'home' },
           { name: en ? 'Book 15 minutes' : 'Agenda 15 minutos', route: 'agenda' },
         ],
-        locale
+        locale,
+        pageUrl
       ),
     ],
   }

@@ -22,6 +22,7 @@ import {
   IconTikTok,
   IconWhatsApp,
   IconX,
+  IconYouTube,
 } from '@/components/links/icons'
 import './enlaces.css'
 
@@ -62,8 +63,8 @@ const COPY = {
     ],
     servicesT: 'Servicios',
     servicesS: 'Software a la medida, portales, IA, integraciones y SEO técnico',
-    projectsT: 'Casos y proyectos',
-    projectsS: 'Lo que hemos construido',
+    projectsT: 'Casos reales con nombre',
+    projectsS: 'Lo que hemos construido para empresas reales',
     blogT: 'Blog',
     blogS: 'Procesos, IA y software para empresas',
     liPersonal: ['Carlos', 'LinkedIn de Carlos Anaya Ruiz'],
@@ -76,6 +77,7 @@ const COPY = {
     md: 'Medium de Carlos Anaya Ruiz, artículos en inglés',
     gh: 'GitHub de Carlos Anaya Ruiz',
     tt: 'TikTok de Carlos Anaya Ruiz, @carlosanayaruiz',
+    yt: 'YouTube de Carlos Anaya Ruiz, @carlosanayaruiz',
     foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2026',
     privacy: 'Aviso de privacidad',
     lang: 'Idioma',
@@ -105,8 +107,8 @@ const COPY = {
     ],
     servicesT: 'Services',
     servicesS: 'Custom software, portals, AI, integrations and technical SEO',
-    projectsT: 'Case studies and projects',
-    projectsS: "What we've built",
+    projectsT: 'Named real cases',
+    projectsS: "What we've built for real companies",
     blogT: 'Blog',
     blogS: 'Processes, AI and software for businesses · in Spanish',
     liPersonal: ['Carlos', 'Carlos Anaya Ruiz on LinkedIn'],
@@ -119,6 +121,7 @@ const COPY = {
     md: 'Carlos Anaya Ruiz on Medium',
     gh: 'Carlos Anaya Ruiz on GitHub',
     tt: 'Carlos Anaya Ruiz on TikTok, @carlosanayaruiz',
+    yt: 'Carlos Anaya Ruiz on YouTube, @carlosanayaruiz',
     foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2026',
     privacy: 'Privacy notice',
     lang: 'Language',
@@ -157,7 +160,8 @@ export default async function LinksPage({ params }: Props) {
   setRequestLocale(locale)
   const en = locale === 'en'
   const c = COPY[locale]
-  const pageUrl = `${SITE_CONFIG.url}/${locale}/enlaces`
+  const seg = locale === 'en' ? 'links' : 'enlaces'
+  const pageUrl = `${SITE_CONFIG.url}/${locale}/${seg}`
 
   const graph = {
     '@context': 'https://schema.org',
@@ -167,7 +171,7 @@ export default async function LinksPage({ params }: Props) {
     name: c.title,
     description: c.description,
     inLanguage: locale,
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-20',
     mainEntity: {
       '@type': 'Person',
       '@id': `${SITE_CONFIG.url}/#person`,
@@ -191,12 +195,16 @@ export default async function LinksPage({ params }: Props) {
       },
       sameAs: [
         SOCIAL_LINKS.linkedin,
+        SOCIAL_LINKS.linkedinCompany,
         SOCIAL_LINKS.instagram,
         SOCIAL_LINKS.facebook,
         SOCIAL_LINKS.x,
         SOCIAL_LINKS.tiktok,
         SOCIAL_LINKS.medium,
         SOCIAL_LINKS.github,
+        SOCIAL_LINKS.youtube,
+        SOCIAL_LINKS.crunchbase,
+        SOCIAL_LINKS.googleBusiness,
       ],
     },
   }
@@ -205,9 +213,10 @@ export default async function LinksPage({ params }: Props) {
     { id: 'instagram', href: SOCIAL_LINKS.instagram, label: c.ig, Icon: IconInstagram },
     { id: 'x', href: SOCIAL_LINKS.x, label: c.x, Icon: IconX },
     { id: 'facebook', href: SOCIAL_LINKS.facebook, label: c.fb, Icon: IconFacebook },
+    { id: 'tiktok', href: SOCIAL_LINKS.tiktok, label: c.tt, Icon: IconTikTok },
+    { id: 'youtube', href: SOCIAL_LINKS.youtube, label: c.yt, Icon: IconYouTube },
     { id: 'medium', href: SOCIAL_LINKS.medium, label: c.md, Icon: IconMedium },
     { id: 'github', href: SOCIAL_LINKS.github, label: c.gh, Icon: IconGitHub },
-    { id: 'tiktok', href: SOCIAL_LINKS.tiktok, label: c.tt, Icon: IconTikTok },
   ]
 
   return (
@@ -345,7 +354,7 @@ export default async function LinksPage({ params }: Props) {
               </span>
               <Arrow />
             </Link>
-            <Link href="/proyectos" className="lnk-row lnk-up" style={d(3)} data-link-id="projects">
+            <Link href="/casos" className="lnk-row lnk-up" style={d(3)} data-link-id="cases">
               <span className="lnk-ico">
                 <IconProjects />
               </span>

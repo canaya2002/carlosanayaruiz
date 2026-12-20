@@ -30,6 +30,7 @@ export interface RealCase {
   status: CaseStatus
   statusLabel: { es: string; en: string }
   category: CaseCategory
+  accent: string
   summary: { es: string; en: string }
   cardSummary: { es: string; en: string }
   challenge: { es: string; en: string }
@@ -76,6 +77,7 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'Product and architecture analysis',
     },
     category: 'saas-ops',
+    accent: '#E8614D',
     summary: {
       es: 'Operación de restaurantes. El análisis cubre la carta digital, los códigos QR por mesa, el comandero, la pantalla de cocina, el inventario por receta y el panel de ventas. No es una implementación documentada y no publicamos métricas de impacto.',
       en: 'Restaurant operations. The analysis covers the digital menu, per-table QR codes, the order pad, the kitchen display, recipe-level inventory, and the sales panel. It is not a documented implementation, and no impact metrics are published.',
@@ -116,7 +118,7 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'Product and architecture analysis; not a documented implementation and no impact metrics are published.',
     },
     image: {
-      src: '/casos/mesivia-inicio.webp',
+      src: '/visuals/cases/real-mesivia.webp',
       width: 1600,
       height: 1000,
       alt: {
@@ -124,6 +126,19 @@ export const REAL_CASES: readonly RealCase[] = [
         en: 'Mesivia home screen, restaurant operations software',
       },
     },
+    metrics: [
+      {
+        value: 'QR + KDS',
+        label: {
+          es: 'QR por mesa y pantalla de cocina',
+          en: 'Per-table QR and kitchen display',
+        },
+      },
+      {
+        value: 'mesivia.com',
+        label: { es: 'En producción', en: 'In production' },
+      },
+    ],
   },
   {
     id: 'obsivia',
@@ -135,6 +150,7 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'Own product · product and architecture analysis',
     },
     category: 'fintech-ia',
+    accent: '#4F46E5',
     summary: {
       es: 'Plataforma financiera de Carlos Anaya Ruiz, no un cliente externo. El análisis cubre el sitio informativo, la calculadora, la tabla de amortización y las guías. No se publican métricas de impacto.',
       en: 'A financial platform owned by Carlos Anaya Ruiz, not an outside client. The analysis covers the informational site, the calculator, the amortization table, and the guides. No impact metrics are published.',
@@ -175,7 +191,7 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'An own product by Carlos Anaya Ruiz, not an outside client; no impact metrics are published.',
     },
     image: {
-      src: '/casos/obsivia-portada.webp',
+      src: '/visuals/cases/real-obsivia.webp',
       width: 1600,
       height: 1000,
       alt: {
@@ -183,6 +199,19 @@ export const REAL_CASES: readonly RealCase[] = [
         en: 'Obsivia home screen, a personal-loan platform',
       },
     },
+    metrics: [
+      {
+        value: 'Calculadora CAT',
+        label: {
+          es: 'Costo Anual Total interactiva',
+          en: 'Interactive Total Annual Cost',
+        },
+      },
+      {
+        value: 'obsivia.com',
+        label: { es: 'Producto propio', en: 'Own product' },
+      },
+    ],
   },
   {
     id: 'ia-guard',
@@ -191,6 +220,7 @@ export const REAL_CASES: readonly RealCase[] = [
     status: 'desarrollo',
     statusLabel: { es: 'Desarrollo y diseño', en: 'Development and design' },
     category: 'fintech-ia',
+    accent: '#06B6D4',
     summary: {
       es: 'Escuela de inteligencia artificial y ciberseguridad. El trabajo de desarrollo y diseño cubre el sitio público, el catálogo de carreras, el panel del estudiante, el pago y el verificador de certificados. No se publican métricas de impacto.',
       en: 'A school for artificial intelligence and cybersecurity. The development and design work covers the public site, the course catalogue, the student panel, checkout, and the certificate checker. No impact metrics are published.',
@@ -234,7 +264,7 @@ export const REAL_CASES: readonly RealCase[] = [
       'Stripe Checkout',
     ],
     image: {
-      src: '/casos/ia-guard-portada.webp',
+      src: '/visuals/cases/real-ia-guard.webp',
       width: 1600,
       height: 1000,
       alt: {
@@ -242,6 +272,22 @@ export const REAL_CASES: readonly RealCase[] = [
         en: 'IA Guard home screen, a school for AI and cybersecurity',
       },
     },
+    metrics: [
+      {
+        value: 'Plataforma EdTech',
+        label: {
+          es: 'Catálogo, panel y certificados',
+          en: 'Catalog, panel and certificates',
+        },
+      },
+      {
+        value: 'Desarrollo + Diseño',
+        label: {
+          es: 'Sitio y panel de estudiante',
+          en: 'Site and student panel',
+        },
+      },
+    ],
   },
   {
     id: 'astrova',
@@ -249,6 +295,7 @@ export const REAL_CASES: readonly RealCase[] = [
     status: 'diseno',
     statusLabel: { es: 'Diseño de solución', en: 'Solution design' },
     category: 'saas-ops',
+    accent: '#7C3AED',
     summary: {
       es: 'Diseño de una solución de CRM y de seguimiento para un grupo que combina reclutamiento y consultoría de tecnología. Es una propuesta de diseño, no una implementación documentada, y no tiene métricas.',
       en: 'Design of a CRM and follow-up solution for a group that combines recruiting and technology consulting. It is a design proposal, not a documented implementation, and it has no metrics.',
@@ -294,14 +341,30 @@ export const REAL_CASES: readonly RealCase[] = [
       en: 'Solution design proposal; not a documented implementation and no metrics are published.',
     },
     image: {
-      src: '/casos/astrova-crm.webp',
+      src: '/visuals/cases/real-astrova.webp',
       width: 1600,
-      height: 663,
+      height: 1000,
       alt: {
         es: 'Propuesta de CRM y seguimiento para Astrova Group',
         en: 'CRM and follow-up proposal for Astrova Group',
       },
     },
+    metrics: [
+      {
+        value: 'CRM Dual MX · US',
+        label: {
+          es: 'Reclutamiento y consultoría',
+          en: 'Recruiting and consulting',
+        },
+      },
+      {
+        value: 'Propuesta UX',
+        label: {
+          es: 'Diseño de solución',
+          en: 'Solution design',
+        },
+      },
+    ],
   },
   {
     id: 'inmigracion',
@@ -312,6 +375,7 @@ export const REAL_CASES: readonly RealCase[] = [
     status: 'implementacion',
     statusLabel: { es: 'Implementación', en: 'Implementation' },
     category: 'legaltech',
+    accent: '#059669',
     summary: {
       es: 'Implementación para un despacho, publicada sin el nombre de la firma. Las únicas cifras son las que Carlos aprobó.',
       en: 'An implementation for a firm, published without the firm’s name. The only figures are the ones Carlos approved.',
@@ -353,6 +417,15 @@ export const REAL_CASES: readonly RealCase[] = [
       'PostgreSQL',
       'Automatización documental e IA',
     ],
+    image: {
+      src: '/visuals/cases/real-inmigracion.webp',
+      width: 1600,
+      height: 1000,
+      alt: {
+        es: 'Portal jurídico bilingüe del despacho de inmigración',
+        en: 'Bilingual legal portal for the immigration law firm',
+      },
+    },
     metrics: [
       {
         value: '51%',

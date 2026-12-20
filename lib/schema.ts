@@ -273,6 +273,9 @@ const SAME_AS: string[] = [
   SOCIAL_LINKS.tiktok,
   SOCIAL_LINKS.medium,
   SOCIAL_LINKS.github,
+  SOCIAL_LINKS.youtube,
+  SOCIAL_LINKS.crunchbase,
+  SOCIAL_LINKS.googleBusiness,
 ]
 
 /** La consultora: su página de empresa en LinkedIn y las redes de la marca. */
@@ -284,7 +287,9 @@ const BUSINESS_SAME_AS: string[] = [
   SOCIAL_LINKS.tiktok,
   SOCIAL_LINKS.medium,
   SOCIAL_LINKS.github,
+  SOCIAL_LINKS.youtube,
   SOCIAL_LINKS.crunchbase,
+  SOCIAL_LINKS.googleBusiness,
 ]
 
 const directorId = (slug: string): string => `${BASE_URL}/#${slug}`
