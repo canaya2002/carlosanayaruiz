@@ -1,9 +1,9 @@
 ---
 n: 23
 title: "Next.js App Router: guía completa"
-seoTitle: "Next.js App Router: guía completa con ejemplos (2026)"
+seoTitle: "Next.js App Router 2026: Server Components, caché y errores"
 slug: "nextjs-app-router-guia-completa"
-description: "Aprende el App Router de Next.js paso a paso: layouts, Server Components, streaming, caché, server actions y cuándo conviene el Pages Router."
+description: "Guía de Next.js App Router 2026 con arquitectura real: Server Components, caché y revalidación, streaming y errores comunes al migrar desde Pages Router."
 category: "Desarrollo"
 keyword: "next.js app router"
 tipo: "pillar"
