@@ -268,19 +268,6 @@ export async function CroLandingView({
                 {spec.subtitle}
               </p>
             </BlurReveal>
-            {/* trust strip with key metrics */}
-            <div
-              className="cxr-trust-strip cx-in"
-              style={{ '--d': '120ms' } as React.CSSProperties}
-              aria-label={en ? 'Key metrics' : 'Métricas clave'}
-            >
-              {spec.proofMetrics.slice(0, 3).map((m) => (
-                <div key={m.label} className="cxr-trust-item">
-                  <strong>{m.value}</strong>
-                  <span>{m.label}</span>
-                </div>
-              ))}
-            </div>
             <div className="cx-cta-row cx-in" style={{ '--d': '160ms' } as React.CSSProperties}>
               <AgendaCta className="btn-primary cxr-btn-primary" location={`cro-hero-${id}`}>
                 {en ? 'Get your free first version' : 'Pide tu primera versión sin costo'}
