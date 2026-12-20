@@ -114,7 +114,7 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
       <Toast
         className="r9-hero-toast r10-hero-toast"
         delay={2.4}
-        t={{ icon: 'mail', title: t('Factura enviada a Acme', 'Invoice sent to Acme'), sub: t('F-2291 · $48,320 MXN', 'F-2291 · $48,320 MXN') }}
+        t={{ icon: 'mail', title: t('Factura enviada a cliente', 'Invoice sent to client'), sub: t('F-2291 · $48,320 MXN', 'F-2291 · $48,320 MXN') }}
       />
       <figcaption className="v8-hero-cap">{t('Interfaces de ejemplo', 'Example interfaces')}</figcaption>
     </figure>

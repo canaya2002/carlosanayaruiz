@@ -70,11 +70,11 @@ Lo que cambia es de dónde vienen los datos: directo de tus sistemas, sin copiar
 | Costo inicial | Bajo | Desarrollo inicial |
 | Mejor para | Pocos datos, una fuente, análisis puntual | Varias fuentes, decisiones semanales |
 
-### Ejemplo hipotético: Acme Distribuciones
+### Ejemplo hipotético: Distribuidora del Bajío
 
 *Ejemplo ilustrativo; la empresa y todos los números son ficticios.*
 
-Acme Distribuciones tiene un ERP para facturar, un CRM para el seguimiento de prospectos y una tienda en línea. Cada lunes, una analista arma el reporte de ventas en Excel:
+Distribuidora del Bajío tiene un ERP para facturar, un CRM para el seguimiento de prospectos y una tienda en línea. Cada lunes, una analista arma el reporte de ventas en Excel:
 
 - Le toma **6 horas por semana**: exportar, limpiar, cruzar clientes que vienen escritos distinto en cada sistema y armar tablas dinámicas.
 - 6 horas × 52 semanas = **312 horas al año**.
@@ -152,4 +152,4 @@ Ver también: [Power BI vs dashboard a la medida](/es/blog/power-bi-vs-dashboard
 
 1. Microsoft Support, "Excel specifications and limits": https://support.microsoft.com/en-gb/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3
 
-Precios del servicio: /es/precios. Ejemplo de Acme Distribuciones: hipotético, con la fórmula de la calculadora del sitio (horas × costo por hora).
+Precios del servicio: /es/precios. Ejemplo de Distribuidora del Bajío: hipotético, con la fórmula de la calculadora del sitio (horas × costo por hora).

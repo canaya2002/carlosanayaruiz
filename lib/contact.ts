@@ -63,6 +63,10 @@ export interface Lead {
   mensaje: string
   /** De qué página salió el mensaje. Contexto para responder. */
   origen?: string
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+  landing_page?: string
   locale: string
 }
 
@@ -141,6 +145,10 @@ async function guardar(lead: Lead): Promise<void> {
         sitio: lead.sitio ?? null,
         mensaje: lead.mensaje,
         origen: lead.origen ?? null,
+        utm_source: lead.utm_source ?? null,
+        utm_medium: lead.utm_medium ?? null,
+        utm_campaign: lead.utm_campaign ?? null,
+        landing_page: lead.landing_page ?? null,
         locale: lead.locale,
       }),
       signal: AbortSignal.timeout(6000),
@@ -332,6 +340,10 @@ export async function sendLead(
       .trim()
       .slice(0, LIMITES.mensaje),
     origen: limpio(raw.origen, 300) || undefined,
+    utm_source: limpio(raw.utm_source, 120) || undefined,
+    utm_medium: limpio(raw.utm_medium, 120) || undefined,
+    utm_campaign: limpio(raw.utm_campaign, 120) || undefined,
+    landing_page: limpio(raw.landing_page, 180) || undefined,
     locale: raw.locale === 'en' ? 'en' : 'es',
   }
 
@@ -379,6 +391,10 @@ export async function sendLead(
     ['Asunto', lead.asunto],
     ['Sitio', lead.sitio],
     ['Origen', lead.origen],
+    ['Landing', lead.landing_page],
+    ['UTM Source', lead.utm_source],
+    ['UTM Medium', lead.utm_medium],
+    ['UTM Campaign', lead.utm_campaign],
     ['Idioma', lead.locale],
   ]
 

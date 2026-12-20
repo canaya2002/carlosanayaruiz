@@ -23,6 +23,7 @@ import { PriceLine } from '@/components/sections/catalog-pages'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WORK_PHASES } from '@/data/practice'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { CroHubStrip } from '@/components/sections/cro-hub-strip'
 import { HydrateNear } from '@/components/motion/hydrate-near'
 import { Tilt } from '@/components/interactive/tilt'
 import { Demo, type DemoKind } from '@/components/interactive/demo'
@@ -198,12 +199,15 @@ export default async function ServicesHubPage({ params }: Props) {
                 </p>
                 <PriceLine en={en} />
 
-                <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
-                  <Link className="btn-primary" href="/contacto">
-                    {t('ctaPrimary')}
+                <p className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <AgendaCta className="btn-primary" location="service-hero">
+                    {en ? 'Book 15 min on Cal.com' : 'Agendar 15 min en Cal.com'}
                     <span className="btn-arrow" aria-hidden="true">→</span>
-                  </Link>
-                  <WhatsAppCta placement="service-hero" />
+                  </AgendaCta>
+                  <WhatsAppCta
+                    placement="service-hero"
+                    message="Hola Carlos, vengo de /es/servicios y quiero revisar la primera versión sin costo en 5 días."
+                  />
                   <Link className="link-stylus" href="/sobre-mi">
                     {t('ctaTertiary')} →
                   </Link>
@@ -642,6 +646,7 @@ export default async function ServicesHubPage({ params }: Props) {
             </ol>
           </section>
 
+          <CroHubStrip en={en} />
           <ServicePolicies en={en} />
 
           {/* ── DEL REGISTRO ──

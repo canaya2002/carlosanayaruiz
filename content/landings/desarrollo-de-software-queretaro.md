@@ -29,7 +29,7 @@ Detrás de esos nombres hay una cadena de proveedores pequeños y medianos. Ello
 
 **Empresas de servicios y TI.** *Dolor:* el equipo responde las mismas preguntas de clientes todos los días. *Qué hago:* un chatbot con LLM conectado a tu información real, con escalamiento a una persona. *Servicio:* [automatización e IA](/es/automatizacion-ia).
 
-*Caso hipotético, solo para ilustrar:* **Acme Aeropartes** sería un taller de maquinado ficticio en El Marqués. Antes de embarcar, su inspector revisa a mano una lista de liberación de doce puntos por lote. En la versión inicial le armaría una pantalla donde el inspector marca cada punto, adjunta la foto del certificado y genera el PDF que pide su cliente. Si le sirve, después se conectaría con su ERP para traer el lote automáticamente.
+*Caso hipotético, solo para ilustrar:* **Maquinados de Precisión Querétaro** sería un taller de maquinado ficticio en El Marqués. Antes de embarcar, su inspector revisa a mano una lista de liberación de doce puntos por lote. En la versión inicial le armaría una pantalla donde el inspector marca cada punto, adjunta la foto del certificado y genera el PDF que pide su cliente. Si le sirve, después se conectaría con su ERP para traer el lote automáticamente.
 
 ## Así llevamos un proyecto en Querétaro sin estar en la misma ciudad
 
@@ -103,4 +103,4 @@ Nada. No pagas. Te quedas con lo que viste y con el mapa de tu proceso.
 [2] Quadratín Querétaro, «Hasta 60 empresas aeroespaciales podrían instalarse en Querétaro»: https://queretaro.quadratin.com.mx/hasta-60-empresas-aeroespaciales-podrian-instalarse-en-queretaro/ — fabricantes aeroespaciales establecidos en el estado, según la Secretaría de Desarrollo Sustentable.
 [3] Quadratín Querétaro, «Querétaro cierra 2025 entre las economías más dinámicas del país»: https://queretaro.quadratin.com.mx/queretaro-cierra-2025-entre-las-economias-mas-dinamicas-del-pais/ — proyectos de inversión y empleos de 2025, según la Secretaría de Desarrollo Sustentable.
 
-Precios y plazos: /es/precios. Los ejemplos con «Acme» son hipotéticos.
+Precios y plazos: /es/precios. Los ejemplos de empresa son ilustrativos e hipotéticos.

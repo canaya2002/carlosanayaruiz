@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 /**
- * Ronda 9 — «Acme Industrial», la empresa de EJEMPLO que puebla todas las
+ * Ronda 9 — «Distribuidora del Bajío», la empresa de EJEMPLO que puebla todas las
  * interfaces del sitio. Ninguna persona, cifra ni nombre es real: los rostros
  * son retratos generados para el sitio (public/acme/*.avif, 128 px, ~2–3 KB)
  * y la marca es un dibujo SVG propio. Server components, 0 KB de JS.
@@ -59,7 +59,7 @@ export function Thumb({ id, size = 26 }: { id: ProductId; size?: number }) {
   )
 }
 
-/** Isotipo de Acme Industrial: dos planos que forman una «A» con luz. */
+/** Isotipo ilustrativo de empresa B2B: dos planos que forman una «A» con luz. */
 export function AcmeMark({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
     <svg className={'r9-mark ' + className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
@@ -76,7 +76,7 @@ export function AcmeBrand({ en, sub }: { en: boolean; sub?: string }) {
     <span className="r9-brand">
       <AcmeMark size={20} />
       <span>
-        <b>Acme Industrial</b>
+        <b>Distribuidora del Bajío</b>
         {sub ? <small>{sub}</small> : <small>{en ? 'Example workspace' : 'Espacio de ejemplo'}</small>}
       </span>
     </span>

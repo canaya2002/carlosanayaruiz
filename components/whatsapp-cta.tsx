@@ -2,26 +2,27 @@
 
 import { useLocale } from 'next-intl'
 import { WHATSAPP_URL } from '@/lib/constants'
+import { getAttribution } from '@/components/analytics/attribution'
 
-/**
- * WhatsApp del negocio (+52 55 6920 1203, lib/constants). Número fijo del
- * código: no pasa por NEXT_PUBLIC_WHATSAPP para que una variable mal puesta
- * no pueda publicar otro número.
- */
 const MESSAGE = {
   es: 'Hola Carlos, vengo de tu sitio y quiero una primera versión sin costo de…',
   en: 'Hi Carlos, I came from your site and I would like a free first version of…',
 } as const
 
-export function whatsappHref(locale: string): string {
-  const msg = locale === 'en' ? MESSAGE.en : MESSAGE.es
+export function whatsappHref(locale: string, customMessage?: string): string {
+  const msg = customMessage ?? (locale === 'en' ? MESSAGE.en : MESSAGE.es)
   return `${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`
 }
 
-/**
- * Glifo oficial de WhatsApp (relleno, cuadrícula de 24). Se pinta con
- * `currentColor`, así el verde lo decide cada variante en premium.css.
- */
+function withUtmMessage(baseMsg: string): string {
+  const attr = getAttribution()
+  const tagParts = [
+    attr.utm_source ? `utm:${attr.utm_source}` : '',
+    attr.utm_campaign ? `camp:${attr.utm_campaign}` : '',
+  ].filter(Boolean)
+  return tagParts.length > 0 ? `${baseMsg} [${tagParts.join(' · ')}]` : baseMsg
+}
+
 export function WhatsAppGlyph({ size = 20 }: { size?: number }) {
   return (
     <svg
@@ -43,16 +44,18 @@ export function WhatsAppCta({
   variant = 'secondary',
   className = '',
   label,
+  message,
 }: {
-  /** Dónde está el enlace: hero, route-finish, pre-footer, sticky, channels. */
   placement: string
   variant?: 'secondary' | 'ink' | 'sticky' | 'text'
   className?: string
   label?: string
+  message?: string
 }) {
   const locale = useLocale()
   const en = locale === 'en'
-  const text = label ?? (en ? 'WhatsApp' : 'WhatsApp')
+  const text = label ?? 'WhatsApp'
+  const baseMsg = message ?? (en ? MESSAGE.en : MESSAGE.es)
   const cls =
     variant === 'secondary'
       ? 'btn-secondary wa-cta'
@@ -62,13 +65,20 @@ export function WhatsAppCta({
           ? 'wa-sticky'
           : 'wa-text link-stylus'
 
+  const enrichHref = (el: HTMLAnchorElement) => {
+    el.href = whatsappHref(locale, withUtmMessage(baseMsg))
+  }
+
   return (
     <a
       className={`${cls} ${className}`.trim()}
-      href={whatsappHref(locale)}
+      href={whatsappHref(locale, baseMsg)}
       target="_blank"
       rel="noopener noreferrer"
       data-wa-placement={placement}
+      onMouseEnter={(e) => enrichHref(e.currentTarget)}
+      onFocus={(e) => enrichHref(e.currentTarget)}
+      onClick={(e) => enrichHref(e.currentTarget)}
       aria-label={
         variant === 'sticky'
           ? en

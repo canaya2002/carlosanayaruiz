@@ -27,7 +27,7 @@ También es la ciudad de los corporativos. En 2022, la Secretaría de Desarrollo
 
 **Salud privada.** El dolor: consultorios y laboratorios confirman citas a mano y entregan resultados por correo. Construyo agenda con confirmación automática y un portal seguro de resultados. Servicio: [software para salud](/es/salud).
 
-*Ejemplo ilustrativo (hipotético):* «Acme Contadores» es un despacho en la Benito Juárez con 80 clientes de iguala. Cada cierre, dos personas pasan días pidiendo documentos. En la versión inicial te armaría el portal con 5 clientes reales de prueba: carga de archivos, checklist por cliente y un recordatorio automático. Si funciona, el alcance cerrado incluiría el resto de clientes y la conexión con su sistema contable. Acme no existe; es para que veas el tamaño de una primera entrega.
+*Ejemplo ilustrativo (hipotético):* «Despacho Contable del Valle» es un despacho en la Benito Juárez con 80 clientes de iguala. Cada cierre, dos personas pasan días pidiendo documentos. En la versión inicial te armaría el portal con 5 clientes reales de prueba: carga de archivos, checklist por cliente y un recordatorio automático. Si funciona, el alcance cerrado incluiría el resto de clientes y la conexión con su sistema contable. la empresa de ejemplo no existe; es para que veas el tamaño de una primera entrega.
 
 ## Cómo trabajamos en CDMX y la zona metropolitana
 
@@ -98,4 +98,4 @@ Las visitas que el proyecto necesita se acuerdan por escrito en el alcance, ante
 [2] Jefatura de Gobierno de la CDMX / SEDECO, «La Ciudad de México es la Entidad con más corporativos en el País»: https://www.jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/la-ciudad-de-mexico-es-la-entidad-con-mas-corporativos-en-el-pais — 1,182 sedes corporativas.
 [3] INEGI, «Encuesta Nacional de Ocupación y Empleo (ENOE), Ciudad de México, segundo trimestre de 2026»: https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_08_CdMx.pdf — participación del sector terciario en la ocupación (84.4 %).
 
-Precios y plazos: /es/precios. Los ejemplos con «Acme» son hipotéticos.
+Precios y plazos: /es/precios. Los ejemplos de empresa son ilustrativos e hipotéticos.

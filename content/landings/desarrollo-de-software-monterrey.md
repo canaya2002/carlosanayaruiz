@@ -30,7 +30,7 @@ Monterrey no compra software por moda. Lo compra porque un cliente grande le exi
 
 **Comercio y distribuidoras regias.** El dolor: cotizar tarda un día porque los precios viven en tres listas distintas. Lo que construyo: un cotizador en línea con tus reglas de descuento y aprobación. Servicio: [distribuidores](/es/distribuidores).
 
-*Ejemplo ilustrativo (hipotético):* **Acme Troquelados** es un tier 2 ficticio con cuatro prensas. Cada lunes, dos personas consolidan los Excel de turno para enviar el reporte de scrap a su cliente tier 1. En la versión inicial le mostraría un tablero que lee esos mismos archivos, calcula el scrap por prensa y por número de parte, y deja listo el reporte semanal. Si a Acme le sirve, el siguiente paso sería conectarlo al ERP para dejar de subir archivos.
+*Ejemplo ilustrativo (hipotético):* **Troquelados Industriales del Norte** es un tier 2 ficticio con cuatro prensas. Cada lunes, dos personas consolidan los Excel de turno para enviar el reporte de scrap a su cliente tier 1. En la versión inicial le mostraría un tablero que lee esos mismos archivos, calcula el scrap por prensa y por número de parte, y deja listo el reporte semanal. Si a la empresa de ejemplo le sirve, el siguiente paso sería conectarlo al ERP para dejar de subir archivos.
 
 ## Cómo trabajo con tu planta en Monterrey a distancia
 
@@ -104,4 +104,4 @@ No. Construyo alrededor de tu ERP, no en su lugar. Te explico más en [ERP o sof
 [3] El Universal, «Nuevo León consolida cinco años de empleo y crecimiento»: https://www.eluniversal.com.mx/estados/nuevo-leon-consolida-cinco-anos-de-empleo-y-crecimiento/ — primer lugar nacional en empleo manufacturero (692,307 afiliados al IMSS, septiembre de 2026).
 [4] Gobierno de Nuevo León, «Clúster Automotriz de Nuevo León»: https://historico.nl.gob.mx/campanas/cluster-automotriz-de-nuevo-leon — composición del clúster (OEMs, tier 1, tier 2).
 
-Precios y plazos: /es/precios. Los ejemplos con «Acme» son hipotéticos.
+Precios y plazos: /es/precios. Los ejemplos de empresa son ilustrativos e hipotéticos.

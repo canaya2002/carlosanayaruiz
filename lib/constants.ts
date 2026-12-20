@@ -365,6 +365,22 @@ export const ROUTES = {
     es: '/revision-ficha-google/gracias',
     en: '/google-profile-review/thanks',
   },
+  solucionDespachos: {
+    es: '/soluciones/automatizacion-despachos-contables',
+    en: '/solutions/accounting-firm-automation',
+  },
+  solucionDistribuidoras: {
+    es: '/soluciones/portal-pedidos-cobranza-distribuidoras',
+    en: '/solutions/b2b-orders-collections-distributors',
+  },
+  solucionManufactura: {
+    es: '/soluciones/cotizador-produccion-manufactura',
+    en: '/solutions/manufacturing-quoting-production',
+  },
+  primeraVersion: {
+    es: '/primera-version-5-dias',
+    en: '/first-version-5-days',
+  },
 } as const
 
 export type RouteKey = keyof typeof ROUTES

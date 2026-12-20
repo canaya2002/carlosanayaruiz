@@ -34,7 +34,7 @@ export function DemoFrame({
         <p className="r5-demo-title">
           <span className="r5-demo-tag r9-demo-tag">
             <AcmeMark size={16} />
-            {en ? 'Acme Industrial · Example interface' : 'Acme Industrial · Interfaz de ejemplo'}
+            {en ? 'Distribuidora del Bajío · Example interface' : 'Distribuidora del Bajío · Interfaz de ejemplo'}
           </span>
           <span>{title}</span>
         </p>

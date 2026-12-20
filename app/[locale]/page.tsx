@@ -18,6 +18,7 @@ import { CasesPreview } from '@/components/sections/cases-preview'
 import { PublicBuild } from '@/components/sections/public-build'
 import { TeamBand } from '@/components/sections/team-band'
 import { ServicePolicies } from '@/components/sections/service-policies'
+import { CroHubStrip } from '@/components/sections/cro-hub-strip'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
@@ -305,6 +306,8 @@ export default async function HomePage({ params }: Props) {
       <HydrateNear target=".pv-track">
         <TrackRecord items={experiences} en={en} />
       </HydrateNear>
+
+      <CroHubStrip en={en} />
 
       {/* Lo más reciente del blog, antes de las preguntas y del cierre. */}
       <RecentPosts locale={locale} limit={3} variant="home" />

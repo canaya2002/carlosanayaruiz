@@ -30,6 +30,10 @@ export async function enviarMensaje(
       sitio: String(formData.get('sitio') ?? ''),
       mensaje: String(formData.get('mensaje') ?? ''),
       origen: String(formData.get('origen') ?? ''),
+      utm_source: String(formData.get('utm_source') ?? ''),
+      utm_medium: String(formData.get('utm_medium') ?? ''),
+      utm_campaign: String(formData.get('utm_campaign') ?? ''),
+      landing_page: String(formData.get('landing_page') ?? ''),
       locale: String(formData.get('locale') ?? 'es'),
     },
     String(formData.get('organizacion') ?? '')

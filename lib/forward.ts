@@ -230,6 +230,10 @@ export function buildPayload(
     sitio: lead.sitio ?? null,
     mensaje: lead.mensaje,
     origen: lead.origen ?? null,
+    utm_source: lead.utm_source ?? null,
+    utm_medium: lead.utm_medium ?? null,
+    utm_campaign: lead.utm_campaign ?? null,
+    landing_page: lead.landing_page ?? null,
     locale: lead.locale,
   }
 
