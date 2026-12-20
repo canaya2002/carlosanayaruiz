@@ -1104,3 +1104,14 @@ iframe.agenda-frame { background: #fbf9f5 !important; border: 1px solid var(--ed
   font-weight: 400 !important;
   letter-spacing: -0.01em !important;
 }
+
+/* Mobile compact padding for .ink-band / .page-ink (no 208px empty top void) */
+@media (max-width: 700px) {
+  .ink-band,
+  .page-ink {
+    min-height: auto !important;
+    padding-top: 2.75rem !important;
+    padding-bottom: 2.75rem !important;
+    align-items: center !important;
+  }
+}
