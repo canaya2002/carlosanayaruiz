@@ -17,6 +17,9 @@ import { NAP, routeUrl, SITE_CONFIG } from '@/lib/constants'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { TEAM } from '@/data/team'
+import { BlurReveal, SpotlightTiltCard, ParallaxAura, SprintTimeline, AnimatedFaq } from './cro-motion-primitives'
+
+import { Cro3DStage } from './cro-3d-stage-client'
 
 export async function croLandingMetadata(
   paramsPromise: Promise<{ locale: string }>,
@@ -69,15 +72,12 @@ const RELATED_LINKS: { id: CroSolutionId; href: StaticPathname; es: string; en: 
   },
 ]
 
-/* ── Lo visual de cada nicho: fotografía de estudio, foto de campo e índice ──
+/* ── Lo visual de cada nicho: fotografía de campo e índice ──
    Cero maquetas de interfaz: solo fotografía real, tipografía y reglas de 1 px. */
 type Bi = { es: string; en: string }
 const NICHE: Record<
   CroSolutionId,
   {
-    hero: string
-    heroAlt: Bi
-    heroCaption: Bi
     photo: string
     photoW: number
     photoH: number
@@ -89,12 +89,6 @@ const NICHE: Record<
   }
 > = {
   despachos: {
-    hero: '/landings/hero-despachos.webp',
-    heroAlt: {
-      es: 'Escritorio de piedra oscura con una laptop cerrada, carpetas de lino negro y una pluma sobre una charola de travertino',
-      en: 'Dark stone desk with a closed laptop, black linen binders and a pen on a travertine tray',
-    },
-    heroCaption: { es: 'Mesa de trabajo de un despacho contable', en: 'Working desk of an accounting firm' },
     photo: '/photos/caso-facturas-3a12ee98.jpg',
     photoW: 1800,
     photoH: 1013,
@@ -113,12 +107,6 @@ const NICHE: Record<
     integrations: ['SAT / CFDI 4.0', 'Lista 69-B', 'CONTPAQi', 'Aspel', 'WhatsApp', 'Correo'],
   },
   distribuidoras: {
-    hero: '/landings/hero-distribuidoras.webp',
-    heroAlt: {
-      es: 'Sala de juntas con mesa de madera frente a un ventanal que da a un almacén de racks iluminados',
-      en: 'Meeting room with a wooden table facing a glass wall onto a warehouse of lit racks',
-    },
-    heroCaption: { es: 'Del almacén a la mesa de dirección', en: 'From the warehouse floor to the leadership table' },
     photo: '/photos/ind-distribuidores-e72ae9b7.jpg',
     photoW: 1800,
     photoH: 1200,
@@ -137,12 +125,6 @@ const NICHE: Record<
     integrations: ['CONTPAQi', 'Aspel SAE', 'SAP B1', 'Odoo', 'WhatsApp', 'ERP / SQL'],
   },
   manufactura: {
-    hero: '/landings/hero-manufactura.webp',
-    heroAlt: {
-      es: 'Piezas maquinadas de acero y latón junto a un calibrador vernier sobre un plano técnico',
-      en: 'Machined steel and brass parts beside a vernier caliper on a technical drawing',
-    },
-    heroCaption: { es: 'Pieza, plano y tolerancia: la base de una cotización', en: 'Part, drawing and tolerance: the basis of a quote' },
     photo: '/photos/ind-manufactura-78f52ab2.jpg',
     photoW: 1800,
     photoH: 723,
@@ -161,12 +143,6 @@ const NICHE: Record<
     integrations: ['ERP / SQL', 'SAP B1', 'Odoo', 'CONTPAQi', 'Excel (importación)', 'WhatsApp'],
   },
   'primera-version': {
-    hero: '/landings/hero-5-dias.webp',
-    heroAlt: {
-      es: 'Cinco bloques oscuros de altura creciente sobre una base de travertino, con luz lateral',
-      en: 'Five dark blocks of rising height on a travertine base, lit from the side',
-    },
-    heroCaption: { es: 'Cinco días hábiles, cinco tramos', en: 'Five business days, five stages' },
     photo: '/photos/practica-equipo-f4a2e036.jpg',
     photoW: 1800,
     photoH: 1168,
@@ -191,9 +167,6 @@ const TEAM_PHOTOS: Record<string, { photo: string; short: string }> = {
   'ximena-fernanda-valdes-robles': { photo: '/equipo/ximena-valdes.webp', short: 'Ximena Valdés' },
   'jorge-alejandro-cardenas-villasenor': { photo: '/equipo/jorge-cardenas.webp', short: 'Jorge Cárdenas' },
 }
-
-/** Cifra de índice tipográfica: solo para lo que SÍ es una secuencia. */
-const idx = (k: number) => String(k + 1).padStart(2, '0')
 
 export async function CroLandingView({
   params: paramsPromise,
@@ -278,21 +251,39 @@ export async function CroLandingView({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
       />
 
-      {/* ── HÉROE: copia a la izquierda, fotografía de estudio a la derecha ── */}
-      <section className="cx-hero" aria-labelledby="cro-hero-title">
-        <div className="cx-wrap cx-hero-grid">
+      {/* ── HÉROE: copia a la izquierda, escenario 3D a la derecha ── */}
+      <section className="cxr-hero cx-hero" aria-labelledby="cro-hero-title">
+        <ParallaxAura />
+        <div className="cx-wrap cxr-hero-grid">
+          {/* Left: copy */}
           <div className="cx-hero-copy">
-            <p className="cx-eyebrow cx-in">{spec.eyebrow}</p>
-            <h1 id="cro-hero-title" className="cx-h1">
-              {spec.title}
-            </h1>
-            <p className="cx-lead cx-in" style={{ ['--d' as string]: '80ms' }}>
-              {spec.subtitle}
-            </p>
-
-            <div className="cx-cta-row cx-in" style={{ ['--d' as string]: '160ms' }}>
-              <AgendaCta className="btn-primary" location={`cro-hero-${id}`}>
-                {en ? 'Book 15 min on Cal.com' : 'Agendar 15 min en Cal.com'}
+            <p className="cxr-eyebrow-pill cx-in">{spec.eyebrow}</p>
+            <BlurReveal hero delay={0.05}>
+              <h1 id="cro-hero-title" className="cx-h1 cxr-h1-gradient">
+                {spec.title}
+              </h1>
+            </BlurReveal>
+            <BlurReveal hero delay={0.14}>
+              <p className="cx-lead">
+                {spec.subtitle}
+              </p>
+            </BlurReveal>
+            {/* trust strip with key metrics */}
+            <div
+              className="cxr-trust-strip cx-in"
+              style={{ '--d': '120ms' } as React.CSSProperties}
+              aria-label={en ? 'Key metrics' : 'Métricas clave'}
+            >
+              {spec.proofMetrics.slice(0, 3).map((m) => (
+                <div key={m.label} className="cxr-trust-item">
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="cx-cta-row cx-in" style={{ '--d': '160ms' } as React.CSSProperties}>
+              <AgendaCta className="btn-primary cxr-btn-primary" location={`cro-hero-${id}`}>
+                {en ? 'Get your free first version' : 'Pide tu primera versión sin costo'}
                 <span className="btn-arrow" aria-hidden="true">→</span>
               </AgendaCta>
               <WhatsAppCta
@@ -301,35 +292,32 @@ export async function CroLandingView({
                 message={spec.whatsappMessage}
               />
             </div>
-
-            <p className="cx-terms cx-in" style={{ ['--d' as string]: '240ms' }}>
+            <p className="cx-terms cx-in" style={{ '--d': '240ms' } as React.CSSProperties}>
               {terms.map((t) => (
                 <span key={t}>{t}</span>
               ))}
             </p>
           </div>
 
-          <figure className="cx-hero-figure">
-            <div className="cx-frame cx-frame-hero">
-              <Image
-                src={niche.hero}
-                alt={L(niche.heroAlt)}
-                width={1440}
-                height={1080}
-                priority
-                sizes="(max-width: 960px) 100vw, 50vw"
-              />
+          {/* Right: 3D stage vessel */}
+          <BlurReveal hero delay={0.18} className="cxr-stage-reveal">
+          <div className="cxr-stage-vessel" aria-hidden="true">
+            <Cro3DStage variant={id} className="cxr-stage-canvas" />
+            <div className="cxr-metric-pills" aria-hidden="true">
+              {spec.proofMetrics.slice(0, 3).map((m) => (
+                <div key={m.label} className="cxr-metric-pill">
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
             </div>
-            <figcaption className="cx-caption">
-              <span>{en ? 'Plate I' : 'Lámina I'}</span>
-              {L(niche.heroCaption)}
-            </figcaption>
-          </figure>
+          </div>
+          </BlurReveal>
         </div>
       </section>
 
       {/* ── FRANJA DE CIFRAS ── */}
-      <section className="cx-section" aria-labelledby="cro-proof-title">
+      <section className="cx-section cxr-proof-band" aria-labelledby="cro-proof-title">
         <div className="cx-wrap">
           <div className="cx-head cx-reveal">
             <p className="cx-kicker">
@@ -359,128 +347,80 @@ export async function CroLandingView({
         </div>
       </section>
 
-      {/* ── FOTOGRAFÍA DE CAMPO + ANTES / DESPUÉS ── */}
-      <section className="cx-section" aria-labelledby="cro-pain-title">
+      {/* ── BANDA OBSIDIANA: ANTES / DESPUÉS + FLUJO + INTEGRACIONES ── */}
+      <section className="cxr-obsidian-band" aria-labelledby="cro-pain-title">
         <div className="cx-wrap">
-          <figure className="cx-plate">
-            <div className="cx-frame cx-frame-wide">
-              <Image
-                src={niche.photo}
-                alt={L(niche.photoAlt)}
-                width={niche.photoW}
-                height={niche.photoH}
-                sizes="(min-width: 76rem) 1136px, 100vw"
-                loading="lazy"
-              />
-            </div>
-            <figcaption className="cx-caption">
-              <span>{en ? 'Plate II' : 'Lámina II'}</span>
-              {L(niche.photoCaption)}
-            </figcaption>
-          </figure>
+          <div className="cxr-obsidian-head cx-reveal">
+            <p className="cxr-kicker-dark">{en ? 'Before vs. after' : 'Antes vs. después'}</p>
+            <h2 id="cro-pain-title" className="cxr-h2-dark">
+              {en
+                ? 'Where time and money leak today—and what replaces it'
+                : 'Dónde se fuga dinero y tiempo hoy, y qué lo reemplaza'}
+            </h2>
+          </div>
 
-          <div className="cx-aside-grid">
-            <div className="cx-head cx-reveal">
-              <p className="cx-kicker">{en ? 'Before vs. after' : 'Antes vs. después'}</p>
-              <h2 id="cro-pain-title" className="cx-h2">
-                {en ? 'Where time and money leak today—and what replaces it' : 'Dónde se fuga dinero y tiempo hoy, y qué lo reemplaza'}
-              </h2>
-            </div>
+          {/* Before/After grid */}
+          <div className="cxr-ba-grid">
+            <SpotlightTiltCard className="cxr-ba-card cxr-ba-before">
+              <p className="cxr-ba-label">{en ? 'Before · Today' : 'Antes · Hoy'}</p>
+              <ul className="cxr-ba-list">
+                {spec.pains.map((p) => (
+                  <li key={p.title}>
+                    <strong>{p.title}</strong>
+                    <span>{p.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </SpotlightTiltCard>
+            <SpotlightTiltCard className="cxr-ba-card cxr-ba-after">
+              <p className="cxr-ba-label">{en ? 'After · Your system' : 'Después · Tu sistema'}</p>
+              <ul className="cxr-ba-list">
+                {spec.deliverables.map((d) => (
+                  <li key={d.title}>
+                    <strong>{d.title}</strong>
+                    <span>{d.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </SpotlightTiltCard>
+          </div>
 
-            <div className="cx-ledger">
-              <div className="cx-ledger-col">
-                <h3 className="cx-ledger-head">{en ? 'Before · today' : 'Antes · hoy'}</h3>
-                <ul className="cx-ledger-list">
-                  {spec.pains.map((item) => (
-                    <li key={item.title}>
-                      <h4>{item.title}</h4>
-                      <p>{item.detail}</p>
-                    </li>
-                  ))}
-                </ul>
+          {/* Architecture flow */}
+          <div className="cxr-flow-strip">
+            {niche.flow.map((node, k) => (
+              <div key={node.es} className="cxr-flow-step">
+                <span className="cxr-flow-num">{String(k + 1).padStart(2, '0')}</span>
+                <strong>{L(node)}</strong>
+                <span>{L(niche.flowNote[k])}</span>
+                {k < 2 && <span className="cxr-flow-arrow" aria-hidden="true">→</span>}
               </div>
-              <div className="cx-ledger-col cx-ledger-after">
-                <h3 className="cx-ledger-head">{en ? 'After · with your custom system' : 'Después · con tu sistema a medida'}</h3>
-                <ul className="cx-ledger-list">
-                  {spec.deliverables.map((item) => (
-                    <li key={item.title}>
-                      <h4>{item.title}</h4>
-                      <p>{item.detail}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            ))}
+          </div>
+
+          {/* Integration pills */}
+          <div
+            className="cxr-integration-pills"
+            aria-label={en ? 'Integrations' : 'Integraciones'}
+          >
+            {niche.integrations.map((name) => (
+              <span key={name} className="cxr-int-pill">{name}</span>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── ÍNDICE: FLUJO, INTEGRACIONES, CONTINUIDAD ── */}
-      <section className="cx-section" aria-labelledby="cro-arch-title">
-        <div className="cx-wrap cx-aside-grid">
+      {/* ── CRONOGRAMA: LOS 5 DÍAS ── */}
+      <section className="cx-section" aria-labelledby="cro-days-title">
+        <div className="cx-wrap">
           <div className="cx-head cx-reveal">
-            <p className="cx-kicker">{en ? 'Architecture & integrations' : 'Arquitectura e integraciones'}</p>
-            <h2 id="cro-arch-title" className="cx-h2">
-              {en ? 'Built on what you already run' : 'Construido sobre lo que ya usas'}
+            <p className="cx-kicker">{en ? 'How we work' : 'Así son los 5 días hábiles'}</p>
+            <h2 id="cro-days-title" className="cx-h2">
+              {en
+                ? 'From a 15-minute call to working software in 5 business days'
+                : 'De una llamada de 15 minutos a tu proceso funcionando en 5 días'}
             </h2>
           </div>
-
-          <div>
-            <h3 className="cx-subhead">{en ? 'Data flow' : 'Flujo de datos'}</h3>
-            <ol className="cx-index">
-              {niche.flow.map((node, k) => (
-                <li key={node.es}>
-                  <span className="cx-index-num" aria-hidden="true">{idx(k)}</span>
-                  <strong>{L(node)}</strong>
-                  <span className="cx-index-note">{L(niche.flowNote[k])}</span>
-                </li>
-              ))}
-            </ol>
-
-            <dl className="cx-spec">
-              <div>
-                <dt>{en ? 'Integrations' : 'Integraciones'}</dt>
-                <dd>
-                  <span className="cx-inline-list">
-                    {niche.integrations.map((name) => (
-                      <span key={name}>{name}</span>
-                    ))}
-                  </span>
-                  <span className="cx-spec-note">
-                    {en ? 'No ERP migration. We connect via API, exports, or SQL.' : 'Sin migrar tu ERP. Conectamos por API, exportaciones o SQL.'}
-                  </span>
-                </dd>
-              </div>
-              <div>
-                <dt>{en ? 'Security & continuity' : 'Seguridad y continuidad'}</dt>
-                <dd>
-                  <span className="cx-inline-list">
-                    <span>{en ? 'Role-based access' : 'Accesos por rol'}</span>
-                    <span>{en ? 'Automatic backups' : 'Respaldos automáticos'}</span>
-                    <span>{en ? 'Change log per record' : 'Bitácora de cambios'}</span>
-                  </span>
-                </dd>
-              </div>
-              <div>
-                <dt>{en ? 'Ownership' : 'Propiedad'}</dt>
-                <dd>
-                  <strong className="cx-spec-big">100% IP</strong>
-                  <span className="cx-spec-note">
-                    {en ? 'Repository in your account from Phase 1 · formal CFDI invoice.' : 'Repositorio en tu cuenta desde Fase 1 · factura CFDI formal.'}
-                  </span>
-                </dd>
-              </div>
-              <div>
-                <dt>{en ? 'First version' : 'Primera versión'}</dt>
-                <dd>
-                  <strong className="cx-spec-big">{en ? '5 days' : '5 días'}</strong>
-                  <span className="cx-spec-note">
-                    {en ? 'Business days, with your sample data, at $0.' : 'Hábiles, con tus datos de muestra, sin costo.'}
-                  </span>
-                </dd>
-              </div>
-            </dl>
-          </div>
+          <SprintTimeline steps={spec.fiveDays} en={en} />
         </div>
       </section>
 
@@ -540,27 +480,6 @@ export async function CroLandingView({
         </section>
       ) : null}
 
-      {/* ── CRONOGRAMA: LOS 5 DÍAS ── */}
-      <section className="cx-section" aria-labelledby="cro-days-title">
-        <div className="cx-wrap cx-aside-grid">
-          <div className="cx-head cx-reveal">
-            <p className="cx-kicker">{en ? 'How we work' : 'Así son los 5 días hábiles'}</p>
-            <h2 id="cro-days-title" className="cx-h2">
-              {en ? 'From a 15-minute call to working software in 5 business days' : 'De una llamada de 15 minutos a tu proceso funcionando en 5 días'}
-            </h2>
-          </div>
-          <ol className="cx-index cx-index-long cx-index-days">
-            {spec.fiveDays.map((step) => (
-              <li key={step.day}>
-                <span className="cx-index-num">{step.day}</span>
-                <strong>{step.title}</strong>
-                <span className="cx-index-note">{step.detail}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* ── RESPALDO: CEO + EQUIPO ── */}
       <section className="cx-section" aria-labelledby="cro-team-title">
         <div className="cx-wrap">
@@ -573,7 +492,7 @@ export async function CroLandingView({
 
           <div className="cx-team">
             <figure className="cx-ceo">
-              <div className="cx-frame cx-frame-portrait">
+              <div className="cx-frame cx-frame-portrait cxr-ceo-frame">
                 <Image
                   src="/carlos-anaya-ruiz-estudio-hombros-851.avif"
                   alt={en ? 'Carlos Anaya Ruiz, Founder & CEO' : 'Carlos Anaya Ruiz, Fundador y Director General'}
@@ -723,22 +642,10 @@ export async function CroLandingView({
       <section className="cx-section" aria-labelledby="cro-faq-title">
         <div className="cx-wrap cx-aside-grid">
           <div className="cx-head cx-reveal">
-            <p className="cx-kicker">{en ? 'Frequently asked questions' : 'Preguntas frecuentes'}</p>
-            <h2 id="cro-faq-title" className="cx-h2">
-              {en ? 'Clear answers before we start' : 'Respuestas directas antes de empezar'}
-            </h2>
+            <p className="cx-kicker">{en ? 'Common questions' : 'Preguntas frecuentes'}</p>
+            <h2 id="cro-faq-title" className="cx-h2">{en ? 'Answers before you ask' : 'Respuestas antes de que preguntes'}</h2>
           </div>
-          <div className="cx-faq">
-            {spec.faqs.map((item) => (
-              <details suppressHydrationWarning data-manual key={item.question}>
-                <summary>
-                  <span>{item.question}</span>
-                  <i className="cx-faq-mark" aria-hidden="true" />
-                </summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
+          <AnimatedFaq items={spec.faqs} en={en} />
         </div>
       </section>
 
@@ -765,32 +672,27 @@ export async function CroLandingView({
         </div>
       </section>
 
-      {/* ── CIERRE: BANDA DE TINTA ── */}
-      <section className="cx-close" aria-labelledby="cro-close-title">
-        <div className="cx-wrap cx-close-inner">
-          <h2 id="cro-close-title" className="cx-h2 cx-close-title">
-            {en
-              ? 'Validate your workflow in 5 business days before committing a budget.'
-              : 'Valida tu proceso en 5 días hábiles antes de comprometer presupuesto.'}
-          </h2>
-          <div className="cx-close-side">
-            <p className="cx-body">
+      {/* ── CIERRE OSCURO ── */}
+      <section className="cxr-dark-close" aria-labelledby="cro-close-title">
+        <div className="cxr-dark-close-aura" aria-hidden="true" />
+        <div className="cx-wrap cxr-dark-close-inner">
+          <div>
+            <h2 id="cro-close-title" className="cxr-dark-close-title">
               {en
-                ? '15 minutes with Carlos Anaya Ruiz to review your process, check slot availability, and define your 1-page scope letter.'
-                : '15 minutos con Carlos Anaya Ruiz para revisar tu proceso, confirmar disponibilidad de los 3 cupos del mes y definir tu carta de alcance.'}
-            </p>
-            <div className="cx-cta-row">
-              <AgendaCta className="btn-primary" location={`cro-close-${id}`}>
-                {en ? 'Book 15 min on Cal.com' : 'Agendar 15 min en Cal.com'}
-                <span className="btn-arrow" aria-hidden="true">→</span>
-              </AgendaCta>
-              <WhatsAppCta
-                placement={`cro-close-${id}`}
-                variant="ink"
-                label="WhatsApp (+52 55 6920 1203)"
-                message={spec.whatsappMessage}
-              />
-            </div>
+                ? 'See your process working in 5 business days, at $0.'
+                : 'Ve tu proceso funcionando en 5 días hábiles, sin costo.'}
+            </h2>
+            <p className="cxr-dark-close-body">{spec.scarcityBadge}</p>
+          </div>
+          <div className="cxr-dark-close-ctas">
+            <AgendaCta className="cxr-btn-dark-primary" location={`cro-close-${id}`}>
+              {en ? 'Book 15 min on Cal.com' : 'Agendar 15 min en Cal.com'}
+              <span className="btn-arrow" aria-hidden="true">→</span>
+            </AgendaCta>
+            <WhatsAppCta
+              placement={`cro-close-${id}`}
+              message={spec.whatsappMessage}
+            />
           </div>
         </div>
       </section>
