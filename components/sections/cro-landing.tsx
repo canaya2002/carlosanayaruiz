@@ -212,7 +212,8 @@ export async function CroLandingView({
       { name: en ? 'Services' : 'Servicios', route: 'services' },
       { name: spec.nicheLabel, route: spec.routeKey },
     ],
-    locale
+    locale,
+    pageUrl
   )
   const webPage = generateWebPageSchema({
     route: spec.routeKey,

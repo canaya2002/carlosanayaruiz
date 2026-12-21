@@ -2,6 +2,7 @@ import { IndustriesPage, industriesMetadata } from '@/components/sections/catalo
 
 import { hasLocale } from 'next-intl'
 import type { Locale } from '@/data/types'
+import { routeUrl } from '@/lib/constants'
 import { generateBreadcrumbSchema, generateWebPageSchema } from '@/lib/schema'
 
 export function generateMetadata(props: { params: Promise<{ locale: string }> }) {
@@ -21,7 +22,8 @@ export default async function Page(props: { params: Promise<{ locale: string }> 
           { name: en ? 'Home' : 'Inicio', route: 'home' },
           { name: en ? 'Industries' : 'Industrias', route: 'industrias' },
         ],
-        locale
+        locale,
+        routeUrl('industrias', locale)
       ),
     ],
   }
