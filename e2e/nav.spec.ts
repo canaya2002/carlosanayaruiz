@@ -163,8 +163,8 @@ test('agenda panel is padded and centered', async ({ page }) => {
   for (const width of [1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/es/agenda')
-    const panel = await page.locator('.agenda-page').boundingBox()
-    const stamp = await page.locator('.agenda-page .stamp').boundingBox()
+    const panel = await page.locator('.studio-root').boundingBox()
+    const stamp = await page.locator('.studio-root .studio-eyebrow').boundingBox()
     expect(panel).not.toBeNull()
     expect(stamp).not.toBeNull()
     expect(stamp!.x).toBeGreaterThan(panel!.x + 12)

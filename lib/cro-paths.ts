@@ -13,6 +13,7 @@ export const CRO_LANDING_PATHS = [
   '/soluciones/portal-pedidos-cobranza-distribuidoras',
   '/soluciones/cotizador-produccion-manufactura',
   '/primera-version-5-dias',
+  '/agenda',
 ] as const
 
 export function isCroLandingPath(path: string): boolean {
