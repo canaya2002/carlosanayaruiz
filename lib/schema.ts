@@ -813,17 +813,42 @@ export function generateBreadcrumbSchema(
   locale: Locale,
   pageUrl?: string
 ): JsonLdNode {
-  return {
-    '@type': 'BreadcrumbList',
-    ...(pageUrl ? { '@id': breadcrumbIdFor(pageUrl) } : {}),
-    itemListElement: items.map((item, index) => ({
+  // Google (informe "Rutas de exploración") exige itemListElement no vacío con
+  // ListItem position/name/item. Se valida al generar: un breadcrumb inválido
+  // rompe el build en lugar de publicarse.
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new Error('[schema] BreadcrumbList sin items (' + (pageUrl ?? locale) + ')')
+  }
+  const list = items.map((item, index) => {
+    const name = typeof item.name === 'string' ? item.name.trim() : ''
+    if (!name) {
+      throw new Error('[schema] BreadcrumbList item ' + (index + 1) + ' sin name (' + (pageUrl ?? locale) + ')')
+    }
+    const url = item.route
+      ? routeUrl(item.route, locale)
+      : /^https?:\/\//.test(item.url ?? '')
+        ? String(item.url)
+        : BASE_URL + '/' + locale + normalizePath(item.url ?? '')
+    if (!/^https:\/\/[^\s]+$/.test(url)) {
+      throw new Error('[schema] BreadcrumbList item ' + (index + 1) + ' con item no absoluto: ' + url)
+    }
+    return {
       '@type': 'ListItem',
       position: index + 1,
-      name: item.name,
-      item: item.route
-        ? routeUrl(item.route, locale)
-        : `${BASE_URL}/${locale}${normalizePath(item.url ?? '')}`,
-    })),
+      name,
+      item: url,
+    }
+  })
+  // El @id SIEMPRE se emite. Si la página declara breadcrumb: { '@id': ...#breadcrumb }
+  // (hasBreadcrumb) y el BreadcrumbList no lleva ese @id, la referencia queda
+  // colgando y Google la lee como un segundo BreadcrumbList sin itemListElement
+  // ("Falta el campo itemListElement"). Sin pageUrl explícito se usa la URL del
+  // último item, que es la página actual.
+  const idBase = (pageUrl ?? String(list[list.length - 1].item)).replace(/#.*$/, '')
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbIdFor(idBase),
+    itemListElement: list,
   }
 }
 
