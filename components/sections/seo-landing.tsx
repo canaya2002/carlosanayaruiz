@@ -254,7 +254,7 @@ export function landingMetadata(slug: LandingSlug): Metadata {
       title: doc.seoTitle,
       description: doc.description,
       siteName: 'Carlos Anaya Ruiz',
-      images: [{ url: SITE_CONFIG.url + '/es/opengraph-image', width: 1200, height: 630, alt: doc.seoTitle }],
+      images: [{ url: SITE_CONFIG.url + '/es/opengraph-image/card', width: 1200, height: 630, alt: doc.seoTitle }],
     },
     twitter: { card: 'summary_large_image', title: doc.seoTitle, description: doc.description },
     robots: { index: true, follow: true },
