@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
-  const title = en ? 'Cases — 5 named, 40 projects, 25 companies' : 'Casos — 5 con nombre, 40 proyectos, 25 empresas'
+  const title = en ? 'Cases: 5 named, 40 projects, 25 companies' : 'Casos: 5 con nombre, 40 proyectos, 25 empresas'
   const description = en
     ? 'Five named cases with the real label: analysis, development, design, or implementation. 40 projects for 25 companies. No invented impact figures.'
     : 'Cinco casos con nombre y etiqueta real: análisis, desarrollo, diseño o implementación. 40 proyectos en 25 empresas. Sin cifras de impacto inventadas.'
@@ -46,6 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'casos',
     title,
     description,
+    // Sin el sufijo « | Carlos Anaya Ruiz» del template: con él pasaba de 60 caracteres.
+    absoluteTitle: true,
   })
   const card = `${canonical}/opengraph-image/card`
   return {
