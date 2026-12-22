@@ -28,13 +28,34 @@ export async function croLandingMetadata(
   if (!hasLocale(routing.locales, rawLocale)) notFound()
   const locale = rawLocale as Locale
   const spec = getCroSolution(id, locale)
-  return generatePageMetadata({
+  const base = generatePageMetadata({
     locale,
     route: spec.routeKey,
     title: spec.metaTitle,
     description: spec.metaDescription,
     absoluteTitle: true,
   })
+  /* Estas landings no tienen `opengraph-image` propio, y el `openGraph` de una
+     página REEMPLAZA entero al del segmento padre: Next solo fusiona los
+     archivos de imagen del MISMO segmento. Sin esto la imagen de
+     `[locale]/opengraph-image` se perdía y las cuatro (×2 idiomas) salían sin
+     og:image ni twitter:image. La URL lleva `/card`, que es el `id` de
+     `generateImageMetadata`: `/{locale}/opengraph-image` a secas da 404. */
+  const card = {
+    url: `${SITE_CONFIG.url}/${locale}/opengraph-image/card`,
+    width: 1200,
+    height: 630,
+    type: 'image/png',
+    alt:
+      locale === 'en'
+        ? 'Carlos Anaya Ruiz — portals and automations for businesses'
+        : 'Carlos Anaya Ruiz — portales y automatizaciones para empresas',
+  }
+  return {
+    ...base,
+    openGraph: { ...base.openGraph, images: [card] },
+    twitter: { ...base.twitter, images: [card] },
+  }
 }
 
 const RELATED_LINKS: { id: CroSolutionId; href: StaticPathname; es: string; en: string; tagEs: string; tagEn: string }[] = [

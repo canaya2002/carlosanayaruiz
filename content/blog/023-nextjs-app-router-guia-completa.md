@@ -1,9 +1,9 @@
 ---
 n: 23
 title: "Next.js App Router: guía completa"
-seoTitle: "Next.js App Router: cómo migrar sin romper caché ni SEO"
+seoTitle: "Next.js App Router: Guía Completa 2026 (RSC, Caché y SEO)"
 slug: "nextjs-app-router-guia-completa"
-description: "Arquitectura real del App Router con Server Components, revalidación y streaming. Los errores que rompen caché al migrar desde Pages Router y cómo evitarlos."
+description: "Guía práctica de Next.js App Router en producción: Server Components, caché, streaming, SEO técnico y cómo migrar desde Pages Router sin romper nada."
 category: "Desarrollo"
 keyword: "next.js app router"
 tipo: "pillar"

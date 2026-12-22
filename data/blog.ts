@@ -446,9 +446,9 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     n: 23,
     slug: "nextjs-app-router-guia-completa",
-    seoTitle: "Next.js App Router: cómo migrar sin romper caché ni SEO",
+    seoTitle: "Next.js App Router: Guía Completa 2026 (RSC, Caché y SEO)",
     title: "Next.js App Router: guía completa",
-    description: "Arquitectura real del App Router con Server Components, revalidación y streaming. Los errores que rompen caché al migrar desde Pages Router y cómo evitarlos.",
+    description: "Guía práctica de Next.js App Router en producción: Server Components, caché, streaming, SEO técnico y cómo migrar desde Pages Router sin romper nada.",
     category: "Desarrollo",
     cluster: "Desarrollo full-stack moderno",
     keyword: "next.js app router",
