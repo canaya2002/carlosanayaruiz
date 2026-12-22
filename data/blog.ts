@@ -660,6 +660,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tipo: "pillar",
     tags: ["agentes de ia","automatización","tool use","arquitectura"],
     publishedAt: "2026-12-22T14:00:00Z",
+    updatedAt: "2026-12-22",
     file: "035-que-son-los-agentes-de-ia.md",
     words: 967,
     readingMinutes: 5,

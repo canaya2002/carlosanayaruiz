@@ -8,6 +8,7 @@ category: "Inteligencia Artificial"
 keyword: "agentes de ia"
 tipo: "pillar"
 tags: ["agentes de ia","automatización","tool use","arquitectura"]
+updatedAt: "2026-12-22"
 ---
 
 
@@ -48,7 +49,7 @@ Es útil clasificar así porque cada nivel tiene un perfil de riesgo distinto:
 
 **Nivel 4 — Multiagente con planificación.** Un agente coordinador divide el trabajo entre agentes especializados. Máxima capacidad, máxima dificultad de depuración.
 
-**Consejo directo:** casi nadie necesita nivel 4. Mucha gente que cree necesitarlo obtendría el 80% del valor en nivel 2.
+**Consejo directo:** casi nadie necesita nivel 4. Mucha gente que cree necesitarlo obtendría la mayor parte del valor en nivel 2.
 
 ---
 
@@ -126,7 +127,7 @@ No aporta cuando el proceso es determinista, cuando el error no es recuperable, 
 ### Preguntas frecuentes
 
 **¿Un agente es más caro que un chatbot?**
-Bastante más. Cada iteración del bucle es una llamada al modelo con todo el contexto acumulado. Una tarea de diez pasos puede costar veinte veces lo que una respuesta simple.
+Bastante más. Cada iteración del bucle es una llamada al modelo con todo el contexto acumulado. Una tarea de varios pasos puede costar mucho más que una respuesta simple.
 
 **¿Cuánto tarda construir uno decente?**
 Un agente de nivel 2 con tres o cuatro herramientas: de 4 a 8 semanas incluyendo evaluación. Con escritura y aprobaciones: varios meses.
