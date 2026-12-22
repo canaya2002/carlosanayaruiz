@@ -175,11 +175,11 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         ? 'Stop chasing client documents and reconciling CFDIs by hand.'
         : 'Tu despacho pierde horas persiguiendo documentos y conciliando CFDIs a mano.',
       metaTitle: en
-        ? 'Automation for Accounting & Tax Firms in Mexico — First Version in 5 Days'
-        : 'Automatización para Despachos Contables en México — Primera Versión en 5 Días',
+        ? 'Automation for Accounting Firms | Free First Version'
+        : 'Automatización para Despachos Contables | 5 Días Gratis',
       metaDescription: en
-        ? 'Client document portal, automated case files, bulk CFDI & 69-B reconciliation, and fee reminders. Verified case: 117 files, 500 docs, 51% less time. From $25,000 MXN.'
-        : 'Portal de recepción de documentos, expedientes automáticos, conciliación masiva de CFDI con alertas 69-B y cobranza de honorarios. Caso real: 117 expedientes, 500 docs, 51% menos tiempo. Desde $25,000 MXN.',
+        ? 'Client document portal, case files and CFDI reconciliation with 69-B alerts. Verified case: 117 files, 51% less time. Free first version in 5 business days.'
+        : 'Portal de documentos y conciliación CFDI con alertas 69-B. Caso real: 117 expedientes, 51% menos tiempo. Primera versión sin costo en 5 días hábiles.',
       subtitle: en
         ? 'Document intake, case files, CFDI reconciliation with 69-B alerts, and fee reminders—built around your firm. Working first version in 5 business days, at $0.'
         : 'Recepción de documentos, expedientes, conciliación CFDI con alertas 69-B y cobro de honorarios, hecho a la medida de tu despacho. Primera versión funcional en 5 días hábiles, sin costo.',
@@ -361,11 +361,11 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         ? 'Your customers order on WhatsApp and your team re-types every line into CONTPAQi or Aspel.'
         : 'Tus clientes hacen pedidos por WhatsApp y tu equipo los recaptura en CONTPAQi o Aspel.',
       metaTitle: en
-        ? 'B2B Order Portal & Collections for Distributors in Mexico — Without Changing ERP'
-        : 'Portal de Pedidos B2B y Cobranza para Distribuidoras en México — Sin Cambiar de ERP',
+        ? 'B2B Order & Collections Portal for Distributors'
+        : 'Portal de Pedidos y Cobranza para Distribuidoras B2B',
       metaDescription: en
-        ? 'B2B order portal with per-client pricing, credit validation, automated collections, and CONTPAQi / Aspel SAE / SAP B1 integration. First version in 5 days at $0. From $45,000 MXN.'
-        : 'Portal B2B de pedidos con precios por cliente, validación de crédito, cobranza automatizada e integración con CONTPAQi, Aspel SAE o SAP B1 sin cambiar de ERP. Primera versión en 5 días sin costo. Desde $45,000 MXN.',
+        ? 'B2B order portal and automated collections, integrated with CONTPAQi, Aspel SAE or SAP B1 without changing ERP. Free first version in 5 business days.'
+        : 'Portal B2B de pedidos y cobranza automatizada, integrado con CONTPAQi, Aspel SAE o SAP B1 sin cambiar de ERP. Primera versión sin costo en 5 días hábiles.',
       subtitle: en
         ? 'Your own 24/7 B2B order and collections portal, connected to CONTPAQi, Aspel SAE, or SAP B1—no ERP migration, no per-seat fees. Working first version in 5 business days, $0.'
         : 'Portal B2B de pedidos 24/7 con precios por cliente, validación de crédito y cobranza automatizada, conectado a CONTPAQi, Aspel SAE o SAP B1 sin cambiar de ERP. Primera versión en 5 días hábiles, sin costo.',
@@ -547,11 +547,11 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         ? 'Quote in minutes, not days—and see your plant floor live.'
         : 'Cotiza en minutos, no en días, y ve tu planta en tiempo real.',
       metaTitle: en
-        ? 'Technical Quoting & Production Visibility for Manufacturing in Mexico'
-        : 'Cotizador Técnico y Control de Producción para Manufactura en México',
+        ? 'Quoting & Production Control for Manufacturers'
+        : 'Cotizador y Control de Producción para Manufactura',
       metaDescription: en
-        ? 'Custom technical quoting with costing rules, work orders, and live plant dashboard for Mexican manufacturers. No Excel bottlenecks. First version in 5 days at $0. From $50,000 MXN.'
-        : 'Cotizador técnico a la medida con reglas de costeo, órdenes de producción y tablero de planta para dirección en México. Sin depender de Excel. Primera versión en 5 días sin costo. Desde $50,000 MXN.',
+        ? 'Custom technical quoting with costing rules, work orders and a plant dashboard, without relying on Excel. Free first version in 5 business days.'
+        : 'Cotizador técnico con reglas de costeo, órdenes de producción y tablero de planta, sin Excel. Primera versión sin costo en 5 días hábiles.',
       subtitle: en
         ? 'Your costing Excel becomes a web quoting tool with controlled margins, one-click work orders, and a live plant dashboard. Working first version in 5 business days, at $0.'
         : 'Tu Excel de costeo se vuelve un cotizador web con márgenes controlados, orden de producción en un clic y tablero de planta para dirección. Primera versión en 5 días hábiles, sin costo.',
@@ -733,11 +733,11 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
       ? 'A working first version of your process in 5 business days, at $0.'
       : 'Primera versión funcional de tu proceso en 5 días hábiles, sin costo.',
     metaTitle: en
-      ? 'Working First Version in 5 Business Days ($0) — Rules & 3 Monthly Slots'
-      : 'Primera Versión Funcional en 5 Días Hábiles ($0) — Reglas y 3 Cupos al Mes',
+      ? 'Free First Version in 5 Business Days | Rules & Slots'
+      : 'Primera Versión sin Costo en 5 Días Hábiles | Reglas y Cupos',
     metaDescription: en
-      ? 'See your real business workflow running before paying a peso. 3 monthly slots, 1-page scope letter, 100% client IP ownership, and 30/40/30 milestone payments.'
-      : 'Ves tu propio proceso funcionando antes de pagar un solo peso. Máximo 3 cupos al mes, carta de alcance de 1 página, 100% IP del cliente y pagos por hitos 30/40/30.',
+      ? 'Your working first version free in 5 business days: see your workflow running before paying. 3 slots per month, scope letter and 100% client IP ownership.'
+      : 'Tu primera versión funcional sin costo en 5 días hábiles: ves tu proceso funcionando antes de pagar. 3 cupos al mes, carta de alcance y 100% IP del cliente.',
     subtitle: en
       ? 'No paid discovery deck, no blind 3-month contract: we build one critical workflow with your sample data in 5 business days. You decide with real software in front of you.'
       : 'Sin diagnóstico cobrado ni contrato a ciegas: construimos un flujo crítico con tus datos de muestra en 5 días hábiles. Decides con el software funcionando enfrente.',
