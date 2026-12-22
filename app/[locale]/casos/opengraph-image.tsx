@@ -3,17 +3,17 @@ import { ogHandlers } from '@/lib/og-route'
 const handlers = ogHandlers({
   es: {
     eyebrow: 'Casos · Remoto',
-    title: 'Casos por giro',
-    subtitle: 'Sin nombres de cliente. Portales, automatización e IA.',
-    alt: 'Casos por giro de Carlos Anaya Ruiz, sin nombres de cliente',
-    facts: ['40 proyectos', '25 empresas', 'Cualquier país'],
+    title: 'Casos con nombre',
+    subtitle: 'Cinco casos con nombre y registro de proyectos por giro.',
+    alt: 'Casos de la consultora Carlos Anaya Ruiz: cinco casos con nombre y registro de proyectos por giro',
+    facts: ['5 casos con nombre', '40 proyectos', '25 empresas'],
   },
   en: {
     eyebrow: 'Cases · Remote',
-    title: 'Cases by industry',
-    subtitle: 'No client names. Portals, automation, and AI.',
-    alt: 'Cases by industry from Carlos Anaya Ruiz, with no client names',
-    facts: ['40 projects', '25 companies', 'Any country'],
+    title: 'Named cases',
+    subtitle: 'Five named cases plus a project register by industry.',
+    alt: 'Cases from the Carlos Anaya Ruiz consultancy: five named cases and a project register by industry',
+    facts: ['5 named cases', '40 projects', '25 companies'],
   },
 })
 

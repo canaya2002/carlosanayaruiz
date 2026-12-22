@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
   })
-  const card = `${canonical}/opengraph-image`
+  const card = `${canonical}/opengraph-image/card`
   return {
     ...meta,
     openGraph: {
