@@ -212,7 +212,7 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
       question: en ? 'How much does custom software cost?' : '¿Cuánto cuesta un software a la medida en México?',
       answer: en
         ? 'It depends on the scope: how many processes, roles, and systems it connects. As a floor, automating one process is from $15,000 MXN, a dashboard from $25,000, and a client portal from $45,000, plus VAT. Before any price you see a first version on your own process, at no cost, in 5 business days.'
-        : 'Depende del alcance: cuántos procesos, roles y sistemas conecta. Como piso, automatizar un proceso parte de $15,000 MXN, un tablero de $25,000 y un portal de clientes de $45,000, más IVA. Antes de cualquier precio ves una primera versión con tu propio proceso, sin costo, en 5 días hábiles.',
+        : 'Depende del alcance: cuántos procesos, roles y sistemas conecta. Como piso, automatizar un proceso parte de $15,000 MXN, un tablero desde $25,000 y un portal de clientes desde $45,000, más IVA. Antes de cualquier precio ves una primera versión con tu propio proceso, sin costo, en 5 días hábiles.',
     },
     {
       question: en ? 'Do you work with companies outside Mexico City?' : '¿Trabajan con empresas fuera de la Ciudad de México?',
