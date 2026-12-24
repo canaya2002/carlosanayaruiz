@@ -106,7 +106,7 @@ const NETWORKS: readonly Network[] = [
     id: 'tiktok',
     href: SOCIAL_LINKS.tiktok,
     name: 'TikTok',
-    handle: '@carlosanayaruiz',
+    handle: '@carlosanayadev',
     brand: 'tiktok',
     brandColor: '#000000',
     dockLabel: { es: 'TikTok', en: 'TikTok' },
