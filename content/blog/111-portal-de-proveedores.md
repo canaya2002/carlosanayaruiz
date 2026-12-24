@@ -131,7 +131,7 @@ Si tu equipo de compras vive en el correo revisando facturas, vale la pena medir
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
-Ver también: [portal de clientes](/es/portal-de-clientes), [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp) y [software para manufactura](/es/manufactura).
+Ver también: [portal de clientes](/es/portal-de-clientes), [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp), [software para distribuidores](/es/distribuidores) y [software para manufactura](/es/manufactura).
 
 ### Fuentes
 

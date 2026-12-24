@@ -311,6 +311,7 @@
     "automatizacionIA": "Automatización",
     "dashboards": "Dashboards",
     "dashboardsLabel": "Herramientas",
+    "links": "Enlaces",
     "allRightsReserved": "Todos los derechos reservados.",
     "builtWith": "Hecho con Next.js y Tailwind, desplegado en Vercel. Código propio, sin plantillas."
   },

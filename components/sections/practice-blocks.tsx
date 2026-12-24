@@ -1,3 +1,4 @@
+import NextLink from 'next/link'
 import { Link } from '@/i18n/navigation'
 import { INDUSTRY_STRIP, SPECIALTIES, WORK_PHASES } from '@/data/practice'
 import type { StaticPathname } from '@/i18n/routing'
@@ -10,10 +11,18 @@ export function IndustryStrip({ en }: { en: boolean }) {
       <ul className="industry-strip">
         {INDUSTRY_STRIP.map((item) => {
           const label = en ? item.en : item.es
-          const href = 'href' in item ? (item.href as StaticPathname) : undefined
+          const href = 'href' in item ? item.href : undefined
           return (
             <li key={item.en}>
-              {href ? <Link href={href}>{label}</Link> : label}
+              {href === '/integraciones-api-erp' ? (
+                /* Landing solo en español y fuera de `pathnames`: un
+                   `<Link>` localizado emitiría /en/... que responde 308. */
+                <NextLink href="/es/integraciones-api-erp">{label}</NextLink>
+              ) : href ? (
+                <Link href={href as StaticPathname}>{label}</Link>
+              ) : (
+                label
+              )}
             </li>
           )
         })}

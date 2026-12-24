@@ -1,3 +1,4 @@
+import { Link } from '@/i18n/navigation'
 import type { Experience } from '@/data/experience'
 
 /**
@@ -65,6 +66,16 @@ export function TrackRecord({ items, en }: { items: Experience[]; en: boolean })
           </li>
         ))}
       </ol>
+      {/* La portada listaba los puestos y no enlazaba el hub que los
+          documenta. Search Console no había vuelto a rastrear /proyectos
+          desde octubre: un enlace de cuerpo en la URL de prioridad 1.0
+          es el que un crawler sí sigue. */}
+      <p className="section-more">
+        <Link href="/proyectos">
+          {en ? 'See the projects' : 'Ver los proyectos'}
+          <span aria-hidden="true"> →</span>
+        </Link>
+      </p>
     </section>
   )
 }

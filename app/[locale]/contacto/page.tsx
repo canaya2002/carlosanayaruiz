@@ -516,6 +516,17 @@ export default async function ContactPage({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+
+                {/* Misma fila que LinkedIn y GitHub: un destino más de
+                    perfil, no un canal de contratación. */}
+                <p className="mt-8">
+                  <Link className="link-stylus" href="/enlaces">
+                    {en
+                      ? 'All public profiles on one page'
+                      : 'Todos los perfiles públicos en una página'}{' '}
+                    →
+                  </Link>
+                </p>
               </aside>
             </div>
           </section>

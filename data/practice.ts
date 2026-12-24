@@ -135,7 +135,7 @@ export const INDUSTRY_STRIP = [
   { es: 'Salud', en: 'Health', href: '/salud' },
   { es: 'Fintech', en: 'Fintech' },
   { es: 'Recursos humanos', en: 'Human resources' },
-  { es: 'ERP y facturación', en: 'ERP and invoicing' },
+  { es: 'ERP y facturación', en: 'ERP and invoicing', href: '/integraciones-api-erp' },
   { es: 'E-commerce', en: 'E-commerce' },
   { es: 'Educación', en: 'Education' },
 ] as const
