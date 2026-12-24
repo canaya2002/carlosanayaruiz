@@ -141,6 +141,7 @@ export function LinksIsland() {
         const location = `linkinbio-${link_id}`
         trackVercel('agenda_click', { page, location })
         track('click_agenda', { page, location, cta_location: location })
+        track('book_call', { method: 'agenda_cta', page, location, cta_location: location })
         pushDataLayer({ event: 'schedule_click', page, location })
       }
     }

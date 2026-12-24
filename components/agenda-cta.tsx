@@ -55,6 +55,7 @@ export function AgendaCta({
         const page = pathname || '/'
         trackVercel('agenda_click', { page, location })
         track('click_agenda', { page, location, cta_location: location })
+        track('book_call', { method: 'agenda_cta', page, location, cta_location: location })
         pushDataLayer({ event: 'schedule_click', page, location })
       }}
     >

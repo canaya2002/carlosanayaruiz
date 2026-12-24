@@ -36,10 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
-  const title = en ? 'Cases: 5 named, 40 projects, 25 companies' : 'Casos: 5 con nombre, 40 proyectos, 25 empresas'
+  const title = en ? 'Cases: 3 named, 40 projects, 25 companies' : 'Casos: 3 con nombre, 40 proyectos, 25 empresas'
   const description = en
-    ? 'Five named cases with the real label: analysis, development, design, or implementation. 40 projects for 25 companies. No invented impact figures.'
-    : 'Cinco casos con nombre y etiqueta real: análisis, desarrollo, diseño o implementación. 40 proyectos en 25 empresas. Sin cifras de impacto inventadas.'
+    ? 'Three named cases with the real label: development, design, or implementation. 40 projects for 25 companies. No invented impact figures.'
+    : 'Tres casos con nombre y etiqueta real: desarrollo, diseño o implementación. 40 proyectos en 25 empresas. Sin cifras de impacto inventadas.'
   const canonical = routeUrl('casos', locale as Locale)
   const meta = generatePageMetadata({
     locale: locale as Locale,
@@ -98,8 +98,8 @@ export default async function CasesPage({ params }: Props) {
         route: 'casos',
         name: en ? 'Cases by industry' : 'Casos por giro',
         description: en
-          ? 'Five named cases, labeled as analysis, development, design, or implementation, plus a register of projects whose company names are not published.'
-          : 'Cinco casos con nombre, etiquetados como análisis, desarrollo, diseño o implementación, y un registro de proyectos cuyo nombre de empresa no se publica.',
+          ? 'Three named cases, labeled as development, design, or implementation, plus a register of projects whose company names are not published.'
+          : 'Tres casos con nombre, etiquetados como desarrollo, diseño o implementación, y un registro de proyectos cuyo nombre de empresa no se publica.',
         type: 'CollectionPage',
         hasBreadcrumb: true,
         mainEntityId: listId,

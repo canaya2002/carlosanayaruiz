@@ -39,10 +39,25 @@ export function ConversionClicks() {
       }
       if (href.includes('cal.com')) {
         track('click_agenda', { link_url: href.split('?')[0], cta_location, location: cta_location })
+        track('book_call', {
+          method: 'cal_cta',
+          link_url: href.split('?')[0],
+          cta_location,
+          location: cta_location,
+          page: window.location.pathname,
+        })
         return
       }
       if (/wa\.me|api\.whatsapp\.com|whatsapp\.com/i.test(href)) {
         track('click_whatsapp', {
+          link_url: href.split('?')[0],
+          cta_location,
+          placement: cta_location,
+          page: window.location.pathname,
+        })
+        track('generate_lead', {
+          method: 'whatsapp',
+          lead_source: 'whatsapp',
           link_url: href.split('?')[0],
           cta_location,
           placement: cta_location,

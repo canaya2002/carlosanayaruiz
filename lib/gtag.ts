@@ -22,9 +22,13 @@ function layer(): Layer {
   return host.dataLayer as Layer
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function sendGAEvent(..._args: unknown[]): void {
+export function sendGAEvent(...args: unknown[]): void {
   if (typeof window === 'undefined' || !measurementAllowed()) return
+  const host = window as Window & { gtag?: (...a: unknown[]) => void }
+  if (typeof host.gtag === 'function') {
+    host.gtag(...args)
+    return
+  }
   // eslint-disable-next-line prefer-rest-params
   layer().push(arguments)
 }

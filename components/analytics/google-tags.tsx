@@ -29,10 +29,10 @@ export function GoogleTags({ gtmId, gaId }: { gtmId: string; gaId: string }) {
         {`(function(w,l){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});})(window,'dataLayer');`}
       </Script>
       <Script id="_next-ga-init" strategy="afterInteractive">
-        {`window['dataLayer']=window['dataLayer']||[];function gtag(){window['dataLayer'].push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+        {`window['dataLayer']=window['dataLayer']||[];window.gtag=window.gtag||function(){window['dataLayer'].push(arguments);};window.gtag('js',new Date());window.gtag('config','${gaId}');`}
       </Script>
-      <Script id="_next-gtm" strategy="lazyOnload" src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
-      <Script id="_next-ga" strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <Script id="_next-gtm" strategy="afterInteractive" src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
+      <Script id="_next-ga" strategy="afterInteractive" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
     </>
   )
 }

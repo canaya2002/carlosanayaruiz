@@ -1,5 +1,5 @@
 /**
- * Cinco casos con la etiqueta del propio portafolio.
+ * Tres casos con la etiqueta del propio portafolio.
  * Sin métricas inventadas. Las únicas cifras de esta lista son las cuatro
  * que Carlos aprobó para el despacho anonimizado.
  */
@@ -54,7 +54,7 @@ export const CASE_CATEGORIES = [
   },
   {
     key: 'fintech-ia' as const,
-    label: { es: 'Fintech & IA', en: 'Fintech & AI' },
+    label: { es: 'EdTech & IA', en: 'EdTech & AI' },
   },
   {
     key: 'saas-ops' as const,
@@ -67,152 +67,6 @@ export const CASE_CATEGORIES = [
 ] as const
 
 export const REAL_CASES: readonly RealCase[] = [
-  {
-    id: 'mesivia',
-    name: { es: 'Mesivia', en: 'Mesivia' },
-    href: 'https://mesivia.com',
-    status: 'analisis',
-    statusLabel: {
-      es: 'Análisis de producto y arquitectura',
-      en: 'Product and architecture analysis',
-    },
-    category: 'saas-ops',
-    accent: '#E8614D',
-    summary: {
-      es: 'Operación de restaurantes. El análisis cubre la carta digital, los códigos QR por mesa, el comandero, la pantalla de cocina, el inventario por receta y el panel de ventas. No es una implementación documentada y no publicamos métricas de impacto.',
-      en: 'Restaurant operations. The analysis covers the digital menu, per-table QR codes, the order pad, the kitchen display, recipe-level inventory, and the sales panel. It is not a documented implementation, and no impact metrics are published.',
-    },
-    cardSummary: {
-      es: 'Carta digital con QR por mesa, comandero conectado a pantalla de cocina (KDS) e inventario por receta.',
-      en: 'Digital menu with per-table QR, order pad connected to kitchen display (KDS), and recipe-level inventory.',
-    },
-    challenge: {
-      es: 'La carta en PDF obliga al mesero a copiar órdenes manualmente y el menú cambia en servicio.',
-      en: 'The PDF menu forces the waiter to copy orders by hand and the menu changes mid-service.',
-    },
-    solution: {
-      es: 'Carta digital desde celular con lectura IA, códigos QR por mesa, comandero conectado a pantalla de cocina KDS, inventario por receta, conciliación de ventas con CSV e impresión térmica 58/80 mm.',
-      en: 'Mobile digital menu with AI reading, per-table QR codes, order pad connected to a kitchen KDS screen, recipe-level inventory, sales reconciliation via CSV, and 58/80 mm thermal printing.',
-    },
-    modules: [
-      {
-        es: 'Digitalización de cartas y QR',
-        en: 'Menu digitization and QR',
-      },
-      {
-        es: 'Comandero y cocina KDS',
-        en: 'Order pad and kitchen KDS',
-      },
-      {
-        es: 'Inventario por receta y panel de ventas',
-        en: 'Recipe-level inventory and sales panel',
-      },
-      {
-        es: 'Activación SEO por tipo de restaurante',
-        en: 'SEO activation by restaurant type',
-      },
-    ],
-    stack: ['Next.js', 'Supabase', 'Vercel', 'Stripe', 'Claude API'],
-    transparency: {
-      es: 'Análisis de producto y arquitectura; no es implementación documentada ni publica métricas de impacto.',
-      en: 'Product and architecture analysis; not a documented implementation and no impact metrics are published.',
-    },
-    image: {
-      src: '/visuals/cases/real-mesivia.webp',
-      width: 1600,
-      height: 1000,
-      alt: {
-        es: 'Inicio de Mesivia, software de operación para restaurantes',
-        en: 'Mesivia home screen, restaurant operations software',
-      },
-    },
-    metrics: [
-      {
-        value: 'QR + KDS',
-        label: {
-          es: 'QR por mesa y pantalla de cocina',
-          en: 'Per-table QR and kitchen display',
-        },
-      },
-      {
-        value: 'mesivia.com',
-        label: { es: 'En producción', en: 'In production' },
-      },
-    ],
-  },
-  {
-    id: 'obsivia',
-    name: { es: 'Obsivia', en: 'Obsivia' },
-    href: 'https://obsivia.com',
-    status: 'producto-propio',
-    statusLabel: {
-      es: 'Producto propio · análisis de producto y arquitectura',
-      en: 'Own product · product and architecture analysis',
-    },
-    category: 'fintech-ia',
-    accent: '#4F46E5',
-    summary: {
-      es: 'Plataforma financiera de Carlos Anaya Ruiz, no un cliente externo. El análisis cubre el sitio informativo, la calculadora, la tabla de amortización y las guías. No se publican métricas de impacto.',
-      en: 'A financial platform owned by Carlos Anaya Ruiz, not an outside client. The analysis covers the informational site, the calculator, the amortization table, and the guides. No impact metrics are published.',
-    },
-    cardSummary: {
-      es: 'Plataforma financiera propia con calculadora interactiva de préstamos, tabla de amortización y guías.',
-      en: 'Own financial platform with interactive loan calculator, amortization table, and educational guides.',
-    },
-    challenge: {
-      es: 'Evaluar un préstamo personal con transparencia real sobre monto, pagos y tabla de amortización.',
-      en: 'Evaluate a personal loan with real transparency on amount, payments, and amortization table.',
-    },
-    solution: {
-      es: 'Plataforma financiera propia enfocada en CDMX con sitio informativo, calculadora interactiva, tabla de amortización descargable y guías educativas SEO.',
-      en: 'Own financial platform focused on Mexico City with an informational site, interactive calculator, downloadable amortization table, and SEO educational guides.',
-    },
-    modules: [
-      {
-        es: 'Sitio informativo y disponibilidad',
-        en: 'Informational site and availability',
-      },
-      {
-        es: 'Calculadora y tabla de amortización',
-        en: 'Calculator and amortization table',
-      },
-      {
-        es: 'Descarga y verificación de cálculos',
-        en: 'Download and calculation verification',
-      },
-      {
-        es: 'Guías educativas SEO',
-        en: 'SEO educational guides',
-      },
-    ],
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'Vercel'],
-    transparency: {
-      es: 'Producto propio de Carlos Anaya Ruiz, no cliente externo; no publica métricas de impacto.',
-      en: 'An own product by Carlos Anaya Ruiz, not an outside client; no impact metrics are published.',
-    },
-    image: {
-      src: '/visuals/cases/real-obsivia.webp',
-      width: 1600,
-      height: 1000,
-      alt: {
-        es: 'Portada de Obsivia, plataforma de préstamos personales',
-        en: 'Obsivia home screen, a personal-loan platform',
-      },
-    },
-    metrics: [
-      {
-        value: 'Calculadora CAT',
-        label: {
-          es: 'Costo Anual Total interactiva',
-          en: 'Interactive Total Annual Cost',
-        },
-      },
-      {
-        value: 'obsivia.com',
-        label: { es: 'Producto propio', en: 'Own product' },
-      },
-    ],
-  },
   {
     id: 'ia-guard',
     name: { es: 'IA Guard', en: 'IA Guard' },
