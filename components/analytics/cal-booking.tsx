@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { track } from '@/lib/measure'
 import { ttqTrack } from '@/lib/tiktok'
+import { fbqTrack } from '@/lib/meta'
 
 function isBooking(value: unknown): boolean {
   if (!value || typeof value !== 'object') return false
@@ -84,6 +85,7 @@ export function CalBooking() {
       sent = true
       track('book_call', { method: 'cal' })
       ttqTrack('Schedule', { content_name: 'cal_booking' })
+      fbqTrack('Schedule', { content_name: 'cal_booking' })
       window.setTimeout(() => {
         sent = false
       }, 2000)

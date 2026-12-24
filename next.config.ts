@@ -35,6 +35,9 @@ const GOOGLE_ANALYTICS = 'https://www.google-analytics.com'
 const GOOGLE_ANALYTICS_REGION = 'https://region1.google-analytics.com'
 /** TikTok Pixel — events.js loader and beacon endpoints. */
 const TIKTOK_PIXEL = 'https://analytics.tiktok.com'
+/** Meta Pixel CAR_Web_Pixel — fbevents.js loader and event endpoint. */
+const META_PIXEL_SCRIPT = 'https://connect.facebook.net'
+const META_PIXEL_ENDPOINT = 'https://www.facebook.com'
 const TIKTOK_CONNECT = [
   'https://*.tiktok.com',
   'https://*.tiktokw.us',
@@ -109,6 +112,7 @@ const scriptSrc = [
   ...GOOGLE_ADS,
   'https://app.cal.com',
   TIKTOK_PIXEL,
+  META_PIXEL_SCRIPT,
   // webpack/Turbopack dev use eval-based source maps and HMR. Never shipped.
   ...(isDev ? ["'unsafe-eval'"] : []),
   ...(isPreview ? ['https://vercel.live'] : []),
@@ -141,6 +145,8 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
     ...GOOGLE_ADS,
     TIKTOK_PIXEL,
     ...TIKTOK_CONNECT,
+    META_PIXEL_SCRIPT,
+    META_PIXEL_ENDPOINT,
     // HMR websocket. `'self'` should already cover ws:// on a matching
     // host/port, but browser behaviour there has been inconsistent enough
     // that it is not worth debugging a broken dev server over. Dev only.

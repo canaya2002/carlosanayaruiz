@@ -477,8 +477,9 @@ export default async function TermsPage({ params }: Props) {
               </p>
               <p>
                 The site uses Google Analytics and Google Tag Manager to measure
-                visits. It uses no advertising cookies and no remarketing, which
-                is why it needs no cookie consent banner.
+                visits, and the TikTok Pixel and the Meta Pixel measure visits and
+                contact actions from ads. It runs no remarketing, and it needs no
+                cookie consent banner.
               </p>
             </>
           ),
@@ -772,8 +773,9 @@ export default async function TermsPage({ params }: Props) {
               </p>
               <p>
                 El sitio usa Google Analytics y Google Tag Manager para medir
-                visitas. No usa cookies publicitarias ni remarketing, y por eso
-                no necesita banner de consentimiento de cookies.
+                visitas, y el Píxel de TikTok y el Píxel de Meta miden visitas y
+                acciones de contacto provenientes de anuncios. No realiza
+                remarketing y no necesita banner de consentimiento de cookies.
               </p>
             </>
           ),

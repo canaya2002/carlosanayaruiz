@@ -113,8 +113,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
        dejaron de ser ciertas cuando el formulario pasó a Resend y al puente.
        Y medía 169 caracteres, que Google recorta. */
     description: en
-      ? 'Google Analytics and the TikTok Pixel measure visits. What reaches my inbox, what is stored, the opt-in list, how long data is kept and your ARCO rights.'
-      : 'Google Analytics y el Píxel de TikTok miden las visitas. Qué llega a mi buzón, qué se guarda, la lista voluntaria, cuánto se conserva y tus derechos ARCO.',
+      ? 'Google Analytics, the TikTok Pixel and the Meta Pixel measure visits. What reaches my inbox, what is stored, the opt-in list, how long data is kept and your ARCO rights.'
+      : 'Google Analytics, el Píxel de TikTok y el Píxel de Meta miden las visitas. Qué llega a mi buzón, qué se guarda, la lista voluntaria, cuánto se conserva y tus derechos ARCO.',
   })
 }
 
@@ -204,8 +204,8 @@ export default async function PrivacyPage({ params }: Props) {
           text: 'Your message stays in my inbox and in a case-management system of my own, so I can follow it up. For that, and nothing else.',
         },
         {
-          title: 'Google Analytics and the TikTok Pixel measure visits',
-          text: 'The site uses Google Analytics and Google Tag Manager for visit measurement, and the TikTok Pixel to measure agenda views, link clicks and bookings coming from TikTok ads. TikTok may set cookies for that purpose. There is no Meta Pixel and no remarketing.',
+          title: 'Google Analytics, the TikTok Pixel and the Meta Pixel measure visits',
+          text: 'The site uses Google Analytics and Google Tag Manager for visit measurement, and the TikTok Pixel to measure agenda views, link clicks and bookings coming from TikTok ads. The Meta Pixel measures visits, WhatsApp and contact-form leads, and agenda clicks and bookings from Meta ads. TikTok and Meta may set cookies for that purpose. There is no remarketing.',
         },
       ]
     : [
@@ -218,8 +218,8 @@ export default async function PrivacyPage({ params }: Props) {
           text: 'Tu mensaje queda en mi buzón y en un sistema de gestión propio, para poder darle seguimiento. Para eso y nada más.',
         },
         {
-          title: 'Google Analytics y el Píxel de TikTok miden las visitas',
-          text: 'El sitio usa Google Analytics y Google Tag Manager para medir visitas, y el Píxel de TikTok para medir vistas de la página de agenda, clics en enlaces y reservas provenientes de anuncios de TikTok. TikTok puede colocar cookies para ese fin. No hay Meta Pixel ni remarketing.',
+          title: 'Google Analytics, el Píxel de TikTok y el Píxel de Meta miden las visitas',
+          text: 'El sitio usa Google Analytics y Google Tag Manager para medir visitas, y el Píxel de TikTok para medir vistas de la página de agenda, clics en enlaces y reservas provenientes de anuncios de TikTok. El Píxel de Meta mide visitas, leads por WhatsApp y formulario, y clics y reservas de agenda provenientes de anuncios de Meta. TikTok y Meta pueden colocar cookies para ese fin. No hay remarketing.',
         },
       ]
 
@@ -571,8 +571,12 @@ export default async function PrivacyPage({ params }: Props) {
                 visits and specific actions — agenda page views, clicks to agenda
                 CTAs and WhatsApp links, and completed bookings — coming from
                 TikTok ads; TikTok acts as a processor for that data and may set
+                cookies or identifiers for that purpose. It also uses the Meta
+                Pixel (CAR_Web_Pixel) to measure visits and specific actions —
+                clicks to WhatsApp, contact-form submissions, clicks to agenda
+                CTAs and completed bookings — from Meta ads; Meta may set
                 cookies or identifiers for that purpose. What there is not: no
-                Meta Pixel, no remarketing, no third-party chat widget, no
+                remarketing, no third-party chat widget, no
                 embedded maps and no embedded video. The typefaces are
                 self-hosted at build time, so your browser makes no request to
                 Google Fonts, and every image is served from this same domain.
@@ -607,8 +611,12 @@ export default async function PrivacyPage({ params }: Props) {
           body: (
             <>
               <p>
-                This site does not use the Meta Pixel and does not run
-                remarketing campaigns. It uses the TikTok Pixel to measure
+                This site does not run remarketing campaigns. It uses the Meta
+                Pixel (CAR_Web_Pixel) to measure visits and specific actions —
+                clicks to WhatsApp, contact-form submissions, clicks to agenda
+                CTAs and completed bookings — from Meta ads; Meta may set
+                cookies or identifiers for that measurement purpose. It also
+                uses the TikTok Pixel to measure
                 visits and specific actions — agenda page views, clicks to agenda
                 CTAs and WhatsApp links, and completed bookings — that come from
                 TikTok ads. TikTok may set cookies or identifiers for that
@@ -624,9 +632,9 @@ export default async function PrivacyPage({ params }: Props) {
                 <strong>
                   You will not see a cookie consent dialog on this site.
                 </strong>{' '}
-                The TikTok Pixel described above is the only advertising
-                measurement tool on this site, and this notice explains what it
-                measures.
+                The TikTok Pixel and the Meta Pixel described above are the only advertising
+                measurement tools on this site, and this notice explains what they
+                measure.
               </p>
               <p>
                 The only cookie of mine is <code>NEXT_LOCALE</code>, which
@@ -1154,7 +1162,12 @@ export default async function PrivacyPage({ params }: Props) {
                 agenda, clics en CTAs de agenda y en enlaces de WhatsApp, y
                 reservas completadas— provenientes de anuncios de TikTok; TikTok
                 actúa como encargado para esos datos y puede colocar cookies o
-                identificadores para ese fin. Lo que no hay: ni Meta Pixel, ni
+                identificadores para ese fin. También usa el Píxel de Meta
+                (CAR_Web_Pixel) para medir visitas y acciones concretas —clics
+                a WhatsApp, envíos del formulario de contacto, clics en CTAs de
+                agenda y reservas completadas— provenientes de anuncios de
+                Meta; Meta puede colocar cookies o identificadores para ese
+                fin. Lo que no hay: ni
                 remarketing, ni chat de terceros, ni mapas embebidos, ni video
                 incrustado. Las tipografías se auto-hospedan en el build, así
                 que tu navegador no hace ni una petición a Google Fonts, y
@@ -1190,8 +1203,12 @@ export default async function PrivacyPage({ params }: Props) {
           body: (
             <>
               <p>
-                Este sitio no usa el Meta Pixel y no realiza remarketing.
-                Usa el Píxel de TikTok para medir visitas y acciones concretas
+                Este sitio no realiza remarketing. Usa el Píxel de Meta
+                (CAR_Web_Pixel) para medir visitas y acciones concretas —clics
+                a WhatsApp, envíos del formulario de contacto, clics en CTAs de
+                agenda y reservas completadas— provenientes de anuncios de
+                Meta; Meta puede colocar cookies o identificadores para ese fin
+                de medición. También usa el Píxel de TikTok para medir visitas y acciones concretas
                 —vistas de la página de agenda, clics en CTAs de agenda y en
                 enlaces de WhatsApp, y reservas completadas— que provienen de
                 anuncios de TikTok. TikTok puede colocar cookies o
@@ -1207,8 +1224,8 @@ export default async function PrivacyPage({ params }: Props) {
                 <strong>
                   Aquí no verás una ventana de consentimiento de cookies.
                 </strong>{' '}
-                El Píxel de TikTok descrito arriba es la única herramienta de
-                medición publicitaria del sitio, y este aviso explica qué mide.
+                El Píxel de TikTok y el Píxel de Meta descritos arriba son las únicas herramientas de
+                medición publicitaria del sitio, y este aviso explica qué miden.
               </p>
               <p>
                 La única cookie es <code>NEXT_LOCALE</code>, que recuerda el

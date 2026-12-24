@@ -3,6 +3,7 @@
 import { useId, useState } from 'react'
 import { enviarMensaje, type EnvioEstado } from '@/app/[locale]/lead-action'
 import { track } from '@/lib/measure'
+import { fbqTrack } from '@/lib/meta'
 import { Link } from '@/i18n/navigation'
 import { pushDataLayer } from '@/lib/datalayer'
 import { attributionLabel, getAttribution } from '@/components/analytics/attribution'
@@ -122,6 +123,7 @@ export function LeadForm({
     try {
       const result = await enviarMensaje(null, data)
       if (result === 'ok') track('generate_lead', { form_name: 'contact' })
+      if (result === 'ok') fbqTrack('Lead', { content_name: 'contact_form' })
       setEstado(result)
       if (result === 'ok') {
         pushDataLayer({

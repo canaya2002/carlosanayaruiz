@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react'
 import { track } from '@/lib/measure'
-import { measurementAllowed } from '@/lib/measure-gate'
 
 /**
  * Un solo escuchador delegado para los clics de contacto (ronda 9):
@@ -63,15 +62,6 @@ export function ConversionClicks() {
           placement: cta_location,
           page: window.location.pathname,
         })
-        if (measurementAllowed()) {
-          const w = window as Window & { fbq?: (...args: unknown[]) => void }
-          if (typeof w.fbq === 'function') {
-            w.fbq('track', 'Contact', {
-              content_name: cta_location,
-              page_path: window.location.pathname,
-            })
-          }
-        }
       }
     }
     document.addEventListener('click', onClick, { capture: true })

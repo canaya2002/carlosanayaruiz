@@ -29,12 +29,14 @@ import { PageBento } from '@/components/visuals/bento'
 import { PageJourney } from '@/components/visuals/page-journey'
 import { VibeStage } from '@/components/vibe/stage'
 import { GoogleTags } from '@/components/analytics/google-tags'
-import { GA_ID, GTM_ID } from '@/lib/measure-ids'
+import { GA_ID, GTM_ID, META_PIXEL_ID } from '@/lib/measure-ids'
 import { RouteViews } from '@/components/analytics/route-views'
 import { ConversionClicks } from '@/components/analytics/conversion-clicks'
 import { Attribution } from '@/components/analytics/attribution'
 import { TikTokPixel } from '@/components/analytics/tiktok-pixel'
 import { TikTokEvents } from '@/components/analytics/tiktok-events'
+import { MetaPixel } from '@/components/analytics/meta-pixel'
+import { MetaEvents } from '@/components/analytics/meta-events'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -294,6 +296,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
         <GoogleTags gtmId={GTM_ID} gaId={GA_ID} />
         <TikTokPixel />
+        <MetaPixel />
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -303,9 +306,21 @@ export default async function LocaleLayout({
             title="Google Tag Manager"
           />
         </noscript>
+        {/* Meta Pixel CAR_Web_Pixel: respaldo solo sin JavaScript. */}
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+            alt=""
+          />
+        </noscript>
         <RouteViews />
         <ConversionClicks />
         <TikTokEvents />
+        <MetaEvents />
         <Attribution />
         <VibeStage />
         <NextIntlClientProvider messages={clientMessages}>
