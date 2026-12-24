@@ -33,6 +33,13 @@ const VERCEL_VITALS = 'https://vitals.vercel-insights.com'
 const GOOGLE_TAG = 'https://www.googletagmanager.com'
 const GOOGLE_ANALYTICS = 'https://www.google-analytics.com'
 const GOOGLE_ANALYTICS_REGION = 'https://region1.google-analytics.com'
+/** TikTok Pixel — events.js loader and beacon endpoints. */
+const TIKTOK_PIXEL = 'https://analytics.tiktok.com'
+const TIKTOK_CONNECT = [
+  'https://*.tiktok.com',
+  'https://*.tiktokw.us',
+] as const
+
 /**
  * GA4 también manda el hit a DoubleClick, y los regionales no son solo
  * region1. Sin estos orígenes el collect se bloquea y Lighthouse marca
@@ -101,6 +108,7 @@ const scriptSrc = [
   GOOGLE_TAG,
   ...GOOGLE_ADS,
   'https://app.cal.com',
+  TIKTOK_PIXEL,
   // webpack/Turbopack dev use eval-based source maps and HMR. Never shipped.
   ...(isDev ? ["'unsafe-eval'"] : []),
   ...(isPreview ? ['https://vercel.live'] : []),
@@ -131,6 +139,8 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
     GOOGLE_ANALYTICS_REGION,
     ...GOOGLE_COLLECT,
     ...GOOGLE_ADS,
+    TIKTOK_PIXEL,
+    ...TIKTOK_CONNECT,
     // HMR websocket. `'self'` should already cover ws:// on a matching
     // host/port, but browser behaviour there has been inconsistent enough
     // that it is not worth debugging a broken dev server over. Dev only.

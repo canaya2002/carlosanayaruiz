@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { track } from '@/lib/measure'
+import { ttqTrack } from '@/lib/tiktok'
 import { WHATSAPP_URL } from '@/lib/constants'
 
 const CAL_ORIGINS = new Set(['https://cal.com', 'https://app.cal.com'])
@@ -110,6 +111,7 @@ export function CalEmbedShell({
       if (sent) return
       sent = true
       track('book_call', { method: 'cal' })
+      ttqTrack('Schedule', { content_name: 'cal_booking' })
       window.setTimeout(() => {
         sent = false
       }, 2000)

@@ -33,6 +33,8 @@ import { GA_ID, GTM_ID } from '@/lib/measure-ids'
 import { RouteViews } from '@/components/analytics/route-views'
 import { ConversionClicks } from '@/components/analytics/conversion-clicks'
 import { Attribution } from '@/components/analytics/attribution'
+import { TikTokPixel } from '@/components/analytics/tiktok-pixel'
+import { TikTokEvents } from '@/components/analytics/tiktok-events'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -291,6 +293,7 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
         <GoogleTags gtmId={GTM_ID} gaId={GA_ID} />
+        <TikTokPixel />
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -302,6 +305,7 @@ export default async function LocaleLayout({
         </noscript>
         <RouteViews />
         <ConversionClicks />
+        <TikTokEvents />
         <Attribution />
         <VibeStage />
         <NextIntlClientProvider messages={clientMessages}>
