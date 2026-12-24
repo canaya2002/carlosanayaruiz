@@ -47,7 +47,7 @@ El SAT publica qué datos lleva: fecha, moneda, forma de pago y monto pagado; y 
 
 #### 5. Portal donde el cliente ve y descarga sus facturas
 
-Muchas llamadas de cobranza son en realidad solicitudes de documentos: «mándame el XML», «¿cuánto debo?». Un [portal de clientes](/es/portal-de-clientes) resuelve eso: el cliente entra, ve su estado de cuenta, descarga facturas y complementos, y ve los datos para pagar.
+Muchas llamadas de cobranza son en realidad solicitudes de documentos: «mándame el XML», «¿cuánto debo?». Un [portal de clientes](/es/portal-de-clientes) resuelve eso: el cliente entra, ve su estado de cuenta, descarga facturas y complementos, y ve los datos para pagar. Si además tomas pedidos de mayoreo, el mismo flujo está descrito en el [portal de pedidos y cobranza para distribuidoras](/es/soluciones/portal-pedidos-cobranza-distribuidoras).
 
 ### El flujo completo
 
@@ -126,7 +126,7 @@ Si tu equipo pasa la semana conciliando y llamando, vale la pena medirlo. En 15 
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
-Ver también: [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [portal de clientes](/es/portal-de-clientes) y [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp).
+Ver también: [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [portal de clientes](/es/portal-de-clientes), [portal de pedidos y cobranza para distribuidoras](/es/soluciones/portal-pedidos-cobranza-distribuidoras) y [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp).
 
 ### Fuentes
 

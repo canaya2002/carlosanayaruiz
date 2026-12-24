@@ -1,9 +1,9 @@
 ---
 n: 23
 title: "Next.js App Router: guía completa"
-seoTitle: "Next.js App Router: Guía Completa 2026 (RSC, Caché y SEO)"
+seoTitle: "Next.js App Router: guía práctica 2026 (RSC, caché y SEO)"
 slug: "nextjs-app-router-guia-completa"
-description: "Guía práctica de Next.js App Router en producción: Server Components, caché, streaming, SEO técnico y cómo migrar desde Pages Router sin romper nada."
+description: "Guía práctica de Next.js App Router: Server Components, caché, streaming, SEO y migración desde Pages Router. Con ejemplos y los errores que más cuestan."
 category: "Desarrollo"
 keyword: "next.js app router"
 tipo: "pillar"
@@ -16,9 +16,6 @@ tags: ["next.js","react","app router","server components"]
 Esa inversión es lo que cuesta al principio y lo que paga después.
 
 ---
-
-
-¿Lo necesitas en un sistema de tu empresa? Construimos [software a la medida para pymes](/es/desarrollo-web): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
 
 ### La estructura de archivos
 
@@ -230,6 +227,8 @@ Sé honesto con estos casos:
 **Asumir el comportamiento de caché.** Verifícalo con tu versión. Es la fuente número uno de bugs de datos obsoletos.
 
 ---
+
+> Si este modelo lo vas a aplicar en un sistema de tu empresa —un portal, un tablero o una herramienta interna—, el mismo stack está en [desarrollo web a la medida](/es/desarrollo-web). La primera versión se construye sobre el proceso real, sin costo, en 5 días hábiles. Los trabajos publicados se pueden revisar en [proyectos](/es/proyectos). Para ver si encaja, [agenda 15 minutos](/es/agenda).
 
 ### Preguntas frecuentes
 

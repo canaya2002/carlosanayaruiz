@@ -311,6 +311,7 @@
     "automatizacionIA": "Automation",
     "dashboards": "Dashboards",
     "dashboardsLabel": "Internal tools",
+    "links": "Links",
     "allRightsReserved": "All rights reserved.",
     "builtWith": "Built with Next.js and Tailwind, deployed on Vercel. Hand-written, no templates."
   },

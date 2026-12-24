@@ -282,6 +282,11 @@ export default async function AboutPage({ params }: Props) {
                       </a>
                     </li>
                   ))}
+                  <li>
+                    <Link className="link-stylus" href="/enlaces">
+                      {en ? 'Links' : 'Enlaces'}
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
@@ -450,9 +455,12 @@ export default async function AboutPage({ params }: Props) {
               ))}
             </ol>
 
-            <p className="mt-10">
+            <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
               <Link className="link-stylus" href="/cv">
                 {en ? 'See the full CV' : 'Ver el CV completo'} →
+              </Link>
+              <Link className="link-stylus" href="/proyectos">
+                {en ? 'See the projects' : 'Ver los proyectos'} →
               </Link>
             </p>
           </section>
@@ -727,6 +735,9 @@ export default async function AboutPage({ params }: Props) {
             <p className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
               <Link className="link-stylus text-d3" href="/servicios">
                 {t('servicesLink')} →
+              </Link>
+              <Link className="link-stylus text-d3" href="/proyectos">
+                {en ? 'Projects' : 'Proyectos'} →
               </Link>
               <Link className="link-stylus text-d3" href="/contacto">
                 {tn('contact')} →

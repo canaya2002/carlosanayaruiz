@@ -142,7 +142,7 @@ Si dudas entre ERP o software a la medida, lo más barato es probar con tu proce
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
-Ver también: [integraciones con ERP](/es/integraciones-api-erp), [portal de clientes](/es/portal-de-clientes) y [precios](/es/precios).
+Ver también: [integraciones con ERP](/es/integraciones-api-erp), [portal de clientes](/es/portal-de-clientes), [proyectos](/es/proyectos) y [precios](/es/precios).
 
 ### Fuentes
 

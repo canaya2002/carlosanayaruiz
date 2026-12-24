@@ -147,6 +147,11 @@ export async function Footer() {
     { href: '/precios', label: tn('pricing') },
     { href: '/industrias', label: tn('industries') },
     { href: '/aliados', label: en ? 'Partners' : 'Aliados' },
+    /* La página de enlaces estaba en el sitemap y en ninguna otra URL:
+       Search Console la veía huérfana. El pie es la superficie que
+       comparten todas las páginas, así que el enlace vive aquí con la
+       misma fila que el resto de la navegación. */
+    { href: '/enlaces', label: t('links') },
   ]
 
   /* Sin coordenadas, a propósito: el servicio es en línea para clientes en
