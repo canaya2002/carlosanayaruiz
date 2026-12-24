@@ -85,7 +85,7 @@ export const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/carlosanayadev/',
   facebook: 'https://www.facebook.com/carlosanayasr',
   x: 'https://x.com/CarlosAnayaRuiz',
-  tiktok: 'https://www.tiktok.com/@carlosanayaruiz',
+  tiktok: 'https://www.tiktok.com/@carlosanayadev',
   medium: 'https://medium.com/@carlosanayaruiz',
   /** Ficha de Google Business Profile. El cid es público. */
   googleBusiness: 'https://www.google.com/maps?cid=6998104330342863896',
