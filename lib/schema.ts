@@ -263,31 +263,24 @@ const homeCrumb = (locale: Locale): BreadcrumbItem => ({
  * Identity links. `sameAs` here plus `rel="me"` on the rendered links is what
  * lets Google reconcile the profiles into one entity — so this list stays
  * exactly as long as the set of profiles that genuinely belong to Carlos.
+ *
+ * Person profiles only. The consultancy's LinkedIn, Crunchbase and Google
+ * Business Profile live on `#business`. YouTube stays off until the owner
+ * asks for it: a padded or premature `sameAs` weakens entity resolution.
  */
 const SAME_AS: string[] = [
   SOCIAL_LINKS.linkedin,
-  SOCIAL_LINKS.linkedinCompany,
-  SOCIAL_LINKS.instagram,
-  SOCIAL_LINKS.facebook,
+  SOCIAL_LINKS.github,
   SOCIAL_LINKS.x,
+  SOCIAL_LINKS.instagram,
   SOCIAL_LINKS.tiktok,
   SOCIAL_LINKS.medium,
-  SOCIAL_LINKS.github,
-  SOCIAL_LINKS.youtube,
-  SOCIAL_LINKS.crunchbase,
-  SOCIAL_LINKS.googleBusiness,
+  SOCIAL_LINKS.facebook,
 ]
 
-/** La consultora: su página de empresa en LinkedIn y las redes de la marca. */
+/** La consultora: página de empresa, Crunchbase y ficha de Google. */
 const BUSINESS_SAME_AS: string[] = [
   SOCIAL_LINKS.linkedinCompany,
-  SOCIAL_LINKS.instagram,
-  SOCIAL_LINKS.facebook,
-  SOCIAL_LINKS.x,
-  SOCIAL_LINKS.tiktok,
-  SOCIAL_LINKS.medium,
-  SOCIAL_LINKS.github,
-  SOCIAL_LINKS.youtube,
   SOCIAL_LINKS.crunchbase,
   SOCIAL_LINKS.googleBusiness,
 ]
@@ -518,8 +511,12 @@ export function generatePersonSchema(locale: Locale): JsonLdNode {
     jobTitle,
     description:
       locale === 'en'
-        ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder & CEO of Carlos Anaya Ruiz, a software engineering firm with a multidisciplinary team (not a one-person operation) based in Mexico City serving SMBs and large enterprises worldwide. He remains personally involved in the direction of every project, while diagnostic sessions are led by one of the firm’s Senior Project Managers, alongside a dedicated human Account Executive for every client (no chatbots or bureaucracy), applying the exact same enterprise engineering standard to 20-person companies and large corporations. First version free in 5 business days. PMP and Scrum Master; Python specialist. 40 projects for 25 companies.'
-        : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador y Director General (CEO) de Carlos Anaya Ruiz, firma de ingeniería de software con equipo multidisciplinario (no operación unipersonal) en Ciudad de México que atiende a pymes y grandes empresas en cualquier país. Se involucra personalmente en la dirección de cada proyecto; las sesiones de diagnóstico las atiende uno de nuestros Project Managers, junto a un Ejecutivo de Cuenta humano dedicado por cliente (sin chatbots ni burocracia), con el mismo estándar de ingeniería para empresas de 20 personas y corporaciones. Primera versión sin costo en 5 días hábiles. PMP y Scrum Master; Python es su lenguaje principal. 40 proyectos para 25 empresas.',
+        ? 'Carlos Anaya Ruiz is the founder of the software, automation, and AI consultancy in Mexico City, operating since May 2024. This is the person behind carlosanayaruiz.com, distinct from the consultancy he founded. Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). He remains personally involved in the direction of every project; diagnostic sessions are led by one of our Project Managers. PMP and Scrum Master. Verified figures: 40 projects, 25 companies, USD 150K, and more than 25,000 combined followers across social media.'
+        : 'Carlos Anaya Ruiz es el fundador de la consultora de software, automatización e inteligencia artificial en Ciudad de México, en operación desde mayo de 2024. Es la persona detrás de carlosanayaruiz.com, distinta de la consultora que fundó. Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Se involucra personalmente en la dirección de cada proyecto; las sesiones de diagnóstico las atiende uno de nuestros Project Managers. PMP y Scrum Master. Cifras verificadas: 40 proyectos, 25 empresas, USD 150K y más de 25,000 seguidores combinados en redes sociales.',
+    disambiguatingDescription:
+      locale === 'en'
+        ? 'Founder of the software, automation, and AI consultancy in Mexico City since May 2024. Distinct from other people named Carlos Anaya Ruiz.'
+        : 'Fundador de la consultora de software, automatización e IA en Ciudad de México desde mayo de 2024. Distinto de otros homónimos llamados Carlos Anaya Ruiz.',
     email: `mailto:${NAP.email}`,
     nationality: { '@type': 'Country', name: 'Mexico' },
     knowsLanguage: KNOWS_LANGUAGE,
@@ -644,8 +641,12 @@ export function generateProfessionalServiceSchema(locale: Locale): JsonLdNode {
   return {
     '@type': ['ProfessionalService', 'Organization'],
     '@id': ID.business,
-    name: SITE_CONFIG.name,
+    name:
+      locale === 'en'
+        ? 'Carlos Anaya Ruiz — software consultancy'
+        : SITE_CONFIG.businessName,
     alternateName: [
+      SITE_CONFIG.name,
       locale === 'en'
         ? 'Carlos Anaya Ruiz | Technology consultancy'
         : 'Carlos Anaya Ruiz | Consultoría Tecnológica',
@@ -1004,8 +1005,8 @@ export function generateHomeGraph(
           : 'Carlos Anaya Ruiz — consultora de software',
       description:
         locale === 'en'
-          ? 'Software consultancy in Mexico City, clients anywhere. Custom software, client portals, and automation. The first version is free, in 5 business days.'
-          : 'Consultora de software desde CDMX, con clientes en cualquier país. Software a la medida, portales y automatización para pymes. Primera versión sin costo en 5 días hábiles.',
+          ? 'Carlos Anaya Ruiz, founder of the software and AI consultancy in Mexico City. Over 25,000 followers. Free first version in 5 business days.'
+          : 'Carlos Anaya Ruiz, fundador de la consultora de software e IA en Ciudad de México. Más de 25,000 seguidores. Primera versión sin costo.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       ...dates,
@@ -1147,8 +1148,8 @@ export function generateProfilePageGraph(
           : 'Carlos Anaya Ruiz — fundador de la consultora de software',
       description:
         locale === 'en'
-          ? 'Engineering graduate of Tecnológico de Monterrey (Cybersecurity specialty). Founder of Carlos Anaya Ruiz, a software consultancy in Mexico City; he personally leads every project. Formerly SDE II at a multinational technology company, Software Development Manager at a US immigration law firm, and National IT Manager at an international shipping line.'
-          : 'Egresado de Ingeniería del Tecnológico de Monterrey (especialidad en Ciberseguridad). Fundador de Carlos Anaya Ruiz, consultora de software en Ciudad de México; dirige personalmente cada proyecto. Ex Software Development Engineer II en una empresa tecnológica multinacional, Software Development Manager en un despacho de inmigración en EE. UU. y Gerente Nacional de TI en una naviera internacional.',
+          ? 'Carlos Anaya Ruiz, founder of the software, automation, and AI consultancy in Mexico City since May 2024. 40 projects, 25 companies, USD 150K, and more than 25,000 followers across social media.'
+          : 'Carlos Anaya Ruiz, fundador de la consultora de software, automatización e IA en Ciudad de México desde mayo de 2024. 40 proyectos, 25 empresas, USD 150K y más de 25,000 seguidores en redes sociales.',
       mainEntityId: ID.person,
       showsPrimaryImage: true,
       hasBreadcrumb: true,

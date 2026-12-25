@@ -22,7 +22,6 @@ import {
   IconTikTok,
   IconWhatsApp,
   IconX,
-  IconYouTube,
 } from '@/components/links/icons'
 import './enlaces.css'
 
@@ -77,7 +76,6 @@ const COPY = {
     md: 'Medium de Carlos Anaya Ruiz, artículos en inglés',
     gh: 'GitHub de Carlos Anaya Ruiz',
     tt: 'TikTok de Carlos Anaya Ruiz, @carlosanayadev',
-    yt: 'YouTube de Carlos Anaya Ruiz, @carlosanayaruiz',
     foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2026',
     privacy: 'Aviso de privacidad',
     lang: 'Idioma',
@@ -121,7 +119,6 @@ const COPY = {
     md: 'Carlos Anaya Ruiz on Medium',
     gh: 'Carlos Anaya Ruiz on GitHub',
     tt: 'Carlos Anaya Ruiz on TikTok, @carlosanayadev',
-    yt: 'Carlos Anaya Ruiz on YouTube, @carlosanayaruiz',
     foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2026',
     privacy: 'Privacy notice',
     lang: 'Language',
@@ -171,7 +168,7 @@ export default async function LinksPage({ params }: Props) {
     name: c.title,
     description: c.description,
     inLanguage: locale,
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-25',
     mainEntity: {
       '@type': 'Person',
       '@id': `${SITE_CONFIG.url}/#person`,
@@ -185,26 +182,28 @@ export default async function LinksPage({ params }: Props) {
       worksFor: {
         '@type': 'ProfessionalService',
         '@id': `${SITE_CONFIG.url}/#business`,
-        name: 'Carlos Anaya Ruiz',
+        name: en
+          ? 'Carlos Anaya Ruiz — software consultancy'
+          : SITE_CONFIG.businessName,
         description: en ? 'Software consultancy' : 'Consultora de software',
         url: SITE_CONFIG.url,
         telephone: NAP.phone,
         foundingDate: '2024-05',
         areaServed: 'Worldwide',
-        sameAs: [SOCIAL_LINKS.linkedinCompany],
+        sameAs: [
+          SOCIAL_LINKS.linkedinCompany,
+          SOCIAL_LINKS.crunchbase,
+          SOCIAL_LINKS.googleBusiness,
+        ],
       },
       sameAs: [
         SOCIAL_LINKS.linkedin,
-        SOCIAL_LINKS.linkedinCompany,
-        SOCIAL_LINKS.instagram,
-        SOCIAL_LINKS.facebook,
+        SOCIAL_LINKS.github,
         SOCIAL_LINKS.x,
+        SOCIAL_LINKS.instagram,
         SOCIAL_LINKS.tiktok,
         SOCIAL_LINKS.medium,
-        SOCIAL_LINKS.github,
-        SOCIAL_LINKS.youtube,
-        SOCIAL_LINKS.crunchbase,
-        SOCIAL_LINKS.googleBusiness,
+        SOCIAL_LINKS.facebook,
       ],
     },
   }
@@ -214,7 +213,6 @@ export default async function LinksPage({ params }: Props) {
     { id: 'x', href: SOCIAL_LINKS.x, label: c.x, Icon: IconX },
     { id: 'facebook', href: SOCIAL_LINKS.facebook, label: c.fb, Icon: IconFacebook },
     { id: 'tiktok', href: SOCIAL_LINKS.tiktok, label: c.tt, Icon: IconTikTok },
-    { id: 'youtube', href: SOCIAL_LINKS.youtube, label: c.yt, Icon: IconYouTube },
     { id: 'medium', href: SOCIAL_LINKS.medium, label: c.md, Icon: IconMedium },
     { id: 'github', href: SOCIAL_LINKS.github, label: c.gh, Icon: IconGitHub },
   ]

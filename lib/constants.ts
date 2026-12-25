@@ -404,13 +404,13 @@ export function getSiteConfig(locale: Locale) {
     es: {
       title: 'Carlos Anaya Ruiz — consultora de software',
       description:
-        'Consultora de software desde CDMX, clientes en cualquier país: software a la medida, portales y automatización. Primera versión sin costo en 5 días.',
+        'Carlos Anaya Ruiz, fundador de la consultora de software e IA en Ciudad de México. Más de 25,000 seguidores. Primera versión sin costo.',
       ogLocale: 'es_MX',
     },
     en: {
       title: 'Carlos Anaya Ruiz — software consultancy',
       description:
-        'Software consultancy in Mexico City, clients anywhere: custom software, client portals, and automation. First version free, in 5 business days.',
+        'Carlos Anaya Ruiz, founder of the software and AI consultancy in Mexico City. Over 25,000 followers. Free first version in 5 business days.',
       ogLocale: 'en_US',
     },
   }

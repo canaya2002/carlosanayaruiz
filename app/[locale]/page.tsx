@@ -52,8 +52,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Custom Software Consultancy | Carlos Anaya Ruiz'
       : 'Consultora de software a la medida | Carlos Anaya Ruiz',
     description: en
-      ? 'Founder-led custom software for businesses in any country: portals, dashboards, automation, integrations, AI. Free first version in 5 business days.'
-      : 'Software a la medida para empresas de cualquier país: portales, dashboards, automatización e IA. Ves la primera versión sin costo en 5 días hábiles.',
+      ? 'Carlos Anaya Ruiz, founder of the software and AI consultancy in Mexico City. Over 25,000 followers. Free first version in 5 business days.'
+      : 'Carlos Anaya Ruiz, fundador de la consultora de software e IA en Ciudad de México. Más de 25,000 seguidores. Primera versión sin costo.',
   })
 }
 
@@ -102,8 +102,8 @@ export default async function HomePage({ params }: Props) {
           </h1>
           <p className="saas-lead">
             {en
-              ? 'Built on your real process in 5 business days, at no cost. A fixed price only if you like it. Carlos personally leads every project, with clients in any country.'
-              : 'Construida sobre tu proceso real en 5 días hábiles, sin costo. Precio cerrado solo si te gusta. Carlos dirige personalmente cada proyecto, con clientes de cualquier país.'}
+              ? 'Carlos Anaya Ruiz founded the software, automation, and AI consultancy in Mexico City in May 2024. 40 projects, 25 companies, USD 150K, and more than 25,000 followers across social media.'
+              : 'Carlos Anaya Ruiz es fundador de la consultora de software, automatización e IA en Ciudad de México, desde mayo de 2024. 40 proyectos, 25 empresas, USD 150K y más de 25,000 seguidores en redes sociales.'}
           </p>
           <ul className="pv-promise" aria-label={en ? 'How it works' : 'Cómo funciona'}>
             <li>{en ? 'Free first version' : 'Primera versión sin costo'}</li>
@@ -229,8 +229,8 @@ export default async function HomePage({ params }: Props) {
             <h2 id="perfil-title" className="pv-h2">Carlos Anaya Ruiz</h2>
             <p className="pv-lead">
               {en
-                ? 'Founder of the consultancy. Based in Mexico City, working remotely with companies in any country. He personally leads every project, starting with the first version, built on your real process.'
-                : 'Fundador de la consultora. Desde Ciudad de México, en remoto con empresas de cualquier país. Dirige personalmente cada proyecto, empezando por la primera versión, construida sobre tu proceso real.'}
+                ? 'Carlos Anaya Ruiz founded the software, automation, and AI consultancy in Mexico City in May 2024. 40 projects, 25 companies, USD 150K, and more than 25,000 followers across social media.'
+                : 'Carlos Anaya Ruiz fundó en mayo de 2024 la consultora de software, automatización e IA en Ciudad de México. 40 proyectos, 25 empresas, USD 150K y más de 25,000 seguidores en redes sociales.'}
             </p>
             <ul className="ed-facts">
               <li>PMP</li>
