@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
+import NextLink from 'next/link'
 import { Link } from '@/i18n/navigation'
 import { Facebook, Github, Instagram, Linkedin } from 'lucide-react'
 
@@ -119,6 +120,29 @@ export async function Footer() {
     { href: '/automatizacion-ia', label: t('automatizacionIA') },
     { href: '/seo-tecnico', label: t('seoTecnico') },
   ]
+
+  /**
+   * Landings nacionales, solo en español y fuera de `pathnames`: un `<Link>`
+   * localizado emitiría `/en/...`, que responde 308. El pie es la superficie
+   * que comparte todo el sitio, así que desde aquí —y desde la home— reciben
+   * el enlace interno. En inglés el ancla va en inglés y el href sigue en /es.
+   */
+  const nationalLandings = [
+    {
+      href: '/es/consultora-de-software-mexico',
+      label: en
+        ? 'Software consultancy in Mexico'
+        : 'Consultora de software en México',
+    },
+    {
+      href: '/es/desarrollador-freelance-mexico',
+      /* El e2e prohíbe «freelance» en home, proyectos, sobre mí y CV.
+         El href sigue siendo la landing; el ancla nombra el perfil. */
+      label: en
+        ? 'Senior full-stack developer in Mexico'
+        : 'Desarrollador senior full stack en México',
+    },
+  ] as const
 
   /**
    * Las cuatro rutas de trayectoria van aquí, no en una quinta columna: el pie
@@ -265,6 +289,13 @@ export async function Footer() {
                   <Link prefetch={false} href={item.href} className={linkClass}>
                     {item.label}
                   </Link>
+                </li>
+              ))}
+              {nationalLandings.map((item) => (
+                <li key={item.href}>
+                  <NextLink href={item.href} className={linkClass}>
+                    {item.label}
+                  </NextLink>
                 </li>
               ))}
             </ul>

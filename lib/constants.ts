@@ -95,6 +95,9 @@ export const SOCIAL_LINKS = {
   devto: 'https://dev.to/carlosanayaruiz',
   producthunt: 'https://www.producthunt.com/@carlosanayaruiz',
   pypi: 'https://pypi.org/user/carlosanayaruiz/',
+  npm: 'https://www.npmjs.com/~carlosanayaruiz',
+  /** Perfil personal en Crunchbase. Distinto de la ficha de organización. */
+  crunchbasePerson: 'https://www.crunchbase.com/person/carlos-anaya-ruiz',
   youtube: 'https://www.youtube.com/@carlosanayaruiz',
   email: NAP.email,
   phone: NAP.phone,

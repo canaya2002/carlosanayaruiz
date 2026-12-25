@@ -264,9 +264,11 @@ const homeCrumb = (locale: Locale): BreadcrumbItem => ({
  * lets Google reconcile the profiles into one entity — so this list stays
  * exactly as long as the set of profiles that genuinely belong to Carlos.
  *
- * Person profiles only. The consultancy's LinkedIn, Crunchbase and Google
- * Business Profile live on `#business`. YouTube stays off until the owner
- * asks for it: a padded or premature `sameAs` weakens entity resolution.
+ * Person profiles only. The consultancy's LinkedIn, Crunchbase organization
+ * and Google Business Profile live on `#business`. The personal Crunchbase
+ * profile and npm belong here, with the other technical profiles. YouTube
+ * stays off until the owner asks for it: a padded or premature `sameAs`
+ * weakens entity resolution.
  */
 const SAME_AS: string[] = [
   SOCIAL_LINKS.linkedin,
@@ -279,6 +281,8 @@ const SAME_AS: string[] = [
   SOCIAL_LINKS.devto,
   SOCIAL_LINKS.producthunt,
   SOCIAL_LINKS.pypi,
+  SOCIAL_LINKS.npm,
+  SOCIAL_LINKS.crunchbasePerson,
 ]
 
 /** La consultora: página de empresa, Crunchbase y ficha de Google. */
