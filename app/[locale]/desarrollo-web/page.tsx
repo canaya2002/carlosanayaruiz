@@ -403,8 +403,8 @@ export default async function DesarrolloWebPage({ params }: Props) {
             </h2>
             <p className="mt-6 max-w-[58ch] text-lead text-ink-muted">
               {en
-                ? 'The second list is the useful one. If you recognise yourself there, I will say so on the first call instead of writing you a proposal.'
-                : 'La segunda lista es la útil. Si te reconoces ahí, te lo digo en la primera llamada en lugar de mandarte una propuesta.'}
+                ? 'The second list is the useful one. If you recognise yourself there, one of our Senior Project Managers will say so on the first call instead of writing you a proposal.'
+                : 'La segunda lista es la útil. Si te reconoces ahí, uno de nuestros Project Managers te lo dice en la primera llamada en lugar de mandarte una propuesta.'}
             </p>
 
             <div className="mt-14 grid gap-x-12 gap-y-14 lg:grid-cols-2">

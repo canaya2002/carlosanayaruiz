@@ -92,7 +92,7 @@ Son números ilustrativos para que veas la mecánica; los tuyos serán distintos
 
 Ya he trabajado este tipo de sistema. En el sitio hay un proyecto de plataforma de facturación electrónica (2024) hecho con Python, FastAPI y PostgreSQL, que automatizó la emisión, validación y seguimiento de CFDI con un lugar claro para el error. Por confidencialidad no publico el nombre de la empresa, y el resultado de la ficha es estimado. Lo puedes ver en [casos de automatización](/es/casos/automatizacion).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesito: qué sistema manda, cómo facturas hoy y un ejemplo de tus datos.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: qué sistema manda, cómo facturas hoy y un ejemplo de tus datos.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un proceso, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

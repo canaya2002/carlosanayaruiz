@@ -98,7 +98,7 @@ export default async function ContactPage({ params }: Props) {
         {
           question: 'Should I use the form, email, or the online calendar?',
           answer:
-            'Any of the three works. The form only structures the message: it asks for the things I always end up asking for, and it arrives with your address set as the reply-to, so I answer by hitting reply — which usually saves one round trip. For a first contact I prefer writing, because it lets me look at the site before I answer. If you would rather talk, the online calendar holds a 15-minute slot.',
+            'Any of the three works. The form only structures the message: it asks for the things I always end up asking for, and it arrives with your address set as the reply-to, so I answer by hitting reply — which usually saves one round trip. For a first contact I prefer writing, because it lets me look at the site before I answer. If you would rather talk, the online calendar holds a 15-minute slot with one of our Senior Project Managers.',
         },
         {
           question: 'What happens to what I type into the form?',
@@ -126,7 +126,7 @@ export default async function ContactPage({ params }: Props) {
         {
           question: '¿Te escribo por el formulario, por correo o por la agenda?',
           answer:
-            'Cualquiera de los tres sirve. El formulario solo ordena el mensaje: pide justo los datos que siempre acabo pidiendo, y llega con tu dirección puesta como remitente de respuesta, así que contesto con «responder» y normalmente ahorra un ida y vuelta. Para un primer contacto prefiero texto, porque me permite revisar el sitio antes de contestarte. Si prefieres hablar, la agenda en línea deja un hueco de 15 minutos.',
+            'Cualquiera de los tres sirve. El formulario solo ordena el mensaje: pide justo los datos que siempre acabo pidiendo, y llega con tu dirección puesta como remitente de respuesta, así que contesto con «responder» y normalmente ahorra un ida y vuelta. Para un primer contacto prefiero texto, porque me permite revisar el sitio antes de contestarte. Si prefieres hablar, la agenda en línea deja un hueco de 15 minutos con uno de nuestros Project Managers.',
         },
         {
           question: '¿Qué pasa con lo que escribo en el formulario?',

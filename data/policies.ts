@@ -36,12 +36,12 @@ export const SERVICE_POLICIES: readonly ServicePolicy[] = [
     id: 'direct-ceo-involvement',
     number: '02',
     title: {
-      es: 'Involucramiento directo del CEO',
-      en: 'Direct CEO involvement',
+      es: 'Diagnóstico a cargo de Project Managers',
+      en: 'Diagnosis led by Senior Project Managers',
     },
     detail: {
-      es: 'Todas las empresas con las que trabajamos tienen trato y seguimiento directo con Carlos Anaya Ruiz desde el diagnóstico hasta la puesta en producción.',
-      en: 'Every company we work with has direct communication and oversight with Carlos Anaya Ruiz from initial diagnosis through production launch.',
+      es: 'Las sesiones de diagnóstico y descubrimiento las atiende uno de nuestros Project Managers. Carlos Anaya Ruiz, fundador y director, permanece al frente de la firma y del estándar de cada proyecto.',
+      en: 'Diagnostic and discovery sessions are led by one of our Senior Project Managers. Carlos Anaya Ruiz, founder and CEO, remains at the helm of the firm and of the standard on every project.',
     },
   },
   {

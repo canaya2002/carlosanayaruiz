@@ -134,7 +134,7 @@ No, si está bien diseñado. Pasar de redactar a revisar sigue siendo una reducc
 
 La consultoría de Carlos Anaya Ruiz diseña automatizaciones con IA dejando por escrito dónde interviene una persona. Yo dirijo cada proyecto (PMP y Scrum Master).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo necesario: qué proceso quieres automatizar y qué errores serían caros.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: qué proceso quieres automatizar y qué errores serían caros.
 2. **Construimos una primera versión sin costo con tu propio proceso:** un proceso, cinco días hábiles, con el punto de aprobación ya diseñado.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

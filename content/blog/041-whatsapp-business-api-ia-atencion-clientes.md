@@ -184,7 +184,7 @@ Depende de tu caso: verificación del negocio, aprobación de plantillas, desarr
 
 La consultoría de Carlos Anaya Ruiz construye integraciones y automatizaciones con IA con alcance, fechas y precio por escrito. Yo dirijo cada proyecto (PMP y Scrum Master).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo necesario: cómo atiendes hoy a tus clientes y qué preguntas se repiten.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: cómo atiendes hoy a tus clientes y qué preguntas se repiten.
 2. **Construimos una primera versión sin costo con tu propio proceso:** un proceso, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

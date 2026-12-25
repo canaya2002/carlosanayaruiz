@@ -29,13 +29,13 @@ En la parte industrial manda la electrónica. Según el boletín de análisis ec
 
 ## Cómo trabajo con equipos de Guadalajara desde CDMX
 
-Guadalajara y la capital comparten zona horaria (GMT-6), así que las juntas caben en tu jornada normal. El trabajo es remoto: videollamadas cortas, avances en un ambiente de prueba y un canal directo conmigo. No tengo oficina en Jalisco. Si el proyecto necesita ver la planta, el almacén o la línea de empaque, voy en persona y lo acordamos desde el alcance.
+Guadalajara y la capital comparten zona horaria (GMT-6), así que las juntas caben en tu jornada normal. El trabajo es remoto: la llamada de diagnóstico la atiende uno de nuestros Project Managers, por videollamada, con avances en un ambiente de prueba. No tengo oficina en Jalisco. Si el proyecto necesita ver la planta, el almacén o la línea de empaque, voy en persona y lo acordamos desde el alcance.
 
 Si tienes equipo de TI, lo integro desde el día uno. El código queda en tu repositorio, con documentación y pruebas, en un stack que tu gente conoce: Next.js y TypeScript en la interfaz, Python (FastAPI) o Node en el servidor, PostgreSQL. Al final hacemos sesiones de entrega para que ellos tomen el control.
 
 Así avanzamos:
 
-1. **Me cuentas el proceso en 15 minutos.** Qué duele, quién lo opera y qué sistemas toca.
+1. **Uno de nuestros Project Managers revisa el proceso en 15 minutos.** Qué duele, quién lo opera y qué sistemas toca.
 2. **Defino contigo un solo proceso** para la versión inicial y te pido ejemplos reales.
 3. **En 5 días hábiles ves la versión funcionando,** sin costo.
 4. **Tu equipo la prueba** y tu área de TI revisa el código si quiere.

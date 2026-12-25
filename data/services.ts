@@ -99,7 +99,7 @@ const servicesData: Localized<Service[]> = {
       ],
       notFor: [
         'No es para quien necesita resultados en dos semanas: el ritmo lo marcan el recrawl de Google y el ciclo de despliegue de tu equipo, no la auditoría.',
-        'No hago link building, compra de enlaces ni PBNs. Si tu problema es de autoridad o de contenido y no técnico, te lo digo en la primera llamada en lugar de venderte una auditoría.',
+        'No hago link building, compra de enlaces ni PBNs. Si tu problema es de autoridad o de contenido y no técnico, uno de nuestros Project Managers te lo dice en la primera llamada en lugar de venderte una auditoría.',
       ],
       icon: Search,
       faq: [
@@ -410,7 +410,7 @@ const servicesData: Localized<Service[]> = {
       ],
       notFor: [
         'Not for anyone who needs results in two weeks: the pace is set by Google’s recrawl and your team’s deployment cycle, not by the audit.',
-        'I do not do link building, paid links, or PBNs. If your problem is authority or content rather than technical, I will say so on the first call instead of selling you an audit.',
+        'I do not do link building, paid links, or PBNs. If your problem is authority or content rather than technical, one of our Senior Project Managers will say so on the first call instead of selling you an audit.',
       ],
       icon: Search,
       faq: [

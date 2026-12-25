@@ -103,7 +103,7 @@ Lo que mueve el precio: cuántos canales de venta conectas, si hay CRM además d
 
 Yo dirijo cada proyecto, de principio a fin. Trabajamos integraciones con Python (FastAPI) o Node y PostgreSQL para la cola y el registro de errores. Más detalle en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp); si eres distribuidor, también en [software para distribuidores](/es/distribuidores).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesitamos: qué producto y versión de CONTPAQi tienes, qué tienda o CRM usas y un ejemplo de pedido.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: qué producto y versión de CONTPAQi tienes, qué tienda o CRM usas y un ejemplo de pedido.
 2. **Te armamos una versión inicial sin costo con tu propio proceso:** un flujo, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

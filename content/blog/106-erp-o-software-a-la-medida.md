@@ -114,7 +114,7 @@ Opciones: (a) cambiar de ERP buscando uno con cotizador, (b) programar todo a la
 
 Cada proyecto lo dirijo yo (PMP y Scrum Master). Construyo la interfaz con Next.js y TypeScript, y el servidor con Python (FastAPI) o Node sobre PostgreSQL. Más detalle en [desarrollo web y software a la medida](/es/desarrollo-web).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesito: qué ERP usas, qué proceso te duele y un ejemplo de tus datos.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: qué ERP usas, qué proceso te duele y un ejemplo de tus datos.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un proceso, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

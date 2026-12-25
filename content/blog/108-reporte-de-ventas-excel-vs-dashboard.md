@@ -118,7 +118,7 @@ Lo que mueve el precio: cuántas fuentes de datos, qué tan limpios están los c
 
 Lo dirijo yo (PMP y Scrum Master). Construyo tableros con Next.js y TypeScript en la interfaz, y Python (FastAPI) con PostgreSQL para cargar y calcular los datos. Más detalle en [dashboards a la medida](/es/dashboards).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesito: tu reporte actual, de dónde salen los datos y quién lo usa.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: tu reporte actual, de dónde salen los datos y quién lo usa.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un reporte, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

@@ -54,7 +54,7 @@ Trabajo con Next.js y TypeScript en la interfaz y, cuando el proceso lo pide, Py
 
 ## Cómo trabajamos: primero lo ves, después decides
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios).** Me cuentas qué le preguntan tus clientes a tu equipo todos los días y me compartes lo necesario para armar tu versión inicial: un caso real, quién lo ve y qué sistemas toca.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios).** Cuentas qué le preguntan tus clientes a tu equipo todos los días y compartes lo necesario para armar tu versión inicial: un caso real, quién lo ve y qué sistemas toca.
 2. **Construimos esa versión inicial sin costo sobre tu proceso.** Un proceso, cinco días hábiles: por ejemplo, la pantalla donde un cliente ve el estado de su expediente o pedido con tus datos de ejemplo. La abres y la pruebas.
 3. **Tú decides.** Si no te funciona, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona,** te mando el alcance escrito (roles, sistemas, qué queda fuera) y un precio cerrado. La construcción es incremental, con pruebas y revisiones contigo.

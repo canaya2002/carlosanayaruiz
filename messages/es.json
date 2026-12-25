@@ -183,7 +183,7 @@
       "relatedTitle": "Servicios relacionados",
       "ctaMain": "Pide tu primera versión sin costo",
       "ctaSecondary": "Agendar una llamada",
-      "ctaNote": "Si el proceso no conviene automatizarlo, te lo digo en la primera llamada."
+      "ctaNote": "Si el proceso no conviene automatizarlo, uno de nuestros Project Managers te lo dice en la primera llamada."
     },
     "dashboards": {
       "title": "Dashboards a medida para empresas",
@@ -217,7 +217,7 @@
     "credentialsNote": "Cada título y certificación está disponible para revisión en una carpeta pública. Nada de esto pide que me creas."
   },
   "contact": {
-    "lead": "Mientras más concreto sea tu mensaje, más útil será mi primera respuesta. Si ya tienes la URL, acceso a Search Console o un reporte de Lighthouse, mándalos: llego a la llamada con hipótesis en lugar de preguntas.",
+    "lead": "Mientras más concreto sea tu mensaje, más útil será la primera respuesta. Si ya tienes la URL, acceso a Search Console o un reporte de Lighthouse, mándalos: uno de nuestros Project Managers llega a la llamada con hipótesis en lugar de preguntas.",
     "info": "Datos de contacto",
     "location": "Ubicación",
     "responseTime": "Respuesta en menos de 24 horas",
@@ -248,7 +248,7 @@
     "waTitle": "WhatsApp",
     "waNote": "Para una duda de treinta segundos. Se abre con el tema ya escrito, así que no hay que explicarlo dos veces.",
     "calTitle": "Agendar una llamada",
-    "calNote": "Quince minutos, con la agenda abierta. Elige el hueco que te sirva y llega sin preparar nada."
+    "calNote": "Quince minutos con uno de nuestros Project Managers. Elige el hueco que te sirva y llega sin preparar nada."
   },
   "lead": {
     "nombre": "Tu nombre",

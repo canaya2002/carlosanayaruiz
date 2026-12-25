@@ -252,12 +252,12 @@ export default async function SeoTecnicoPage({ params }: Props) {
                     ? 'I have seen migrations drop a site’s organic traffic because nobody mapped the old URLs before shipping. I have audited platforms where half a template was blocked in robots.txt for months and nobody noticed, because the site looked perfect in a browser. These are engineering defects, so we look for them where engineering lives: in the repository, in the response headers, and in the HTML that is actually served — not against a generic checklist.'
                     : 'He visto migraciones tirar el tráfico orgánico de un sitio porque nadie mapeó las URLs viejas antes de desplegar. He auditado plataformas donde media plantilla llevaba meses bloqueada en robots.txt y nadie lo había notado, porque el sitio se veía perfecto desde el navegador. Son defectos de ingeniería, así que los buscamos donde vive la ingeniería: en el repositorio, en los encabezados de respuesta y en el HTML que de verdad se sirve — no contra un checklist genérico.'}
                 </p>
-                {/* Única frase de la página en la voz humana: es la que admite
-                    que a veces la respuesta correcta es no vender nada. */}
-                <p className="font-human text-lead">
+                {/* Admite que a veces la respuesta correcta es no vender nada.
+                    La primera llamada la atiende un Project Manager, no el fundador. */}
+                <p className="text-lead">
                   {en
-                    ? 'It is also why this work does not always end in an audit. If the diagnosis points at content or at authority rather than at the stack, I say so on the first call. That is cheaper for both of us than a deliverable that was never going to move anything.'
-                    : 'También es la razón por la que este trabajo no siempre termina en una auditoría. Si el diagnóstico apunta a contenido o a autoridad y no al stack, lo digo en la primera llamada. Sale más barato para los dos que un entregable que nunca iba a mover nada.'}
+                    ? 'It is also why this work does not always end in an audit. If the diagnosis points at content or at authority rather than at the stack, one of our Senior Project Managers says so on the first call. That is cheaper for both of us than a deliverable that was never going to move anything.'
+                    : 'También es la razón por la que este trabajo no siempre termina en una auditoría. Si el diagnóstico apunta a contenido o a autoridad y no al stack, uno de nuestros Project Managers lo dice en la primera llamada. Sale más barato para los dos que un entregable que nunca iba a mover nada.'}
                 </p>
               </div>
           

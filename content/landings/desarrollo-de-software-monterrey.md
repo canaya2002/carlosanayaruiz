@@ -34,15 +34,15 @@ Monterrey no compra software por moda. Lo compra porque un cliente grande le exi
 
 ## Cómo trabajo con tu planta en Monterrey a distancia
 
-Trabajo desde Ciudad de México y el proyecto corre remoto. Nos vemos por videollamada. Cuando hace falta ver la línea, el almacén o hablar con el supervisor de turno, voy en persona, si el proyecto lo pide. Monterrey y CDMX comparten horario (GMT-6), así que las juntas caen en tu jornada normal.
+Trabajo desde Ciudad de México y el proyecto corre remoto. La llamada de diagnóstico la atiende uno de nuestros Project Managers, por videollamada. Cuando hace falta ver la línea, el almacén o hablar con el supervisor de turno, voy en persona, si el proyecto lo pide. Monterrey y CDMX comparten horario (GMT-6), así que las juntas caen en tu jornada normal.
 
 Lo dirijo yo con método de proyecto (soy PMP y Scrum Master) y programo sobre todo en Python. Llevo 40 proyectos con 25 empresas.
 
 De tu equipo necesito poco: una persona que conozca el proceso, ejemplos reales (Excel, PDF, capturas del portal de tu cliente) y, si vamos a integrar, acceso de prueba a tu sistema.
 
-1. **Llamada de 15 minutos.** Me cuentas el proceso que más te duele.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers.** Cuentas el proceso que más te duele.
 2. **Me mandas muestras.** Archivos reales, sin limpiar. Así se ve tu operación.
-3. **Versión inicial en 5 días hábiles.** Te la enseño en videollamada, con tus datos.
+3. **Versión inicial en 5 días hábiles.** Uno de nuestros Project Managers te la enseña en videollamada, con tus datos.
 4. **Decides.** Si te sirve, te mando el alcance por escrito y un precio cerrado.
 5. **Construcción por entregas.** Avances semanales que puedes probar.
 
@@ -52,7 +52,7 @@ En Monterrey es común encontrar SAP Business One y SAP en corporativos, CONTPAQ
 
 Los portales de proveedores de OEM y tier 1 merecen un comentario aparte. Muchos no ofrecen API abierta a proveedores. En esos casos preparo los datos en el formato exacto que pide el portal (archivos de carga, EDI si tu cliente lo maneja) para que la captura sea de minutos y no de horas.
 
-La regla es simple: **si tu sistema no tiene API o no permite exportar, te lo digo desde la primera llamada**, antes de que inviertas un peso. Más detalle en [integraciones con ERP y API](/es/integraciones-api-erp).
+La regla es simple: **si tu sistema no tiene API o no permite exportar, uno de nuestros Project Managers te lo dice desde la primera llamada**, antes de que inviertas un peso. Más detalle en [integraciones con ERP y API](/es/integraciones-api-erp).
 
 ## Cuándo no te conviene trabajar conmigo
 
@@ -80,7 +80,7 @@ También trabajamos con empresas de [Ciudad de México](/es/desarrollo-de-softwa
 ## Preguntas frecuentes
 
 **¿Tienes oficina en Monterrey?**
-No. Mi base está en Ciudad de México y trabajo remoto con videollamadas. Si el proyecto requiere ver la planta o el almacén, viajo a Monterrey.
+No. Mi base está en Ciudad de México. El diagnóstico y el seguimiento remoto los lleva uno de nuestros Project Managers, por videollamada. Si el proyecto requiere ver la planta o el almacén, viajo a Monterrey.
 
 **¿Puedes llenar automáticamente el portal de proveedores de mi cliente automotriz?**
 Depende del portal. Si acepta carga de archivos o EDI, te dejo los datos listos en su formato. Si solo permite captura manual, te lo digo y vemos si vale la pena.

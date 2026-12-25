@@ -43,7 +43,7 @@ Mejor te lo digo ahora:
 
 ## Cómo trabajo: primero lo ves, después decides
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios).** Me cuentas tu proceso en una frase y me compartes lo que necesito para armar tu versión inicial: un ejemplo de los datos, quién lo usa y dónde se atora.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios).** Cuentas tu proceso en una frase y compartes lo necesario para armar tu versión inicial: un ejemplo de los datos, quién lo usa y dónde se atora.
 2. **La construimos sobre tu proceso real.** Un proceso, cinco días hábiles, máximo dos a la vez. La abres y la pruebas con tus datos.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona,** te mando el alcance de la versión completa por escrito y un precio cerrado. Después, entregas incrementales con Scrum, pruebas, despliegue controlado y documentación.
@@ -80,7 +80,7 @@ Para ver el resto: [servicios](/es/servicios) y [sobre mí](/es/sobre-mi).
 No. Python es mi lenguaje más fuerte y lo uso para backends, automatización, datos e IA. Cuando el proyecto necesita una pantalla, uso Next.js y TypeScript. Lo importante es que el sistema resuelva tu proceso.
 
 **¿Trabajas en remoto o necesitas ir a mi oficina?**
-Trabajo en remoto desde Ciudad de México (GMT-6) con empresas de cualquier país. Las reuniones son por videollamada.
+Trabajo en remoto desde Ciudad de México (GMT-6) con empresas de cualquier país. Las reuniones de diagnóstico y seguimiento las atiende uno de nuestros Project Managers, por videollamada.
 
 **¿Cuánto tarda un proyecto?**
 La primera versión se entrega en cinco días hábiles. Lo que sigue depende del alcance escrito; te doy el plazo antes de empezar, no después.

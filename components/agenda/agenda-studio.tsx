@@ -77,8 +77,8 @@ const POLICY_CARDS = [
     en: 'Real team, not a nameless agency',
   },
   {
-    es: 'CEO directo desde el primer día',
-    en: 'CEO direct from day one',
+    es: 'Project Manager desde el primer día',
+    en: 'Senior Project Manager from day one',
   },
   {
     es: 'Ejecutivo de Cuenta dedicado — 100% humano sin chatbots',

@@ -5,7 +5,7 @@ const handlers = ogHandlers({
     "eyebrow": "Agenda",
     "title": "Agenda 15 minutos",
     "subtitle": "La primera versión sigue sin costo y sin compromiso.",
-    "alt": "Agenda 15 minutos con Carlos Anaya Ruiz",
+    "alt": "Agenda 15 minutos con un Project Manager",
     "facts": [
       "15 minutos",
       "Sin costo",
@@ -16,7 +16,7 @@ const handlers = ogHandlers({
     "eyebrow": "Booking",
     "title": "Book 15 minutes",
     "subtitle": "The first version stays free and without commitment.",
-    "alt": "Book 15 minutes with Carlos Anaya Ruiz",
+    "alt": "Book 15 minutes with a Senior Project Manager",
     "facts": [
       "15 minutes",
       "No cost",
