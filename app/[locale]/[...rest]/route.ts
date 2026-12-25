@@ -60,6 +60,7 @@ const LABELS: Partial<Record<keyof typeof ROUTES, [string, string]>> = {
   salud: ['Salud', 'Healthcare'],
   privacidad: ['Aviso de privacidad', 'Privacy notice'],
   terminos: ['Términos', 'Terms'],
+  cfdiExcel: ['CFDI a Excel', 'CFDI to Excel'],
 }
 
 function bigrams(s: string): string[] {

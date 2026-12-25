@@ -131,6 +131,16 @@ export default async function BooksPage({ params }: Props) {
       href: '/cv',
       photo: 'caso-firma',
     },
+    {
+      slug: 'cfdi-excel',
+      kind: en ? 'Tool' : 'Herramienta',
+      title: en ? 'CFDI XML to Excel' : 'CFDI XML a Excel',
+      desc: en
+        ? 'Read CFDI 4.0 and 3.3 in the browser, check the batch, and export CSV or Excel. Files are not uploaded.'
+        : 'Lee CFDI 4.0 y 3.3 en el navegador, revisa el lote y exporta CSV o Excel. Los archivos no se suben.',
+      href: '/herramientas/cfdi-a-excel',
+      photo: 'story-seo',
+    },
   ]
 
   /** Recuento en vivo, derivado de data/books.ts. Nada escrito a mano. */
@@ -388,7 +398,8 @@ export default async function BooksPage({ params }: Props) {
           {/* ═══ YA PÚBLICO Y GRATIS ═════════════════════════════
               La placa despejada, una sola vez en la página. Seis canales:
               la fila entera es el enlace, sin tarjeta, sin portada
-              inventada y sin flechas de carrusel. */}
+              inventada y sin flechas de carrusel. El lector CFDI entra aquí
+              porque es un recurso gratis, no un servicio de pago. */}
           <section className="plate px-(--gutter) py-20 sm:px-10">
             <p className="stamp">{en ? 'Meanwhile' : 'Mientras tanto'}</p>
             <h2 className="mt-5 max-w-[18ch] text-d1">{t('freeResources')}</h2>

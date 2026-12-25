@@ -148,6 +148,12 @@ export const routing = defineRouting({
       es: '/primera-version-5-dias',
       en: '/first-version-5-days',
     },
+
+    // Lector CFDI en el navegador. El segmento interno es el español.
+    '/herramientas/cfdi-a-excel': {
+      es: '/herramientas/cfdi-a-excel',
+      en: '/tools/cfdi-to-excel',
+    },
   },
 })
 

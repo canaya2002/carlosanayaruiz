@@ -96,7 +96,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-12-23'
+const LAST_UPDATED = '2026-12-25'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -305,6 +305,13 @@ export default async function PrivacyPage({ params }: Props) {
                 profiling. What there is, is a message that reaches me and is
                 recorded so that I can reply to it. The rest of this notice
                 describes what I do with it.
+              </p>
+              <p>
+                The CFDI XML reader at{' '}
+                <Link href="/herramientas/cfdi-a-excel">/tools/cfdi-to-excel</Link>{' '}
+                opens invoice files in your browser. Those XML files are not
+                uploaded to this site, are not stored, and are not sent to the
+                SAT or to any other service.
               </p>
             </>
           ),
@@ -897,6 +904,15 @@ export default async function PrivacyPage({ params }: Props) {
                 Lo que hay es un mensaje que me llega y queda registrado para
                 poder contestarte. El resto de este aviso describe qué hago con
                 él.
+              </p>
+              <p>
+                El lector de XML CFDI en{' '}
+                <Link href="/herramientas/cfdi-a-excel">
+                  /herramientas/cfdi-a-excel
+                </Link>{' '}
+                abre las facturas en tu navegador. Esos XML no se suben a este
+                sitio, no se guardan y no se envían al SAT ni a ningún otro
+                servicio.
               </p>
             </>
           ),

@@ -68,7 +68,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-12-18'
+const LAST_UPDATED = '2026-12-25'
 
 /** Dominio pelado, para el texto. Derivado para que un cambio de dominio
  *  actualice también el copy. */
@@ -257,6 +257,12 @@ export default async function TermsPage({ params }: Props) {
                 Applying a technique described here to a live site is your
                 decision and your responsibility. Test changes before deploying
                 them, and keep a way back.
+              </p>
+              <p>
+                The free CFDI XML reader checks file structure and arithmetic
+                consistency in your browser. It is not a SAT validation, not a
+                tax opinion, and not a filing. Do not treat its export as a
+                substitute for your accountant or for the SAT portal.
               </p>
             </>
           ),
@@ -551,6 +557,12 @@ export default async function TermsPage({ params }: Props) {
                 Aplicar una técnica descrita aquí en un sitio en producción es
                 tu decisión y tu responsabilidad. Prueba los cambios antes de
                 desplegarlos y deja siempre un camino de regreso.
+              </p>
+              <p>
+                El lector gratuito de XML CFDI revisa estructura y consistencia
+                aritmética en tu navegador. No es una validación ante el SAT,
+                no es una opinión fiscal y no es una declaración. Su exportación
+                no sustituye a tu contador ni al portal del SAT.
               </p>
             </>
           ),

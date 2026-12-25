@@ -382,6 +382,10 @@ export const ROUTES = {
     es: '/primera-version-5-dias',
     en: '/first-version-5-days',
   },
+  cfdiExcel: {
+    es: '/herramientas/cfdi-a-excel',
+    en: '/tools/cfdi-to-excel',
+  },
 } as const
 
 export type RouteKey = keyof typeof ROUTES
