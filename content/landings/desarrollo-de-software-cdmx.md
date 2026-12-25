@@ -31,13 +31,13 @@ También es la ciudad de los corporativos. En 2022, la Secretaría de Desarrollo
 
 ## Cómo trabajamos en CDMX y la zona metropolitana
 
-Trabajo remoto por defecto. Nos vemos por videollamada y comparto avances en un ambiente de prueba que tu equipo puede usar desde el primer día. Como mi base está en la Ciudad de México, una visita a tu oficina, almacén o clínica es fácil de agendar cuando el proyecto lo pide: para mapear un proceso en sitio, para capacitar o para la entrega. Mi horario es el del centro del país (GMT-6).
+Trabajo remoto por defecto. La llamada de diagnóstico la atiende uno de nuestros Project Managers, por videollamada, y los avances se comparten en un ambiente de prueba que tu equipo puede usar desde el primer día. Como mi base está en la Ciudad de México, una visita a tu oficina, almacén o clínica es fácil de agendar cuando el proyecto lo pide: para mapear un proceso en sitio, para capacitar o para la entrega. Mi horario es el del centro del país (GMT-6).
 
 De tu equipo necesito poco, pero lo necesito: una persona que conozca el proceso, un par de horas a la semana y ejemplos reales (archivos, reportes, capturas). Si hay un área de TI corporativa, la incluyo desde el principio para revisar accesos y seguridad.
 
 Los pasos son estos:
 
-1. **Llamada de 15 minutos.** Me cuentas el proceso. No hablamos de precios.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers.** Cuentas el proceso. No se habla de precios.
 2. **Reúno material.** Me compartes ejemplos y, si hace falta, accesos de prueba.
 3. **Versión inicial sin costo, en 5 días hábiles.** Un proceso, funcionando con tus datos.
 4. **Revisión contigo.** La usas, la pruebas y me dices qué sí y qué no.

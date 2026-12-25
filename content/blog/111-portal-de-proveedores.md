@@ -103,7 +103,7 @@ Lo que mueve el precio: cuántos módulos necesitas, cuántos sistemas de origen
 
 Lo dirijo yo, Carlos Anaya (PMP y Scrum Master). Uso Next.js y TypeScript en la interfaz, Python (FastAPI) en el servidor y PostgreSQL. Puedes ver ejemplos en [casos de plataformas](/es/casos/plataformas) y el servicio en [portal de clientes](/es/portal-de-clientes), que comparte la misma base técnica.
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo necesario: tu ERP, cómo recibes facturas hoy y algunos XML y órdenes de ejemplo.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: tu ERP, cómo recibes facturas hoy y algunos XML y órdenes de ejemplo.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un proceso, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

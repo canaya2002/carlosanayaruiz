@@ -48,7 +48,7 @@ import { LANDING_SLUGS, LANDING_PATH, LANDINGS } from '@/components/sections/seo
  * Fecha de contenido de las páginas que no traen una fecha propia.
  * No es la fecha del build. Se mueve cuando la copia cambia de verdad.
  */
-const CONTENT_UPDATED = '2026-12-24'
+const CONTENT_UPDATED = '2026-12-25'
 
 /** YYYY-MM-DD a partir de una fecha de ficha (año, año-mes o completa). */
 function contentDate(value: string | null | undefined): string | undefined {

@@ -427,8 +427,8 @@ export default async function ServicesHubPage({ params }: Props) {
                 punteada, sin caja. */}
             <p className="gap mt-8 max-w-[68ch] pt-4 text-sm text-ink-muted">
               {en
-                ? 'Most engagements start with one, not with all of them. And sometimes the answer is none of them: if what you are missing is content or domain authority, technical work will not fix it, and I will say so on the first call instead of selling you an audit.'
-                : 'La mayoría de los proyectos empiezan con uno, no con todos. Y a veces la respuesta es ninguno: si lo que te falta es contenido o autoridad de dominio, el trabajo técnico no lo va a resolver, y te lo digo en la primera llamada en lugar de venderte una auditoría.'}
+                ? 'Most engagements start with one, not with all of them. And sometimes the answer is none of them: if what you are missing is content or domain authority, technical work will not fix it, and one of our Senior Project Managers will say so on the first call instead of selling you an audit.'
+                : 'La mayoría de los proyectos empiezan con uno, no con todos. Y a veces la respuesta es ninguno: si lo que te falta es contenido o autoridad de dominio, el trabajo técnico no lo va a resolver, y uno de nuestros Project Managers te lo dice en la primera llamada en lugar de venderte una auditoría.'}
             </p>
           </section>
 

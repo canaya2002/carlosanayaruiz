@@ -79,7 +79,7 @@ Pide ver proyectos parecidos al tuyo, aunque el nombre del cliente esté oculto 
 
 | Criterio | Qué pedir | Señal sana | Señal de alerta |
 |---|---|---|---|
-| Dirección | Nombre de quien dirige | Lo conoces desde la primera llamada | «Lo asigna el equipo» |
+| Dirección | Nombre de quien dirige | Sabes quién dirige el proyecto desde la primera llamada | «Lo asigna el equipo» |
 | Alcance | Documento con lo que entra y no entra | Incluye cómo se manejan cambios | Lista vaga de funciones |
 | Código y cuentas | Repositorio en tu organización | Tú invitas al proveedor | «Te lo entregamos al final» |
 | Prueba | Algo funcionando con tus datos | Prueba corta con entregable claro | Solo presentaciones |
@@ -124,7 +124,7 @@ Las licencias de terceros (ERP, PAC, servicios de mensajería) las cobra cada pr
 
 Cada proyecto lo dirijo yo, Carlos Anaya (PMP y Scrum Master). Llevo 40 proyectos con 25 empresas, y la consultora que lleva mi nombre opera desde mayo de 2024; los puedes revisar en [proyectos](/es/proyectos) y el resumen de servicios está en [servicios](/es/servicios) y en la [página de inicio](/es). Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide. Si buscas proveedor en una ciudad concreta, tengo páginas para [Ciudad de México](/es/desarrollo-de-software-cdmx), [Monterrey](/es/desarrollo-de-software-monterrey), [Guadalajara](/es/desarrollo-de-software-guadalajara) y [Querétaro](/es/desarrollo-de-software-queretaro).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesito: qué proceso, qué sistemas usas y un ejemplo de tus datos.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: qué proceso, qué sistemas usas y un ejemplo de tus datos.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un proceso, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación, con el repositorio a nombre de tu empresa.

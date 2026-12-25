@@ -218,7 +218,7 @@ export const INDUSTRIES: readonly Industry[] = [
         {
           question: '¿Se conecta con CONTPAQi, SAP Business One u Odoo?',
           answer:
-            'Sí, cuando el sistema permite leer y escribir datos por su API o su SDK, según la versión que tengas. Si tu versión no lo permite, se usa un archivo programado, y te lo digo desde la primera llamada.',
+            'Sí, cuando el sistema permite leer y escribir datos por su API o su SDK, según la versión que tengas. Si tu versión no lo permite, se usa un archivo programado, y uno de nuestros Project Managers te lo dice desde la primera llamada.',
         },
         {
           question: '¿Cuánto cuesta un portal de pedidos para distribuidora?',

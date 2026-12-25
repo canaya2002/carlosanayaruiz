@@ -97,7 +97,7 @@ Lo primero no cuesta: te armo una versión inicial sin costo con tu propio proce
 
 Lo dirijo yo (PMP y Scrum Master). Uso Python (FastAPI) o Node para la integración, PostgreSQL para caché y bitácora de errores, y Next.js con TypeScript para portales y tableros. Más detalle en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo que necesito: versión de SAP Business One, base de datos (SQL Server o HANA), qué quieres conectar y quién es tu partner.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: versión de SAP Business One, base de datos (SQL Server o HANA), qué quieres conectar y quién es tu partner.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un proceso, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

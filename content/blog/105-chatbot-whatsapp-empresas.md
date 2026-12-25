@@ -94,7 +94,7 @@ Hay una ficha de este tipo en mis casos: un **CRM de ventas por WhatsApp (2025�
 
 ### Cómo trabajo: primero lo ves, después decides
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios):** me cuentas qué preguntas repiten tus clientes y me compartes lo necesario para armar tu versión inicial.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios):** cuentas qué preguntas repiten tus clientes y compartes lo necesario para armar tu versión inicial.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un flujo de conversación (por ejemplo, las cinco preguntas más frecuentes y el paso a una persona), en cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance escrito (qué contesta, qué información nunca sale hacia el modelo, en qué punto pasa a una persona) y precio cerrado.

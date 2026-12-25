@@ -70,7 +70,7 @@ const COMMON_COMPARISON_ES: CroComparisonRow[] = [
     agency: 'Soporte o consultor rotativo',
     saas: 'Mesa de tickets y chatbots',
     factory: 'Gerente de proyecto intermedio',
-    ours: 'CEO involucrado + Ejecutivo de Cuenta humano dedicado',
+    ours: 'Project Manager en el diagnóstico + Ejecutivo de Cuenta humano dedicado',
   },
 ]
 
@@ -101,7 +101,7 @@ const COMMON_COMPARISON_EN: CroComparisonRow[] = [
     agency: 'Rotating support',
     saas: 'Ticket queue & bots',
     factory: 'Account layer far from engineering',
-    ours: 'CEO directly involved + dedicated human Account Executive',
+    ours: 'Senior Project Manager on the diagnostic call + dedicated human Account Executive',
   },
 ]
 

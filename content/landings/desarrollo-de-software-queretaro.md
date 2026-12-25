@@ -33,7 +33,7 @@ Detrás de esos nombres hay una cadena de proveedores pequeños y medianos. Ello
 
 ## Así llevamos un proyecto en Querétaro sin estar en la misma ciudad
 
-Estoy en Ciudad de México. Trabajamos en remoto y nos vemos por videollamada. Si hay que conocer el piso de producción o el CEDIS, voy en persona cuando el proyecto lo pide. Compartimos zona horaria (GMT-6 o la hora oficial del centro), así que no hay juntas a deshoras.
+Estoy en Ciudad de México. Trabajamos en remoto. La llamada de diagnóstico la atiende uno de nuestros Project Managers, por videollamada. Si hay que conocer el piso de producción o el CEDIS, voy en persona cuando el proyecto lo pide. Compartimos zona horaria (GMT-6 o la hora oficial del centro), así que no hay juntas a deshoras.
 
 Lo que pido a tu equipo: una persona dueña del proceso, documentos reales (formatos de inspección, exportaciones del ERP, plantillas de tu cliente) y una hora por semana para revisar avances.
 
@@ -80,7 +80,7 @@ También trabajamos con empresas de [Ciudad de México](/es/desarrollo-de-softwa
 ## Preguntas frecuentes
 
 **¿Tienes oficina en Querétaro?**
-No. Trabajo desde Ciudad de México, de forma remota y por videollamada. Cuando el proyecto lo pide, visito tu planta o tu CEDIS.
+No. Trabajo desde Ciudad de México. El diagnóstico y el seguimiento remoto los lleva uno de nuestros Project Managers, por videollamada. Cuando el proyecto lo pide, visito tu planta o tu CEDIS.
 
 **Soy proveedor aeroespacial, ¿tu software me ayuda con AS9100?**
 Te ayuda a tener los registros y la trazabilidad ordenados y a la mano. La certificación la obtiene tu empresa con tu organismo certificador; el software no certifica a nadie.

@@ -534,8 +534,8 @@ export function PublicBuild({ en }: { en: boolean }) {
           <span className="social-founder-name">Carlos Anaya Ruiz</span>
           <span className="social-founder-role">
             {en
-              ? 'Tech Entrepreneur · Engineer · Influencer'
-              : 'Emprendedor tech · Ingeniero · Influencer'}
+              ? 'Tech Entrepreneur · Founder · Influencer'
+              : 'Emprendedor tech · Fundador · Influencer'}
           </span>
           <span className="social-founder-stats">
             <span style={{ fontVariantNumeric: 'tabular-nums' }}>

@@ -47,7 +47,7 @@ Un ejemplo hipotético: una empresa de logística con un sistema de pedidos y ot
 
 ## Cómo lo hago: primero lo ves, después decides
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios).** Me dices qué sistemas no se hablan y me compartes lo necesario para armar tu versión inicial: qué dato se mueve, de dónde a dónde y cada cuánto.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios).** Dices qué sistemas no se hablan y compartes lo necesario para armar tu versión inicial: qué dato se mueve, de dónde a dónde y cada cuánto.
 2. **Construimos esa versión inicial sin costo sobre tu proceso.** Un flujo integrado, en cinco días hábiles, que pruebas con tus datos antes de pagar.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona,** te mando el alcance escrito (fuente de cada dato, reglas, qué pasa si falla) y un precio cerrado. La construcción incluye reintentos, registros, alertas y un lugar claro donde ver lo que falló.

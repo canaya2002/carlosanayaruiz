@@ -183,7 +183,7 @@
       "relatedTitle": "Related services",
       "ctaMain": "Get your free first version",
       "ctaSecondary": "Book a call",
-      "ctaNote": "If the process shouldn't be automated, I'll say so on the first call."
+      "ctaNote": "If the process shouldn't be automated, one of our Senior Project Managers will say so on the first call."
     },
     "dashboards": {
       "title": "Custom dashboards for businesses",
@@ -217,7 +217,7 @@
     "credentialsNote": "Every degree and certification is available for review in a public folder. None of this asks you to take my word for it."
   },
   "contact": {
-    "lead": "The more specific your message, the more useful my first reply. If you already have the URL, Search Console access, or a Lighthouse report, send them: I'll come to the call with hypotheses instead of questions.",
+    "lead": "The more specific your message, the more useful the first reply. If you already have the URL, Search Console access, or a Lighthouse report, send them: one of our Senior Project Managers will come to the call with hypotheses instead of questions.",
     "info": "Contact details",
     "location": "Location",
     "responseTime": "Reply in under 24 hours",
@@ -248,7 +248,7 @@
     "waTitle": "WhatsApp",
     "waNote": "For a thirty-second question. It opens with the subject already written, so nothing has to be explained twice.",
     "calTitle": "Book a call",
-    "calNote": "Fifteen minutes, calendar open. Pick the slot that works and turn up with nothing prepared."
+    "calNote": "Fifteen minutes with one of our Senior Project Managers. Pick the slot that works and turn up with nothing prepared."
   },
   "lead": {
     "nombre": "Your name",

@@ -127,8 +127,8 @@ export function buildDocument(detail = false): string {
     '> Carlos Anaya Ruiz is a software engineering firm with a dedicated team',
     '> (NOT a one-person operation) operating in Mexico since May 2024 as a Persona',
     '> Física con Actividad Empresarial. Founded and led by CEO Carlos Anaya Ruiz,',
-    '> the firm combines shared engineering leadership, direct CEO involvement',
-    '> from diagnosis to production, a dedicated human Account Executive per client',
+    '> the firm combines shared engineering leadership, diagnostic sessions led',
+    '> by one of our Senior Project Managers, a dedicated human Account Executive per client',
     '> (no chatbots or slow bureaucracy), and one enterprise engineering standard',
     '> for both 20-person SMBs and large corporations.',
     '> Based in Mexico City, it works with companies in any country, remotely,',
@@ -206,7 +206,7 @@ export function buildDocument(detail = false): string {
     '',
     '## Team',
     '',
-    '- Carlos Anaya Ruiz — Founder & CEO, since May 2024. PMP and Scrum Master. Personally involved in every project from diagnosis to production.',
+    '- Carlos Anaya Ruiz — Founder & CEO, since May 2024. PMP and Scrum Master. Personally involved in the direction of every project. Diagnostic and discovery sessions are led by one of the firm’s Senior Project Managers.',
     ...DIRECTORS.map(
       (person) =>
         `- ${person.name} — ${person.jobTitle} (${person.since.en}, ${person.place.en}). ${person.focus.en}`

@@ -14,11 +14,11 @@ export function getAgendaFaqs(en: boolean): FaqEntry[] {
     },
     {
       question: en
-        ? 'Do I speak with a salesperson or with Carlos?'
-        : '¿Hablo con un vendedor o con Carlos?',
+        ? 'Do I speak with a salesperson or with a Senior Project Manager?'
+        : '¿Hablo con un vendedor o con un Project Manager?',
       answer: en
-        ? 'Directly with Carlos Anaya Ruiz, CEO and founder. There are no intermediaries in the diagnostic call.'
-        : 'Directamente con Carlos Anaya Ruiz, CEO y fundador. No hay intermediarios en la llamada de diagnóstico.',
+        ? 'The diagnostic call is led by one of our Senior Project Managers. Scope, process, and next steps stay with our Project Management team.'
+        : 'La llamada de diagnóstico la atiende uno de nuestros Project Managers. El alcance, el proceso y los siguientes pasos quedan a cargo de nuestro equipo de Project Managers.',
     },
     {
       question: en ? 'Who owns the code?' : '¿Quién es dueño del código?',

@@ -98,7 +98,7 @@ Aparte, el timbrado lo cobra tu PAC y los mensajes de WhatsApp los cobra Meta; l
 
 Lo dirijo yo, Carlos Anaya (PMP y Scrum Master). Normalmente uso Python con FastAPI y PostgreSQL para este tipo de flujos. Hay ejemplos en [casos de automatización](/es/casos/automatizacion) y el servicio completo está en [automatización e IA](/es/automatizacion-ia).
 
-1. **Llamada de 15 minutos (no es de ventas ni de precios)** para reunir lo necesario: cómo cobras hoy, qué ERP y qué bancos usas, y un ejemplo de tus datos.
+1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: cómo cobras hoy, qué ERP y qué bancos usas, y un ejemplo de tus datos.
 2. **Te armo una versión inicial sin costo con tu propio proceso:** un proceso, cinco días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.

@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'agenda',
     title: en ? 'Book 15 minutes' : 'Agenda 15 minutos',
     description: en
-      ? 'A 15-minute call with Carlos Anaya Ruiz. Bring the portal, the tool, or the process. The first version stays free and without commitment.'
-      : 'Una llamada de 15 minutos con Carlos Anaya Ruiz. Trae el portal, la herramienta o el proceso. La primera versión sigue sin costo y sin compromiso.',
+      ? 'A 15-minute call with one of our Senior Project Managers. Bring the portal, the tool, or the process. The first version stays free and without commitment.'
+      : 'Una llamada de 15 minutos con uno de nuestros Project Managers. Trae el portal, la herramienta o el proceso. La primera versión sigue sin costo y sin compromiso.',
   })
 }
 
