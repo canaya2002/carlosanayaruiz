@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { auditBatch } from '../lib/cfdi/audit.ts'
-import { batchToCsv } from '../lib/cfdi/export-csv.ts'
+import { batchToCsv, csvCell } from '../lib/cfdi/export-csv.ts'
 import { batchToXlsx } from '../lib/cfdi/export-xlsx.ts'
 import { parseCfdiXml } from '../lib/cfdi/parse.ts'
 import { SAMPLE_CFDI_33, SAMPLE_CFDI_40 } from '../lib/cfdi/sample.ts'
@@ -126,6 +126,28 @@ describe('CFDI exporters', () => {
     assert.equal(csv.charCodeAt(0), 0xfeff)
     assert.match(csv, /XAXX010101000/)
     assert.match(csv, /00000000-0000-4000-8000-000000000001/)
+  })
+
+  it('neutralizes formula injection in text cells and keeps negative amounts numeric', () => {
+    const xml = SAMPLE_CFDI_40.replace('Descuento="0.00"', 'Descuento="-10.00"')
+      .replace('Total="1160.00"', 'Total="1170.00"')
+      .replace('EMISOR DEMOSTRACION SA DE CV', '=HYPERLINK(&quot;http://example.invalid&quot;)')
+      .replace('RECEPTOR DEMOSTRACION', '@SUM(1,1)')
+      .replace(
+        'Servicio de demostracion (datos ficticios)',
+        '+cmd|\'/c calc\'!A0'
+      )
+    const csv = batchToCsv(auditBatch([parseCfdiXml(xml, '=evil.xml')]), 'es')
+    assert.match(csv, /'=evil\.xml/)
+    assert.match(csv, /"'=HYPERLINK\(""http:\/\/example\.invalid""\)"/)
+    assert.match(csv, /'@SUM\(1,1\)/)
+    assert.match(csv, /'\+cmd\|'\/c calc'!A0/)
+    assert.match(csv, /,-10,/)
+    assert.doesNotMatch(csv, /'-10/)
+    assert.match(csv, /,1170,/)
+    assert.equal(csvCell('\t=1+1'), "'\t=1+1")
+    assert.equal(csvCell('\r=1+1'), '"\'\r=1+1"')
+    assert.equal(csvCell(-25.5), '-25.5')
   })
 
   it('writes a ZIP xlsx with two sheets', () => {

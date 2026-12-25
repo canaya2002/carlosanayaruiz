@@ -1,8 +1,19 @@
 import type { BatchReport } from './types'
 import { fileStatus } from './audit'
 
-function cell(value: string | number | null | undefined): string {
-  const text = value == null ? '' : String(value)
+/**
+ * Neutraliza celdas de texto que Excel interpretaría como fórmula.
+ * Los importes numéricos, incluidos negativos, se dejan como número:
+ * un descuento de -10 no es una fórmula.
+ */
+const FORMULA_LEAD = /^[=+\-@\t\r]/
+
+export function csvCell(value: string | number | null | undefined): string {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return String(value)
+  }
+  let text = value == null ? '' : String(value)
+  if (FORMULA_LEAD.test(text)) text = `'${text}`
   if (/[",\n\r]/.test(text)) return `"${text.replace(/"/g, '""')}"`
   return text
 }
@@ -35,6 +46,7 @@ const HEADERS = [
   'usoCfdi',
   'uuid',
   'fechaTimbrado',
+  'conceptos',
   'avisos',
 ] as const
 
@@ -72,9 +84,10 @@ export function batchToCsv(report: BatchReport, locale: 'es' | 'en' = 'es'): str
         inv?.receptorUsoCfdi ?? '',
         inv?.uuid ?? '',
         inv?.fechaTimbrado ?? '',
+        inv?.conceptos.map((concepto) => concepto.descripcion).join(' | ') ?? '',
         avisos,
       ]
-        .map(cell)
+        .map(csvCell)
         .join(',')
     )
   }
