@@ -179,6 +179,8 @@ export function buildDocument(detail = false): string {
     `- DEV: ${SOCIAL_LINKS.devto}`,
     `- Product Hunt: ${SOCIAL_LINKS.producthunt}`,
     `- PyPI: ${SOCIAL_LINKS.pypi}`,
+    `- npm: ${SOCIAL_LINKS.npm}`,
+    `- Crunchbase (person): ${SOCIAL_LINKS.crunchbasePerson}`,
     `- Medium: ${SOCIAL_LINKS.medium} (@carlosanayaruiz)`,
     `- Google Business Profile: ${SOCIAL_LINKS.googleBusiness}`,
     `- Crunchbase: ${SOCIAL_LINKS.crunchbase}`,

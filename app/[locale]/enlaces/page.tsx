@@ -80,6 +80,8 @@ const COPY = {
     devto: 'DEV Community',
     producthunt: 'Product Hunt',
     pypi: 'PyPI',
+    npm: 'npm',
+    crunchbasePerson: 'Crunchbase',
     foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2026',
     privacy: 'Aviso de privacidad',
     lang: 'Idioma',
@@ -127,6 +129,8 @@ const COPY = {
     devto: 'DEV Community',
     producthunt: 'Product Hunt',
     pypi: 'PyPI',
+    npm: 'npm',
+    crunchbasePerson: 'Crunchbase',
     foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2026',
     privacy: 'Privacy notice',
     lang: 'Language',
@@ -215,6 +219,8 @@ export default async function LinksPage({ params }: Props) {
         SOCIAL_LINKS.devto,
         SOCIAL_LINKS.producthunt,
         SOCIAL_LINKS.pypi,
+        SOCIAL_LINKS.npm,
+        SOCIAL_LINKS.crunchbasePerson,
       ],
     },
   }
@@ -447,6 +453,8 @@ export default async function LinksPage({ params }: Props) {
                   ['devto', SOCIAL_LINKS.devto, c.devto],
                   ['producthunt', SOCIAL_LINKS.producthunt, c.producthunt],
                   ['pypi', SOCIAL_LINKS.pypi, c.pypi],
+                  ['npm', SOCIAL_LINKS.npm, c.npm],
+                  ['crunchbase-person', SOCIAL_LINKS.crunchbasePerson, c.crunchbasePerson],
                 ] as const
               ).map(([id, href, label]) => (
                 <li key={id}>

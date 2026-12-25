@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
+import NextLink from 'next/link'
 import { Link } from '@/i18n/navigation'
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { Rail } from '@/components/instrument/rail'
@@ -430,6 +431,28 @@ export default async function ServicesHubPage({ params }: Props) {
                 ? 'Most engagements start with one, not with all of them. And sometimes the answer is none of them: if what you are missing is content or domain authority, technical work will not fix it, and one of our Senior Project Managers will say so on the first call instead of selling you an audit.'
                 : 'La mayoría de los proyectos empiezan con uno, no con todos. Y a veces la respuesta es ninguno: si lo que te falta es contenido o autoridad de dominio, el trabajo técnico no lo va a resolver, y uno de nuestros Project Managers te lo dice en la primera llamada en lugar de venderte una auditoría.'}
             </p>
+
+            {/* Las dos landings nacionales viven solo en /es. El hub es la
+                página que reparte, así que el ancla nombra la búsqueda. */}
+            {!en ? (
+              <p className="mt-8 max-w-[68ch] text-sm text-ink-muted">
+                Si la búsqueda es a nivel nacional:{' '}
+                <NextLink
+                  className="link-stylus"
+                  href="/es/consultora-de-software-mexico"
+                >
+                  consultora de software en México
+                </NextLink>
+                {' '}o{' '}
+                <NextLink
+                  className="link-stylus"
+                  href="/es/desarrollador-freelance-mexico"
+                >
+                  desarrollador freelance senior en México
+                </NextLink>
+                .
+              </p>
+            ) : null}
           </section>
 
           {/* ═══ LOS CUATRO, EN DETALLE ══════════════════════════
