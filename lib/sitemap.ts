@@ -139,12 +139,12 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   privacidad: {
     changeFrequency: 'yearly',
     priority: 0.3,
-    lastModified: '2026-12-12',
+    lastModified: '2026-12-25',
   },
   terminos: {
     changeFrequency: 'yearly',
     priority: 0.3,
-    lastModified: '2026-12-12',
+    lastModified: '2026-12-25',
   },
 
   /* La oferta trae su propia fecha: no existía el día de CONTENT_UPDATED, y
@@ -161,6 +161,7 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   solucionDistribuidoras: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
   solucionManufactura: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
   primeraVersion: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
+  cfdiExcel: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-25' },
 }
 
 /**

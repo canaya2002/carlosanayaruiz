@@ -152,6 +152,7 @@ export async function Footer() {
        comparten todas las páginas, así que el enlace vive aquí con la
        misma fila que el resto de la navegación. */
     { href: '/enlaces', label: t('links') },
+    { href: '/herramientas/cfdi-a-excel', label: en ? 'CFDI to Excel' : 'CFDI a Excel' },
   ]
 
   /* Sin coordenadas, a propósito: el servicio es en línea para clientes en
