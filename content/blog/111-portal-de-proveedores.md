@@ -27,7 +27,7 @@ En muchas empresas, cuentas por pagar vive en el correo. El proveedor manda la f
 
 El proveedor se registra y sube sus documentos. El portal revisa que estén completos y avisa cuando algo vence. Lo típico:
 
-- **Constancia de Situación Fiscal.** El SAT la describe como el trámite que te permite obtener tu Constancia de Situación Fiscal con Cédula de Identificación Fiscal (CIF). [2] Sirve para validar que el RFC, la razón social, el régimen y el código postal coincidan con lo que el proveedor pone en sus facturas.
+- **Constancia de Situación Fiscal.** El SAT la describe como el trámite que te permite obtener tu Constancia de Situación Fiscal con Cédula de Identificación Fiscal (CIF). [2] Sirve para validar que el RFC, la razón social, el régimen y el código postal coincidan con lo que el proveedor pone en sus facturas. Para revisar un XML de CFDI antes de cargarlo, el [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel) lo hace en el navegador.
 - **Opinión del cumplimiento de obligaciones fiscales.** Según el SAT, es un documento emitido por el SAT que permite consultar la situación del cumplimiento de obligaciones fiscales, conforme al artículo 32-D del Código Fiscal de la Federación. [1] Muchas empresas la piden al alta y la renuevan cada cierto tiempo; el portal puede recordarle al proveedor que la actualice.
 - **Revisión contra el listado 69-B.** El SAT publica una consulta que permite conocer si para el SAT algún contribuyente realiza operaciones inexistentes a través de la emisión de facturas. [4] El portal puede marcar para revisión a un proveedor que aparezca ahí.
 - **Datos bancarios, contrato y documentos propios de tu industria** (certificados de calidad, pólizas, permisos).
@@ -131,7 +131,7 @@ Si tu equipo de compras vive en el correo revisando facturas, vale la pena medir
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
-Ver también: [portal de clientes](/es/portal-de-clientes), [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp), [software para distribuidores](/es/distribuidores) y [software para manufactura](/es/manufactura).
+Ver también: [portal de clientes](/es/portal-de-clientes), [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp), [software para distribuidores](/es/distribuidores), [software para manufactura](/es/manufactura) y [desarrollador freelance senior en México](/es/desarrollador-freelance-mexico).
 
 ### Fuentes
 

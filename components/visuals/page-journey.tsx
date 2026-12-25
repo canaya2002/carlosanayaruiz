@@ -37,6 +37,7 @@ const OWN_PROCESS = [
   '/servicios', '/services', '/dashboards', '/automatizacion-ia', '/ai-automation',
   '/seo-tecnico', '/technical-seo', '/desarrollo-web', '/web-development',
   '/desarrollador-python', '/integraciones-api-erp', '/portal-de-clientes',
+  '/consultora-de-software-mexico', '/desarrollador-freelance-mexico',
   '/blog/automatizar-facturacion-cfdi-4-0', '/blog/chatbot-whatsapp-empresas',
 ]
 

@@ -54,6 +54,8 @@ const SPANISH_ONLY_ROUTES: readonly string[] = [
   '/desarrollo-de-software-monterrey',
   '/desarrollo-de-software-guadalajara',
   '/desarrollo-de-software-queretaro',
+  '/consultora-de-software-mexico',
+  '/desarrollador-freelance-mexico',
 ]
 
 function caseSlug(pathname: string, param: string | undefined) {

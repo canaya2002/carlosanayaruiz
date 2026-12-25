@@ -15,7 +15,7 @@ tags: ["supabase","firebase","backend","postgres"]
 ---
 
 
-¿Lo necesitas en un sistema de tu empresa? Construimos [software a la medida para pymes](/es/desarrollo-web): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso.
+¿Lo necesitas en un sistema de tu empresa? Construimos [software a la medida para pymes](/es/desarrollo-web): la primera versión, sin costo, en 5 días hábiles sobre tu propio proceso. Si vas a [contratar un desarrollador full stack en México](/es/desarrollador-freelance-mexico) para esa decisión de backend, conviene cerrar primero el modelo de datos.
 
 ### La comparación por dimensión
 

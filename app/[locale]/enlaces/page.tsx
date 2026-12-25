@@ -76,6 +76,10 @@ const COPY = {
     md: 'Medium de Carlos Anaya Ruiz, artículos en inglés',
     gh: 'GitHub de Carlos Anaya Ruiz',
     tt: 'TikTok de Carlos Anaya Ruiz, @carlosanayadev',
+    profiles: 'Perfiles técnicos',
+    devto: 'DEV Community',
+    producthunt: 'Product Hunt',
+    pypi: 'PyPI',
     foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2026',
     privacy: 'Aviso de privacidad',
     lang: 'Idioma',
@@ -119,6 +123,10 @@ const COPY = {
     md: 'Carlos Anaya Ruiz on Medium',
     gh: 'Carlos Anaya Ruiz on GitHub',
     tt: 'Carlos Anaya Ruiz on TikTok, @carlosanayadev',
+    profiles: 'Technical profiles',
+    devto: 'DEV Community',
+    producthunt: 'Product Hunt',
+    pypi: 'PyPI',
     foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2026',
     privacy: 'Privacy notice',
     lang: 'Language',
@@ -204,6 +212,9 @@ export default async function LinksPage({ params }: Props) {
         SOCIAL_LINKS.tiktok,
         SOCIAL_LINKS.medium,
         SOCIAL_LINKS.facebook,
+        SOCIAL_LINKS.devto,
+        SOCIAL_LINKS.producthunt,
+        SOCIAL_LINKS.pypi,
       ],
     },
   }
@@ -423,6 +434,30 @@ export default async function LinksPage({ params }: Props) {
                     aria-label={`${label} ${c.newTab}`}
                   >
                     <Icon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav className="lnk-profiles" aria-label={c.profiles}>
+            <ul>
+              {(
+                [
+                  ['devto', SOCIAL_LINKS.devto, c.devto],
+                  ['producthunt', SOCIAL_LINKS.producthunt, c.producthunt],
+                  ['pypi', SOCIAL_LINKS.pypi, c.pypi],
+                ] as const
+              ).map(([id, href, label]) => (
+                <li key={id}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="me noopener"
+                    data-link-id={id}
+                    aria-label={`${label} ${c.newTab}`}
+                  >
+                    {label}
                   </a>
                 </li>
               ))}
