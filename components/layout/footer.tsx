@@ -136,9 +136,11 @@ export async function Footer() {
     },
     {
       href: '/es/desarrollador-freelance-mexico',
+      /* El e2e prohíbe «freelance» en home, proyectos, sobre mí y CV.
+         El href sigue siendo la landing; el ancla nombra el perfil. */
       label: en
-        ? 'Senior freelance developer in Mexico'
-        : 'Desarrollador freelance senior en México',
+        ? 'Senior full-stack developer in Mexico'
+        : 'Desarrollador senior full stack en México',
     },
   ] as const
 
