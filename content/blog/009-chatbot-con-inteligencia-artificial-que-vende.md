@@ -85,7 +85,7 @@ Antes de hablar de modelos, separa los dos tipos. Un **chatbot de flujos** sigue
 | Venta de ticket bajo y producto estándar | IA que cotiza y manda la liga de pago, con reglas cerradas |
 | Datos sensibles o regulados | Respuestas solo desde contenido validado y revisión humana |
 
-Las herramientas SaaS cobran una mensualidad y resuelven bien el caso de flujos. Un chatbot a la medida conviene cuando necesita leer tu inventario, tus listas de precios o tu CRM, que es donde un bot genérico se queda corto. La integración es la que te deja [conectar el chatbot con tu ERP o CRM](/es/integraciones-api-erp).
+Las herramientas SaaS cobran una mensualidad y resuelven bien el caso de flujos. Un chatbot a la medida conviene cuando necesita leer tu inventario, tus listas de precios o tu CRM, que es donde un bot genérico se queda corto. La integración es la que te deja [conectar el chatbot con tu ERP o CRM](/es/integraciones-api-erp). Ese tipo de bot, conectado a tus sistemas, es trabajo de [desarrollo a la medida](/es/consultora-de-software-mexico), no de un plugin.
 
 ---
 

@@ -406,6 +406,25 @@ body:has(.lnk) .vibe-root {
   box-shadow: var(--l-focus);
   border-radius: 4px;
 }
+.lnk-profiles ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+.lnk-profiles a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--l-ink-soft);
+  font-size: 0.8125rem;
+}
+.lnk-profiles a:focus-visible {
+  box-shadow: var(--l-focus);
+  border-radius: 4px;
+}
 
 /* ── Pie ── */
 .lnk-foot {

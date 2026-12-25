@@ -19,7 +19,7 @@ Automatizar la cobranza significa que un sistema calcule qué facturas vencen, m
 
 ### Facturar no es cobrar
 
-La emisión de facturas ya la traté en [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0). Este artículo empieza donde aquel termina: la factura ya salió y ahora hay que cobrarla. Ahí es donde se pierden horas: hojas de Excel con saldos, llamadas repetidas, estados de cuenta revisados renglón por renglón y complementos de pago hechos a última hora.
+La emisión de facturas ya la traté en [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0). Este artículo empieza donde aquel termina: la factura ya salió y ahora hay que cobrarla. Si primero quieres revisar un lote de XML sin subirlo a ningún servidor, el [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel) corre en el navegador. Ahí es donde se pierden horas: hojas de Excel con saldos, llamadas repetidas, estados de cuenta revisados renglón por renglón y complementos de pago hechos a última hora.
 
 ### Las piezas de una cobranza automatizada
 
@@ -126,7 +126,7 @@ Si tu equipo pasa la semana conciliando y llamando, vale la pena medirlo. En 15 
 
 **[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
 
-Ver también: [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [portal de clientes](/es/portal-de-clientes), [portal de pedidos y cobranza para distribuidoras](/es/soluciones/portal-pedidos-cobranza-distribuidoras) y [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp).
+Ver también: [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [portal de clientes](/es/portal-de-clientes), [portal de pedidos y cobranza para distribuidoras](/es/soluciones/portal-pedidos-cobranza-distribuidoras), [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp) y [consultora de software en México](/es/consultora-de-software-mexico).
 
 ### Fuentes
 

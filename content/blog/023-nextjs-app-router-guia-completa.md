@@ -228,7 +228,7 @@ Sé honesto con estos casos:
 
 ---
 
-> Si este modelo lo vas a aplicar en un sistema de tu empresa —un portal, un tablero o una herramienta interna—, el mismo stack está en [desarrollo web a la medida](/es/desarrollo-web). La primera versión se construye sobre el proceso real, sin costo, en 5 días hábiles. Los trabajos publicados se pueden revisar en [proyectos](/es/proyectos). Para ver si encaja, [agenda 15 minutos](/es/agenda).
+> Si este modelo lo vas a aplicar en un sistema de tu empresa —un portal, un tablero o una herramienta interna—, el mismo stack está en [desarrollo web a la medida](/es/desarrollo-web). Si lo que buscas es quién lo construya, está la [consultora de software en México](/es/consultora-de-software-mexico). La primera versión se construye sobre el proceso real, sin costo, en 5 días hábiles. Los trabajos publicados se pueden revisar en [proyectos](/es/proyectos). Para ver si encaja, [agenda 15 minutos](/es/agenda).
 
 ### Preguntas frecuentes
 

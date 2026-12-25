@@ -65,6 +65,17 @@ const LANDING_DEMO: Record<LandingSlug, { kind: DemoKind; title: string; lead: s
     title: 'Cada embarque, con su estado',
     lead: 'Avanza un envío y el destinatario recibe el aviso. Nadie llama para preguntar dónde va. Datos ilustrativos de ejemplo.',
   },
+  'consultora-de-software-mexico': {
+    kind: 'flow:sync',
+    title: 'Tus sistemas, en un solo flujo',
+    lead: 'Ejecuta la sincronización: pedido, API, inventario, ERP y facturación. Si falta un dato, se detiene para que alguien decida. Datos ilustrativos de ejemplo.',
+  },
+  'desarrollador-freelance-mexico': {
+    kind: 'flow:python',
+    title: 'Un proceso que corre de punta a punta',
+    lead: 'Ejecuta el flujo: lee, valida, escribe y avisa. Si un dato no cuadra, se detiene y pregunta. Datos ilustrativos de ejemplo.',
+    calc: true,
+  },
 }
 
 /**
@@ -90,6 +101,8 @@ export type LandingSlug =
   | 'desarrollo-de-software-monterrey'
   | 'desarrollo-de-software-guadalajara'
   | 'desarrollo-de-software-queretaro'
+  | 'consultora-de-software-mexico'
+  | 'desarrollador-freelance-mexico'
 
 export interface LandingConfig {
   slug: LandingSlug
@@ -197,6 +210,30 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     city: 'Querétaro',
     updated: '2026-12-14',
   },
+  'consultora-de-software-mexico': {
+    slug: 'consultora-de-software-mexico',
+    stamp: 'Consultora · México · a la medida',
+    serviceType: 'Consultoría y desarrollo de software a la medida',
+    visual: 'systems',
+    blogRoute: 'desarrolloWeb',
+    blogTitle: 'Escrito sobre desarrollo a la medida',
+    waMessage: 'Hola, vengo de tu página de consultora de software en México. Mi proceso es ',
+    crumb: 'Consultora de software en México',
+    photos: ['hero-equipo', 'show-portal', 'show-tablero'],
+    updated: '2026-12-25',
+  },
+  'desarrollador-freelance-mexico': {
+    slug: 'desarrollador-freelance-mexico',
+    stamp: 'Freelance senior · full stack · México',
+    serviceType: 'Desarrollo de software freelance full stack',
+    visual: 'modules',
+    blogRoute: 'desarrolloWeb',
+    blogTitle: 'Escrito sobre desarrollo full stack',
+    waMessage: 'Hola, vengo de tu página de desarrollador freelance en México. Mi proceso es ',
+    crumb: 'Desarrollador freelance en México',
+    photos: ['story-flujo', 'show-flujo', 'hero-laptop'],
+    updated: '2026-12-25',
+  },
 }
 
 export const LANDING_SLUGS = Object.keys(LANDINGS) as LandingSlug[]
@@ -237,6 +274,8 @@ export const LANDING_PATH: Record<LandingSlug, string> = {
   'desarrollo-de-software-monterrey': 'desarrollo-de-software-monterrey',
   'desarrollo-de-software-guadalajara': 'desarrollo-de-software-guadalajara',
   'desarrollo-de-software-queretaro': 'desarrollo-de-software-queretaro',
+  'consultora-de-software-mexico': 'consultora-de-software-mexico',
+  'desarrollador-freelance-mexico': 'desarrollador-freelance-mexico',
 }
 const urlOf = (slug: LandingSlug) => SITE_CONFIG.url + '/es/' + LANDING_PATH[slug]
 
@@ -302,7 +341,10 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
         description: doc.description,
         url,
         areaServed: cfg.city ? [cityNode(cfg.city, 'es')] : areaServed('es'),
-        provider: { '@id': SITE_CONFIG.url + '/#business' },
+        provider: {
+          '@type': 'ProfessionalService',
+          '@id': SITE_CONFIG.url + '/#business',
+        },
         offers: {
           '@type': 'Offer',
           name: 'Primera versión con tu propio proceso',
@@ -429,6 +471,8 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
 }
 
 const LINKS: { href: string; label: string; note: string; slug?: LandingSlug }[] = [
+  { href: '/es/consultora-de-software-mexico', slug: 'consultora-de-software-mexico', label: 'Consultora de software en México', note: 'Software a la medida, con equipo y un Project Manager en el diagnóstico.' },
+  { href: '/es/desarrollador-freelance-mexico', slug: 'desarrollador-freelance-mexico', label: 'Desarrollador freelance senior en México', note: 'Full stack para empresas que necesitan un responsable técnico, no un marketplace.' },
   { href: '/es/desarrollador-python', slug: 'desarrollador-python-freelance', label: 'Desarrollador Python', note: 'APIs, automatizaciones, datos e IA aplicada en Python.' },
   { href: '/es/portal-de-clientes', slug: 'portal-de-clientes', label: 'Portal de clientes a la medida', note: 'Pedidos, documentos y estados que tu cliente consulta solo.' },
   { href: '/es/integraciones-api-erp', slug: 'integraciones-api-erp', label: 'Integraciones de sistemas, APIs y ERP', note: 'ERP, CRM, facturación y pagos hablando entre sí.' },

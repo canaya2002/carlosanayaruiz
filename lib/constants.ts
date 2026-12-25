@@ -91,6 +91,10 @@ export const SOCIAL_LINKS = {
   googleBusiness: 'https://www.google.com/maps?cid=6998104330342863896',
   crunchbase: 'https://www.crunchbase.com/organization/carlos-anaya-ruiz-eeb2',
   github: 'https://github.com/canaya2002',
+  /** Perfiles técnicos verificados (dic 2026). Entran al sameAs de Person. */
+  devto: 'https://dev.to/carlosanayaruiz',
+  producthunt: 'https://www.producthunt.com/@carlosanayaruiz',
+  pypi: 'https://pypi.org/user/carlosanayaruiz/',
   youtube: 'https://www.youtube.com/@carlosanayaruiz',
   email: NAP.email,
   phone: NAP.phone,

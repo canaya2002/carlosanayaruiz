@@ -276,6 +276,9 @@ const SAME_AS: string[] = [
   SOCIAL_LINKS.tiktok,
   SOCIAL_LINKS.medium,
   SOCIAL_LINKS.facebook,
+  SOCIAL_LINKS.devto,
+  SOCIAL_LINKS.producthunt,
+  SOCIAL_LINKS.pypi,
 ]
 
 /** La consultora: página de empresa, Crunchbase y ficha de Google. */
