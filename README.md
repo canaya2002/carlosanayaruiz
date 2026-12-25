@@ -1,6 +1,6 @@
 # carlosanayaruiz.com
 
-Sitio de consultoría de Carlos Anaya Ruiz — consultor SEO técnico e ingeniero
+Sitio de consultoría de Carlos Anaya Ruiz — consultor SEO técnico y desarrollador
 full-stack, en línea para todo México. Bilingüe (español principal, inglés), estático,
 sin CMS y **sin base de datos**.
 
@@ -232,3 +232,7 @@ Porque serían datos estructurados falsos, no optimización:
 por idioma. Es el patrón documentado de next-intl, y significa que **cualquier
 archivo en la raíz tiene que renderizar su propio `<html>`/`<body>`** —
 `app/not-found.tsx` lo hace.
+
+Carlos Anaya Ruiz — fundador de la consultora de software, automatización e IA en Ciudad de México (desde mayo 2024; 40 proyectos, 25 empresas, USD 150K, más de 25,000 seguidores en redes)
+
+Enlaces: [https://www.carlosanayaruiz.com/es/enlaces?src=gh](https://www.carlosanayaruiz.com/es/enlaces?src=gh)
