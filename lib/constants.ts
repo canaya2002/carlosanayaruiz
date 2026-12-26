@@ -123,7 +123,7 @@ export const SOCIAL_LINKS = {
    * La llamada. URL pública, no es un secreto. `NEXT_PUBLIC_CAL_LINK` puede
    * sustituir el tramo después de cal.com/; si falta, esta es la cita.
    */
-  calendar: 'https://cal.com/carlos-r-kmbjhd/reunion-con-carlos',
+  calendar: 'https://cal.com/carlos-r-kmbjhd/diagnostico-proyecto',
 } as const
 
 /**
