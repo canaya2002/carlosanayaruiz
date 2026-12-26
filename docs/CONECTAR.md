@@ -284,7 +284,7 @@ ahí. Marca **Production, Preview y Development** en las tres primeras (llevan
 prefijo `NEXT_PUBLIC_`) y **Production + Preview** en el resto.
 
 ```
-NEXT_PUBLIC_CAL_LINK=carlos-r-kmbjhd/reunion-con-carlos
+NEXT_PUBLIC_CAL_LINK=carlos-r-kmbjhd/diagnostico-proyecto
 
 RESEND_API_KEY=          ← ⚠ LA NUEVA, después de rotar la que pegaste en el chat
 CONTACT_FROM=sitio@carlosanayaruiz.com

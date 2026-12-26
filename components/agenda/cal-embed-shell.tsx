@@ -66,8 +66,8 @@ function withAttribution(frame: HTMLIFrameElement) {
 function buildCalSrc(locale: string, prefillNote?: string): string {
   const base =
     locale === 'en'
-      ? 'https://cal.com/carlos-r-kmbjhd/reunion-con-carlos?embed=true&theme=light&locale=en&layout=month_view'
-      : 'https://cal.com/es/carlos-r-kmbjhd/reunion-con-carlos?embed=true&theme=light&locale=es&timeFormat=24&layout=month_view'
+      ? 'https://cal.com/carlos-r-kmbjhd/diagnostico-proyecto?embed=true&theme=light&locale=en&layout=month_view'
+      : 'https://cal.com/es/carlos-r-kmbjhd/diagnostico-proyecto?embed=true&theme=light&locale=es&timeFormat=24&layout=month_view'
   if (!prefillNote) return base
   return `${base}&notes=${encodeURIComponent(prefillNote)}`
 }
@@ -151,8 +151,8 @@ export function CalEmbedShell({
   }, [])
 
   const externalUrl = en
-    ? 'https://cal.com/carlos-r-kmbjhd/reunion-con-carlos'
-    : 'https://cal.com/es/carlos-r-kmbjhd/reunion-con-carlos'
+    ? 'https://cal.com/carlos-r-kmbjhd/diagnostico-proyecto'
+    : 'https://cal.com/es/carlos-r-kmbjhd/diagnostico-proyecto'
 
   const showHeader = headerLabel || headerBadge
 
