@@ -5,9 +5,9 @@ description: "Desarrollo de software a la medida en CDMX: portales, dashboards e
 ---
 Si buscas desarrollo de software en CDMX, aquí te digo lo que hago. Construyo **software a la medida para empresas de Ciudad de México** y de su zona metropolitana: portales de clientes, tableros de indicadores, automatizaciones con IA e integraciones con tu ERP. Mi base está en la capital, así que verte en persona es fácil cuando el proyecto lo necesita. Cada proyecto lo dirijo yo, Carlos Anaya Ruiz (PMP y Scrum Master). Mi lenguaje más fuerte es Python. Lo que construyo sirve a despachos, aseguradoras, mayoristas, operadores logísticos y clínicas. Muchos tienen el mismo problema: buena parte de la operación todavía vive en correos y hojas de Excel.
 
-> **Te armo una versión inicial sin costo con tu propio proceso, en 5 días hábiles.** Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
+> **Agenda un diagnóstico con uno de nuestros Project Managers.** Sobre tu proceso real armamos la primera versión sin costo en 5 días hábiles. Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 
-**[Agenda 15 minutos y cuéntame tu proceso →](/es/agenda)** La llamada no es de ventas ni de precios: es para reunir lo que necesito para armar tu versión inicial.
+**[Agenda el diagnóstico con un Project Manager →](/es/agenda)** La llamada no es de ventas ni de precios: es para reunir lo necesario para armar la primera versión. Los [precios publicados](/es/precios) se revisan después, si la versión te sirve.
 
 ## La economía de la capital y el software que pide
 
@@ -19,7 +19,7 @@ También es la ciudad de los corporativos. En 2022, la Secretaría de Desarrollo
 
 ## Procesos que construyo para despachos, aseguradoras y mayoristas
 
-**Despachos contables, legales y consultorías.** El dolor típico: cada mes persigues a tus clientes por el mismo estado de cuenta, la misma factura y la misma constancia. Construyo un portal donde cada cliente sube documentos, ve qué le falta y recibe recordatorios automáticos. El equipo ve todo en una sola bandeja. Servicio: [portal de clientes](/es/portal-de-clientes). Más detalle del giro en [servicios profesionales](/es/servicios-profesionales).
+**Despachos contables, legales y consultorías.** El dolor típico: cada mes persigues a tus clientes por el mismo estado de cuenta, la misma factura y la misma constancia. Construyo un portal donde cada cliente sube documentos, ve qué le falta y recibe recordatorios automáticos. El equipo ve todo en una sola bandeja. Servicio: [portal de clientes](/es/portal-de-clientes). Más detalle del giro en [servicios profesionales](/es/servicios-profesionales). Si el lote de XML todavía se revisa a mano, el [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel) lo abre en el navegador.
 
 **Seguros, agentes y servicios financieros.** El dolor: las solicitudes llegan en PDF, alguien las vuelve a capturar y el seguimiento de renovaciones vive en Excel. Construyo extracción de datos con IA, validación contra reglas de negocio y alertas de vencimiento. La IA propone y una persona aprueba. Servicio: [automatización e IA aplicada](/es/automatizacion-ia).
 
@@ -37,17 +37,17 @@ De tu equipo necesito poco, pero lo necesito: una persona que conozca el proceso
 
 Los pasos son estos:
 
-1. **Llamada de 15 minutos con uno de nuestros Project Managers.** Cuentas el proceso. No se habla de precios.
-2. **Reúno material.** Me compartes ejemplos y, si hace falta, accesos de prueba.
-3. **Versión inicial sin costo, en 5 días hábiles.** Un proceso, funcionando con tus datos.
-4. **Revisión contigo.** La usas, la pruebas y me dices qué sí y qué no.
-5. **Alcance por escrito y precio cerrado.** Solo si te gustó y te funcionó.
+1. **Diagnóstico de 15 minutos con uno de nuestros Project Managers.** Cuentas el proceso. No se habla de precios.
+2. **Reunimos material.** Compartes ejemplos y, si hace falta, accesos de prueba.
+3. **Primera versión sin costo, en 5 días hábiles.** Un proceso, funcionando con tus datos reales.
+4. **Revisión con tu equipo.** La usan, la prueban y dicen qué sí y qué no.
+5. **Alcance por escrito y precio cerrado.** Solo si les gustó y les funcionó.
 
 ## Sistemas que conecto en oficinas de la capital
 
 En oficinas de la CDMX es común encontrar mezclas muy variadas: un corporativo con SAP Business One o un ERP mayor, un despacho con CONTPAQi o Aspel, una distribuidora con Odoo, un CRM como HubSpot o Salesforce y, casi siempre, Excel en medio. También conecto facturación CFDI a través de un PAC, layouts bancarios, pagos en línea y WhatsApp Business. Los costos del PAC, de las licencias y de Meta los cobra cada proveedor y varían.
 
-La regla honesta: **si tu sistema no tiene API o no permite exportar datos, te lo digo desde el principio.** A veces hay salida con archivos programados o una base de datos de solo lectura. A veces no la hay, y es mejor saberlo antes de empezar. No soy partner oficial de SAP, CONTPAQi, Odoo ni Microsoft; trabajo con lo que cada sistema expone. Más detalle en [integraciones con API y ERP](/es/integraciones-api-erp).
+La regla honesta: **si tu sistema no tiene API o no permite exportar datos, te lo digo desde el principio.** A veces hay salida con archivos programados o una base de datos de solo lectura. A veces no la hay, y es mejor saberlo antes de empezar. No soy partner oficial de SAP, CONTPAQi, Odoo ni Microsoft; trabajo con lo que cada sistema expone. Más detalle en [integraciones con API y ERP](/es/integraciones-api-erp). Si el ERP es CONTPAQi y hay tienda o CRM de por medio, la guía está en [cómo integrar CONTPAQi con tu tienda en línea o tu CRM](/es/blog/integrar-contpaqi-tienda-en-linea-crm).
 
 ## Cuándo no te conviene trabajar conmigo en la CDMX
 
@@ -69,6 +69,10 @@ Los precios son los mismos estés en Polanco, en Naucalpan o fuera del país. To
 - [Software para distribuidores](/es/distribuidores)
 - [Cuánto cuesta un portal de clientes en México](/es/blog/cuanto-cuesta-portal-de-clientes-mexico)
 - [Cómo automatizar la cobranza y las cuentas por cobrar](/es/blog/automatizar-cobranza-cuentas-por-cobrar)
+- [Cómo integrar CONTPAQi con tu tienda en línea o tu CRM](/es/blog/integrar-contpaqi-tienda-en-linea-crm)
+- [Lector de CFDI a Excel](/es/herramientas/cfdi-a-excel)
+- [Precios publicados](/es/precios)
+- [Agenda el diagnóstico](/es/agenda)
 
 También trabajamos con empresas de [Monterrey](/es/desarrollo-de-software-monterrey), [Guadalajara](/es/desarrollo-de-software-guadalajara) y [Querétaro](/es/desarrollo-de-software-queretaro). Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando el proyecto lo pide.
 
@@ -84,7 +88,7 @@ Sí. Buena parte de los almacenes de la zona metropolitana está en el Estado de
 Firmo un convenio de confidencialidad si lo necesitas y pido solo los accesos mínimos. Para la versión inicial podemos usar datos de prueba o anonimizados.
 
 **Mi corporativo tiene un área de TI con políticas estrictas. ¿Puedes trabajar con ellos?**
-Sí, y lo prefiero. Los incluyo desde la llamada inicial para acordar accesos, dónde se aloja el sistema y cómo revisan el código.
+Sí, y lo prefiero. Los incluimos desde el diagnóstico con el Project Manager para acordar accesos, dónde se aloja el sistema y cómo revisan el código.
 
 **¿Qué incluye exactamente la primera versión sin costo?**
 Un proceso funcionando con tus datos reales, en 5 días hábiles. Si no te convence, te quedas con lo que viste y no pagas nada.

@@ -406,6 +406,22 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      /**
+       * URL legacy sin prefijo de idioma. El middleware de next-intl ya
+       * mandaba /casos a /es/casos, pero con 308. El 301 consolida la
+       * señal en la ruta canónica. /es/casos y /en/cases siguen en 200:
+       * el source no lleva locale.
+       */
+      {
+        source: '/casos',
+        destination: '/es/casos',
+        statusCode: 301,
+      },
+      {
+        source: '/casos/:path*',
+        destination: '/es/casos/:path*',
+        statusCode: 301,
+      },
       // Alias /es/nosotros y /nosotros -> /es/sobre-mi (página oficial de la firma y equipo)
       {
         source: '/es/nosotros',

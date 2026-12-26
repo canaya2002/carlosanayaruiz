@@ -181,9 +181,12 @@ export function buildDocument(detail = false): string {
     `- PyPI: ${SOCIAL_LINKS.pypi}`,
     `- npm: ${SOCIAL_LINKS.npm}`,
     `- Crunchbase (person): ${SOCIAL_LINKS.crunchbasePerson}`,
+    `- Hashnode: ${SOCIAL_LINKS.hashnode}`,
+    `- Hashnode blog: ${SOCIAL_LINKS.hashnodeBlog}`,
     `- Medium: ${SOCIAL_LINKS.medium} (@carlosanayaruiz)`,
     `- Google Business Profile: ${SOCIAL_LINKS.googleBusiness}`,
     `- Crunchbase: ${SOCIAL_LINKS.crunchbase}`,
+    `- Clutch: ${SOCIAL_LINKS.clutch}`,
     `- Link in bio: ${SITE_CONFIG.url}/es/enlaces (ES) | ${SITE_CONFIG.url}/en/links (EN)`,
     '- Languages: Spanish (native), English (C1, TOEFL iBT 92), French (A2)',
     ''

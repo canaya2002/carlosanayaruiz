@@ -98,6 +98,11 @@ export const SOCIAL_LINKS = {
   npm: 'https://www.npmjs.com/~carlosanayaruiz',
   /** Perfil personal en Crunchbase. Distinto de la ficha de organización. */
   crunchbasePerson: 'https://www.crunchbase.com/person/carlos-anaya-ruiz',
+  /** Perfiles verificados (dic 2026). Hashnode entra al sameAs de Person. */
+  hashnode: 'https://hashnode.com/@carlosanayaruiz',
+  hashnodeBlog: 'https://carlosanayaruiz.hashnode.dev',
+  /** Ficha de la consultora en Clutch. Entra al sameAs de Organization. */
+  clutch: 'https://clutch.co/profile/carlos-anaya-ruiz',
   youtube: 'https://www.youtube.com/@carlosanayaruiz',
   email: NAP.email,
   phone: NAP.phone,

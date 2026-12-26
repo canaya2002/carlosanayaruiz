@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
+import NextLink from 'next/link'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
@@ -185,18 +186,55 @@ export default async function CfdiExcelPage({ params }: Props) {
             </h2>
             <p className="mt-6 max-w-[58ch] text-lead text-ink-muted">
               {en
-                ? 'If you need CFDI intake into an ERP, CONTPAQi or Odoo, or a custom reader for the firm, book a 15-minute diagnostic session with one of our Project Managers.'
-                : 'Si necesitas meter CFDI a un ERP, CONTPAQi u Odoo, o un lector a la medida del despacho, agenda 15 minutos de diagnóstico con uno de nuestros Project Managers.'}
+                ? 'If you need CFDI intake into an ERP, CONTPAQi or Odoo, or a custom reader for the firm, book a diagnostic with one of our Project Managers. We build the first version on your real process at no cost, in 5 business days.'
+                : 'Si necesitas meter CFDI a un ERP, CONTPAQi u Odoo, o un lector a la medida del despacho, agenda un diagnóstico con uno de nuestros Project Managers. Sobre tu proceso real armamos la primera versión sin costo en 5 días hábiles.'}
             </p>
-            <p className="mt-10">
+            <p className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <AgendaCta className="btn-primary" location="cfdi-tool">
-                {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                {en ? 'Book the diagnostic' : 'Agenda el diagnóstico'}
+                <span className="btn-arrow" aria-hidden="true">→</span>
               </AgendaCta>
+              <Link className="link-stylus" href="/precios">
+                {en ? 'Published pricing →' : 'Precios publicados →'}
+              </Link>
             </p>
-            <p className="mt-6">
+            <p className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
               <Link className="link-stylus" href="/soluciones/automatizacion-despachos-contables">
                 {en ? 'Accounting firm automation' : 'Automatización para despachos contables'}
               </Link>
+              {en ? (
+                <NextLink className="link-stylus" href="/es/blog/integrar-contpaqi-tienda-en-linea-crm">
+                  Integrate CONTPAQi with your store or CRM
+                </NextLink>
+              ) : (
+                <Link
+                  className="link-stylus"
+                  href={{
+                    pathname: '/blog/[slug]',
+                    params: { slug: 'integrar-contpaqi-tienda-en-linea-crm' },
+                  }}
+                >
+                  Integrar CONTPAQi con tu tienda o CRM
+                </Link>
+              )}
+              <NextLink className="link-stylus" href="/es/desarrollo-de-software-cdmx">
+                {en ? 'Custom software in Mexico City' : 'Desarrollo de software en CDMX'}
+              </NextLink>
+              {en ? (
+                <NextLink className="link-stylus" href="/es/blog/automatizar-facturacion-cfdi-4-0">
+                  Automate CFDI 4.0 invoicing
+                </NextLink>
+              ) : (
+                <Link
+                  className="link-stylus"
+                  href={{
+                    pathname: '/blog/[slug]',
+                    params: { slug: 'automatizar-facturacion-cfdi-4-0' },
+                  }}
+                >
+                  Automatizar la facturación CFDI 4.0
+                </Link>
+              )}
             </p>
           </section>
         </div>

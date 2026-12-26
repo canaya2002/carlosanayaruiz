@@ -283,13 +283,16 @@ const SAME_AS: string[] = [
   SOCIAL_LINKS.pypi,
   SOCIAL_LINKS.npm,
   SOCIAL_LINKS.crunchbasePerson,
+  SOCIAL_LINKS.hashnode,
+  SOCIAL_LINKS.hashnodeBlog,
 ]
 
-/** La consultora: página de empresa, Crunchbase y ficha de Google. */
+/** La consultora: página de empresa, Crunchbase, ficha de Google y Clutch. */
 const BUSINESS_SAME_AS: string[] = [
   SOCIAL_LINKS.linkedinCompany,
   SOCIAL_LINKS.crunchbase,
   SOCIAL_LINKS.googleBusiness,
+  SOCIAL_LINKS.clutch,
 ]
 
 const directorId = (slug: string): string => `${BASE_URL}/#${slug}`
