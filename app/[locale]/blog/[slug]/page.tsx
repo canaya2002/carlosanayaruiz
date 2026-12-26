@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
 import { notFound, permanentRedirect } from 'next/navigation'
 import Image from 'next/image'
+import NextLink from 'next/link'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
@@ -279,11 +280,15 @@ export default async function BlogPostPage({ params }: Props) {
 
                 {/* Cierre comercial. El servicio sale de routeForPost; precios
                     y la agenda van en todos, también cuando el clúster no
-                    tiene página de servicio. */}
+                    tiene página de servicio. El artículo de CONTPAQi ya
+                    ranquea: su cierre nombra al Project Manager, los 5 días
+                    y las páginas hermanas. */}
                 <div className="mt-16 border-t border-hairline pt-6">
                   <p className="stamp">para tu empresa</p>
                   <p className="mt-2 max-w-[44ch] text-d3 text-ink">
-                    Portales, tableros y automatizaciones. La primera versión, sin costo.
+                    {post.slug === 'integrar-contpaqi-tienda-en-linea-crm'
+                      ? 'Agenda un diagnóstico con uno de nuestros Project Managers. La primera versión, sin costo, sobre tu proceso real, en 5 días hábiles.'
+                      : 'Portales, tableros y automatizaciones. La primera versión, sin costo.'}
                   </p>
                   <p className="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                     {servicio && caminoServicio ? (
@@ -294,8 +299,20 @@ export default async function BlogPostPage({ params }: Props) {
                     <Link className="link-stylus" href="/precios">
                       Precios publicados →
                     </Link>
+                    {post.slug === 'integrar-contpaqi-tienda-en-linea-crm' ? (
+                      <>
+                        <Link className="link-stylus" href="/herramientas/cfdi-a-excel">
+                          CFDI a Excel →
+                        </Link>
+                        <NextLink className="link-stylus" href="/es/desarrollo-de-software-cdmx">
+                          Software en CDMX →
+                        </NextLink>
+                      </>
+                    ) : null}
                     <AgendaCta className="btn-primary" location="blog-article">
-                      Agenda 15 minutos
+                      {post.slug === 'integrar-contpaqi-tienda-en-linea-crm'
+                        ? 'Agenda el diagnóstico'
+                        : 'Agenda 15 minutos'}
                       <span className="btn-arrow" aria-hidden="true">→</span>
                     </AgendaCta>
                   </p>

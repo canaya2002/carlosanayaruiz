@@ -82,6 +82,9 @@ const COPY = {
     pypi: 'PyPI',
     npm: 'npm',
     crunchbasePerson: 'Crunchbase',
+    hashnode: 'Hashnode',
+    hashnodeBlog: 'Hashnode · blog',
+    clutch: 'Clutch',
     foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2026',
     privacy: 'Aviso de privacidad',
     lang: 'Idioma',
@@ -131,6 +134,9 @@ const COPY = {
     pypi: 'PyPI',
     npm: 'npm',
     crunchbasePerson: 'Crunchbase',
+    hashnode: 'Hashnode',
+    hashnodeBlog: 'Hashnode · blog',
+    clutch: 'Clutch',
     foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2026',
     privacy: 'Privacy notice',
     lang: 'Language',
@@ -206,6 +212,7 @@ export default async function LinksPage({ params }: Props) {
           SOCIAL_LINKS.linkedinCompany,
           SOCIAL_LINKS.crunchbase,
           SOCIAL_LINKS.googleBusiness,
+          SOCIAL_LINKS.clutch,
         ],
       },
       sameAs: [
@@ -221,6 +228,8 @@ export default async function LinksPage({ params }: Props) {
         SOCIAL_LINKS.pypi,
         SOCIAL_LINKS.npm,
         SOCIAL_LINKS.crunchbasePerson,
+        SOCIAL_LINKS.hashnode,
+        SOCIAL_LINKS.hashnodeBlog,
       ],
     },
   }
@@ -455,6 +464,9 @@ export default async function LinksPage({ params }: Props) {
                   ['pypi', SOCIAL_LINKS.pypi, c.pypi],
                   ['npm', SOCIAL_LINKS.npm, c.npm],
                   ['crunchbase-person', SOCIAL_LINKS.crunchbasePerson, c.crunchbasePerson],
+                  ['hashnode', SOCIAL_LINKS.hashnode, c.hashnode],
+                  ['hashnode-blog', SOCIAL_LINKS.hashnodeBlog, c.hashnodeBlog],
+                  ['clutch', SOCIAL_LINKS.clutch, c.clutch],
                 ] as const
               ).map(([id, href, label]) => (
                 <li key={id}>

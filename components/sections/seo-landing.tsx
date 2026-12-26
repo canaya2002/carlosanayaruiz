@@ -165,11 +165,11 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     visual: 'matters',
     blogRoute: 'desarrolloWeb',
     blogTitle: 'Escrito sobre desarrollo a la medida',
-    waMessage: 'Hola Carlos, vengo de tu página de desarrollo de software en CDMX. Mi proceso es ',
+    waMessage: 'Hola, vengo de la página de desarrollo de software en CDMX. Mi proceso es ',
     crumb: 'Desarrollo de software en CDMX',
     photos: ['ind-servicios', 'show-portal', 'hero-equipo'],
     city: 'Ciudad de México',
-    updated: '2026-12-14',
+    updated: '2026-12-26',
   },
   'desarrollo-de-software-monterrey': {
     slug: 'desarrollo-de-software-monterrey',
@@ -398,11 +398,23 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                 <p className="mt-2 max-w-[56ch] text-xs text-ink-subtle">*Estimación agregada de los proyectos entregados: horas liberadas × costo por hora del cliente.</p>
                 <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
                   <AgendaCta className="btn-primary" location="landing-hero">
-                    Quiero mi primera versión sin costo
+                    {slug === 'desarrollo-de-software-cdmx'
+                      ? 'Agenda el diagnóstico'
+                      : 'Quiero mi primera versión sin costo'}
                     <span className="btn-arrow" aria-hidden="true">→</span>
                   </AgendaCta>
                   <WhatsAppCta placement="landing-hero" />
                   <NextLink className="link-stylus" href="/es/precios">Precios publicados →</NextLink>
+                  {slug === 'desarrollo-de-software-cdmx' ? (
+                    <>
+                      <NextLink className="link-stylus" href="/es/herramientas/cfdi-a-excel">
+                        CFDI a Excel →
+                      </NextLink>
+                      <NextLink className="link-stylus" href="/es/blog/integrar-contpaqi-tienda-en-linea-crm">
+                        Integrar CONTPAQi →
+                      </NextLink>
+                    </>
+                  ) : null}
                 </p>
               </div>
               <aside className="margin margin-sticky">
@@ -443,6 +455,35 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
               </Fragment>
             )
           })}
+
+          {slug === 'desarrollo-de-software-cdmx' ? (
+            <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
+              <p className="stamp">diagnóstico</p>
+              <h2 className="mt-5 max-w-[22ch] text-d1 text-ink">
+                Agenda con un Project Manager
+              </h2>
+              <p className="mt-6 max-w-[58ch] text-lead text-ink-muted">
+                El diagnóstico lo atiende uno de nuestros Project Managers. Sobre tu proceso real
+                armamos la primera versión sin costo en 5 días hábiles. Precio cerrado solo si te
+                gusta.
+              </p>
+              <p className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+                <AgendaCta className="btn-primary" location="landing-cdmx-close">
+                  Agenda el diagnóstico
+                  <span className="btn-arrow" aria-hidden="true">→</span>
+                </AgendaCta>
+                <NextLink className="link-stylus" href="/es/precios">
+                  Precios publicados →
+                </NextLink>
+                <NextLink className="link-stylus" href="/es/herramientas/cfdi-a-excel">
+                  CFDI a Excel →
+                </NextLink>
+                <NextLink className="link-stylus" href="/es/blog/integrar-contpaqi-tienda-en-linea-crm">
+                  Integrar CONTPAQi →
+                </NextLink>
+              </p>
+            </section>
+          ) : null}
 
           <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
             <p className="stamp">sigue leyendo</p>

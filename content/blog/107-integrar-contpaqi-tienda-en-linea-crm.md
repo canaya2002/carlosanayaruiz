@@ -9,11 +9,12 @@ keyword: "integrar contpaqi con tienda en línea"
 tipo: "satelite"
 tags: ["contpaqi","integraciones","ecommerce","crm","automatización"]
 publishedAt: "2026-12-15T06:12:33Z"
+updatedAt: "2026-12-26"
 cluster: "Automatización e IA agéntica"
 ---
 Para integrar CONTPAQi con tu tienda en línea o tu CRM, primero identifica qué producto y versión tienes: los de escritorio como Comercial Premium se integran con su SDK local y un servicio intermedio, y los productos en la nube se integran por API. Con eso claro, el flujo típico es pedido de la tienda → documento en CONTPAQi → factura, sin recaptura. En este artículo explicamos las vías de integración, una tabla por producto, los casos de Shopify, WooCommerce, Mercado Libre y CRM, y los riesgos que hay que resolver antes de programar.
 
-> **Oferta:** te armamos una versión inicial sin costo con tu propio proceso; si te gusta y te funciona, seguimos con un precio cerrado. [Agenda 15 minutos](/es/agenda) para reunir lo necesario (no es una llamada de ventas).
+> **Oferta:** agenda un diagnóstico con uno de nuestros Project Managers. Sobre tu proceso real armamos la primera versión sin costo en 5 días hábiles; si te gusta y te funciona, seguimos con un precio cerrado. [Agenda el diagnóstico](/es/agenda) (no es una llamada de ventas).
 
 *Este texto es informativo. No somos partner ni distribuidores de CONTPAQi; nos conectamos con lo que el fabricante documenta. Licencias y soporte del sistema los da CONTPAQi o su distribuidor.*
 
@@ -38,6 +39,8 @@ Antes de diseñar, confirma con tu distribuidor qué incluye tu licencia y tu ve
 | Contabilidad / Bancos | SDK local | Útil para pólizas y movimientos bancarios, no para pedidos de la tienda |
 | Nóminas | Sin SDK; archivos o lectura | Rara vez se integra con tienda o CRM |
 | Cualquiera, volumen bajo | Archivos o Excel con plantilla | Más barato, pero con revisión humana |
+
+Si el puente todavía es un lote de XML, el [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel) abre CFDI 4.0 y 3.3 en el navegador, sin subir las facturas. Sirve para revisar el lote antes de decidir si hace falta la integración.
 
 ### Cómo se ve la integración con tu tienda en línea
 
@@ -91,7 +94,7 @@ Con productos de escritorio, si el servidor se apaga, la integración se detiene
 
 ### Cuánto cuesta integrar CONTPAQi con tu tienda o CRM
 
-Lo primero no cuesta: te armamos una versión inicial sin costo con tu propio proceso (un flujo, por ejemplo pedido → documento), en 5 días hábiles. Si te gusta y te funciona, te damos un precio cerrado. Nuestros precios publicados (MXN, más IVA):
+Lo primero no cuesta: agendas un diagnóstico con uno de nuestros Project Managers y armamos la primera versión sin costo sobre tu proceso real (un flujo, por ejemplo pedido → documento), en 5 días hábiles. Si te gusta y te funciona, te damos un precio cerrado. Nuestros precios publicados (MXN, más IVA) están en [precios](/es/precios):
 
 - **Primera versión:** $0.
 - **Automatización de un proceso** (por ejemplo, pedido de la tienda → factura en CONTPAQi): **desde $15,000**.
@@ -101,10 +104,10 @@ Lo que mueve el precio: cuántos canales de venta conectas, si hay CRM además d
 
 ### Cómo lo hacemos: primero lo ves, después decides
 
-Yo dirijo cada proyecto, de principio a fin. Trabajamos integraciones con Python (FastAPI) o Node y PostgreSQL para la cola y el registro de errores. Más detalle en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp); si eres distribuidor, también en [software para distribuidores](/es/distribuidores).
+El diagnóstico lo atiende uno de nuestros Project Managers. Trabajamos integraciones con Python (FastAPI) o Node y PostgreSQL para la cola y el registro de errores. Más detalle en [integraciones de sistemas, APIs y ERP](/es/integraciones-api-erp); si eres distribuidor, también en [software para distribuidores](/es/distribuidores). Si operas en la capital, el alcance local está en [desarrollo de software en CDMX](/es/desarrollo-de-software-cdmx).
 
-1. **Llamada de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: qué producto y versión de CONTPAQi tienes, qué tienda o CRM usas y un ejemplo de pedido.
-2. **Te armamos una versión inicial sin costo con tu propio proceso:** un flujo, cinco días hábiles.
+1. **Diagnóstico de 15 minutos con uno de nuestros Project Managers (no es de ventas ni de precios)** para reunir lo necesario: qué producto y versión de CONTPAQi tienes, qué tienda o CRM usas y un ejemplo de pedido.
+2. **Te armamos la primera versión sin costo sobre tu proceso real:** un flujo, 5 días hábiles.
 3. **Tú decides.** Si no te sirve, te quedas con lo que viste y no pagas nada.
 4. **Si te gusta y te funciona:** alcance por escrito, precio cerrado, construcción con pruebas, despliegue y documentación.
 
@@ -127,11 +130,11 @@ Sí. Trabajamos con empresas de cualquier país, en remoto, y con visitas cuando
 
 ### Siguiente paso
 
-Si hoy alguien recaptura pedidos de la tienda en CONTPAQi, vale la pena medirlo. En 15 minutos reunimos lo necesario para armar tu versión inicial sin costo.
+Si hoy alguien recaptura pedidos de la tienda en CONTPAQi, vale la pena medirlo. Agenda un diagnóstico con uno de nuestros Project Managers: en 15 minutos reunimos lo necesario para armar la primera versión sin costo sobre tu proceso real, en 5 días hábiles.
 
-**[Agenda 15 minutos y arma tu versión inicial sin costo →](/es/agenda)**
+**[Agenda el diagnóstico y la primera versión sin costo →](/es/agenda)**
 
-Ver también: [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [casos de integraciones](/es/casos/integraciones) y [precios](/es/precios).
+Ver también: [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel), [desarrollo de software en CDMX](/es/desarrollo-de-software-cdmx), [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [casos de integraciones](/es/casos/integraciones) y [precios](/es/precios).
 
 Si tu ERP es SAP Business One y no CONTPAQi, lee [integración con SAP Business One](/es/blog/integracion-sap-business-one).
 
