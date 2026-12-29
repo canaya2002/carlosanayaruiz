@@ -3,31 +3,36 @@
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { BookCover } from './book-cover'
+import { Book3D } from './book-3d'
 import { LaunchNotice } from './launch-notice'
 import type { BookFormat, BookFormatId, StoreLink } from '@/data/books'
 
 /**
- * Héroe de la ficha: un solo estado de formato gobierna la portada, el switch
- * eBook / Audiolibro, el precio y lo que ofrece el botón.
+ * Héroe de la ficha: un solo estado de formato gobierna el objeto 3D, el
+ * precio y lo que ofrece el botón.
  */
 export function BookShowcase({
   en,
   covers,
   alts,
+  spine,
   coverNote,
   formats,
   links,
   notice,
+  meta,
   children,
 }: {
   en: boolean
   covers: { ebook: string; audiobook: string }
   alts: { ebook: string; audiobook: string }
+  spine: string
   coverNote?: string
   formats: BookFormat[]
   links: Record<BookFormatId, StoreLink[]>
   notice: { origin: string; whatsapp: string; mailto: string; privacyHref: string }
+  /** Datos de la edición, pintados en el servidor. */
+  meta: ReactNode
   /** Titular y entradilla, pintados en el servidor. */
   children: ReactNode
 }) {
@@ -42,37 +47,18 @@ export function BookShowcase({
       <div className="bk-hero-copy">{children}</div>
 
       <div className="bk-hero-object">
-        <BookCover
+        <Book3D
           src={audio ? covers.audiobook : covers.ebook}
           alt={audio ? alts.audiobook : alts.ebook}
+          spine={spine}
           square={audio}
+          opening
           priority
         />
-        <div className="bk-switch" role="group" aria-label={en ? 'Cover shown' : 'Portada que se muestra'}>
-          {(['ebook', 'audiobook'] as const).map((id) => {
-            const active = (id === 'audiobook') === audio
-            return (
-              <button key={id} type="button" aria-pressed={active} onClick={() => setFormat(id)}>
-                {active ? (
-                  <motion.span
-                    layoutId="bk-switch-mark"
-                    className="bk-switch-mark"
-                    transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }}
-                  />
-                ) : null}
-                <span>{id === 'ebook' ? 'eBook' : en ? 'Audiobook' : 'Audiolibro'}</span>
-              </button>
-            )
-          })}
-        </div>
-        {coverNote ? <p className="bk-cover-note">{coverNote}</p> : null}
-      </div>
-
-      <div className="bk-buy">
-        <fieldset className="bk-formats">
-          <legend>{en ? 'Format' : 'Formato'}</legend>
+        <fieldset className="bk-pick">
+          <legend className="sr-only">{en ? 'Format' : 'Formato'}</legend>
           {formats.map((item) => (
-            <label key={item.id} data-active={item.id === format || undefined}>
+            <label key={item.id}>
               <input
                 type="radio"
                 name="bk-format"
@@ -80,14 +66,27 @@ export function BookShowcase({
                 checked={item.id === format}
                 onChange={() => setFormat(item.id)}
               />
-              <span className="bk-format-name">{item.name}</span>
-              <span className="bk-format-price">
-                {item.price ? `$${item.price} MXN` : en ? 'Price set by each store' : 'Precio en cada tienda'}
-              </span>
+              {item.id === format ? (
+                <motion.span
+                  layoutId="bk-pick-mark"
+                  className="bk-pick-mark"
+                  transition={reduced ? { duration: 0 } : { duration: 0.45, ease: [0.22, 0.7, 0.2, 1] }}
+                />
+              ) : null}
+              <span>{item.name}</span>
             </label>
           ))}
         </fieldset>
-        <p className="bk-format-note" aria-live="polite">{current.note}</p>
+        {coverNote ? <p className="bk-cover-note">{coverNote}</p> : null}
+      </div>
+
+      <div className="bk-buy" id="aviso">
+        <div className="bk-offer" aria-live="polite">
+          <p className="bk-price">
+            {current.price ? `$${current.price} MXN` : en ? 'Price set by each store' : 'Precio en cada tienda'}
+          </p>
+          <p className="bk-offer-note">{current.note}</p>
+        </div>
 
         {stores.length ? (
           <p className="bk-stores">
@@ -98,14 +97,11 @@ export function BookShowcase({
             ))}
           </p>
         ) : (
-          <div id="aviso">
-            <p className="bk-launch">
-              {en ? 'Launch: January 1, 2027, 10:00 a.m. Mexico City' : 'Lanzamiento: 1 de enero de 2027, 10:00 CDMX'}
-            </p>
-            <LaunchNotice topic="book" en={en} detail={current.name} {...notice} />
-          </div>
+          <LaunchNotice topic="book" en={en} detail={current.name} {...notice} />
         )}
       </div>
+
+      {meta}
     </div>
   )
 }

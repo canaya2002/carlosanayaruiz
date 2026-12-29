@@ -4,8 +4,11 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { routing, type StaticPathname } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
-import { BookCover } from '@/components/editorial/book-cover'
+import { AudioSample } from '@/components/editorial/audio-sample'
+import { Book3D } from '@/components/editorial/book-3d'
+import { StudioAir } from '@/components/editorial/studio-air'
 import { BOOK, bookSlug, getFormats, getUpcomingTitles } from '@/data/books'
+import { bookSerif } from '@/lib/fonts-book'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateBooksPageGraph } from '@/lib/schema'
 import type { Locale } from '@/data/types'
@@ -47,81 +50,80 @@ export default async function BooksPage({ params }: Props) {
   ]
 
   return (
-    <div className="bk-page">
+    <div className={`bk-page bk-mono ${bookSerif.variable}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateBooksPageGraph(locale)) }}
       />
 
-      <section className="bk-night" aria-labelledby="hub-title">
-        <div className="bk-wrap bk-hero">
+      <section className="bk-night bk-studio" data-book-stage aria-labelledby="hub-title">
+        <StudioAir />
+        <div className="bk-wrap bk-hero bk-hub">
           <div className="bk-hero-copy">
-            <p className="bk-kicker">{en ? 'Books' : 'Libros'}</p>
-            <h1 id="hub-title" className="bk-h1">
-              {lead} <em>{voice}</em>
+            <h1 id="hub-title" className="bk-title bk-title-hub">
+              {en ? 'Books' : 'Libros'} <em>{en ? 'by Carlos Anaya Ruiz' : 'de Carlos Anaya Ruiz'}</em>
             </h1>
-            <p className="bk-lead">{BOOK.subtitle[locale]}</p>
           </div>
           <div className="bk-hero-object">
-            <BookCover
+            <Book3D
               src={BOOK.covers[locale].ebook}
               alt={en ? `Cover of ${BOOK.title.en}` : `Portada de ${BOOK.title.es}`}
+              spine={BOOK.spine[locale]}
+              opening
               priority
             />
             {en ? <p className="bk-cover-note">English edition in preparation.</p> : null}
           </div>
           <div className="bk-buy">
-            <p className="bk-launch">
-              {en ? 'Spanish edition: January 1, 2027, 10:00 a.m. Mexico City' : 'Lanzamiento: 1 de enero de 2027, 10:00 CDMX'}
-            </p>
-            <ul className="bk-formats">
+            <h2 className="bk-hub-book">
+              {lead} <em>{voice}</em>
+            </h2>
+            <p className="bk-lead">{BOOK.subtitle[locale]}</p>
+            <ul className="bk-prices">
               {getFormats(locale).map((format) => (
-                <li key={format.id} className="bk-line">
-                  <span className="bk-format-name">{format.name}</span>
-                  <span className="bk-format-price">
-                    {format.price ? `$${format.price} MXN` : 'Spotify · Google Play Books'}
-                  </span>
+                <li key={format.id}>
+                  <span>{format.name}</span>
+                  <span>{format.price ? `$${format.price} MXN` : 'Spotify · Google Play Books'}</span>
                 </li>
               ))}
             </ul>
             <p className="bk-links">
               <Link className="bk-btn" href={detail}>
-                {en ? 'Contents and launch notice' : 'Ver temario y pedir aviso'}
+                {en ? 'See the book' : 'Ver el libro'}
               </Link>
+              <span className="bk-date">
+                {en ? 'Spanish edition: January 1, 2027' : '1 de enero de 2027'}
+              </span>
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bk-section bk-paper" aria-labelledby="audio">
-        <div className="bk-wrap bk-split">
+      <section className="bk-paper bk-audio" data-book-stage aria-labelledby="audio">
+        <div className="bk-wrap bk-audio-grid">
+          <Book3D
+            src={BOOK.covers[locale].audiobook}
+            alt={en ? `Audiobook cover of ${BOOK.title.en}` : `Portada del audiolibro ${BOOK.title.es}`}
+            spine={BOOK.spine[locale]}
+            square
+          />
           <div>
-            <p className="bk-kicker">{en ? 'Audiobook' : 'Audiolibro'}</p>
-            <h2 id="audio" className="bk-h2">
+            <h2 id="audio" className="bk-display">
               {en ? 'The same book, to listen to' : 'El mismo libro, para escuchar'}
             </h2>
             <p className="bk-lead">
               {en
                 ? 'In Spanish, from January 1 on Spotify and Google Play Books. Kobo later.'
-                : 'Disponible desde el 1 de enero en Spotify y Google Play Books. En Kobo, después.'}
+                : 'Desde el 1 de enero en Spotify y Google Play Books. En Kobo, después.'}
             </p>
-            <p className="bk-links">
-              <Link className="bk-link" href={detail}>
-                {en ? 'Full book page' : 'Ficha completa del libro'}
-              </Link>
-            </p>
+            <AudioSample en={en} />
           </div>
-          <BookCover
-            src={BOOK.covers[locale].audiobook}
-            alt={en ? `Audiobook cover of ${BOOK.title.en}` : `Portada del audiolibro ${BOOK.title.es}`}
-            square
-          />
         </div>
       </section>
 
-      <section className="bk-section" aria-labelledby="proximos">
+      <section className="bk-section bk-paper" aria-labelledby="proximos">
         <div className="bk-wrap">
-          <h2 id="proximos" className="bk-h2">{en ? 'In preparation' : 'En preparación'}</h2>
+          <h2 id="proximos" className="bk-display">{en ? 'In preparation' : 'En preparación'}</h2>
           <ul className="bk-rows">
             {!en ? null : (
               <li>
@@ -150,7 +152,7 @@ export default async function BooksPage({ params }: Props) {
 
       <section className="bk-section bk-paper" aria-labelledby="mas">
         <div className="bk-wrap">
-          <h2 id="mas" className="bk-h2">
+          <h2 id="mas" className="bk-display">
             {en ? 'To learn or to build it' : 'Para aprender o para construirlo'}
           </h2>
           <ul className="bk-rows">

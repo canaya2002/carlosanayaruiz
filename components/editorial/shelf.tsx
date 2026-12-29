@@ -1,5 +1,5 @@
 import { Link } from '@/i18n/navigation'
-import { BookCover } from './book-cover'
+import { Book3D } from './book-3d'
 import { BOOK, bookSlug } from '@/data/books'
 import type { Locale } from '@/data/types'
 
@@ -7,9 +7,14 @@ import type { Locale } from '@/data/types'
 export function EditorialShelf({ locale }: { locale: Locale }) {
   const en = locale === 'en'
   return (
-    <section className="bk-shelf" aria-labelledby="bk-shelf-title">
+    <section className="bk-shelf" data-book-stage aria-labelledby="bk-shelf-title">
       <div className="bk-wrap bk-shelf-grid">
-        <BookCover src={BOOK.covers[locale].ebook} alt="" sizes="(min-width: 900px) 16rem, 55vw" />
+        <Book3D
+          src={BOOK.covers[locale].ebook}
+          alt=""
+          spine={BOOK.spine[locale]}
+          sizes="(min-width: 900px) 16rem, 55vw"
+        />
         <div>
           <p className="bk-kicker">{en ? 'Book and courses' : 'Libro y cursos'}</p>
           <h2 id="bk-shelf-title" className="bk-h2">{BOOK.title[locale]}</h2>

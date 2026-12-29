@@ -53,6 +53,8 @@ import { getEducation } from '@/data/education'
 import {
   BOOK,
   RELEASE_DATE,
+  BOOK_REPO,
+  AUDIO_SAMPLE,
   bookSlug,
   storeLinks,
   storeUrls,
@@ -1247,6 +1249,19 @@ export function generateContactPageGraph(
 
 const BOOK_ID = `${BASE_URL}/#book-${BOOK.id}`
 
+/**
+ * El autor del libro es la MISMA entidad Person del layout. Se repite nombre y
+ * URL junto al @id para que Person → author → Book se lea también en los
+ * validadores que no resuelven referencias entre bloques.
+ */
+const bookAuthor = (locale: Locale) => ({
+  '@type': 'Person' as const,
+  '@id': ID.person,
+  name: NAP.name,
+  url: routeUrl('sobreMi', locale),
+  sameAs: SAME_AS,
+})
+
 const bookPageUrl = (locale: Locale): string =>
   `${routeUrl('libros', locale)}/${bookSlug(locale)}`
 
@@ -1281,6 +1296,17 @@ export function generateBooksPageGraph(
           position: 1,
           name: BOOK.title[locale],
           url: bookPageUrl(locale),
+          item: {
+            '@type': 'Book',
+            '@id': BOOK_ID,
+            name: BOOK.title.es,
+            alternateName: BOOK.title.en,
+            url: bookPageUrl(locale),
+            image: `${BASE_URL}${BOOK.covers.es.ebook}`,
+            inLanguage: 'es',
+            datePublished: RELEASE_DATE,
+            author: bookAuthor(locale),
+          },
         },
       ],
     },
@@ -1338,7 +1364,8 @@ export function generateBookDetailGraph(
       description: BOOK.subtitle[locale],
       url: pageUrl,
       image: `${BASE_URL}${BOOK.covers.es.ebook}`,
-      author: { '@id': ID.person },
+      author: bookAuthor(locale),
+      subjectOf: { '@id': `${BOOK_ID}-code` },
       inLanguage: 'es',
       datePublished: RELEASE_DATE,
       ...(sameAs.length ? { sameAs } : {}),
@@ -1357,8 +1384,27 @@ export function generateBookDetailGraph(
           '@type': 'Audiobook',
           bookFormat: 'https://schema.org/AudiobookFormat',
           image: `${BASE_URL}${BOOK.covers.es.audiobook}`,
+          audio: {
+            '@type': 'AudioObject',
+            name: en ? 'Official audiobook sample' : 'Muestra oficial del audiolibro',
+            contentUrl: `${BASE_URL}${AUDIO_SAMPLE.src}`,
+            encodingFormat: 'audio/mpeg',
+            duration: `PT${AUDIO_SAMPLE.seconds}S`,
+            inLanguage: 'es',
+          },
         }),
       ],
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${BOOK_ID}-code`,
+      name: en ? 'Code from the book' : 'Código del libro',
+      codeRepository: BOOK_REPO,
+      url: BOOK_REPO,
+      programmingLanguage: 'Python',
+      license: 'https://opensource.org/license/mit',
+      author: { '@id': ID.person },
+      about: { '@id': BOOK_ID },
     },
     generateFAQSchema(faqs, { locale, pageUrl }),
     generateBreadcrumbSchema(

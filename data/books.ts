@@ -89,12 +89,15 @@ export const BOOK = {
     es: ['Automatiza tu empresa con Python e', 'inteligencia artificial'],
     en: ['Automate Your Business with Python and', 'Artificial Intelligence'],
   },
+  /** Lo que cabe en el lomo. */
+  spine: { es: 'Automatiza tu empresa', en: 'Automate Your Business' },
   subtitle: {
     es: 'Ingeniería práctica para construir sistemas autónomos, conectar procesos y reducir costos operativos.',
     en: 'Practical engineering to build autonomous systems, connect processes and reduce operating costs.',
   },
   isbnPaperback: '979-8-1584-2420-5',
-  pages: 341,
+  pages: 386,
+  chapters: 14,
   covers: {
     es: {
       ebook: '/images/books/automatiza-tu-empresa-ebook-es.jpg',
@@ -106,6 +109,73 @@ export const BOOK = {
     },
   },
 } as const
+
+/** Código del libro. Una sola constante: página, JSON-LD y llms.txt leen de aquí. */
+export const BOOK_REPO = 'https://github.com/canaya2002/automatiza-tu-empresa-python-ia'
+
+/** Extracto oficial del audiolibro (edición en español). */
+export const AUDIO_SAMPLE = {
+  src: '/audio/automatiza-tu-empresa-muestra.mp3',
+  seconds: 54,
+  /** Volumen RMS real del archivo en 72 tramos, de 0 a 100. */
+  peaks: [
+    8, 91, 94, 68, 69, 79, 35, 75, 81, 77, 10, 92, 82, 77, 8, 97, 53, 86, 78, 51,
+    50, 76, 30, 24, 100, 81, 41, 75, 66, 52, 42, 8, 75, 96, 91, 43, 83, 61, 77, 67,
+    52, 8, 78, 100, 68, 78, 90, 65, 82, 70, 78, 51, 18, 73, 79, 89, 66, 61, 63, 77,
+    83, 61, 54, 58, 82, 84, 68, 61, 56, 57, 14, 14,
+  ],
+} as const
+
+export interface BookQuote {
+  id: string
+  /** Número de capítulo; sin él, `place` ya lo dice todo. */
+  mark?: string
+  place: string
+  text: string
+}
+
+/** Citas TEXTUALES del manuscrito. En inglés, traducción fiel. No se editan. */
+export function getQuotes(locale: Locale): BookQuote[] {
+  return locale === 'en'
+    ? [
+        {
+          id: 'prologo',
+          place: 'Prologue',
+          text: 'Artificial intelligence has to be used with awareness and judgment. In a company, nothing is ever delegated to it blindly: someone reviews what it proposes, decides what gets executed and answers for the result.',
+        },
+        {
+          id: 'capitulo-1',
+          mark: '1',
+          place: 'Chapter 1',
+          text: 'Two capable people, whom you hired to think, sell, negotiate or look after your customers, spend all of Monday acting as human glue between systems that do not talk to each other.',
+        },
+        {
+          id: 'capitulo-7',
+          mark: '7',
+          place: 'Chapter 7',
+          text: 'While you run a local test on your laptop, a dictionary in RAM or a JSON file saved to disk seems like enough. But as soon as your automation starts working every day for your company, reality catches up with you fast.',
+        },
+      ]
+    : [
+        {
+          id: 'prologo',
+          place: 'Prólogo',
+          text: 'La inteligencia artificial hay que usarla con conciencia y criterio. En una empresa nunca se le delega nada a ciegas: alguien revisa lo que propone, decide qué se ejecuta y responde por el resultado.',
+        },
+        {
+          id: 'capitulo-1',
+          mark: '1',
+          place: 'Capítulo 1',
+          text: 'Dos personas capaces, que contrataste para pensar, vender, negociar o cuidar a tus clientes, pasan todo el lunes haciendo de pegamento humano entre sistemas que no se hablan.',
+        },
+        {
+          id: 'capitulo-7',
+          mark: '7',
+          place: 'Capítulo 7',
+          text: 'Mientras corres una prueba local en tu laptop, un diccionario en memoria RAM o un archivo JSON guardado en el disco parecen suficientes. Pero en cuanto tu automatización empieza a trabajar todos los días para tu empresa, la realidad te alcanza rápido.',
+        },
+      ]
+}
 
 export interface BookFormat {
   id: BookFormatId
@@ -245,6 +315,10 @@ export function getBookFaq(locale: Locale): { question: string; answer: string }
           answer: 'For the Spanish edition: eBook at MXN $199, paperback at MXN $299 (MXN $399 for the bookstore print edition in Mexico) and an audiobook on Spotify and Google Play Books, with Kobo later.',
         },
         {
+          question: 'Where is the code from the book?',
+          answer: 'In a public GitHub repository, organized by chapter and under the MIT license. The runnable scripts work locally with sample data and need no real credentials.',
+        },
+        {
           question: 'Where can I buy it?',
           answer: 'Store links will appear on this page as soon as they are live. Until then you can ask to be notified by email.',
         },
@@ -257,6 +331,10 @@ export function getBookFaq(locale: Locale): { question: string; answer: string }
         {
           question: '¿En qué formatos sale y cuánto cuesta?',
           answer: 'eBook a $199 MXN, tapa blanda a $299 MXN ($399 MXN la edición impresa para librerías en México) y audiolibro en Spotify y Google Play Books, con Kobo después.',
+        },
+        {
+          question: '¿Dónde está el código del libro?',
+          answer: 'En un repositorio público de GitHub, ordenado por capítulo y con licencia MIT. Los scripts ejecutables corren en tu equipo con datos de ejemplo, sin credenciales reales.',
         },
         {
           question: '¿Dónde lo puedo comprar?',

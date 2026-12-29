@@ -5,16 +5,24 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { BookShowcase } from '@/components/editorial/book-showcase'
+import { AudioSample } from '@/components/editorial/audio-sample'
+import { BookAuthor } from '@/components/editorial/book-author'
+import { BookQuotes } from '@/components/editorial/book-quotes'
+import { StudioAir } from '@/components/editorial/studio-air'
 import { Syllabus } from '@/components/editorial/syllabus'
 import {
   BOOK,
+  BOOK_REPO,
   bookSlug,
   getBookFaq,
   getFormats,
   getParts,
+  getQuotes,
   isBookSlug,
   storeLinks,
 } from '@/data/books'
+import { AgendaCta } from '@/components/agenda-cta'
+import { bookSerif } from '@/lib/fonts-book'
 import { ROUTES, SITE_CONFIG } from '@/lib/constants'
 import { mailtoUrl, whatsappUrl } from '@/lib/channels'
 import { generateBookDetailGraph } from '@/lib/schema'
@@ -79,24 +87,23 @@ export default async function BookPage({ params }: Props) {
     ? `Hi Carlos, I want to be notified about the book "${BOOK.title.en}".`
     : `Hola Carlos, quiero que me avises del libro «${BOOK.title.es}».`
 
-  const specs: [string, string][] = en
+  const meta: [string, string][] = en
     ? [
-        ['Author', 'Carlos Anaya Ruiz'],
-        ['Release (Spanish edition)', 'January 1, 2027'],
+        ['Spanish edition', 'January 1, 2027'],
         ['Length', `${BOOK.pages} pages`],
+        ['Contents', `${BOOK.chapters} chapters`],
         ['Paperback ISBN', BOOK.isbnPaperback],
-        ['Contents', '14 chapters and 3 appendices'],
       ]
     : [
-        ['Autor', 'Carlos Anaya Ruiz'],
         ['Publicación', '1 de enero de 2027'],
         ['Extensión', `${BOOK.pages} páginas`],
+        ['Contenido', `${BOOK.chapters} capítulos`],
         ['ISBN tapa blanda', BOOK.isbnPaperback],
-        ['Contenido', '14 capítulos y 3 apéndices'],
       ]
+  const onSale = storeLinks('ebook').length > 0
 
   return (
-    <div className="bk-page">
+    <div className={`bk-page bk-mono ${bookSerif.variable}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -104,7 +111,8 @@ export default async function BookPage({ params }: Props) {
         }}
       />
 
-      <div className="bk-night">
+      <section className="bk-night bk-studio" data-book-stage aria-labelledby="libro">
+        <StudioAir />
         <div className="bk-wrap">
           <BookShowcase
             en={en}
@@ -117,7 +125,8 @@ export default async function BookPage({ params }: Props) {
                 ? `Audiobook cover of ${BOOK.title.en}`
                 : `Portada del audiolibro ${BOOK.title.es}`,
             }}
-            coverNote={en ? 'English edition covers. That edition is in preparation.' : undefined}
+            spine={BOOK.spine[locale]}
+            coverNote={en ? 'English edition cover. That edition is in preparation.' : undefined}
             formats={getFormats(locale)}
             links={{
               ebook: storeLinks('ebook'),
@@ -130,49 +139,76 @@ export default async function BookPage({ params }: Props) {
               mailto: mailtoUrl(en ? 'Book notice' : 'Aviso del libro', message),
               privacyHref: `/${locale}${ROUTES.privacidad[locale]}`,
             }}
+            meta={
+              <dl className="bk-meta">
+                {meta.map(([term, value]) => (
+                  <div key={term}>
+                    <dt>{term}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            }
           >
-            <p className="bk-kicker">
+            <p className="bk-crumb">
               <Link href="/libros">{en ? 'Books' : 'Libros'}</Link>
+              <span>Carlos Anaya Ruiz</span>
             </p>
-            <h1 className="bk-h1">
+            <h1 id="libro" className="bk-title">
               {lead} <em>{voice}</em>
             </h1>
             <p className="bk-lead">{BOOK.subtitle[locale]}</p>
           </BookShowcase>
         </div>
-      </div>
+      </section>
 
-      <section className="bk-section bk-paper" aria-labelledby="ficha">
-        <div className="bk-wrap">
-          <h2 id="ficha" className="sr-only">{en ? 'Book details' : 'Ficha técnica'}</h2>
-          <dl className="bk-specs">
-            {specs.map(([term, value]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="bk-night bk-listen" aria-labelledby="muestra">
+        <div className="bk-wrap bk-listen-grid">
+          <h2 id="muestra" className="bk-display">
+            {en ? 'Listen to an excerpt' : 'Escucha un extracto'}
+          </h2>
+          <AudioSample en={en} />
         </div>
       </section>
 
-      <section className="bk-section" aria-labelledby="temario">
+      <section className="bk-paper bk-reading" aria-labelledby="pasajes">
         <div className="bk-wrap">
-          <p className="bk-kicker">{en ? 'Contents' : 'Temario'}</p>
-          <h2 id="temario" className="bk-h2">
+          <h2 id="pasajes" className="sr-only">{en ? 'From the book' : 'Pasajes del libro'}</h2>
+          <BookQuotes quotes={getQuotes(locale)} en={en} />
+          {en ? <p className="bk-aside">Passages translated from the Spanish edition.</p> : null}
+        </div>
+      </section>
+
+      <section className="bk-paper bk-contents" aria-labelledby="temario">
+        <div className="bk-wrap">
+          <h2 id="temario" className="bk-display">
             {en ? 'From judgment to production' : 'Del criterio a la producción'}
           </h2>
           {en ? <p className="bk-lead">Chapter titles translated from the Spanish edition.</p> : null}
-          <Syllabus parts={getParts(locale)} label={en ? 'Parts of the book' : 'Partes del libro'} />
+          <Syllabus parts={getParts(locale)} />
+          <div className="bk-code">
+            <h3>{en ? 'Code and resources' : 'Código y recursos del libro'}</h3>
+            <p>
+              {en
+                ? 'Listings and templates, organized by chapter. The scripts run locally with sample data. MIT license, in Spanish.'
+                : 'Listados y plantillas, ordenados por capítulo. Los scripts corren en tu equipo con datos de ejemplo. Licencia MIT.'}
+            </p>
+            <a className="bk-link" href={BOOK_REPO} target="_blank" rel="noopener noreferrer">
+              {en ? 'Open on GitHub' : 'Abrir en GitHub'}
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="bk-section" aria-labelledby="preguntas">
-        <div className="bk-wrap">
-          <h2 id="preguntas" className="bk-h2">{en ? 'Questions' : 'Preguntas frecuentes'}</h2>
+      <BookAuthor en={en} />
+
+      <section className="bk-paper bk-questions" aria-labelledby="preguntas">
+        <div className="bk-wrap bk-questions-grid">
+          <h2 id="preguntas" className="bk-display">{en ? 'Questions' : 'Preguntas frecuentes'}</h2>
           <div className="bk-faq">
             {faq.map((item) => (
-              <details key={item.question} suppressHydrationWarning>
+              // `data-manual`: aquí se abren al pulsar, no solas con el scroll.
+              <details key={item.question} name="bk-faq" data-manual="" suppressHydrationWarning>
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>
               </details>
@@ -181,38 +217,30 @@ export default async function BookPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bk-section bk-paper" aria-labelledby="seguir">
+      <section className="bk-night bk-close" aria-labelledby="cierre">
         <div className="bk-wrap">
-          <h2 id="seguir" className="bk-h2">{en ? 'Beyond the book' : 'Además del libro'}</h2>
-          <ul className="bk-rows">
-            <li>
-              <Link href="/cursos">
-                <span>
-                  <strong>{en ? 'Courses' : 'Cursos'}</strong>
-                  <span>{en ? 'Practical training, coming soon.' : 'Formación práctica, próximamente.'}</span>
-                </span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/automatizacion-ia">
-                <span>
-                  <strong>{en ? 'AI automation service' : 'Servicio de automatización con IA'}</strong>
-                  <span>{en ? 'If you would rather have it built.' : 'Si prefieres que lo construyamos.'}</span>
-                </span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/agenda">
-                <span>
-                  <strong>{en ? 'Book 15 minutes' : 'Agenda 15 minutos'}</strong>
-                  <span>{en ? 'Talk about one process of yours.' : 'Para hablar de un proceso tuyo.'}</span>
-                </span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </li>
-          </ul>
+          <h2 id="cierre" className="bk-title">
+            {en ? 'January 1, ' : '1 de enero '}
+            <em>{en ? '2027' : 'de 2027'}</em>
+          </h2>
+          <p className="bk-links">
+            <a className="bk-btn" href="#aviso">
+              {onSale
+                ? en ? 'See where to buy' : 'Ver dónde comprar'
+                : en ? 'Notify me at launch' : 'Avisarme del lanzamiento'}
+            </a>
+            <AgendaCta className="bk-link" location="libro-cierre">
+              {en ? 'Book a 15-minute diagnostic' : 'Agenda un diagnóstico de 15 minutos'}
+            </AgendaCta>
+          </p>
+          <p className="bk-more">
+            {en ? 'If you would rather have it built, see the ' : 'Si prefieres que lo construyamos, está el '}
+            <Link href="/automatizacion-ia">
+              {en ? 'AI automation service' : 'servicio de automatización con IA'}
+            </Link>
+            {en ? '. The practical training is in ' : '. La formación práctica está en '}
+            <Link href="/cursos">{en ? 'courses' : 'cursos'}</Link>.
+          </p>
         </div>
       </section>
     </div>

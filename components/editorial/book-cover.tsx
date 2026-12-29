@@ -1,84 +1,56 @@
-'use client'
-
+import type { ReactNode } from 'react'
 import Image from 'next/image'
-import type { PointerEvent } from 'react'
-import {
-  AnimatePresence,
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'motion/react'
 
 /**
- * La portada como objeto: cara, lomo y canto de hojas, inclinada hacia el
- * puntero. Solo se animan transform y opacity. En táctil o con movimiento
- * reducido se queda en su pose de reposo.
+ * El volumen impreso: seis caras de CSS 3D y su reflejo en el plano. No tiene
+ * movimiento propio; lo orienta `Book3D`. Las medidas (--w, --h, --d) viven en
+ * `app/books.css`.
  *
- * La primera pintada no lleva animación de entrada: es el LCP.
+ * Nada de `opacity`, `filter` ni `overflow` en el contenedor `preserve-3d`:
+ * cualquiera de los tres aplana el volumen. Van solo en las caras.
  */
-export function BookCover({
+export function BookVolume({
   src,
   alt,
-  square = false,
+  spine,
   priority = false,
-  sizes = '(min-width: 900px) 22rem, 70vw',
+  sizes,
+  light,
 }: {
   src: string
   alt: string
-  square?: boolean
+  spine: string
   priority?: boolean
-  sizes?: string
+  sizes: string
+  /** Brillo especular; lo mueve quien orienta el volumen. */
+  light?: ReactNode
 }) {
-  const reduced = useReducedMotion()
-  const px = useMotionValue(0.5)
-  const py = useMotionValue(0.5)
-  const spring = { stiffness: 130, damping: 18, mass: 0.6 }
-  const rotateY = useSpring(useTransform(px, [0, 1], [-28, -6]), spring)
-  const rotateX = useSpring(useTransform(py, [0, 1], [9, -7]), spring)
-  const lightX = useTransform(px, [0, 1], ['15%', '85%'])
-  const lightY = useTransform(py, [0, 1], ['10%', '80%'])
-  const glare = useMotionTemplate`radial-gradient(60% 50% at ${lightX} ${lightY}, rgb(244 241 235 / 0.2), transparent 70%)`
-
-  const track = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduced || event.pointerType !== 'mouse') return
-    const box = event.currentTarget.getBoundingClientRect()
-    px.set((event.clientX - box.left) / box.width)
-    py.set((event.clientY - box.top) / box.height)
-  }
-  const rest = () => {
-    px.set(0.5)
-    py.set(0.5)
-  }
-
+  const spineText = (
+    <>
+      <span>{spine}</span>
+      <span>CARLOS ANAYA RUIZ</span>
+    </>
+  )
   return (
-    <div
-      className="bk-scene"
-      data-square={square || undefined}
-      onPointerMove={track}
-      onPointerLeave={rest}
-    >
-      <motion.div className="bk-book" style={{ rotateX, rotateY }}>
-        <span className="bk-spine" aria-hidden="true" />
-        <span className="bk-pages" aria-hidden="true" />
-        <div className="bk-face">
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={src}
-              className="bk-face-img"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduced ? 0 : 0.35 }}
-            >
-              <Image src={src} alt={alt} fill sizes={sizes} priority={priority} />
-            </motion.div>
-          </AnimatePresence>
-          <motion.span className="bk-glare" style={{ background: glare }} aria-hidden="true" />
-        </div>
-      </motion.div>
+    <div className="bk3-vol">
+      <span className="bk3-shadow" aria-hidden="true" />
+      <span className="bk3-face bk3-back" aria-hidden="true" />
+      <span className="bk3-face bk3-bottom" aria-hidden="true" />
+      <span className="bk3-face bk3-top" aria-hidden="true" />
+      <span className="bk3-face bk3-fore" aria-hidden="true" />
+      <span className="bk3-face bk3-spine" aria-hidden="true">{spineText}</span>
+      <div className="bk3-face bk3-front">
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} />
+        {light}
+      </div>
+      <span className="bk3-mirror bk3-mirror-spine" aria-hidden="true">
+        <span className="bk3-spine-art">{spineText}</span>
+      </span>
+      <span className="bk3-mirror bk3-mirror-front" aria-hidden="true">
+        <span className="bk3-mirror-art">
+          <Image src={src} alt="" fill sizes={sizes} />
+        </span>
+      </span>
     </div>
   )
 }

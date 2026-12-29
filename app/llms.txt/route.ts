@@ -13,7 +13,7 @@ import { EXECUTIVE_QUOTES, SERVICE_POLICIES } from '@/data/policies'
 import { REAL_CASES } from '@/data/real-cases'
 import { getCroSolution, type CroSolutionId } from '@/data/cro-solutions'
 import { getSiteFaq } from '@/data/faq'
-import { BOOK, RELEASE_DATE, bookSlug, getParts, storeUrls } from '@/data/books'
+import { BOOK, BOOK_REPO, RELEASE_DATE, bookSlug, getParts, storeUrls } from '@/data/books'
 import { getTeachingCourse } from '@/data/teaching-courses'
 
 /**
@@ -274,6 +274,7 @@ export function buildDocument(detail = false): string {
     ...(storeUrls().length
       ? storeUrls().map((url) => `  Store: ${url}`)
       : ['  Store links are not published yet.']),
+    `- Code from the book: ${BOOK_REPO}`,
     `- ES: ${SITE_CONFIG.url}/es${ROUTES.libros.es}/${bookSlug('es')}`,
     `- EN: ${SITE_CONFIG.url}/en${ROUTES.libros.en}/${bookSlug('en')}`,
     `- Courses: ${getTeachingCourse('en').name} — coming soon, no dates, prices or enrolment yet.`,
