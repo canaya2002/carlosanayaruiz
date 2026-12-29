@@ -16,7 +16,7 @@ import { isRevisionOpen } from '@/data/revision-ficha'
  * cabecera o comparando textos es exactamente la lógica frágil que hay que
  * evitar. Así que la lista de rutas ES la lista de páginas que la importan:
  * los cuatro servicios, /servicios, /proyectos y su ficha, /cv, /sobre-mi,
- * /premios, /certificaciones y /libros. NO la llevan, a propósito: la
+ * /premios y /certificaciones. NO la llevan, a propósito: la
  * portada y los artículos del blog (tienen su cierre), /contacto (ya es el
  * cierre), /revision-ficha-google (es el destino del secundario), las
  * legales y la 404.

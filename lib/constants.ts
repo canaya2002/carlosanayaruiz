@@ -159,20 +159,20 @@ export const PALETTE_HEX = {
     /** blanco · el escalón de superficie */
     surface: '#ffffff',
     /** tinta. Contraste sobre el papel claro */
-    ink: '#0b1220',
+    ink: '#16140f',
     inkMuted: '#334155',
-    hairline: '#e5e7eb',
-    brand: '#4f46e5',
-    brandStrong: '#3730a3',
-    brandWash: '#eef2ff',
+    hairline: '#e2e8f0',
+    brand: '#16140f',
+    brandStrong: '#1b318c',
+    brandWash: '#ffffff',
     /**
      * Legado. `sky` y `cyan` ya no son azules. Apuntan a la tierra y a la
      * tinta secundaria para que ninguna ruta vieja vuelva a pintar azul.
      */
-    sky: '#5e564c',
-    skyInk: '#5c534a',
-    cyan: '#5e564c',
-    cyanInk: '#5c534a',
+    sky: '#334155',
+    skyInk: '#334155',
+    cyan: '#334155',
+    cyanInk: '#334155',
     /**
      * SEMÁNTICOS. Mismo rojo y mismo verde que los umbrales de Google,
      * oscurecidos para pasar 4.5 sobre papel claro. Solo sobre una medición.
@@ -341,7 +341,9 @@ export const ROUTES = {
   agenda: { es: '/agenda', en: '/agenda' },
   /** Link in bio: reemplaza el linktree aparte. /en es /links. */
   enlaces: { es: '/enlaces', en: '/links' },
-  libros: { es: '/recursos', en: '/resources' },
+  libros: { es: '/libros', en: '/books' },
+  /** Cursos que se IMPARTEN. En preparación. */
+  cursos: { es: '/cursos', en: '/courses' },
   casos: { es: '/casos', en: '/cases' },
   proyectos: { es: '/proyectos', en: '/projects' },
   premios: { es: '/premios', en: '/awards' },

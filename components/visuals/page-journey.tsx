@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Photo } from '@/components/visuals/photo'
 import type { PhotoKey } from '@/data/photos'
-import { isCroLandingPath } from '@/lib/cro-paths'
+import { isCroLandingPath, isEditorialPath } from '@/lib/cro-paths'
 
 const STEPS: { photo: PhotoKey; day: [string, string]; title: [string, string]; body: [string, string] }[] = [
   {
@@ -48,7 +48,7 @@ export function PageJourney() {
   if (path === '/es' || path === '/en' || path === '/') return null
 
   const bare = path.replace(/^\/(es|en)(?=\/|$)/, '') || '/'
-  if (OWN_PROCESS.includes(bare) || isCroLandingPath(path)) return null
+  if (OWN_PROCESS.includes(bare) || isCroLandingPath(path) || isEditorialPath(path)) return null
 
   const en = path.startsWith('/en')
   const i = en ? 1 : 0

@@ -38,7 +38,7 @@ type GroupId = keyof typeof PANEL_IDS
 interface NavItem {
   href: StaticPathname
   /** Clave dentro del namespace `nav`. */
-  key: 'about' | 'blog' | 'books' | 'contact' | 'pricing' | 'industries'
+  key: 'about' | 'blog' | 'books' | 'courses' | 'contact' | 'pricing' | 'industries'
   /**
    * La ruta existe SOLO en español. Fuerza `locale="es"` en el enlace, en las
    * dos lenguas. Ver la nota junto al item del blog.
@@ -69,6 +69,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: '/sobre-mi', key: 'about' },
   { href: '/blog', key: 'blog' },
   { href: '/libros', key: 'books' },
+  { href: '/cursos', key: 'courses' },
   { href: '/contacto', key: 'contact' },
 ]
 

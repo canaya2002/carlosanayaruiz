@@ -10,7 +10,8 @@
     "cv": "CV",
     "about": "Founder",
     "blog": "Blog",
-    "books": "Resources",
+    "books": "Books",
+    "courses": "Courses",
     "contact": "Contact",
     "pricing": "Pricing",
     "industries": "Industries",
@@ -227,18 +228,6 @@
     "social": "Profiles and social",
     "connect": "Connect with me",
     "seeProjects": "See my projects"
-  },
-  "books": {
-    "title": "Technical resources",
-    "subtitle": "What I've written about technical SEO, Next.js, and web performance.",
-    "audience": "Who it's for",
-    "buy": "Buy",
-    "pages": "pages",
-    "comingSoon": "More on the way.",
-    "upcoming": "Coming soon",
-    "notifyMe": "Notify me at launch",
-    "freeResources": "Free resources",
-    "freeResourcesDesc": "In the meantime, this is already public and free:"
   },
   "canales": {
     "eyebrow": "two channels · parallel",

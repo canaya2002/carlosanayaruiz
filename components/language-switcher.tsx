@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation'
 import { Link, usePathname } from '@/i18n/navigation'
 import { Locale } from '@/data/types'
 import { CASE_GROUPS } from '@/data/case-register'
+import { bookSlug } from '@/data/books'
 
 /**
  * Cambio de idioma del header.
@@ -92,7 +93,10 @@ export function LanguageSwitcher() {
       ? '/'
       : pathname === POST_ROUTE || pathname === '/blog'
       ? '/blog'
-      : pathname === PROJECT_ROUTE && params.slug
+      : pathname === '/libros/[slug]' || pathname.startsWith('/libros/')
+        ? // El slug del libro está traducido: no se puede copiar el actual.
+          { pathname: '/libros/[slug]', params: { slug: bookSlug(targetLocale) } }
+        : pathname === PROJECT_ROUTE && params.slug
         ? { pathname: PROJECT_ROUTE, params: { slug: params.slug } }
         : pathname === PROJECT_ROUTE
           ? '/proyectos'

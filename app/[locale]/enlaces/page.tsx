@@ -23,6 +23,7 @@ import {
   IconWhatsApp,
   IconX,
 } from '@/components/links/icons'
+import { BOOK, bookSlug } from '@/data/books'
 import './enlaces.css'
 
 /**
@@ -368,6 +369,43 @@ export default async function LinksPage({ params }: Props) {
           </dl>
 
           <div className="lnk-rows">
+            {/* El libro, destacado, y los cursos. */}
+            <Link
+              href={{ pathname: '/libros/[slug]', params: { slug: bookSlug(locale as Locale) } }}
+              className="lnk-row lnk-row-wide lnk-book lnk-up"
+              style={d(1)}
+              data-link-id="book"
+            >
+              <Image
+                src={BOOK.covers[locale as Locale].ebook}
+                alt=""
+                width={1600}
+                height={2560}
+                sizes="3.5rem"
+                className="lnk-book-cover"
+              />
+              <span className="lnk-txt">
+                <span className="lnk-t">{BOOK.title[locale as Locale]}</span>
+                <span className="lnk-s">
+                  {en
+                    ? 'The book. Spanish edition out January 1, 2027'
+                    : 'El libro. Sale el 1 de enero de 2027'}
+                </span>
+              </span>
+              <Arrow />
+            </Link>
+            <Link href="/cursos" className="lnk-row lnk-row-wide lnk-up" style={d(2)} data-link-id="courses">
+              <span className="lnk-ico">
+                <IconProjects />
+              </span>
+              <span className="lnk-txt">
+                <span className="lnk-t">{en ? 'Courses' : 'Cursos'}</span>
+                <span className="lnk-s">
+                  {en ? 'Python and automation, coming soon' : 'Python y automatización, próximamente'}
+                </span>
+              </span>
+              <Arrow />
+            </Link>
             <Link href="/servicios" className="lnk-row lnk-up" style={d(2)} data-link-id="services">
               <span className="lnk-ico">
                 <IconServices />

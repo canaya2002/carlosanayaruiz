@@ -50,6 +50,15 @@ import type { Locale } from '@/data/types'
 import { getServices } from '@/data/services'
 import { getAwards } from '@/data/awards'
 import { getEducation } from '@/data/education'
+import {
+  BOOK,
+  RELEASE_DATE,
+  bookSlug,
+  storeLinks,
+  storeUrls,
+  type BookFormatId,
+} from '@/data/books'
+import { getCourseModules, getTeachingCourse } from '@/data/teaching-courses'
 
 const BASE_URL = SITE_CONFIG.url
 
@@ -1236,42 +1245,171 @@ export function generateContactPageGraph(
   ])
 }
 
-/**
- * Resources / books page: WebPage + breadcrumbs.
- * No `Book` or `Product` node until there is a real, purchasable book.
- */
+const BOOK_ID = `${BASE_URL}/#book-${BOOK.id}`
+
+const bookPageUrl = (locale: Locale): string =>
+  `${routeUrl('libros', locale)}/${bookSlug(locale)}`
+
+/** Hub de libros: CollectionPage + ItemList (solo libros con ficha) + migas. */
 export function generateBooksPageGraph(
   locale: Locale,
   dates?: PageDates
 ): SchemaGraph {
   const pageUrl = routeUrl('libros', locale)
+  const en = locale === 'en'
 
   return graph([
     buildPageNode({
       locale,
-      /* `description` faltaba, y /libros era una de las DOS únicas rutas de
-         treinta cuyo nodo de página no la llevaba, aunque la ruta sirve un
-         `<meta name="description">` perfectamente bueno. Las otras 28 sí. */
-      description:
-        locale === 'en'
-          ? 'Technical writing by Carlos Anaya Ruiz on technical SEO, Next.js and web performance.'
-          : 'Lo que Carlos Anaya Ruiz ha escrito sobre SEO técnico, Next.js y rendimiento web.',
       pageUrl,
-      name:
-        locale === 'en'
-          ? 'Technical Resources & Books — Carlos Anaya Ruiz'
-          : 'Recursos Técnicos y Libros — Carlos Anaya Ruiz',
+      type: 'CollectionPage',
+      name: en ? 'Books by Carlos Anaya Ruiz' : 'Libros de Carlos Anaya Ruiz',
+      description: en
+        ? 'Books on Python, automation and applied AI by Carlos Anaya Ruiz.'
+        : 'Libros de Carlos Anaya Ruiz sobre Python, automatización e IA aplicada.',
+      mainEntityId: `${pageUrl}#booklist`,
       hasBreadcrumb: true,
       ...dates,
     }),
+    {
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#booklist`,
+      numberOfItems: 1,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: BOOK.title[locale],
+          url: bookPageUrl(locale),
+        },
+      ],
+    },
+    generateBreadcrumbSchema(
+      [homeCrumb(locale), { name: en ? 'Books' : 'Libros', route: 'libros' }],
+      locale,
+      pageUrl
+    ),
+  ])
+}
+
+/**
+ * Ficha del libro. El `Book` es la edición en español (la que tiene fecha),
+ * con el mismo @id en las dos páginas. `offers` no se emite: sin URL de tienda
+ * no hay nada que ofrecer, y `sameAs` aparece solo al rellenar BOOK_STORE.
+ */
+export function generateBookDetailGraph(
+  locale: Locale,
+  faqs: readonly FaqEntry[]
+): SchemaGraph {
+  const pageUrl = bookPageUrl(locale)
+  const en = locale === 'en'
+  const sameAs = storeUrls()
+  const edition = (format: BookFormatId): string[] =>
+    storeLinks(format).map((link) => link.url)
+  const example = (
+    format: BookFormatId,
+    node: Record<string, unknown> & { '@type': string | string[] }
+  ) => ({
+    ...node,
+    '@id': `${BOOK_ID}-${format}`,
+    name: BOOK.title.es,
+    inLanguage: 'es',
+    author: { '@id': ID.person },
+    datePublished: RELEASE_DATE,
+    ...(edition(format).length ? { sameAs: edition(format) } : {}),
+  })
+
+  return graph([
+    buildPageNode({
+      locale,
+      pageUrl,
+      type: 'ItemPage',
+      name: BOOK.title[locale],
+      description: BOOK.subtitle[locale],
+      mainEntityId: BOOK_ID,
+      hasBreadcrumb: true,
+      datePublished: '2026-12-29',
+    }),
+    {
+      '@type': 'Book',
+      '@id': BOOK_ID,
+      name: BOOK.title.es,
+      alternateName: BOOK.title.en,
+      description: BOOK.subtitle[locale],
+      url: pageUrl,
+      image: `${BASE_URL}${BOOK.covers.es.ebook}`,
+      author: { '@id': ID.person },
+      inLanguage: 'es',
+      datePublished: RELEASE_DATE,
+      ...(sameAs.length ? { sameAs } : {}),
+      workExample: [
+        example('ebook', {
+          '@type': 'Book',
+          bookFormat: 'https://schema.org/EBook',
+        }),
+        example('paperback', {
+          '@type': 'Book',
+          bookFormat: 'https://schema.org/Paperback',
+          isbn: BOOK.isbnPaperback.replace(/-/g, ''),
+          numberOfPages: BOOK.pages,
+        }),
+        example('audiobook', {
+          '@type': 'Audiobook',
+          bookFormat: 'https://schema.org/AudiobookFormat',
+          image: `${BASE_URL}${BOOK.covers.es.audiobook}`,
+        }),
+      ],
+    },
+    generateFAQSchema(faqs, { locale, pageUrl }),
     generateBreadcrumbSchema(
       [
         homeCrumb(locale),
-        {
-          name: locale === 'en' ? 'Resources' : 'Recursos',
-          route: 'libros',
-        },
+        { name: en ? 'Books' : 'Libros', route: 'libros' },
+        { name: BOOK.title[locale], url: `${ROUTES.libros[locale]}/${bookSlug(locale)}` },
       ],
+      locale,
+      pageUrl
+    ),
+  ])
+}
+
+/**
+ * Hub de cursos. El curso está en preparación: sin instancias, fechas,
+ * precios, plataformas ni reseñas.
+ */
+export function generateCoursesPageGraph(locale: Locale): SchemaGraph {
+  const pageUrl = routeUrl('cursos', locale)
+  const en = locale === 'en'
+  const course = getTeachingCourse(locale)
+  const courseId = `${BASE_URL}/#course-python-automation`
+
+  return graph([
+    buildPageNode({
+      locale,
+      pageUrl,
+      type: 'CollectionPage',
+      name: en ? 'Courses by Carlos Anaya Ruiz' : 'Cursos de Carlos Anaya Ruiz',
+      description: course.description,
+      mainEntityId: courseId,
+      hasBreadcrumb: true,
+      datePublished: '2026-12-29',
+    }),
+    {
+      '@type': 'Course',
+      '@id': courseId,
+      name: course.name,
+      description: course.description,
+      url: pageUrl,
+      creator: { '@id': ID.person },
+      provider: { '@id': ID.business },
+      syllabusSections: getCourseModules(locale).map((module) => ({
+        '@type': 'Syllabus',
+        name: module.title,
+        description: module.summary,
+      })),
+    },
+    generateBreadcrumbSchema(
+      [homeCrumb(locale), { name: en ? 'Courses' : 'Cursos', route: 'cursos' }],
       locale,
       pageUrl
     ),

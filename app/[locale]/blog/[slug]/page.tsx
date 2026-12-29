@@ -25,6 +25,7 @@ import { getServices } from '@/data/services'
 import { generateBlogPostGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
 import { AgendaCta } from '@/components/agenda-cta'
+import { BOOK, bookSlug } from '@/data/books'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -196,6 +197,11 @@ export default async function BlogPostPage({ params }: Props) {
     ? getServices('es').find((sv) => sv.route === rutaServicio)
     : undefined
   const schema = generateBlogPostGraph(post, faq)
+  /* El libro se menciona solo en artículos de su mismo terreno. */
+  const delTemaDelLibro =
+    /python|automatiz|inteligencia artificial|\bia\b|\bapis?\b|\berp\b|excel/i.test(
+      [post.title, post.cluster, post.category, ...post.tags].join(' ')
+    )
   const secciones = headings.filter((h) => h.level === 2)
 
   return (
@@ -317,6 +323,38 @@ export default async function BlogPostPage({ params }: Props) {
                     </AgendaCta>
                   </p>
                 </div>
+
+                {delTemaDelLibro ? (
+                  <aside className="bk-inline mt-16 border-t border-hairline pt-6">
+                    <Image
+                      src={BOOK.covers.es.ebook}
+                      alt=""
+                      width={1600}
+                      height={2560}
+                      sizes="4.5rem"
+                    />
+                    <div>
+                      <p className="stamp">del mismo autor</p>
+                      <p className="mt-2 max-w-[44ch] text-d3 text-ink">
+                        {BOOK.title.es}
+                      </p>
+                      <p className="mt-2 max-w-[52ch] text-sm text-ink-muted">
+                        El libro sale el 1 de enero de 2027. También preparo un curso.
+                      </p>
+                      <p className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
+                        <Link
+                          className="link-stylus"
+                          href={{ pathname: '/libros/[slug]', params: { slug: bookSlug('es') } }}
+                        >
+                          Ver el libro →
+                        </Link>
+                        <Link className="link-stylus" href="/cursos">
+                          Cursos →
+                        </Link>
+                      </p>
+                    </div>
+                  </aside>
+                ) : null}
 
                 {/* ── LA REVISIÓN DE LA FICHA ──
                     En la plantilla y no en cada markdown, así que la llevan

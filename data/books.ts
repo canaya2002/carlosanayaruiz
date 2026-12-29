@@ -1,124 +1,286 @@
-import { forLocale, type IsoDate, type Localized, type Locale, type Year } from './types'
+import type { IsoDate, Locale } from './types'
 
 /**
  * ════════════════════════════════════════════════════════════════
- * BOOKS
+ * LIBROS
  *
- * Everything in here is currently UNPUBLISHED. `status` exists so that
- * fact is part of the type rather than a convention: an `in-progress`
- * title structurally cannot carry a price, a purchase URL, an ISBN, or a
- * publication date, so no page can render a Buy button — or emit Book/Offer
- * JSON-LD — for something that does not exist yet.
- *
- * ── CARLOS: what to fill in ─────────────────────────────────────
- * While the book is still `in-progress`:
- *   · Only `title`, `subtitle`, `description`, `audience`, and `tags` are
- *     shown. Edit those freely.
- *   · `expectedRelease` is intentionally EMPTY. Set it only when you are
- *     willing to commit publicly to that year — a missed date on the page
- *     is worse than no date.
- *   · `pages` is also empty. The previous placeholder said 280 pages for a
- *     book that is not written; put a real number here when you know it.
- *   · `coverImage` is empty because `/public/images/books/` does not exist.
- *     Add the file first, then reference it.
- *
- * When the book actually ships, flip `status` to `'available'`. TypeScript
- * will then REQUIRE `purchaseUrl`, `price`, `currency`, and `publishedDate`,
- * and will accept an optional real `isbn`. Do not invent any of them to make
- * the compiler happy — if you do not have them yet, it is not available yet.
+ * ── PARA ABRIR LA VENTA: SOLO SE TOCA `BOOK_STORE` ──
+ * Pega las URLs reales y cambia `status` a 'available'. Las páginas, los
+ * botones y el `sameAs` del JSON-LD salen de ahí. Mientras una URL esté vacía
+ * no se pinta ningún enlace (ni `#`), y mientras no haya ninguna el sitio
+ * anuncia el lanzamiento y ofrece el aviso por correo.
  * ════════════════════════════════════════════════════════════════
  */
 
-export type BookId = 'seo-tecnico-nextjs'
+export type BookStatus = 'preorder' | 'available' | 'in-progress'
 
-/** Publication state. Drives what the page is allowed to render. */
-export type BookStatus = 'available' | 'in-progress'
+export interface BookStoreConfig {
+  asin: string
+  amazonMxUrl: string
+  amazonUsUrl: string
+  googlePlayUrl: string
+  spotifyUrl: string
+  status: BookStatus
+}
 
-interface BookBase {
-  id: BookId
-  /**
-   * Content slug for a future `/libros/[slug]` detail route.
-   *
-   * Unlike a service, a book has no entry in the ROUTES table, so this is a
-   * legitimate free-text identifier. If a detail route is ever added, the
-   * route segment must be built from this value — never retyped elsewhere.
-   */
-  slug: string
+export const BOOK_STORE: BookStoreConfig = {
+  asin: '',
+  amazonMxUrl: '',
+  amazonUsUrl: '',
+  googlePlayUrl: '',
+  spotifyUrl: '',
+  status: 'preorder',
+}
+
+export type BookFormatId = 'ebook' | 'paperback' | 'audiobook'
+
+export interface StoreLink {
+  label: string
+  url: string
+}
+
+/** Tiendas con URL real para un formato. Vacío = todavía no hay dónde comprar. */
+export function storeLinks(
+  format: BookFormatId,
+  store: BookStoreConfig = BOOK_STORE
+): StoreLink[] {
+  if (store.status !== 'available') return []
+  const all: StoreLink[] =
+    format === 'audiobook'
+      ? [
+          { label: 'Spotify', url: store.spotifyUrl },
+          { label: 'Google Play Books', url: store.googlePlayUrl },
+        ]
+      : [
+          { label: 'Amazon México', url: store.amazonMxUrl },
+          { label: 'Amazon.com', url: store.amazonUsUrl },
+          ...(format === 'ebook'
+            ? [{ label: 'Google Play Books', url: store.googlePlayUrl }]
+            : []),
+        ]
+  return all.filter((link) => link.url.trim() !== '')
+}
+
+/** Todas las URLs de tienda rellenas, para `sameAs`. */
+export function storeUrls(store: BookStoreConfig = BOOK_STORE): string[] {
+  return [
+    store.amazonMxUrl,
+    store.amazonUsUrl,
+    store.googlePlayUrl,
+    store.spotifyUrl,
+  ].filter((url) => url.trim() !== '')
+}
+
+/* ── LIBRO #1 ─────────────────────────────────────────────────── */
+
+export const RELEASE_DATE: IsoDate = '2027-01-01'
+/** 10:00 en Ciudad de México (UTC−6). */
+export const RELEASE_AT = '2027-01-01T10:00:00-06:00'
+
+export const BOOK = {
+  id: 'automatiza-tu-empresa',
+  slug: { es: 'automatiza-tu-empresa', en: 'automate-your-business' },
+  title: {
+    es: 'Automatiza tu empresa con Python e inteligencia artificial',
+    en: 'Automate Your Business with Python and Artificial Intelligence',
+  },
+  /** El titular se parte como la portada: la última frase va en la itálica. */
+  titleParts: {
+    es: ['Automatiza tu empresa con Python e', 'inteligencia artificial'],
+    en: ['Automate Your Business with Python and', 'Artificial Intelligence'],
+  },
+  subtitle: {
+    es: 'Ingeniería práctica para construir sistemas autónomos, conectar procesos y reducir costos operativos.',
+    en: 'Practical engineering to build autonomous systems, connect processes and reduce operating costs.',
+  },
+  isbnPaperback: '979-8-1584-2420-5',
+  pages: 341,
+  covers: {
+    es: {
+      ebook: '/images/books/automatiza-tu-empresa-ebook-es.jpg',
+      audiobook: '/images/books/automatiza-tu-empresa-audiolibro-es.jpg',
+    },
+    en: {
+      ebook: '/images/books/automate-your-business-ebook-en.jpg',
+      audiobook: '/images/books/automate-your-business-audiobook-en.jpg',
+    },
+  },
+} as const
+
+export interface BookFormat {
+  id: BookFormatId
+  name: string
+  /** Precio en MXN. Sin dato = no se imprime ninguna cifra. */
+  price?: number
+  note: string
+}
+
+export function getFormats(locale: Locale): BookFormat[] {
+  const en = locale === 'en'
+  return [
+    {
+      id: 'ebook',
+      name: 'eBook',
+      price: 199,
+      note: en
+        ? 'Digital edition in Spanish.'
+        : 'Edición digital para leer en cualquier pantalla.',
+    },
+    {
+      id: 'paperback',
+      name: en ? 'Paperback' : 'Tapa blanda',
+      price: 299,
+      note: en
+        ? 'Spanish print edition. The printed edition for bookstores in Mexico is MXN $399.'
+        : 'Edición impresa. La edición impresa para librerías en México cuesta $399 MXN.',
+    },
+    {
+      id: 'audiobook',
+      name: en ? 'Audiobook' : 'Audiolibro',
+      note: en
+        ? 'In Spanish, from January 1 on Spotify and Google Play Books. Kobo later.'
+        : 'Desde el 1 de enero en Spotify y Google Play Books. Kobo, después.',
+    },
+  ]
+}
+
+export interface Chapter {
+  /** Número de capítulo o letra de apéndice. */
+  mark: string
   title: string
-  subtitle: string
-  description: string
-  /** Who the book is for. */
-  audience: string
-  /** Approximate page count. Omit entirely rather than guessing. */
-  pages?: number
-  /** Cover art path under `/public`. Omit until the file exists. */
-  coverImage?: string
-  tags: string[]
 }
 
-/** A book that can actually be bought. Commerce fields are required here. */
-export interface AvailableBook extends BookBase {
-  status: 'available'
-  /** Real storefront URL. */
-  purchaseUrl: string
-  /** Display price, e.g. `$29`. */
-  price: string
-  /** ISO 4217, e.g. `USD`. */
-  currency: string
-  publishedDate: IsoDate
-  isbn?: string
+export interface BookPart {
+  id: string
+  label: string
+  title: string
+  chapters: Chapter[]
 }
 
-/** A book being written. No commerce fields exist on this variant, by design. */
-export interface InProgressBook extends BookBase {
-  status: 'in-progress'
-  /** Year the author is publicly committing to, if any. */
-  expectedRelease?: Year
+type Row = readonly [string, string, string] // marca, es, en
+
+const PARTS: readonly {
+  id: string
+  label: [string, string]
+  title: [string, string]
+  rows: readonly Row[]
+}[] = [
+  {
+    id: 'parte-1',
+    label: ['Parte I', 'Part I'],
+    title: ['Criterio y fundamentos', 'Judgment and foundations'],
+    rows: [
+      ['1', 'La trampa del «ponle IA a todo» y por qué Python sigue mandando', 'The “put AI on everything” trap, and why Python still rules'],
+      ['2', 'Radiografía de un proceso roto: cómo elegir qué automatizar primero', 'X-ray of a broken process: choosing what to automate first'],
+      ['3', 'Tu entorno de trabajo en Python sin dolor de cabeza', 'A Python working environment without the headaches'],
+    ],
+  },
+  {
+    id: 'parte-2',
+    label: ['Parte II', 'Part II'],
+    title: ['Python determinista en acción', 'Deterministic Python at work'],
+    rows: [
+      ['4', 'Domina Excel, CSV y reportes financieros sin abrir una hoja de cálculo', 'Master Excel, CSV and financial reports without opening a spreadsheet'],
+      ['5', 'Correo, PDFs y carpetas caóticas: ingesta y orden automático', 'Email, PDFs and chaotic folders: automatic intake and order'],
+      ['6', 'APIs, webhooks y conectores: haz que tus herramientas se hablen', 'APIs, webhooks and connectors: make your tools talk to each other'],
+      ['7', 'Bases de datos ligeras, colas y tareas programadas que no se caen', 'Lightweight databases, queues and scheduled jobs that stay up'],
+    ],
+  },
+  {
+    id: 'parte-3',
+    label: ['Parte III', 'Part III'],
+    title: ['IA aplicada con control', 'Applied AI, under control'],
+    rows: [
+      ['8', 'Modelos de lenguaje sin humo: salidas estructuradas, costos y latencia', 'Language models without the hype: structured outputs, cost and latency'],
+      ['9', 'Extracción y clasificación de documentos reales: facturas, contratos y expedientes', 'Extracting and classifying real documents: invoices, contracts and case files'],
+      ['10', 'Búsqueda inteligente y RAG sobre el conocimiento interno de tu empresa', 'Smart search and RAG over your company’s internal knowledge'],
+      ['11', 'Agentes prácticos con frenos de mano: cuándo dar autonomía y cuándo pedir aprobación', 'Practical agents with a handbrake: when to grant autonomy and when to require approval'],
+    ],
+  },
+  {
+    id: 'parte-4',
+    label: ['Parte IV', 'Part IV'],
+    title: ['Producción y operación', 'Production and operations'],
+    rows: [
+      ['12', 'Validación, bitácoras y alertas: cómo dormir tranquilo cuando corren tus robots', 'Validation, logs and alerts: sleeping well while your robots run'],
+      ['13', 'Seguridad, privacidad de datos y control de costos de APIs', 'Security, data privacy and API cost control'],
+      ['14', 'Despliegue en la nube, mantenimiento y cómo escalar un equipo híbrido', 'Cloud deployment, maintenance and scaling a hybrid team'],
+    ],
+  },
+  {
+    id: 'apendices',
+    label: ['Apéndices', 'Appendices'],
+    title: ['Herramientas de consulta', 'Reference tools'],
+    rows: [
+      ['A', 'Checklist de auditoría de procesos antes de automatizar', 'Process audit checklist before automating'],
+      ['B', 'Mapa de librerías Python recomendadas y cuándo usar cada una', 'Map of recommended Python libraries and when to use each'],
+      ['C', 'Plantilla de cálculo de ROI operativo y estimación mensual de tokens y APIs', 'Template for operating ROI and monthly token and API estimates'],
+    ],
+  },
+]
+
+export function getParts(locale: Locale): BookPart[] {
+  const i = locale === 'en' ? 1 : 0
+  return PARTS.map((part) => ({
+    id: part.id,
+    label: part.label[i],
+    title: part.title[i],
+    chapters: part.rows.map((row) => ({ mark: row[0], title: row[i + 1] })),
+  }))
 }
 
-export type Book = AvailableBook | InProgressBook
-
-/** Narrowing helper, so a page can only reach commerce fields after checking. */
-export function isAvailable(book: Book): book is AvailableBook {
-  return book.status === 'available'
+export function getBookFaq(locale: Locale): { question: string; answer: string }[] {
+  return locale === 'en'
+    ? [
+        {
+          question: 'When is the book released?',
+          answer: 'The Spanish edition launches on January 1, 2027 at 10:00 a.m. Mexico City time.',
+        },
+        {
+          question: 'Is there an English edition?',
+          answer: 'It is in preparation and has no release date yet. Leave your email and you will be told when there is one.',
+        },
+        {
+          question: 'Which formats will there be and what do they cost?',
+          answer: 'For the Spanish edition: eBook at MXN $199, paperback at MXN $299 (MXN $399 for the bookstore print edition in Mexico) and an audiobook on Spotify and Google Play Books, with Kobo later.',
+        },
+        {
+          question: 'Where can I buy it?',
+          answer: 'Store links will appear on this page as soon as they are live. Until then you can ask to be notified by email.',
+        },
+      ]
+    : [
+        {
+          question: '¿Cuándo sale el libro?',
+          answer: 'El lanzamiento es el 1 de enero de 2027 a las 10:00 de la mañana, hora de Ciudad de México.',
+        },
+        {
+          question: '¿En qué formatos sale y cuánto cuesta?',
+          answer: 'eBook a $199 MXN, tapa blanda a $299 MXN ($399 MXN la edición impresa para librerías en México) y audiolibro en Spotify y Google Play Books, con Kobo después.',
+        },
+        {
+          question: '¿Dónde lo puedo comprar?',
+          answer: 'Los enlaces de tienda aparecerán en esta página en cuanto estén activos. Mientras tanto puedes pedir que te avise por correo.',
+        },
+        {
+          question: '¿Habrá edición en inglés?',
+          answer: 'Está en preparación y todavía no tiene fecha.',
+        },
+      ]
 }
 
-const booksData: Localized<Book[]> = {
-  es: [
-    {
-      id: 'seo-tecnico-nextjs',
-      status: 'in-progress',
-      slug: 'seo-tecnico-nextjs-guia-completa',
-      title: 'SEO Técnico con Next.js: Guía Completa',
-      subtitle: 'Domina la indexación, el rendimiento y los datos estructurados',
-      description: 'Una guía práctica y profunda sobre cómo implementar SEO técnico de alto nivel en aplicaciones Next.js. Cubre desde la configuración de metadatos y sitemaps hasta Schema JSON-LD avanzado, Core Web Vitals, internacionalización con hreflang y estrategias de renderizado (SSR/ISR/SSG) para máxima visibilidad en buscadores.',
-      audience: 'Desarrolladores web y frontend, y consultores SEO que quieren dominar la intersección entre ingeniería de rendimiento y posicionamiento orgánico.',
-      tags: ['SEO Técnico', 'Next.js', 'Schema.org', 'Core Web Vitals', 'Rendimiento Web'],
-    },
-  ],
-  en: [
-    {
-      id: 'seo-tecnico-nextjs',
-      status: 'in-progress',
-      slug: 'technical-seo-nextjs-complete-guide',
-      title: 'Technical SEO with Next.js: Complete Guide',
-      subtitle: 'Master indexation, performance, and structured data',
-      description: 'A practical, in-depth guide on implementing high-level technical SEO in Next.js applications. Covers everything from metadata configuration and sitemaps to advanced Schema JSON-LD, Core Web Vitals, internationalization with hreflang, and rendering strategies (SSR/ISR/SSG) for maximum search visibility.',
-      audience: 'Web developers, frontend engineers, and SEO consultants who want to master the intersection between performance engineering and organic positioning.',
-      tags: ['Technical SEO', 'Next.js', 'Schema.org', 'Core Web Vitals', 'Web Performance'],
-    },
-  ],
+/* ── PRÓXIMOS TÍTULOS ─────────────────────────────────────────── */
+
+export function getUpcomingTitles(locale: Locale): { title: string; topic: string }[] {
+  return locale === 'en'
+    ? [{ title: 'Technical SEO with Next.js', topic: 'Indexing, performance and structured data' }]
+    : [{ title: 'SEO Técnico con Next.js', topic: 'Indexación, rendimiento y datos estructurados' }]
 }
 
-export function getBooks(locale: Locale): Book[] {
-  return forLocale(booksData, locale)
+export function bookSlug(locale: Locale): string {
+  return BOOK.slug[locale]
 }
 
-export function getBookBySlug(locale: Locale, slug: string): Book | undefined {
-  return getBooks(locale).find((b) => b.slug === slug)
-}
-
-/** Books that can be bought right now. Empty until a title actually ships. */
-export function getAvailableBooks(locale: Locale): AvailableBook[] {
-  return getBooks(locale).filter(isAvailable)
+export function isBookSlug(slug: string): boolean {
+  return slug === BOOK.slug.es || slug === BOOK.slug.en
 }

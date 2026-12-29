@@ -13,6 +13,7 @@ import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import { Story } from '@/components/home/story'
 import { TrackRecord } from '@/components/home/track-record'
+import { EditorialShelf } from '@/components/editorial/shelf'
 import { RecentPosts } from '@/components/sections/recent-posts'
 import { CasesPreview } from '@/components/sections/cases-preview'
 import { PublicBuild } from '@/components/sections/public-build'
@@ -308,6 +309,8 @@ export default async function HomePage({ params }: Props) {
       </HydrateNear>
 
       <CroHubStrip en={en} />
+
+      <EditorialShelf locale={lc} />
 
       {/* Lo más reciente del blog, antes de las preguntas y del cierre. */}
       <RecentPosts locale={locale} limit={3} variant="home" />

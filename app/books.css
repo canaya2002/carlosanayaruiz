@@ -1,0 +1,241 @@
+/* ═══════════════════════════════════════════════════════════════
+   LIBROS Y CURSOS — «mesa de editor y piedra obsidiana»
+   Solo tokens vivos: --ed-* (editorial.css). La escena oscura es --ed-night,
+   el objeto es la portada. Cobalto solo sobre papel.
+   ═══════════════════════════════════════════════════════════════ */
+
+main:has(.bk-page) > .route-finish { display: none; }
+
+.bk-page { background: var(--ground); color: var(--ed-ink); }
+.bk-wrap { width: min(1160px, 100% - 2 * clamp(1.125rem, 4vw, 2.5rem)); margin-inline: auto; }
+.bk-section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.bk-section + .bk-section { border-top: 1px solid var(--ed-line); }
+.bk-paper { background: var(--ed-paper); }
+.bk-night { background: var(--ed-night); color: var(--ed-paper); overflow: clip; }
+
+.bk-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}
+.bk-night .bk-kicker { color: var(--ed-line); }
+.bk-page h1, main h1.bk-h1 { margin: 1rem 0 0; max-width: 18ch; text-wrap: balance; }
+.bk-h1 em, .bk-voice {
+  font-family: var(--ed-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.bk-h2 {
+  margin: 0.75rem 0 0;
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.bk-lead { margin: 1.25rem 0 0; max-width: 52ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.55; color: var(--ed-ink-2); }
+.bk-night .bk-lead { color: var(--ed-line); }
+.bk-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin: 2rem 0 0; }
+
+.bk-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  transition: text-underline-offset 0.2s var(--ed-ease);
+}
+.bk-link:hover { text-underline-offset: 0.45em; }
+
+.bk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0 1.35rem;
+  border: 1px solid var(--ed-ink);
+  border-radius: 0.25rem;
+  background: var(--ed-ink);
+  color: var(--ed-paper);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.16s var(--ed-ease);
+}
+.bk-btn:hover { background: var(--ed-accent); }
+.bk-btn:active { transform: scale(0.97); }
+.bk-btn:disabled { opacity: 0.7; cursor: default; }
+.bk-night .bk-btn { background: var(--ed-paper); border-color: var(--ed-paper); color: var(--ed-night); }
+.bk-night .bk-btn:hover { background: var(--ed-paper-2); }
+.bk-night :is(a, button, input, summary):focus-visible { outline-color: var(--ed-paper) !important; }
+
+/* ── El libro como objeto ───────────────────────────────────── */
+.bk-scene {
+  --depth: 2.4rem;
+  width: min(20rem, 68vw);
+  margin-inline: auto;
+  aspect-ratio: 1600 / 2560;
+  perspective: 1400px;
+  position: relative;
+  isolation: isolate;
+}
+.bk-scene[data-square] { width: min(23rem, 76vw); aspect-ratio: 1; --depth: 0.7rem; margin-block: 3rem; }
+.bk-scene::after { content: ""; position: absolute; z-index: -1; left: -6%; right: -6%; bottom: -3.5rem; height: 5rem; background: radial-gradient(closest-side, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.14) 55%, transparent); pointer-events: none; }
+.bk-book { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.bk-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ed-night);
+  transform: translateZ(calc(var(--depth) / 2));
+  box-shadow: inset 0 0 0 1px rgb(244 241 235 / 0.14);
+}
+.bk-face-img { position: absolute; inset: 0; }
+.bk-face-img img { object-fit: cover; }
+.bk-glare { position: absolute; inset: 0; pointer-events: none; }
+.bk-spine, .bk-pages { position: absolute; top: 0; height: 100%; width: var(--depth); }
+.bk-spine {
+  left: calc(var(--depth) / -2);
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #07080c, #1b1d24 55%, #090a0f);
+}
+.bk-pages {
+  right: calc(var(--depth) / -2);
+  height: 98.4%;
+  top: 0.8%;
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(90deg, var(--ed-paper) 0 1px, var(--ed-line) 1px 3px);
+}
+
+/* ── Héroe de la ficha ──────────────────────────────────────── */
+.bk-hero { display: grid; gap: 3rem; padding-block: clamp(2.5rem, 5vw, 4.5rem); grid-template-areas: "copy" "object" "buy"; grid-template-columns: minmax(0, 1fr); }
+.bk-hero-copy { grid-area: copy; }
+.bk-hero-object { grid-area: object; min-width: 0; }
+.bk-buy { grid-area: buy; max-width: 36rem; }
+@media (min-width: 900px) {
+  .bk-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "copy object" "buy object"; column-gap: 4rem; row-gap: 2.5rem; align-items: start; }
+  .bk-hero-object { align-self: center; }
+}
+
+.bk-switch { display: flex; justify-content: center; gap: 0.25rem; margin-top: 2.25rem; }
+.bk-switch button { position: relative; min-height: 2.75rem; padding: 0 1.25rem; font-size: 0.875rem; font-weight: 600; color: var(--ed-line); cursor: pointer; }
+.bk-switch button > span:last-child { position: relative; }
+.bk-switch button[aria-pressed="true"] { color: var(--ed-night); }
+.bk-switch-mark { position: absolute; inset: 0.3rem 0; border-radius: 0.25rem; background: var(--ed-paper); }
+.bk-cover-note { margin: 0.75rem 0 0; text-align: center; font-size: 0.8125rem; color: var(--ed-line); }
+
+.bk-formats { border: 0; margin: 0; padding: 0; }
+.bk-formats legend, .bk-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-line); padding: 0 0 0.6rem; display: block; }
+.bk-formats label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 0 0.85rem 2rem;
+  position: relative;
+  border-top: 1px solid rgb(244 241 235 / 0.18);
+  cursor: pointer;
+}
+.bk-formats input { position: absolute; left: 0; top: 1.2rem; accent-color: var(--ed-paper); width: 1rem; height: 1rem; }
+.bk-format-name { font-size: 1.125rem; font-weight: 650; }
+.bk-format-price { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ed-line); }
+.bk-formats label[data-active] .bk-format-price { color: var(--ed-paper); }
+.bk-format-note { margin: 0; padding-top: 0.85rem; border-top: 1px solid rgb(244 241 235 / 0.18); min-height: 4.5rem; font-size: 0.9375rem; color: var(--ed-line); }
+.bk-stores { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 0; }
+.bk-launch { margin: 1rem 0 1.25rem; font-family: var(--ed-serif); font-style: italic; font-size: 1.5rem; line-height: 1.2; }
+
+/* ── Aviso ──────────────────────────────────────────────────── */
+.bk-notice { max-width: 34rem; }
+.bk-notice .bk-label { color: var(--ed-muted); }
+.bk-night .bk-notice .bk-label { color: var(--ed-line); }
+.bk-notice-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.bk-input { flex: 1 1 14rem; min-width: 0; min-height: 2.875rem; padding: 0 1rem; border: 1px solid var(--ed-muted); border-radius: 0.25rem; background: var(--ground); color: var(--ed-ink); font-size: 1rem; }
+.bk-status { margin: 0.6rem 0 0; min-height: 1.5rem; font-size: 0.9375rem; }
+.bk-status a, .bk-fine a { text-decoration: underline; text-underline-offset: 0.2em; }
+.bk-fine { margin: 0.25rem 0 0; font-size: 0.8125rem; color: var(--ed-muted); }
+.bk-night .bk-fine { color: var(--ed-line); }
+
+/* ── Ficha técnica ──────────────────────────────────────────── */
+.bk-specs { display: flex; flex-wrap: wrap; margin: 0; border-block: 1px solid var(--ed-ink); }
+.bk-specs > div { flex: 1 1 11rem; padding: 1.1rem 1.25rem 1.1rem 0; }
+.bk-specs dt { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-muted); }
+.bk-specs dd { margin: 0.3rem 0 0; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ── Temario ────────────────────────────────────────────────── */
+.bk-syllabus { display: grid; gap: 2rem; margin-top: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+.bk-tabs { display: flex; gap: 0.25rem; overflow-x: auto; border-bottom: 1px solid var(--ed-line); }
+.bk-tabs button { position: relative; flex: none; min-height: 3.25rem; padding: 0.6rem 1rem 0.8rem 0; margin-right: 0.75rem; text-align: left; color: var(--ed-muted); cursor: pointer; }
+.bk-tabs button[aria-selected="true"] { color: var(--ed-ink); }
+.bk-tab-label { display: block; font-size: 1rem; font-weight: 650; }
+.bk-tab-title { display: none; font-family: var(--ed-serif); font-style: italic; font-size: 1.125rem; }
+.bk-tab-mark { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ed-accent); }
+.bk-panel ol { list-style: none; margin: 0; padding: 0; }
+.bk-panel li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--ed-line); font-size: clamp(1.125rem, 1rem + 0.7vw, 1.625rem); line-height: 1.25; letter-spacing: -0.015em; }
+.bk-chapter-mark { font-family: var(--ed-serif); font-style: italic; font-size: 1.75em; line-height: 0.8; color: var(--ed-accent); font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .bk-syllabus { grid-template-columns: 17rem minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .bk-tabs { flex-direction: column; overflow: visible; border-bottom: 0; border-top: 1px solid var(--ed-line); }
+  .bk-tabs button { margin: 0; padding: 1rem 0 1rem 1.25rem; border-bottom: 1px solid var(--ed-line); }
+  .bk-tab-title { display: block; }
+  .bk-tab-mark { right: auto; top: 0; width: 3px; height: auto; }
+}
+
+/* ── Preguntas y filas ──────────────────────────────────────── */
+.bk-faq { margin-top: 2rem; max-width: 52rem; }
+.bk-faq details { border-top: 1px solid var(--ed-line); }
+.bk-faq details:last-child { border-bottom: 1px solid var(--ed-line); }
+.bk-faq summary { min-height: 3.25rem; padding: 1rem 0; font-size: 1.125rem; font-weight: 600; cursor: pointer; }
+.bk-faq details p { margin: 0 0 1.25rem; max-width: 60ch; color: var(--ed-ink-2); }
+
+.bk-rows { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--ed-ink); }
+.bk-rows li { border-bottom: 1px solid var(--ed-line); }
+.bk-rows a, .bk-rows .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.5rem; align-items: baseline; padding: 1.25rem 0; }
+.bk-rows strong { font-size: 1.25rem; letter-spacing: -0.02em; font-weight: 650; }
+.bk-rows span span { display: block; color: var(--ed-muted); font-size: 0.9375rem; }
+.bk-rows a > span:last-child { transition: transform 0.25s var(--ed-ease); }
+.bk-rows a:hover > span:last-child, .bk-rows a:focus-visible > span:last-child { transform: translateX(6px); }
+
+.bk-split { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .bk-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; } }
+
+/* ── Ruta de aprendizaje ────────────────────────────────────── */
+.bk-path { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--ed-ink); }
+.bk-path > li { border-bottom: 1px solid var(--ed-line); }
+.bk-path h3 { margin: 0; }
+.bk-path button { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 2rem; gap: 1rem; align-items: baseline; width: 100%; padding: 1.4rem 0; text-align: left; font-size: clamp(1.25rem, 1rem + 1.2vw, 2.125rem); font-weight: 650; letter-spacing: -0.03em; cursor: pointer; }
+.bk-path-sign { font-weight: 400; color: var(--ed-muted); text-align: right; }
+.bk-path-body { display: grid; gap: 0.75rem; padding: 0 0 1.75rem 4.5rem; max-width: 46rem; color: var(--ed-ink-2); }
+.bk-path-body[hidden] { display: none; }
+.bk-path-body p { margin: 0; }
+.bk-path-body ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; color: var(--ed-muted); }
+.bk-path-body li + li::before { content: "/"; margin-inline: 0.75rem; }
+@media (max-width: 40rem) { .bk-path-body { padding-left: 0; } .bk-path button { grid-template-columns: 2rem minmax(0, 1fr) 1.5rem; gap: 0.75rem; } }
+
+/* ── Retrato del autor ──────────────────────────────────────── */
+.bk-portrait { margin: 0; max-width: 22rem; }
+.bk-portrait img { display: block; width: 100%; height: auto; }
+
+/* ── Estante (portada y blog) ───────────────────────────────── */
+.bk-shelf { background: var(--ed-night); color: var(--ed-paper); padding-block: clamp(3.5rem, 7vw, 6rem); overflow: clip; }
+.bk-shelf .bk-kicker, .bk-shelf .bk-lead { color: var(--ed-line); }
+.bk-shelf h2.bk-h2 { color: var(--ed-paper); }
+.bk-shelf .bk-btn { background: var(--ed-paper); border-color: var(--ed-paper); color: var(--ed-night); }
+.bk-shelf .bk-link { color: var(--ed-paper); }
+.bk-shelf :is(a):focus-visible { outline-color: var(--ed-paper) !important; }
+.bk-shelf .bk-scene { width: min(15rem, 56vw); }
+.bk-shelf-grid { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .bk-shelf-grid { grid-template-columns: 20rem minmax(0, 1fr); gap: 4rem; } }
+.bk-inline { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.bk-inline img { width: 100%; height: auto; }
+ul.bk-formats { list-style: none; }
+.bk-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.85rem 0; border-top: 1px solid rgb(244 241 235 / 0.18); }
+
+/* Las hojas globales visten cualquier <details> de `main` como tarjeta. */
+main .bk-faq details { margin: 0; padding: 0; background: none !important; border-width: 1px 0 0 !important; border-style: solid !important; border-color: var(--ed-line) !important; border-radius: 0 !important; box-shadow: none !important; }
+main .bk-faq details:last-child { border-bottom-width: 1px !important; }

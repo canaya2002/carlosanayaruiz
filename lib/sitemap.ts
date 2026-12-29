@@ -4,6 +4,7 @@ import { getPublishedPosts } from '@/lib/blog'
 import { getCompanies } from '@/data/companies'
 import { CASE_GROUPS, sectorPath } from '@/data/case-register'
 import type { Locale } from '@/data/types'
+import { bookSlug } from '@/data/books'
 import { LANDING_SLUGS, LANDING_PATH, LANDINGS } from '@/components/sections/seo-landing'
 
 /**
@@ -103,7 +104,8 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   agenda: { changeFrequency: 'monthly', priority: 0.7 },
   /* La página de enlaces nació después de CONTENT_UPDATED. */
   enlaces: { changeFrequency: 'monthly', priority: 0.5, lastModified: '2026-12-25' },
-  libros: { changeFrequency: 'monthly', priority: 0.6 },
+  libros: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-29' },
+  cursos: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-29' },
   /* 0.8 y no 0.9. Salía empatada con las cuatro páginas de servicio y POR
      ENCIMA de `/es/servicios` (0.8), que es el hub que reparte hacia ellas. Y
      el comentario de esta tabla describe /proyectos como página de CONFIANZA,
@@ -348,7 +350,24 @@ export function buildSitemapEntries(
     }
   })
 
-  return [...paginas, ...landings, ...fichas, ...giros, ...indiceBlog, ...articulos]
+  /* La ficha del libro. El slug cambia por idioma. */
+  const bookUrl = (l: Locale) =>
+    `${SITE_CONFIG.url}/${l}${ROUTES.libros[l]}/${bookSlug(l)}`
+  const libros = SITE_CONFIG.locales.map((locale) => ({
+    url: bookUrl(locale),
+    lastModified: '2026-12-29',
+    changeFrequency: 'weekly' as ChangeFrequency,
+    priority: 0.8,
+    alternates: {
+      languages: {
+        'es-MX': bookUrl('es'),
+        en: bookUrl('en'),
+        'x-default': bookUrl('es'),
+      },
+    },
+  }))
+
+  return [...paginas, ...libros, ...landings, ...fichas, ...giros, ...indiceBlog, ...articulos]
 }
 
 /**

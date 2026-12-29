@@ -96,7 +96,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-12-25'
+const LAST_UPDATED = '2026-12-29'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
@@ -387,6 +387,16 @@ export default async function PrivacyPage({ params }: Props) {
                 <a href={`mailto:${NAP.email}`}>{NAP.email}</a>. Withdrawing
                 consent removes the address from the list; it does not affect
                 anything else, because there is nothing else.
+              </p>
+              <h3>Launch notices for the book and the courses</h3>
+              <p>
+                The book and course pages ask only for your email address, to
+                tell you when what you chose is available. It reaches me by the
+                same route as the contact form — the email to my inbox and the
+                copy in my case-management system — together with the page it
+                came from, the language and, for the book, the format. It is
+                used only for that notice, kept for the same periods, and does
+                not subscribe you to the newsletter.
               </p>
               <h3>Where what you write in the form goes</h3>
               <p>
@@ -987,6 +997,16 @@ export default async function PrivacyPage({ params }: Props) {
                 escribiéndome a <a href={`mailto:${NAP.email}`}>{NAP.email}</a>.
                 Revocar el consentimiento saca la dirección de la lista; no
                 afecta a nada más, porque no hay nada más.
+              </p>
+              <h3>Aviso de lanzamiento del libro y los cursos</h3>
+              <p>
+                Las páginas del libro y de cursos piden solo tu correo, para
+                avisarte cuando esté disponible lo que elegiste. Llega por el
+                mismo camino que el formulario de contacto —el correo a mi buzón
+                y la copia en mi sistema de gestión— con la página desde la que
+                lo pediste, el idioma y, en el caso del libro, el formato. Se
+                usa solo para ese aviso, con los mismos plazos de conservación,
+                y no te suscribe al boletín.
               </p>
               <h3>A dónde va lo que escribes en el formulario</h3>
               <p>

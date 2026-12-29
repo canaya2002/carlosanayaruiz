@@ -287,8 +287,8 @@ test('nav and footer links resolve', async ({ page, request }) => {
       expect(response.status(), href).toBeLessThan(400)
     }
   }
-  expect((await request.get('/es/recursos')).status()).toBeLessThan(400)
-  expect((await request.get('/en/resources')).status()).toBeLessThan(400)
+  expect((await request.get('/es/libros')).status()).toBeLessThan(400)
+  expect((await request.get('/en/books')).status()).toBeLessThan(400)
 })
 
 test('cases pages list the register without client names', async ({ page }) => {

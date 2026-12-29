@@ -169,6 +169,10 @@ const css = await readFile(path.join(ROOT, 'app', 'globals.css'), 'utf8')
 const ts = await readFile(path.join(ROOT, 'lib', 'constants.ts'), 'utf8')
 
 const tokens = parseCssTokens(css)
+
+const editorial = await readFile(path.join(ROOT, 'app', 'editorial.css'), 'utf8')
+const platePaint = editorial.match(/--ed-paper-2:\s*(#[0-9a-fA-F]{6})/)?.[1]
+if (!platePaint) throw new Error('No se encontró --ed-paper-2 en editorial.css')
 const declared = parseDeclared(ts)
 
 let failures = 0
@@ -254,7 +258,9 @@ const COMPOSITE = [
   { token: 'threshold', bg: tokens.ground, where: 'marca que pasa', min: 4.5 },
   { token: 'minium', bg: tokens.ground, where: 'regla de 2.5 s', min: 4.5 },
   // La placa necesita su propia tinta secundaria: ceniza no pasa ahí.
-  { token: 'ink-plate', bg: tokens.paper, where: 'tinta 2.ª sobre placa', min: 4.5 },
+  /* La placa que se ve NO es `--paper`: editorial.css la repinta con
+     `--ed-paper-2` (claro) y `!important`. Se mide contra esa superficie. */
+  { token: 'ink-plate', bg: platePaint, where: 'tinta 2.ª sobre placa', min: 4.5 },
   { token: 'ink-subtle', bg: tokens.paper, where: 'ceniza sobre placa — NO usar', min: 0 },
 ]
 

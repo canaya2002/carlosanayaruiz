@@ -167,6 +167,7 @@ export async function Footer() {
     { href: '/certificaciones', label: tn('certifications') },
     { href: '/cv', label: tn('cv') },
     { href: '/libros', label: tn('books') },
+    { href: '/cursos', label: tn('courses') },
     { href: '/contacto', label: tn('contact') },
     { href: '/precios', label: tn('pricing') },
     { href: '/industrias', label: tn('industries') },

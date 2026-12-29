@@ -649,3 +649,7 @@ body:has(.lnk) .vibe-root {
 @keyframes lnk-node { from { transform: scale(0.5); opacity: 0; } }
 @keyframes lnk-line { from { transform: scaleX(0); } }
 @keyframes lnk-fade { from { opacity: 0; } }
+
+/* El libro destacado. */
+.lnk-book-cover { width: 3.5rem; height: auto; flex: none; border-radius: 2px; }
+.lnk-book .lnk-t { white-space: normal; }

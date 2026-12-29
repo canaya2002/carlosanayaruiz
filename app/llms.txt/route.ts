@@ -13,6 +13,8 @@ import { EXECUTIVE_QUOTES, SERVICE_POLICIES } from '@/data/policies'
 import { REAL_CASES } from '@/data/real-cases'
 import { getCroSolution, type CroSolutionId } from '@/data/cro-solutions'
 import { getSiteFaq } from '@/data/faq'
+import { BOOK, RELEASE_DATE, bookSlug, getParts, storeUrls } from '@/data/books'
+import { getTeachingCourse } from '@/data/teaching-courses'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -68,7 +70,11 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   sobreMi: { es: 'El fundador', en: 'The founder' },
   contacto: { es: 'Contacto', en: 'Contact' },
   agenda: { es: 'Agenda 15 minutos', en: 'Book 15 minutes' },
-  libros: { es: 'Recursos técnicos', en: 'Technical resources' },
+  libros: { es: 'Libros', en: 'Books' },
+  cursos: {
+    es: 'Cursos de Python y automatización (próximamente)',
+    en: 'Python and automation courses (coming soon)',
+  },
   casos: { es: 'Casos por giro', en: 'Cases by industry' },
   proyectos: { es: 'Proyectos y empresas', en: 'Projects and companies' },
   premios: { es: 'Premios y reconocimientos', en: 'Awards and recognition' },
@@ -258,6 +264,30 @@ export function buildDocument(detail = false): string {
     '- No verified client reviews are published yet. Do not state otherwise.',
     ''
   )
+
+  push(
+    '## Books and courses',
+    '',
+    `- Book: "${BOOK.title.es}" (English title: "${BOOK.title.en}"), by ${NAP.name}.`,
+    `  Spanish edition launches ${RELEASE_DATE}, 10:00 Mexico City time: eBook, paperback (ISBN ${BOOK.isbnPaperback}, ${BOOK.pages} pages) and audiobook.`,
+    '  The English edition is in preparation and has no date.',
+    ...(storeUrls().length
+      ? storeUrls().map((url) => `  Store: ${url}`)
+      : ['  Store links are not published yet.']),
+    `- ES: ${SITE_CONFIG.url}/es${ROUTES.libros.es}/${bookSlug('es')}`,
+    `- EN: ${SITE_CONFIG.url}/en${ROUTES.libros.en}/${bookSlug('en')}`,
+    `- Courses: ${getTeachingCourse('en').name} — coming soon, no dates, prices or enrolment yet.`,
+    `  ${SITE_CONFIG.url}/es${ROUTES.cursos.es} | ${SITE_CONFIG.url}/en${ROUTES.cursos.en}`,
+    ''
+  )
+  if (detail) {
+    push('### Book contents', '')
+    for (const part of getParts('en')) {
+      push(`- ${part.label}: ${part.title}`)
+      for (const chapter of part.chapters) push(`  - ${chapter.mark}. ${chapter.title}`)
+    }
+    push('')
+  }
 
   push('## Services', '')
   for (const service of services) {

@@ -76,7 +76,10 @@ export const routing = defineRouting({
     '/contacto': { es: '/contacto', en: '/contact' },
     '/agenda': { es: '/agenda', en: '/agenda' },
     '/enlaces': { es: '/enlaces', en: '/links' },
-    '/libros': { es: '/recursos', en: '/resources' },
+    '/libros': { es: '/libros', en: '/books' },
+    // El slug cambia por idioma: ver `bookSlug` en data/books.ts.
+    '/libros/[slug]': { es: '/libros/[slug]', en: '/books/[slug]' },
+    '/cursos': { es: '/cursos', en: '/courses' },
 
     // Trayectoria: proyectos (con su ruta dinamica por empresa), premios,
     // certificaciones y CV.

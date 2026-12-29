@@ -1,5 +1,6 @@
 import { routing, type Locale } from '@/i18n/routing'
 import { SITE_CONFIG } from '@/lib/constants'
+import { bookSlug, isBookSlug } from '@/data/books'
 
 /**
  * Every public path in both languages. Dynamic segments (`[slug]`) cover
@@ -60,6 +61,9 @@ export function counterpart(fullPath: string, target: Locale): string {
     for (const locale of ['es', 'en'] as const) {
       const params = match(row[locale], bare)
       if (!params) continue
+      if (row.es === '/libros/[slug]' && isBookSlug(params.slug)) {
+        params.slug = bookSlug(target)
+      }
       const next = fill(row[target], params)
       return `/${target}${next}`
     }

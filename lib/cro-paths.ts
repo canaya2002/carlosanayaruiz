@@ -20,3 +20,11 @@ export function isCroLandingPath(path: string): boolean {
   const bare = path.replace(/^\/(es|en)(?=\/|$)/, '') || '/'
   return (CRO_LANDING_PATHS as readonly string[]).includes(bare)
 }
+
+/**
+ * Libros y cursos traen su propia composición y su propio cierre, así que los
+ * mismos bloques globales se apagan ahí.
+ */
+export function isEditorialPath(path: string): boolean {
+  return /^\/(?:es\/|en\/)?(libros|books|cursos|courses)(\/|$)/.test(path)
+}

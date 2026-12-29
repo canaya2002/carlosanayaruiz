@@ -544,14 +544,15 @@ const nextConfig: NextConfig = {
         destination: '/es/cv',
         permanent: true,
       },
+      // «Recursos» volvió a llamarse «Libros»: las URLs viejas consolidan aquí.
       {
-        source: '/es/libros',
-        destination: '/es/recursos',
+        source: '/es/recursos',
+        destination: '/es/libros',
         permanent: true,
       },
       {
-        source: '/en/books',
-        destination: '/en/resources',
+        source: '/en/resources',
+        destination: '/en/books',
         permanent: true,
       },
       {

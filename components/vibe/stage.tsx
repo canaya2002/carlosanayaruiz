@@ -7,7 +7,7 @@ const RULES: [RegExp, string][] = [
   [/\/(proyectos|projects|premios|awards|certificaciones|certifications|cv)(\/|$)/, 'path'],
   [/\/(sobre-mi|about)(\/|$)/, 'about'],
   [/\/(blog)(\/|$)/, 'blog'],
-  [/\/(libros|books|recursos|resources)(\/|$)/, 'resources'],
+  [/\/(libros|books|cursos|courses)(\/|$)/, 'resources'],
   [/\/(contacto|contact|agenda)(\/|$)/, 'contact'],
   [/\/(privacidad|privacy|terminos|terms|revision-ficha-google|google-profile-review)(\/|$)/, 'legal'],
 ]

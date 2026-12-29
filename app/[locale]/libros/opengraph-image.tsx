@@ -20,8 +20,8 @@ export async function generateImageMetadata({ params }: Params) {
       contentType: OG_CONTENT_TYPE,
       alt:
         locale === 'en'
-          ? 'Carlos Anaya Ruiz — technical resources on technical SEO and Next.js'
-          : 'Carlos Anaya Ruiz — recursos técnicos sobre SEO técnico y Next.js',
+          ? 'Automate Your Business with Python and AI, a book by Carlos Anaya Ruiz'
+          : 'Automatiza tu empresa con Python e IA, libro de Carlos Anaya Ruiz',
     },
   ]
 }
@@ -31,19 +31,11 @@ export default async function Image({ params }: Params) {
   if (!hasLocale(routing.locales, locale)) notFound()
   const en = locale === 'en'
 
-  // The card says the same thing the page says: the book is not out. A preview
-  // promising a purchasable title would be the first lie a reader sees.
   return renderOgCard({
     locale: locale as Locale,
-    eyebrow: en ? 'Resources · Technical SEO' : 'Recursos · SEO Técnico',
-    title: en
-      ? 'The book is still being written'
-      : 'El libro todavía se está escribiendo',
-    subtitle: en
-      ? 'Technical SEO with Next.js: indexation, performance and structured data.'
-      : 'SEO técnico con Next.js: indexación, rendimiento y datos estructurados.',
-    facts: en
-      ? ['In draft', 'No date yet', 'Email at launch']
-      : ['En borrador', 'Sin fecha aún', 'Aviso por correo'],
+    eyebrow: en ? 'Book · January 1, 2027' : 'Libro · 1 de enero de 2027',
+    title: en ? 'Automate Your Business with Python and AI' : 'Automatiza tu empresa con Python e IA',
+    subtitle: en ? 'Practical engineering to connect processes and reduce operating costs.' : 'Ingeniería práctica para conectar procesos y reducir costos operativos.',
+    facts: en ? ['eBook', 'Paperback', 'Audiobook'] : ['eBook', 'Tapa blanda', 'Audiolibro'],
   })
 }
