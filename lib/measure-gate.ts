@@ -1,4 +1,4 @@
-import { trackingConsented } from '@/lib/tracking-pref'
+import { advertisingConsented, trackingConsented } from '@/lib/tracking-pref'
 
 /**
  * ¿Se mide esta visita? (ronda 9, para que los anuncios aprendan solo de
@@ -37,6 +37,10 @@ export function measurementAllowed(): boolean {
   const robot = typeof navigator !== 'undefined' && navigator.webdriver === true
   cached = !robot && !qa && HOSTS.has(window.location.hostname)
   return cached
+}
+
+export function advertisingAllowed(): boolean {
+  return advertisingConsented() && measurementAllowed()
 }
 
 /** Parámetros comunes de todo evento: página y origen de la sesión. */

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import {
   clearTrackingData,
@@ -141,7 +141,8 @@ export function CookieNotice({ locale }: { locale: string }) {
 
   if (!open) return null
 
-  const choose = (value: 'accepted' | 'disabled') => {
+  const choose = (value: 'accepted' | 'disabled', event: MouseEvent<HTMLButtonElement>) => {
+    if (value === 'accepted' && !event.nativeEvent.isTrusted) return
     const before = getTrackingPref()
     const saved = setTrackingPref(value)
     setPref(value)
@@ -169,8 +170,8 @@ export function CookieNotice({ locale }: { locale: string }) {
     >
       <p className="text-sm leading-relaxed">
         {en
-          ? 'This site uses cookies, pixels and web beacons from Google, Meta and TikTok, as well as Vercel Analytics and Speed Insights, to collect browsing data, measure visits and performance, and for advertising. They remain blocked until you click «Accept» or, after this notice is displayed, continue browsing by visiting another page, scrolling or interacting with the site. If you disable tracking, these tools stay disabled in this browser until you choose to enable them again. '
-          : 'Este sitio usa cookies, píxeles y balizas web de Google, Meta y TikTok, además de Vercel Analytics y Speed Insights, para recabar datos de navegación, medir visitas y rendimiento, y para publicidad. Permanecen bloqueados hasta que pulses «Aceptar» o, después de mostrarse este aviso, sigas navegando: al visitar otra página, desplazarte o interactuar con el sitio. Si desactivas el rastreo, estas herramientas siguen desactivadas en este navegador hasta que decidas volver a activarlas. '}
+          ? 'This site uses cookies, pixels, web beacons and browser storage. Analytics through Google Analytics 4, Google Tag Manager, Vercel Analytics and Vercel Speed Insights runs with implied consent: it activates if you click «Accept» or if, after this notice is displayed, you continue browsing by visiting another page, scrolling or interacting with the site. You can disable analytics whenever you want. The Meta and TikTok pixels involve transfers of data for advertising and activate only with your express acceptance, when you click «Accept»; scrolling or continuing to browse never activates them. «Disable tracking» permanently blocks all of these tools in this browser until you expressly enable them again. '
+          : 'Este sitio usa cookies, píxeles y balizas web, y almacenamiento del navegador. La analítica de Google Analytics 4, Google Tag Manager, Vercel Analytics y Vercel Speed Insights funciona con consentimiento tácito: se activa si pulsas «Aceptar» o si, después de mostrarse este aviso, sigues navegando al visitar otra página, desplazarte o interactuar con el sitio. Puedes desactivar la analítica cuando quieras. Los píxeles de Meta y TikTok implican transferencias de datos para publicidad y solo se activan con tu aceptación expresa, al pulsar «Aceptar»; desplazarte o seguir navegando nunca los activa. «Desactivar rastreo» bloquea de forma permanente todas estas herramientas en este navegador, hasta que vuelvas a activarlas expresamente. '}
         <a href={href} className="underline underline-offset-2">
           {en ? 'Privacy notice' : 'Aviso de privacidad'}
         </a>
@@ -194,14 +195,14 @@ export function CookieNotice({ locale }: { locale: string }) {
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => choose('disabled')}
+          onClick={(event) => choose('disabled', event)}
           className="min-h-11 border border-hairline-strong px-4 text-sm text-ink hover:bg-ground-tint"
         >
           {en ? 'Disable tracking' : 'Desactivar rastreo'}
         </button>
         <button
           type="button"
-          onClick={() => choose('accepted')}
+          onClick={(event) => choose('accepted', event)}
           className="min-h-11 border border-hairline-strong px-4 text-sm text-ink hover:bg-ground-tint"
         >
           {en ? 'Accept' : 'Aceptar'}

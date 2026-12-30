@@ -491,9 +491,12 @@ export default async function TermsPage({ params }: Props) {
                 visits, and transfers browsing data to Meta Platforms and TikTok
                 through the Meta Pixel and the TikTok Pixel for measurement and
                 advertising. Vercel Analytics and Vercel Speed Insights measure
-                visits and performance in aggregate. These tracking tools load only after the cookie notice is displayed,
-                when you accept or continue browsing. If you disable tracking,
-                they remain disabled until you explicitly enable it again. You can accept or
+                visits and performance in aggregate. Advertising transfers to Meta and TikTok activate only with your
+                express acceptance, by clicking «Accept» in the cookie notice.
+                Analytics runs with implied consent when you continue browsing
+                after the cookie notice is displayed, or when you accept.
+                «Disable tracking» permanently disables analytics and advertising
+                tracking until you explicitly enable it again. You can accept or
                 disable tracking in the cookie notice or under «Cookie
                 preferences» in the footer, block cookies in your browser, or
                 write to carlos@carlosanayaweb.com to object.
@@ -804,10 +807,12 @@ export default async function TermsPage({ params }: Props) {
                 visitas, y transfiere datos de navegación a Meta Platforms y a
                 TikTok mediante el Píxel de Meta y el Píxel de TikTok para
                 medición y publicidad. Vercel Analytics y Vercel Speed Insights
-                miden visitas y rendimiento de forma agregada. Estas herramientas
-                de rastreo solo se cargan después de mostrarse el aviso de cookies,
-                cuando aceptas o continúas navegando. Si desactivas el rastreo,
-                permanecen desactivadas hasta que vuelvas a activarlo expresamente.
+                miden visitas y rendimiento de forma agregada. Las transferencias publicitarias a Meta y TikTok solo se activan con tu
+                aceptación expresa, al pulsar «Aceptar» en el aviso de cookies.
+                La analítica funciona con consentimiento tácito cuando continúas
+                navegando después de mostrarse el aviso de cookies, o cuando aceptas.
+                «Desactivar rastreo» desactiva de forma permanente la analítica y
+                el rastreo publicitario hasta que vuelvas a activarlo expresamente.
                 Puedes aceptarlo o desactivarlo en el aviso de cookies o en
                 «Preferencias de cookies» del pie de página, bloquear las cookies
                 en tu navegador, o escribir a carlos@carlosanayaweb.com para

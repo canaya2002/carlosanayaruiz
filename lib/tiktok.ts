@@ -1,4 +1,4 @@
-import { isDryRun, measurementAllowed } from '@/lib/measure-gate'
+import { advertisingAllowed, isDryRun } from '@/lib/measure-gate'
 
 type TtqParams = Record<string, string | number | boolean>
 
@@ -18,6 +18,10 @@ const pending: Array<{ event: string; params?: TtqParams }> = []
 let polling = false
 
 function flushPending(ttq: TtqStub) {
+  if (!advertisingAllowed() || isDryRun()) {
+    pending.length = 0
+    return
+  }
   while (pending.length > 0) {
     const item = pending.shift()!
     ttq.track(item.event, item.params)
@@ -48,10 +52,10 @@ function schedulePoll(deadline: number) {
 /**
  * Fire a TikTok Pixel event. Safe to call before the base script loads:
  * events are queued and flushed once window.ttq exists.
- * No-ops when measurement is not allowed or in dry-run mode.
+ * No-ops when advertising consent is missing or in dry-run mode.
  */
 export function ttqTrack(event: string, params?: TtqParams): void {
-  if (typeof window === 'undefined' || !measurementAllowed() || isDryRun()) return
+  if (typeof window === 'undefined' || !advertisingAllowed() || isDryRun()) return
   const ttq = (window as TtqWindow).ttq
   if (ttq && typeof ttq.track === 'function') {
     ttq.track(event, params)

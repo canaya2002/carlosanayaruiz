@@ -1,11 +1,11 @@
 'use client'
 
 import Script from 'next/script'
-import { useTracking } from '@/lib/use-tracking'
+import { useAdvertisingTracking } from '@/lib/use-tracking'
 import { TIKTOK_PIXEL_ID } from '@/lib/measure-ids'
 
 /**
- * TikTok Web Pixel — same gate as GoogleTags: only on carlosanayaruiz.com,
+ * TikTok Web Pixel — only after an explicit click on Accept, and only on carlosanayaruiz.com,
  * not in robots/webdriver, not with ?qa=1, not in dry-run mode.
  *
  * The base code creates window.ttq as a stub queue; subsequent ttqTrack()
@@ -15,7 +15,7 @@ import { TIKTOK_PIXEL_ID } from '@/lib/measure-ids'
  * even if the layout remounts.
  */
 export function TikTokPixel() {
-  const on = useTracking()
+  const on = useAdvertisingTracking()
   if (!on) return null
   return (
     <Script id="tiktok-pixel" strategy="afterInteractive">

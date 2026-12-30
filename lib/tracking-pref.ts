@@ -21,6 +21,11 @@ export function trackingConsented(): boolean {
   return pref === 'accepted' || pref === 'continued'
 }
 
+/** Transferencias publicitarias: solo con aceptación expresa en el aviso. */
+export function advertisingConsented(): boolean {
+  return getTrackingPref() === 'accepted'
+}
+
 export function setTrackingPref(value: TrackingChoice): boolean {
   let saved = false
   try {

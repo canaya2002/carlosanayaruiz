@@ -383,8 +383,8 @@ export async function Footer() {
 
         <p className="mt-14 max-w-4xl text-sm leading-relaxed text-ink-muted" data-cookie-legend="">
           {en
-            ? 'This site uses cookies, pixels and web beacons from Google, Meta and TikTok, which collect browsing data to measure visits and for advertising. You can disable tracking here or block and delete cookies in your browser settings. '
-            : 'Este sitio usa cookies, píxeles y balizas web de Google, Meta y TikTok, que recaban datos de navegación para medir visitas y para publicidad. Puedes desactivar el rastreo aquí o bloquear y eliminar las cookies desde la configuración de tu navegador. '}
+            ? 'This site uses cookies, pixels and web beacons. Google and Vercel analytics run with implied consent when you continue browsing after the cookie notice is displayed, or when you accept, and you can disable them. Advertising transfers to Meta and TikTok activate only with your express acceptance through «Accept». You can disable all tracking here or block and delete cookies in your browser settings. '
+            : 'Este sitio usa cookies, píxeles y balizas web. La analítica de Google y Vercel funciona con consentimiento tácito cuando continúas navegando después de mostrarse el aviso de cookies, o cuando aceptas, y puedes desactivarla. Las transferencias publicitarias a Meta y TikTok solo se activan con tu aceptación expresa mediante «Aceptar». Puedes desactivar todo el rastreo aquí o bloquear y eliminar las cookies desde la configuración de tu navegador. '}
           <a className="underline underline-offset-2 hover:text-ink" href={en ? '/en/privacy#cookies' : '/es/privacidad#cookies'}>
             {en ? 'Privacy notice' : 'Aviso de privacidad'}
           </a>

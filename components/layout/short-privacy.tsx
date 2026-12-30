@@ -2,8 +2,8 @@ type Kind = 'contact' | 'newsletter' | 'launch' | 'agenda' | 'whatsapp'
 
 const PURPOSES: Record<Kind, { es: string; en: string }> = {
   contact: {
-    es: 'Usamos tu nombre, correo, los datos de tu consulta y, si el rastreo está activado, el origen de tu visita para responderte y preparar propuestas. El envío del formulario se registra como evento de medición y publicidad únicamente si el rastreo está activado. Tu correo no entra en ninguna lista.',
-    en: 'We use your name, email, inquiry details and, if tracking is enabled, the source of your visit to reply to you and prepare proposals. Form submission is recorded as a measurement and advertising event only if tracking is enabled. Your email does not go on any list.',
+    es: 'Usamos tu nombre, correo, los datos de tu consulta y, si el rastreo está activado, el origen de tu visita para responderte y preparar propuestas. El envío del formulario se registra para medición si la analítica está activada, y se envía a Meta y TikTok para publicidad únicamente si aceptaste expresamente esos píxeles. Tu correo no entra en ninguna lista.',
+    en: 'We use your name, email, inquiry details and, if tracking is enabled, the source of your visit to reply to you and prepare proposals. Form submission is recorded for measurement if analytics is enabled, and is sent to Meta and TikTok for advertising only if you expressly accepted those pixels. Your email does not go on any list.',
   },
   newsletter: {
     es: 'Usamos tu correo, con tu consentimiento, únicamente para enviarte el boletín. Puedes darte de baja cuando quieras.',

@@ -1,11 +1,11 @@
 'use client'
 
 import Script from 'next/script'
-import { useTracking } from '@/lib/use-tracking'
+import { useAdvertisingTracking } from '@/lib/use-tracking'
 import { META_PIXEL_ID } from '@/lib/measure-ids'
 
 /**
- * Meta Pixel CAR_Web_Pixel — same gate as GoogleTags/TikTokPixel: only on
+ * Meta Pixel CAR_Web_Pixel — only after an explicit click on Accept, and only on
  * carlosanayaruiz.com, not in robots/webdriver, not with ?qa=1, not in
  * dry-run mode.
  *
@@ -16,7 +16,7 @@ import { META_PIXEL_ID } from '@/lib/measure-ids'
  * even if the layout remounts.
  */
 export function MetaPixel() {
-  const on = useTracking()
+  const on = useAdvertisingTracking()
   if (!on) return null
   return (
     <Script id="meta-pixel" strategy="afterInteractive">
