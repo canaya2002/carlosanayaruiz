@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { getTrackingPref } from '@/lib/tracking-pref'
 
 const KEY = 'car_attr'
 const PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as const
@@ -22,6 +23,7 @@ export interface AttributionData {
  */
 export function Attribution() {
   useEffect(() => {
+    if (getTrackingPref() === 'disabled') return
     try {
       const q = new URLSearchParams(window.location.search)
       const hit: Record<string, string> = {}

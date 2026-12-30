@@ -7,6 +7,7 @@ import { getMessages, setRequestLocale, getTranslations } from 'next-intl/server
 import { notFound } from 'next/navigation'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
+import { CookieNotice } from '@/components/layout/cookie-notice'
 import {
   SITE_CONFIG,
   getSiteConfig,
@@ -350,6 +351,7 @@ export default async function LocaleLayout({
             <Spotlight />
             <Footer />
           </div>
+          <CookieNotice locale={locale} />
           <StickyAgenda
             label={locale === 'en' ? 'Book 15 minutes' : 'Agenda 15 minutos'}
           />

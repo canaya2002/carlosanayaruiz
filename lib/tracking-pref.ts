@@ -1,0 +1,46 @@
+export const TRACKING_PREF = 'car_tracking_pref'
+export type TrackingPref = 'accepted' | 'disabled' | null
+
+export function getTrackingPref(): TrackingPref {
+  if (typeof window === 'undefined') return null
+  try {
+    const v = window.localStorage.getItem(TRACKING_PREF)
+    return v === 'accepted' || v === 'disabled' ? v : null
+  } catch {
+    return null
+  }
+}
+
+export function setTrackingPref(value: 'accepted' | 'disabled'): boolean {
+  try {
+    window.localStorage.setItem(TRACKING_PREF, value)
+    return window.localStorage.getItem(TRACKING_PREF) === value
+  } catch {
+    return false
+  }
+}
+
+export function clearTrackingData(): void {
+  const prefixes = ['_ga', '_gid', '_gat', '_gcl', '_fbp', '_fbc', '_ttp', '_tt_', 'ttcsid']
+  try {
+    const host = window.location.hostname
+    const parts = host.split('.')
+    const base = parts.length >= 2 ? parts.slice(-2).join('.') : host
+    const domains = ['', host, '.' + host, base, '.' + base]
+    for (const item of document.cookie.split(';')) {
+      const name = item.split('=')[0].trim()
+      if (!prefixes.some((p) => name === p || name.startsWith(p))) continue
+      for (const domain of domains) {
+        document.cookie =
+          name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (domain ? '; domain=' + domain : '')
+      }
+    }
+  } catch {
+    /* El navegador no permite leer cookies. */
+  }
+  try {
+    window.sessionStorage.removeItem('car_attr')
+  } catch {
+    /* Sin almacenamiento de sesión. */
+  }
+}

@@ -1,3 +1,5 @@
+import { getTrackingPref } from '@/lib/tracking-pref'
+
 /**
  * ¿Se mide esta visita? (ronda 9, para que los anuncios aprendan solo de
  * personas reales). NO se carga GA4/GTM ni se envía nada cuando:
@@ -20,6 +22,7 @@ let cached: boolean | null = null
 
 export function measurementAllowed(): boolean {
   if (typeof window === 'undefined') return false
+  if (getTrackingPref() === 'disabled') return false
   if (isDryRun()) return true
   if (cached !== null) return cached
   let qa = false
