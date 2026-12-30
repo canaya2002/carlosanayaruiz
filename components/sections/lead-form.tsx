@@ -5,6 +5,7 @@ import { enviarMensaje, type EnvioEstado } from '@/app/[locale]/lead-action'
 import { track } from '@/lib/measure'
 import { fbqTrack } from '@/lib/meta'
 import { Link } from '@/i18n/navigation'
+import { ShortPrivacy } from '@/components/layout/short-privacy'
 import { pushDataLayer } from '@/lib/datalayer'
 import { attributionLabel, getAttribution } from '@/components/analytics/attribution'
 
@@ -288,7 +289,9 @@ export function LeadForm({
         />
       </div>
 
-      <div className="mt-9 flex flex-wrap items-baseline gap-x-8 gap-y-4">
+      <ShortPrivacy locale={locale} kind="contact" className="mt-9 text-sm leading-relaxed text-ink-muted" />
+
+      <div className="mt-5 flex flex-wrap items-baseline gap-x-8 gap-y-4">
         {!listo ? (
           <button type="submit" className="field-send" disabled={enviando}>
             {enviando ? copy.enviando : network ? `${v.retry} →` : `${copy.submit} →`}
@@ -306,12 +309,9 @@ export function LeadForm({
           ) : mensaje ? (
             mensaje
           ) : (
-            <>
-              {copy.nota}{' '}
-              <Link className="link-stylus" href="/privacidad">
-                {copy.aviso}
-              </Link>
-            </>
+            <Link className="link-stylus" href="/privacidad">
+              {copy.aviso}
+            </Link>
           )}
         </p>
       </div>

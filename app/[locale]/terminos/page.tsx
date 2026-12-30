@@ -68,7 +68,7 @@ interface Props {
 }
 
 /** Fecha real de la última edición de fondo. También alimenta el JSON-LD. */
-const LAST_UPDATED = '2026-12-25'
+const LAST_UPDATED = '2026-12-30'
 
 /** Dominio pelado, para el texto. Derivado para que un cambio de dominio
  *  actualice también el copy. */
@@ -477,15 +477,25 @@ export default async function TermsPage({ params }: Props) {
           body: (
             <>
               <p>
-                The contact form sends your message to my inbox. What reaches
-                me, how long it is kept and how to exercise your ARCO rights is
-                described in the {privacyLink}, which forms part of these terms.
+                Carlos Anaya Ruiz, located in Mexico City, Mexico, is responsible
+                for your personal data. The contact form sends your message to
+                my inbox and to my case-management system. What data is
+                processed, including professional contact data obtained from
+                third-party sources for commercial prospecting, how long it is
+                kept, and how to exercise your ARCO rights or withdraw your
+                consent is described in the {privacyLink}, which forms part of
+                these terms.
               </p>
               <p>
-                The site uses Google Analytics and Google Tag Manager to measure
-                visits, and the TikTok Pixel and the Meta Pixel measure visits and
-                contact actions from ads. It runs no remarketing, and it needs no
-                cookie consent banner.
+                The site uses Google Analytics 4 and Google Tag Manager to measure
+                visits, and transfers browsing data to Meta Platforms and TikTok
+                through the Meta Pixel and the TikTok Pixel for measurement and
+                advertising. Vercel Analytics and Vercel Speed Insights measure
+                visits and performance in aggregate. These tracking tools load
+                automatically unless you disable tracking. You can accept or
+                disable tracking in the cookie notice or under «Cookie
+                preferences» in the footer, block cookies in your browser, or
+                write to carlos@carlosanayaweb.com to object.
               </p>
             </>
           ),
@@ -779,15 +789,26 @@ export default async function TermsPage({ params }: Props) {
           body: (
             <>
               <p>
-                El formulario de contacto envía tu mensaje a mi correo. Qué
-                llega, cuánto se conserva y cómo ejercer tus derechos ARCO está
-                descrito en el {privacyLink}, que forma parte de estos términos.
+                Carlos Anaya Ruiz, con domicilio en Ciudad de México, México, es
+                responsable de tus datos personales. El formulario de contacto
+                envía tu mensaje a mi correo y a mi sistema de gestión. Los datos
+                que se tratan, incluidos los datos de contacto profesionales
+                obtenidos de fuentes de terceros para prospección comercial, el
+                tiempo de conservación y la forma de ejercer tus derechos ARCO o
+                revocar tu consentimiento se describen en el {privacyLink}, que
+                forma parte de estos términos.
               </p>
               <p>
-                El sitio usa Google Analytics y Google Tag Manager para medir
-                visitas, y el Píxel de TikTok y el Píxel de Meta miden visitas y
-                acciones de contacto provenientes de anuncios. No realiza
-                remarketing y no necesita banner de consentimiento de cookies.
+                El sitio usa Google Analytics 4 y Google Tag Manager para medir
+                visitas, y transfiere datos de navegación a Meta Platforms y a
+                TikTok mediante el Píxel de Meta y el Píxel de TikTok para
+                medición y publicidad. Vercel Analytics y Vercel Speed Insights
+                miden visitas y rendimiento de forma agregada. Estas herramientas
+                de rastreo se cargan automáticamente si no desactivas el rastreo.
+                Puedes aceptarlo o desactivarlo en el aviso de cookies o en
+                «Preferencias de cookies» del pie de página, bloquear las cookies
+                en tu navegador, o escribir a carlos@carlosanayaweb.com para
+                oponerte.
               </p>
             </>
           ),

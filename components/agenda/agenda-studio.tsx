@@ -5,6 +5,7 @@ import './agenda-studio.css'
 import { useState } from 'react'
 import Image from 'next/image'
 import { CalEmbedShell } from './cal-embed-shell'
+import { ShortPrivacy } from '@/components/layout/short-privacy'
 import { LiveCdmxBadge } from './live-cdmx-badge'
 import { getAgendaFaqs } from './agenda-faq-data'
 import { WHATSAPP_URL, SEO_IMAGES } from '@/lib/constants'
@@ -259,6 +260,7 @@ export function AgendaStudio({ locale }: AgendaStudioProps) {
               {en ? selectedTrack.en : selectedTrack.es}
             </span>
           </div>
+          <ShortPrivacy locale={locale} kind="agenda" className="mb-3 text-sm leading-relaxed text-ink-muted" />
           <CalEmbedShell
             locale={locale}
             prefillNote={prefillNote}

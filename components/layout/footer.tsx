@@ -50,6 +50,7 @@ import { NAP, SOCIAL_LINKS } from '@/lib/constants'
 import type { StaticPathname } from '@/i18n/routing'
 import { Newsletter } from '@/components/sections/newsletter'
 import { CookiePreferencesButton } from '@/components/layout/cookie-notice'
+import { ShortPrivacy } from '@/components/layout/short-privacy'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -390,6 +391,10 @@ export async function Footer() {
           {' · '}
           <CookiePreferencesButton locale={locale} />
         </p>
+
+        <div id="aviso-privacidad-whatsapp" className="mt-4 max-w-4xl">
+          <ShortPrivacy locale={locale} kind="whatsapp" />
+        </div>
 
         {/* ══ BARRA INFERIOR ═══════════════════════════════════════ */}
         <div className="mt-14 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">

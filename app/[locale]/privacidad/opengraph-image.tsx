@@ -35,13 +35,13 @@ export default async function Image({ params }: Params) {
     eyebrow: en ? 'Privacy notice · LFPDPPP' : 'Aviso de privacidad · LFPDPPP',
     // The genuine differentiator, not the page h1 restated.
     title: en
-      ? 'No tracking cookies. No banner. Nothing to consent to.'
-      : 'Sin cookies de rastreo. Sin banner. Nada que consentir.',
+      ? 'Your data, its uses, and your choices.'
+      : 'Tus datos, sus usos y tus decisiones.',
     subtitle: en
-      ? 'What this site collects, who processes it, and how to exercise your ARCO rights.'
-      : 'Qué datos recoge este sitio, quién los procesa y cómo ejercer tus derechos ARCO.',
+      ? 'The site uses Google Analytics, Meta and TikTok for measurement and advertising. Learn how we process your data and how to exercise your ARCO rights.'
+      : 'El sitio usa Google Analytics, Meta y TikTok para medición y publicidad. Consulta cómo tratamos tus datos y cómo ejercer tus derechos ARCO.',
     facts: en
-      ? ['ARCO rights', 'Two processors', 'Cookieless analytics']
-      : ['Derechos ARCO', 'Dos encargados', 'Analítica sin cookies'],
+      ? ['ARCO rights', 'Cookies and advertising', 'Opt-out options']
+      : ['Derechos ARCO', 'Cookies y publicidad', 'Opciones para desactivarlas'],
   })
 }
