@@ -367,6 +367,8 @@ export const ROUTES = {
     es: '/servicios-profesionales',
     en: '/professional-services',
   },
+  /** Contables y fiscales. `serviciosProfesionales` cubre legal, consultoría y arquitectura. */
+  despachosContables: { es: '/despachos-contables', en: '/accounting-firms' },
   salud: { es: '/salud', en: '/healthcare' },
   privacidad: { es: '/privacidad', en: '/privacy' },
   terminos: { es: '/terminos', en: '/terms' },
@@ -396,6 +398,8 @@ export const ROUTES = {
     es: '/primera-version-5-dias',
     en: '/first-version-5-days',
   },
+  /** Diagnóstico B2B de cuatro preguntas. */
+  diagnostico: { es: '/diagnostico', en: '/diagnostic' },
   cfdiExcel: {
     es: '/herramientas/cfdi-a-excel',
     en: '/tools/cfdi-to-excel',

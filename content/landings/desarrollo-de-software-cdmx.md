@@ -1,13 +1,13 @@
 ---
 title: "Desarrollo de software en CDMX: a la medida de tu proceso"
-seoTitle: "Desarrollo de software en CDMX y Edomex | Carlos Anaya Ruiz"
-description: "Desarrollo de software a la medida en CDMX: portales, dashboards e IA. Primera versión sin costo en 5 días hábiles con tu proceso real."
+seoTitle: "Desarrollo de software en CDMX a la medida para empresas"
+description: "Desarrollo de software en CDMX: portales, tableros e integraciones con CONTPAQi, Aspel y SAP. Primera versión sin costo en 5 días hábiles y precio cerrado."
 ---
 Si buscas desarrollo de software en CDMX, aquí te digo lo que hago. Construyo **software a la medida para empresas de Ciudad de México** y de su zona metropolitana: portales de clientes, tableros de indicadores, automatizaciones con IA e integraciones con tu ERP. Mi base está en la capital, así que verte en persona es fácil cuando el proyecto lo necesita. Cada proyecto lo dirijo yo, Carlos Anaya Ruiz (PMP y Scrum Master). Mi lenguaje más fuerte es Python. Lo que construyo sirve a despachos, aseguradoras, mayoristas, operadores logísticos y clínicas. Muchos tienen el mismo problema: buena parte de la operación todavía vive en correos y hojas de Excel.
 
 > **Agenda un diagnóstico con uno de nuestros Project Managers.** Sobre tu proceso real armamos la primera versión sin costo en 5 días hábiles. Si te gusta y te funciona, seguimos con un precio cerrado. Si no, te quedas con lo que viste y no pagas nada.
 
-**[Agenda el diagnóstico con un Project Manager →](/es/agenda)** La llamada no es de ventas ni de precios: es para reunir lo necesario para armar la primera versión. Los [precios publicados](/es/precios) se revisan después, si la versión te sirve.
+**[Agenda el diagnóstico con un Project Manager →](/es/agenda)** La llamada no es de ventas ni de precios: es para reunir lo necesario para armar la primera versión. Los [precios publicados](/es/precios) se revisan después, si la versión te sirve. Si prefieres escribir, [cuéntame tu proceso por WhatsApp](https://wa.me/525569201203?text=Hola%20Carlos%2C%20busco%20desarrollo%20de%20software%20en%20CDMX.%20Mi%20proceso%20es%3A).
 
 ## La economía de la capital y el software que pide
 
@@ -19,7 +19,7 @@ También es la ciudad de los corporativos. En 2022, la Secretaría de Desarrollo
 
 ## Procesos que construyo para despachos, aseguradoras y mayoristas
 
-**Despachos contables, legales y consultorías.** El dolor típico: cada mes persigues a tus clientes por el mismo estado de cuenta, la misma factura y la misma constancia. Construyo un portal donde cada cliente sube documentos, ve qué le falta y recibe recordatorios automáticos. El equipo ve todo en una sola bandeja. Servicio: [portal de clientes](/es/portal-de-clientes). Más detalle del giro en [servicios profesionales](/es/servicios-profesionales). Si el lote de XML todavía se revisa a mano, el [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel) lo abre en el navegador.
+**Despachos contables, legales y consultorías.** El dolor típico: cada mes persigues a tus clientes por el mismo estado de cuenta, la misma factura y la misma constancia. Construyo un portal donde cada cliente sube documentos, ve qué le falta y recibe recordatorios automáticos. El equipo ve todo en una sola bandeja. Servicio: [portal de clientes](/es/portal-de-clientes). Más detalle en [software para despachos contables](/es/despachos-contables) y en [servicios profesionales](/es/servicios-profesionales). Si el lote de XML todavía se revisa a mano, el [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel) lo abre en el navegador.
 
 **Seguros, agentes y servicios financieros.** El dolor: las solicitudes llegan en PDF, alguien las vuelve a capturar y el seguimiento de renovaciones vive en Excel. Construyo extracción de datos con IA, validación contra reglas de negocio y alertas de vencimiento. La IA propone y una persona aprueba. Servicio: [automatización e IA aplicada](/es/automatizacion-ia).
 
@@ -64,6 +64,7 @@ Los precios son los mismos estés en Polanco, en Naucalpan o fuera del país. To
 ## Servicios y giros relacionados en CDMX
 
 - [Software para servicios profesionales](/es/servicios-profesionales)
+- [Integraciones con API y ERP](/es/integraciones-api-erp)
 - [Portal de clientes](/es/portal-de-clientes)
 - [Automatización e IA aplicada](/es/automatizacion-ia)
 - [Software para distribuidores](/es/distribuidores)

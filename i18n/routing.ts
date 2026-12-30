@@ -117,6 +117,8 @@ export const routing = defineRouting({
       es: '/servicios-profesionales',
       en: '/professional-services',
     },
+    '/despachos-contables': { es: '/despachos-contables', en: '/accounting-firms' },
+    '/diagnostico': { es: '/diagnostico', en: '/diagnostic' },
     '/salud': { es: '/salud', en: '/healthcare' },
     '/blog/[slug]': { es: '/blog/[slug]', en: '/blog/[slug]' },
 

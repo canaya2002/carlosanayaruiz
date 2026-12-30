@@ -223,6 +223,11 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
   const MAX_CORREOS = 2
   const primer = Date.parse('2026-12-18T14:00:00Z')
   let malas = []
+  // La ruta filtra por número desde el 30/12; si alguien quita ese filtro, la
+  // simulación deja de aplicarlo y 113–114 aparecen aquí como falla.
+  const ruta = readFileSync(new URL('../app/api/cron/publicar/route.ts', import.meta.url), 'utf8')
+  const filtraSerie =
+    /ULTIMO_DE_LA_SERIE = 100\b/.test(ruta) && /filter\(\(p\) => p\.n <= ULTIMO_DE_LA_SERIE\)/.test(ruta)
   let ejecuciones = 0
   for (let t = primer; t <= Date.parse('2027-02-26T14:00:00Z'); t += 24 * 60 * 60 * 1000) {
     const dia = new Date(t).getUTCDay()
@@ -230,7 +235,7 @@ ok(nextIn(conNuevo, t('2026-12-02T00:00:00Z'))?.n === 101, '02/12: «siguiente»
     ejecuciones++
     const enviables = BLOG_POSTS.filter((p) => {
       const f = Date.parse(p.publishedAt)
-      return f <= t && t - f <= VENTANA
+      return f <= t && t - f <= VENTANA && (!filtraSerie || p.n <= SERIES_SIZE)
     })
       .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt) || a.n - b.n)
       .slice(-MAX_CORREOS)

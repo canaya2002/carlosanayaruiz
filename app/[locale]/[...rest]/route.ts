@@ -58,6 +58,8 @@ const LABELS: Partial<Record<keyof typeof ROUTES, [string, string]>> = {
   manufactura: ['Manufactura', 'Manufacturing'],
   logistica: ['Logística', 'Logistics'],
   serviciosProfesionales: ['Servicios profesionales', 'Professional services'],
+  despachosContables: ['Despachos contables', 'Accounting firms'],
+  diagnostico: ['Diagnóstico', 'Diagnostic'],
   salud: ['Salud', 'Healthcare'],
   privacidad: ['Aviso de privacidad', 'Privacy notice'],
   terminos: ['Términos', 'Terms'],

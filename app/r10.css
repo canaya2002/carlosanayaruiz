@@ -41,6 +41,8 @@
 
 /* cifras reales: más presencia */
 .r10-stat-num { position: relative; display: inline-block; }
+/* Las unidades van en CSS para que el HTML no repita «USD K» tras el valor. */
+.r10-unit[data-u]::before, .r10-unit-post[data-u]::before { content: attr(data-u); }
 .home-hero .r10-stats .hero-stats strong { background: linear-gradient(90deg, #2563eb, #7c3aed); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .home-hero .r10-stats .hero-stats li { position: relative; }
 .home-hero .r10-stats .hero-stats li::after { content: ''; position: absolute; left: 0; bottom: -0.35rem; width: 2.2rem; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2563eb, #7c3aed, #e5488a); opacity: 0.85; }

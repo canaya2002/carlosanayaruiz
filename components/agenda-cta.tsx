@@ -17,12 +17,15 @@ export function AgendaCta({
   className,
   children,
   location,
+  query,
   onNavigate,
 }: {
   className?: string
   children: React.ReactNode
   /** Dónde está el botón: héroe, barra, nav, pie. */
   location: string
+  /** UTM propias del botón. Quien lo monta decide si respetan las de la sesión. */
+  query?: Record<string, string>
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
@@ -45,7 +48,7 @@ export function AgendaCta({
   return (
     <Link
       className={className}
-      href="/agenda"
+      href={query ? { pathname: '/agenda', query } : '/agenda'}
       onMouseEnter={(e) => syncUtms(e.currentTarget)}
       onFocus={(e) => syncUtms(e.currentTarget)}
       data-agenda-cta=""
@@ -55,7 +58,6 @@ export function AgendaCta({
         const page = pathname || '/'
         trackVercel('agenda_click', { page, location })
         track('click_agenda', { page, location, cta_location: location })
-        track('book_call', { method: 'agenda_cta', page, location, cta_location: location })
         pushDataLayer({ event: 'schedule_click', page, location })
       }}
     >

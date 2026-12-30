@@ -132,6 +132,7 @@ export const INDUSTRY_STRIP = [
   { es: 'Manufactura', en: 'Manufacturing', href: '/manufactura' },
   { es: 'Logística', en: 'Logistics', href: '/logistica' },
   { es: 'Servicios profesionales', en: 'Professional services', href: '/servicios-profesionales' },
+  { es: 'Despachos contables', en: 'Accounting firms', href: '/despachos-contables' },
   { es: 'Salud', en: 'Health', href: '/salud' },
   { es: 'Fintech', en: 'Fintech' },
   { es: 'Recursos humanos', en: 'Human resources' },

@@ -10,6 +10,7 @@ import { Rail } from '@/components/instrument/rail'
 import { HeroVisual, type VisualKind } from '@/components/visuals/scenes'
 import { BlogStrip } from '@/components/sections/blog-strip'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { DevShowcase } from '@/components/sections/dev-showcase'
 import { ContactChannels } from '@/components/sections/contact-channels'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { renderArticle } from '@/lib/blog-render'
@@ -132,7 +133,7 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     waMessage: 'Hola Carlos, vengo de tu página de desarrollador Python. Mi proceso es ',
     crumb: 'Desarrollador Python',
     photos: ['show-flujo', 'caso-facturas', 'hero-equipo'],
-    updated: '2026-12-13',
+    updated: '2026-12-30',
   },
   'portal-de-clientes': {
     slug: 'portal-de-clientes',
@@ -169,7 +170,7 @@ export const LANDINGS: Record<LandingSlug, LandingConfig> = {
     crumb: 'Desarrollo de software en CDMX',
     photos: ['ind-servicios', 'show-portal', 'hero-equipo'],
     city: 'Ciudad de México',
-    updated: '2026-12-26',
+    updated: '2026-12-30',
   },
   'desarrollo-de-software-monterrey': {
     slug: 'desarrollo-de-software-monterrey',
@@ -482,6 +483,19 @@ export function LandingPage({ slug, locale }: { slug: LandingSlug; locale: Local
                   Integrar CONTPAQi →
                 </NextLink>
               </p>
+            </section>
+          ) : null}
+
+          {slug === 'desarrollador-python-freelance' ? (
+            <section className="border-t border-hairline px-(--gutter) pb-16 pt-14 sm:px-10">
+              <h2 className="max-w-[22ch] text-d1 text-ink">Código público, curso y diagnóstico</h2>
+              <p className="mt-6 max-w-[58ch] text-lead text-ink-muted">
+                Si vas a evaluar la parte técnica, empieza por el código. Si ya tienes un proceso en
+                mente, el diagnóstico te sugiere una primera versión.
+              </p>
+              <div className="mt-10">
+                <DevShowcase en={false} from="desarrollador-python" />
+              </div>
             </section>
           ) : null}
 

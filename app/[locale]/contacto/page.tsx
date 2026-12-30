@@ -235,15 +235,11 @@ export default async function ContactPage({ params }: Props) {
               titular se pinta desde el servidor y los dos canales directos
               están a un renglón de él, sin hacer scroll y sin un botón que
               los encierre. */}
-          <section className="hero-in px-(--gutter) pt-16 pb-20 sm:px-10">
-            {/* ── LA HOJA TIENE DOS MÁRGENES ──
-                Y en esta página el margen hace un trabajo que no es
-                decorativo: SEPARA LAS DOS INTENCIONES. A la izquierda,
-                quien viene a contratar. A la derecha, quien ya es cliente y
-                viene a resolver algo de un trabajo en curso — y a ese se le
-                manda a la otra propiedad en vez de dejarlo competir por el
-                mismo formulario. */}
-            <div className="ledger">
+          <section className="hero-in px-(--gutter) pb-12 pt-16 sm:px-10">
+            {/* Titular y canales directos a la izquierda, formulario a la
+                derecha; en una columna, el formulario cae justo debajo. Las
+                maquetas y las fotos van después. */}
+            <div className="contact-hero">
               <div className="min-w-0">
                 <p className="stamp">
                   {en ? 'contact' : 'contacto'}
@@ -280,17 +276,17 @@ export default async function ContactPage({ params }: Props) {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <AgendaCta className="btn-primary" location="contact-hero">
-                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
-                    <span className="btn-arrow" aria-hidden="true">→</span>
-                  </AgendaCta>
                   <WhatsAppCta
                     placement="contact-hero"
-                    label={en ? 'WhatsApp' : 'WhatsApp'}
+                    label={en ? 'Message me on WhatsApp' : 'Escríbeme por WhatsApp'}
                     message={en
                       ? 'Hi Carlos — I found you through your contact page. I want to talk about '
                       : 'Hola Carlos, te escribo desde tu página de contacto. Quiero hablar de '}
                   />
+                  <AgendaCta className="btn-secondary" location="contact-hero">
+                    {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
+                    <span className="btn-arrow" aria-hidden="true">→</span>
+                  </AgendaCta>
                 </div>
 
                 <p className="stamp mt-8">{t('responseTime')}</p>
@@ -301,9 +297,184 @@ export default async function ContactPage({ params }: Props) {
                 </p>
               </div>
 
-              {/* ── EL MARGEN DE ANOTACIÓN ── */}
-              <aside className="margin margin-sticky">
+              <div className="glass-form min-w-0">
+                {/* El formulario RECIBE de verdad: Server Action → Resend, y
+                    una copia en Supabase solo si está configurado. Antes era
+                    un compositor de `mailto:` y quien no tiene cliente de
+                    correo —la mayoría en móvil— se quedaba sin enviar. */}
+                <LeadForm
+                  locale={locale}
+                  origen={en ? 'Contact page' : 'Página de contacto'}
+                  asuntos={tl.raw('asuntos') as readonly string[]}
+                  copy={{
+                    nombre: tl('nombre'),
+                    email: tl('email'),
+                    asunto: tl('asunto'),
+                    asuntoHint: tl('asuntoHint'),
+                    sitio: tl('sitio'),
+                    sitioHint: tl('sitioHint'),
+                    mensaje: tl('mensaje'),
+                    mensajeHint: tl('mensajeHint'),
+                    submit: tl('submit'),
+                    enviando: tl('enviando'),
+                    nota: tl('nota'),
+                    aviso: tl('aviso'),
+                    ok: tl('ok'),
+                    invalido: tl('invalido'),
+                    sinConfigurar: tl('sinConfigurar'),
+                    error: tl('error'),
+                  }}
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* ═══ DATOS DIRECTOS ══════════════════════════════════
+              Correo, modalidad, horario y perfiles. */}
+          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
+            <p className="stamp">
+              {en
+                ? 'direct channels'
+                : 'canales directos'}
+            </p>
+
+            <div className="mt-12">
+              <aside aria-labelledby="contact-direct" className="contact-side min-w-0">
+                {/* ⚠ Aquí iba el hueco `contacto-retrato`, un segundo retrato
+                    del dueño para decir «esta es la persona que va a leer tu
+                    mensaje». Se retiró por decisión suya junto con los dos de
+                    /sobre-mi, y su registro ya no existe en
+                    `data/media-slots.ts`.
+
+                    Aquí no quedó envoltorio vacío porque el `<aside>` sigue
+                    teniendo el resto de la columna debajo — al contrario de lo
+                    que pasó en /sobre-mi, donde el contenedor era solo para las
+                    dos fotos y hubo que retirarlo también. */}
+                <div className="min-w-0">
+                <h2 id="contact-direct" className="text-d2 text-ink">
+                  {t('info')}
+                </h2>
+
+                {/* El NAP, desde lib/constants.ts, escrito como registro: una
+                    etiqueta mono y su valor por renglón. Correo y teléfono son
+                    enlaces reales —en un móvil el número marca— y los dos
+                    pasan el piso táctil de 44 px sin necesitar una caja que se
+                    ilumine detrás. */}
+                <dl className="visual-cards mt-8">
+                  <div className="band">
+                    <dt className="stamp">{t('directEmail')}</dt>
+                    <dd className="mt-2">
+                      <a className="mail-line link-stylus inline-flex min-h-11 items-center" href={`mailto:${NAP.email}`}>
+                        {NAP.email.slice(0, NAP.email.indexOf('@') + 1)}
+                        <wbr />
+                        {NAP.email.slice(NAP.email.indexOf('@') + 1)}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div className="band">
+                    <dt className="stamp">{en ? 'Mode' : 'Modalidad'}</dt>
+                    <dd className="mt-2 text-ink">
+                      {en ? 'Remote, with clients in any country' : 'Remoto, con clientes de cualquier país'}
+                      <span className="mt-2 block text-sm text-ink-muted">
+                        {en
+                          ? 'Remote with clients across Latin America and the United States.'
+                          : 'Remoto con clientes en Latinoamérica y Estados Unidos.'}
+                      </span>
+                    </dd>
+                  </div>
+
+                  <div className="band">
+                    <dt className="stamp">
+                      {en
+                        ? 'Time zone and response'
+                        : 'Zona horaria y respuesta'}
+                    </dt>
+                    <dd className="mt-2 text-ink">
+                      {t('responseTime')}
+                      <span className="mt-2 block text-sm text-ink-muted">
+                        {en
+                          ? 'I work remotely in GMT-6 — an overlap with nearly the whole working day in the United States and Latin America.'
+                          : 'Trabajo remoto en GMT-6: se traslapa con casi todo el horario laboral de Estados Unidos y Latinoamérica.'}
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+
+                </div>
+                <div className="contact-profiles min-w-0">
+                <h2 className="text-d2 text-ink">{t('social')}</h2>
+
+                <ul className="reveal-stagger mt-8">
+                  {profiles.map((profile) => (
+                    <li key={profile.name}>
+                      <a
+                        href={profile.href}
+                        target="_blank"
+                        rel={profile.rel}
+                        className="band group flex items-baseline justify-between gap-4"
+                      >
+                        <span>
+                          <span className="text-ink">{profile.name}</span>
+                          <span className="mt-1 block text-sm text-ink-subtle">
+                            {profile.hint}
+                          </span>
+                        </span>
+                        {/* Sin caja que se eleve: avanza el trazo. */}
+                        <span
+                          aria-hidden="true"
+                          className="stamp shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5"
+                        >
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Misma fila que LinkedIn y GitHub: un destino más de
+                    perfil, no un canal de contratación. */}
+                <p className="mt-8">
+                  <Link className="link-stylus" href="/enlaces">
+                    {en
+                      ? 'All public profiles on one page'
+                      : 'Todos los perfiles públicos en una página'}{' '}
+                    →
+                  </Link>
+                </p>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          {/* ── LOS TRES CANALES, DESPUÉS DEL FORMULARIO ──
+              WhatsApp y la agenda ya están junto al titular; estas filas
+              explican para qué sirve cada uno.
+
+              Cada canal degrada solo: si no está configurado, su fila no
+              existe. Un botón que lleva a un 404 es peor que uno que no está.
+              Ver components/sections/contact-channels.tsx. */}
+          <section className="border-t border-hairline px-(--gutter) py-8 sm:px-10">
+            <ContactChannels
+              compact
+              locale={locale}
+              waMessage={
+                en
+                  ? 'Hi Carlos — I found you through your site. I want to talk about '
+                  : 'Hola Carlos, te escribo desde tu sitio. Quiero hablar de '
+              }
+            />
+          </section>
+
+          <HeroStrip en={en} photos={['perfil-escritorio', 'hero-laptop', 'practica-equipo']} caption={['Carlos dirige personalmente cada proyecto.', 'Carlos personally leads every project.']} />
+
+          {/* Las maquetas y los datos de operación, ya después de poder escribir. */}
+          <section className="border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10">
+            <div className="ledger">
+              <div className="min-w-0">
                 <HeroVisual kind="inbox" en={en} />
+              </div>
+              <aside className="margin">
                 {/* ¿ERES CLIENTE? La pregunta que reparte el tráfico de esta
                     página. Va PRIMERA en el margen a propósito: quien ya
                     trabaja conmigo no tiene que leer una página de venta
@@ -357,176 +528,6 @@ export default async function ContactPage({ params }: Props) {
                     UTC−6
                   </span>
                 </div>
-              </aside>
-            </div>
-          </section>
-
-          <HeroStrip en={en} photos={['perfil-escritorio', 'hero-laptop', 'practica-equipo']} caption={['Carlos dirige personalmente cada proyecto.', 'Carlos personally leads every project.']} />
-
-          {/* ═══ EL MENSAJE ══════════════════════════════════════
-              El formulario trae su propio h2, sus propias regiones aria-live y
-              su propia lógica de `mailto:`. La página solo lo coloca en la
-              retícula: nada de aquí lo toca. */}
-          {/* ── LOS TRES CANALES, ANTES DEL FORMULARIO ──
-              El formulario no es el único camino y ponerlo primero daba a
-              entender que sí. Quien está comparando proveedores escribe; quien
-              ya decidió agenda; quien tiene una duda de treinta segundos manda
-              un WhatsApp. Las tres filas van arriba y el formulario debajo,
-              que es el orden en que se decide.
-
-              Cada canal degrada solo: si no está configurado, su fila no
-              existe. Un botón que lleva a un 404 es peor que uno que no está.
-              Ver components/sections/contact-channels.tsx. */}
-          <section className="border-t border-hairline px-(--gutter) py-8 sm:px-10">
-            <ContactChannels
-              compact
-              locale={locale}
-              waMessage={
-                en
-                  ? 'Hi Carlos — I found you through your site. I want to talk about '
-                  : 'Hola Carlos, te escribo desde tu sitio. Quiero hablar de '
-              }
-            />
-          </section>
-
-          <section className="border-t border-hairline px-(--gutter) pb-24 pt-14 sm:px-10">
-            <p className="stamp">
-              {en
-                ? 'the message · direct channels'
-                : 'el mensaje · canales directos'}
-            </p>
-
-            <div className="glass-desk mt-12">
-              <div className="glass-form min-w-0">
-                {/* El formulario RECIBE de verdad: Server Action → Resend, y
-                    una copia en Supabase solo si está configurado. Antes era
-                    un compositor de `mailto:` y quien no tiene cliente de
-                    correo —la mayoría en móvil— se quedaba sin enviar. */}
-                <LeadForm
-                  locale={locale}
-                  origen={en ? 'Contact page' : 'Página de contacto'}
-                  asuntos={tl.raw('asuntos') as readonly string[]}
-                  copy={{
-                    nombre: tl('nombre'),
-                    email: tl('email'),
-                    asunto: tl('asunto'),
-                    asuntoHint: tl('asuntoHint'),
-                    sitio: tl('sitio'),
-                    sitioHint: tl('sitioHint'),
-                    mensaje: tl('mensaje'),
-                    mensajeHint: tl('mensajeHint'),
-                    submit: tl('submit'),
-                    enviando: tl('enviando'),
-                    nota: tl('nota'),
-                    aviso: tl('aviso'),
-                    ok: tl('ok'),
-                    invalido: tl('invalido'),
-                    sinConfigurar: tl('sinConfigurar'),
-                    error: tl('error'),
-                  }}
-                />
-              </div>
-
-              <aside aria-labelledby="contact-direct" className="glass-side min-w-0">
-                {/* ⚠ Aquí iba el hueco `contacto-retrato`, un segundo retrato
-                    del dueño para decir «esta es la persona que va a leer tu
-                    mensaje». Se retiró por decisión suya junto con los dos de
-                    /sobre-mi, y su registro ya no existe en
-                    `data/media-slots.ts`.
-
-                    Aquí no quedó envoltorio vacío porque el `<aside>` sigue
-                    teniendo el resto de la columna debajo — al contrario de lo
-                    que pasó en /sobre-mi, donde el contenedor era solo para las
-                    dos fotos y hubo que retirarlo también. */}
-                <h2 id="contact-direct" className="text-d2 text-ink">
-                  {t('info')}
-                </h2>
-
-                {/* El NAP, desde lib/constants.ts, escrito como registro: una
-                    etiqueta mono y su valor por renglón. Correo y teléfono son
-                    enlaces reales —en un móvil el número marca— y los dos
-                    pasan el piso táctil de 44 px sin necesitar una caja que se
-                    ilumine detrás. */}
-                <dl className="visual-cards mt-8">
-                  <div className="band">
-                    <dt className="stamp">{t('directEmail')}</dt>
-                    <dd className="mt-2">
-                      <a className="mail-line link-stylus inline-flex min-h-11 items-center" href={`mailto:${NAP.email}`}>
-                        {NAP.email.slice(0, NAP.email.indexOf('@') + 1)}
-                        <wbr />
-                        {NAP.email.slice(NAP.email.indexOf('@') + 1)}
-                      </a>
-                    </dd>
-                  </div>
-
-                  <div className="band">
-                    <dt className="stamp">{en ? 'Mode' : 'Modalidad'}</dt>
-                    <dd className="mt-2 text-ink">
-                      {en ? 'Remote, with clients in any country' : 'Remoto, con clientes de cualquier país'}
-                      <span className="mt-2 block text-sm text-ink-muted">
-                        {en
-                          ? 'Remote with clients across Latin America and the United States.'
-                          : 'Remoto con clientes en Latinoamérica y Estados Unidos.'}
-                      </span>
-                    </dd>
-                  </div>
-
-                  <div className="band">
-                    <dt className="stamp">
-                      {en
-                        ? 'Time zone and response'
-                        : 'Zona horaria y respuesta'}
-                    </dt>
-                    <dd className="mt-2 text-ink">
-                      {t('responseTime')}
-                      <span className="mt-2 block text-sm text-ink-muted">
-                        {en
-                          ? 'I work remotely in GMT-6 — an overlap with nearly the whole working day in the United States and Latin America.'
-                          : 'Trabajo remoto en GMT-6: se traslapa con casi todo el horario laboral de Estados Unidos y Latinoamérica.'}
-                      </span>
-                    </dd>
-                  </div>
-                </dl>
-
-                <h2 className="mt-14 text-d2 text-ink">{t('social')}</h2>
-
-                <ul className="reveal-stagger mt-8">
-                  {profiles.map((profile) => (
-                    <li key={profile.name}>
-                      <a
-                        href={profile.href}
-                        target="_blank"
-                        rel={profile.rel}
-                        className="band group flex items-baseline justify-between gap-4"
-                      >
-                        <span>
-                          <span className="text-ink">{profile.name}</span>
-                          <span className="mt-1 block text-sm text-ink-subtle">
-                            {profile.hint}
-                          </span>
-                        </span>
-                        {/* Sin caja que se eleve: avanza el trazo. */}
-                        <span
-                          aria-hidden="true"
-                          className="stamp shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5"
-                        >
-                          ↗
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Misma fila que LinkedIn y GitHub: un destino más de
-                    perfil, no un canal de contratación. */}
-                <p className="mt-8">
-                  <Link className="link-stylus" href="/enlaces">
-                    {en
-                      ? 'All public profiles on one page'
-                      : 'Todos los perfiles públicos en una página'}{' '}
-                    →
-                  </Link>
-                </p>
               </aside>
             </div>
           </section>

@@ -18,10 +18,21 @@ import { sendLead, type LeadResult } from '@/lib/contact'
 
 export type EnvioEstado = LeadResult | null
 
+/** Mismo piso que `MIN_FILL_MS` en lead-form.tsx. */
+const MIN_FILL_MS = 2500
+
+/** El tiempo lo mide el navegador. Si falta o no es un número, el POST no salió del formulario. */
+function tooFast(formData: FormData): boolean {
+  const raw = formData.get('elapsed_ms')
+  const elapsed = typeof raw === 'string' && raw !== '' ? Number(raw) : NaN
+  return !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS
+}
+
 export async function enviarMensaje(
   _previo: EnvioEstado,
   formData: FormData
 ): Promise<EnvioEstado> {
+  if (tooFast(formData)) return 'rechazado'
   return sendLead(
     {
       nombre: String(formData.get('nombre') ?? ''),
@@ -36,6 +47,6 @@ export async function enviarMensaje(
       landing_page: String(formData.get('landing_page') ?? ''),
       locale: String(formData.get('locale') ?? 'es'),
     },
-    String(formData.get('organizacion') ?? '')
+    String(formData.get('company_website') ?? '')
   )
 }

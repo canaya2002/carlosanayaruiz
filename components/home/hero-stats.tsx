@@ -4,6 +4,10 @@ import type { CSSProperties } from 'react'
  * Cifras reales confirmadas por Carlos (14-dic-2026). Ronda 10: cuentan solas
  * al cargar (CSS @property, 0 JS); el valor final va en el HTML para
  * buscadores y lectores de pantalla.
+ *
+ * Las unidades visibles (USD, K) las pinta CSS desde `data-u`. Como nodos de
+ * texto, el HTML decía «USD 150K» y enseguida «USD K»: así lo leía cualquier
+ * extractor de texto.
  */
 function N({ to, pre = '', post = '' }: { to: number; pre?: string; post?: string }) {
   return (
@@ -14,9 +18,9 @@ function N({ to, pre = '', post = '' }: { to: number; pre?: string; post?: strin
         {post}
       </span>
       <span aria-hidden="true">
-        {pre ? <small className="r10-unit">{pre}</small> : null}
+        {pre ? <small className="r10-unit" data-u={pre} /> : null}
         <span className="r9-count r10-count" style={{ ['--to' as string]: to, ['--len' as string]: String(to).length } as CSSProperties} />
-        {post}
+        {post ? <span className="r10-unit-post" data-u={post} /> : null}
       </span>
     </strong>
   )

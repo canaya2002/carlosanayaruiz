@@ -99,6 +99,8 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
     es: 'Servicios profesionales',
     en: 'Professional services',
   },
+  despachosContables: { es: 'Despachos contables y fiscales', en: 'Accounting and tax firms' },
+  diagnostico: { es: 'Diagnóstico B2B en cuatro preguntas', en: 'Four-question B2B diagnostic' },
   salud: { es: 'Salud', en: 'Healthcare' },
   enlaces: { es: 'Enlaces', en: 'Links' },
   solucionDespachos: {

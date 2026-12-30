@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { enviarMensaje, type EnvioEstado } from '@/app/[locale]/lead-action'
 import { track } from '@/lib/measure'
 import { fbqTrack } from '@/lib/meta'
@@ -32,6 +32,9 @@ export interface LeadCopy {
   sinConfigurar: string
   error: string
 }
+
+/** Nadie llena este formulario en menos de esto. El servidor aplica el mismo piso. */
+const MIN_FILL_MS = 2500
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -70,6 +73,10 @@ export function LeadForm({
   const [network, setNetwork] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const base = useId()
+  const mountedAt = useRef<number | null>(null)
+  useEffect(() => {
+    mountedAt.current = performance.now()
+  }, [])
   const v = hints(locale)
 
   const mensaje = estado
@@ -118,11 +125,24 @@ export function LeadForm({
       setNetwork(false)
       return
     }
+    /* Antibot: cebo lleno o envío más rápido que una persona. Se responde como
+       si hubiera salido (un error haría que el bot reintente) y no se manda
+       nada: ni al servidor, ni a GA4, ni a Meta. */
+    const elapsed = mountedAt.current === null ? 0 : Math.round(performance.now() - mountedAt.current)
+    if (String(data.get('company_website') ?? '') !== '' || elapsed < MIN_FILL_MS) {
+      setNetwork(false)
+      setEstado('rechazado')
+      return
+    }
+    data.set('elapsed_ms', String(elapsed))
     setEnviando(true)
     setNetwork(false)
     try {
       const result = await enviarMensaje(null, data)
-      if (result === 'ok') track('generate_lead', { form_name: 'contact' })
+      if (result === 'ok') {
+        track('contact_form_submit_verified', { form_name: 'contact' })
+        track('generate_lead', { form_name: 'contact' })
+      }
       if (result === 'ok') fbqTrack('Lead', { content_name: 'contact_form' })
       setEstado(result)
       if (result === 'ok') {
@@ -258,10 +278,10 @@ export function LeadForm({
       </label>
 
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="lead-organizacion">Organización</label>
+        <label htmlFor={`${base}-company-website`}>Company website</label>
         <input
-          id="lead-organizacion"
-          name="organizacion"
+          id={`${base}-company-website`}
+          name="company_website"
           type="text"
           tabIndex={-1}
           autoComplete="off"

@@ -17,6 +17,7 @@ import './trust.css'
 import './cro.css'
 import './v7-editorial.css'
 import './books.css'
+import './diagnostic.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return children

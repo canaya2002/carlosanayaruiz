@@ -42,6 +42,7 @@ import { Tabs } from '@/components/interactive/tabs'
 import { Tilt } from '@/components/interactive/tilt'
 import { Count } from '@/components/interactive/count'
 import { HydrateNear } from '@/components/motion/hydrate-near'
+import { B2BDiagnostic, type DiagnosticVertical } from '@/components/sections/b2b-diagnostic'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
 import type { StaticPathname } from '@/i18n/routing'
 
@@ -82,6 +83,11 @@ const INDUSTRY_DEMO: Record<IndustryId, { kind: DemoKind; es: [string, string]; 
     es: ['Expedientes con estado visible', 'Filtra por etapa y mueve un expediente: el cliente ve dónde está sin escribir.'],
     en: ['Matters with a visible status', 'Filter by stage and move a matter along: the client sees where it is without writing.'],
   },
+  'despachos-contables': {
+    kind: 'flow:invoice',
+    es: ['Una factura que se revisa sola', 'Ejecuta el flujo: lee el documento, valida los datos y se detiene cuando algo no cuadra para que lo apruebe una persona.'],
+    en: ['An invoice that checks itself', 'Run the flow: it reads the document, validates the data, and stops for a person when something does not match.'],
+  },
 }
 
 const INDUSTRY_VISUAL: Record<IndustryId, VisualKind> = {
@@ -91,6 +97,7 @@ const INDUSTRY_VISUAL: Record<IndustryId, VisualKind> = {
   manufactura: 'line',
   salud: 'agenda',
   'servicios-profesionales': 'matters',
+  'despachos-contables': 'pipeline-invoices',
 }
 
 /** Una foto real por giro (Pexels, ver public/photos/CREDITS.md). */
@@ -101,6 +108,31 @@ const INDUSTRY_PHOTO: Record<IndustryId, PhotoKey> = {
   manufactura: 'ind-manufactura',
   salud: 'ind-salud',
   'servicios-profesionales': 'ind-servicios',
+  'despachos-contables': 'caso-facturas',
+}
+
+/** Los tres giros con diagnóstico propio y la solución que lo detalla. */
+const INDUSTRY_DIAGNOSTIC: Partial<
+  Record<IndustryId, { vertical: DiagnosticVertical; solution: StaticPathname; es: string; en: string }>
+> = {
+  distribuidores: {
+    vertical: 'distribucion',
+    solution: '/soluciones/portal-pedidos-cobranza-distribuidoras',
+    es: 'Portal de pedidos y cobranza para distribuidoras',
+    en: 'Order portal and collections for distributors',
+  },
+  manufactura: {
+    vertical: 'manufactura',
+    solution: '/soluciones/cotizador-produccion-manufactura',
+    es: 'Cotizador y control de producción para manufactura',
+    en: 'Quoting and production control for manufacturing',
+  },
+  'despachos-contables': {
+    vertical: 'despacho',
+    solution: '/soluciones/automatizacion-despachos-contables',
+    es: 'Automatización para despachos contables, paso a paso',
+    en: 'Automation for accounting firms, step by step',
+  },
 }
 
 const PRICE_INCLUDES: Record<PriceId, { es: string[]; en: string[] }> = {
@@ -412,6 +444,7 @@ export async function IndustryView({
   const row = industryById(id)
   const copy = en ? row.en : row.es
   const demos = getDemos(locale).filter((demo) => copy.demos.includes(demo.slug))
+  const diagnostic = INDUSTRY_DIAGNOSTIC[row.id]
   const pageUrl = routeUrl(row.route, locale)
   const graph = {
     '@context': 'https://schema.org',
@@ -458,11 +491,21 @@ export async function IndustryView({
                     <li key={pain}>{pain}</li>
                   ))}
                 </ul>
-                <p className="mt-10">
+                <p className="mt-10 flex flex-wrap items-center gap-3">
                   <AgendaCta location="industry" className="btn-primary">
                     {en ? 'Book 15 minutes' : 'Agenda 15 minutos'}
                     <span className="btn-arrow" aria-hidden="true">→</span>
                   </AgendaCta>
+                  {diagnostic ? (
+                    <WhatsAppCta
+                      placement={`industry-${row.id}`}
+                      message={
+                        en
+                          ? `Hi Carlos, I came from your ${copy.name.toLowerCase()} page. The process I want to fix is `
+                          : `Hola Carlos, vengo de tu página de ${copy.name.toLowerCase()}. El proceso que quiero arreglar es `
+                      }
+                    />
+                  ) : null}
                 </p>
               </div>
               <aside className="margin margin-sticky">
@@ -484,6 +527,31 @@ export async function IndustryView({
               ))}
             </ol>
           </section>
+
+          {diagnostic ? (
+            <section
+              id="diagnostico"
+              className="border-t border-hairline px-(--gutter) pb-20 pt-14 sm:px-10"
+              aria-labelledby="diagnostico-title"
+            >
+              <h2 id="diagnostico-title" className="max-w-[20ch] text-d1 text-ink">
+                {en ? 'What would you fix first?' : '¿Qué conviene arreglar primero?'}
+              </h2>
+              <p className="mt-6 max-w-[54ch] text-lead text-ink-muted">
+                {en
+                  ? 'Answer a few quick questions about your operation and get a suggested first version, ready to discuss.'
+                  : 'Responde unas preguntas rápidas sobre tu operación y recibe una propuesta de primera versión, lista para platicarla.'}
+              </p>
+              <div className="mt-10">
+                <B2BDiagnostic locale={locale} vertical={diagnostic.vertical} placement={`diagnostico-${row.id}`} />
+              </div>
+              <p className="mt-8">
+                <Link className="link-stylus" href={diagnostic.solution}>
+                  {en ? diagnostic.en : diagnostic.es} →
+                </Link>
+              </p>
+            </section>
+          ) : null}
 
           <DemoSection
             id={`demo-${row.id}`}
@@ -620,7 +688,7 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
           <section className="hero-in relative px-(--gutter) pt-16 pb-20 sm:px-10">
             <div className="ledger">
               <div className="min-w-0">
-                <p className="stamp">{en ? 'six industries' : 'seis industrias'}</p>
+                <p className="stamp">{en ? 'industries' : 'industrias'}</p>
                 <h1 className="mt-6 max-w-[14ch] text-hero text-ink">
                   {en ? 'The work, by industry' : 'El trabajo, por industria'}
                 </h1>
@@ -668,7 +736,7 @@ export async function IndustriesPage({ params }: { params: Promise<{ locale: str
           </section>
 
           {/* ═══ UNA DEMO POR GIRO (ronda 5) ═══
-              Pestañas: los seis paneles van en el HTML servido; solo se
+              Pestañas: todos los paneles van en el HTML servido; solo se
               muestran y ocultan. Se hidrata al acercarse. */}
           <HydrateNear target="#demos-giro">
             <section
@@ -725,6 +793,7 @@ function routeHref(route: Industry['route']): StaticPathname {
     manufactura: '/manufactura',
     logistica: '/logistica',
     serviciosProfesionales: '/servicios-profesionales',
+    despachosContables: '/despachos-contables',
     salud: '/salud',
   }
   return map[route]

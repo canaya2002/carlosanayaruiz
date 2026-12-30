@@ -94,6 +94,8 @@ export function clusterOf(n) {
  *   · 102–105 → commit 9c55bde (2026-12-14 13:35:10 -06:00)
  *   · 106–111 → commit d6b9a95 (2026-12-15 00:12:33 -06:00)
  *   · 112     → commit 9011d0b (2026-12-15 00:44:41 -06:00)
+ * 113 y 114 llevan la hora en que se escribieron (30/12/2026). Desde ellos el
+ * cron filtra por número: solo los de la serie (n ≤ 100) salen por correo.
  * El 101 no está aquí: conserva la suya hasta que Carlos decida.
  */
 export const FECHAS_DE_CREACION = {
@@ -109,6 +111,8 @@ export const FECHAS_DE_CREACION = {
   110: '2026-12-15T06:12:33Z',
   111: '2026-12-15T06:12:33Z',
   112: '2026-12-15T06:44:41Z',
+  113: '2026-12-30T04:10:10Z',
+  114: '2026-12-30T04:10:11Z',
 }
 
 /** ¿Es la fecha real de creación declarada para ese número? */

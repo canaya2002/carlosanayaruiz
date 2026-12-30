@@ -1,14 +1,14 @@
 ---
 n: 9
 title: "Chatbot de ventas con IA: cómo construir uno que realmente venda"
-seoTitle: "Chatbot de ventas con IA: cómo vender más con chatbots"
+seoTitle: "Chatbot de ventas con IA para empresas: costo y diseño"
 slug: "chatbot-con-inteligencia-artificial-que-vende"
-description: "Qué es un chatbot de ventas con IA, cómo califica prospectos, cotiza y da seguimiento, cuánto cuesta en México y cuándo no conviene."
+description: "Chatbot de ventas con IA que responde, califica y cotiza con tus datos: cómo se diseña, qué precio tiene en México y cuándo conviene. Primera versión sin costo."
 category: "Inteligencia Artificial"
 keyword: "chatbot de ventas con ia"
 tipo: "satelite"
 tags: ["chatbot","ventas","atención a clientes","automatización"]
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-30"
 ---
 
 
@@ -86,6 +86,14 @@ Antes de hablar de modelos, separa los dos tipos. Un **chatbot de flujos** sigue
 | Datos sensibles o regulados | Respuestas solo desde contenido validado y revisión humana |
 
 Las herramientas SaaS cobran una mensualidad y resuelven bien el caso de flujos. Un chatbot a la medida conviene cuando necesita leer tu inventario, tus listas de precios o tu CRM, que es donde un bot genérico se queda corto. La integración es la que te deja [conectar el chatbot con tu ERP o CRM](/es/integraciones-api-erp). Ese tipo de bot, conectado a tus sistemas, es trabajo de [desarrollo a la medida](/es/consultora-de-software-mexico), no de un plugin.
+
+---
+
+### Qué necesita para cotizar con precios y existencias
+
+Un bot que cotiza lee tu lista de precios y tu inventario en el momento de la pregunta. Eso pide una conexión con tu sistema, sea CONTPAQi, Aspel, SAP Business One u otro. Las vías posibles están en [integraciones con API y ERP](/es/integraciones-api-erp). Si vendes por mayoreo, el bot suele ser la puerta de entrada y el pedido se termina en un portal con precios por cliente; ese caso está en [software para distribuidores](/es/distribuidores).
+
+¿Quieres saber si tu caso da para un bot? [Mándame por WhatsApp tus preguntas más repetidas](https://wa.me/525569201203?text=Hola%20Carlos%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20chatbots%20de%20ventas.%20Estas%20son%20las%20preguntas%20que%20m%C3%A1s%20nos%20hacen%3A) o [agenda 15 minutos](/es/agenda).
 
 ---
 

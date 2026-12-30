@@ -10,6 +10,9 @@ import { track } from '@/lib/measure'
  *  · click_agenda en enlaces a Cal.com. Los botones «Agenda 15 minutos»
  *    (AgendaCta: cabecera, barra fija de móvil y en línea) ya lo envían ellos
  *    mismos con su ubicación; llevan data-agenda-cta y aquí se saltan.
+ * Un clic no es una conversión: `book_call` solo sale cuando Cal.com confirma la
+ * reserva (cal-embed-shell / cal-booking) y el lead, cuando el formulario se
+ * entrega (`contact_form_submit_verified`).
  * lib/measure.ts añade page_path y las UTM de la sesión a todo evento.
  */
 function locationOf(anchor: HTMLElement): string {
@@ -38,25 +41,10 @@ export function ConversionClicks() {
       }
       if (href.includes('cal.com')) {
         track('click_agenda', { link_url: href.split('?')[0], cta_location, location: cta_location })
-        track('book_call', {
-          method: 'cal_cta',
-          link_url: href.split('?')[0],
-          cta_location,
-          location: cta_location,
-          page: window.location.pathname,
-        })
         return
       }
       if (/wa\.me|api\.whatsapp\.com|whatsapp\.com/i.test(href)) {
         track('click_whatsapp', {
-          link_url: href.split('?')[0],
-          cta_location,
-          placement: cta_location,
-          page: window.location.pathname,
-        })
-        track('generate_lead', {
-          method: 'whatsapp',
-          lead_source: 'whatsapp',
           link_url: href.split('?')[0],
           cta_location,
           placement: cta_location,

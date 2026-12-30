@@ -100,12 +100,12 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
 
   // Entity / conversion.
   sobreMi: { changeFrequency: 'monthly', priority: 0.7 },
-  contacto: { changeFrequency: 'yearly', priority: 0.7 },
+  contacto: { changeFrequency: 'yearly', priority: 0.7, lastModified: '2026-12-30' },
   agenda: { changeFrequency: 'monthly', priority: 0.7 },
   /* La página de enlaces nació después de CONTENT_UPDATED. */
   enlaces: { changeFrequency: 'monthly', priority: 0.5, lastModified: '2026-12-25' },
   libros: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-29' },
-  cursos: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-29' },
+  cursos: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-30' },
   /* 0.8 y no 0.9. Salía empatada con las cuatro páginas de servicio y POR
      ENCIMA de `/es/servicios` (0.8), que es el hub que reparte hacia ellas. Y
      el comentario de esta tabla describe /proyectos como página de CONFIANZA,
@@ -129,11 +129,12 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   precios: { changeFrequency: 'monthly', priority: 0.8 },
   aliados: { changeFrequency: 'monthly', priority: 0.6 },
   industrias: { changeFrequency: 'monthly', priority: 0.7 },
-  distribuidores: { changeFrequency: 'monthly', priority: 0.8 },
+  distribuidores: { changeFrequency: 'monthly', priority: 0.8, lastModified: '2026-12-30' },
   construccion: { changeFrequency: 'monthly', priority: 0.8 },
-  manufactura: { changeFrequency: 'monthly', priority: 0.8 },
+  manufactura: { changeFrequency: 'monthly', priority: 0.8, lastModified: '2026-12-30' },
   logistica: { changeFrequency: 'monthly', priority: 0.8 },
   serviciosProfesionales: { changeFrequency: 'monthly', priority: 0.8 },
+  despachosContables: { changeFrequency: 'monthly', priority: 0.8, lastModified: '2026-12-30' },
   salud: { changeFrequency: 'monthly', priority: 0.8 },
 
   // Legal. Indexable (they are part of a trustworthy business footprint)
@@ -163,6 +164,7 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   solucionDistribuidoras: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
   solucionManufactura: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
   primeraVersion: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
+  diagnostico: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-30' },
   cfdiExcel: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-25' },
 }
 

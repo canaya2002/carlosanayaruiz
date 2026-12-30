@@ -1,0 +1,53 @@
+/* ═══ DIAGNÓSTICO B2B (components/sections/b2b-diagnostic.tsx) ═══
+   Mismo papel, tinta y acento que el formulario de contacto. */
+.dx {
+  max-width: 44rem;
+  min-height: 27rem;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ed-line);
+  border-radius: 24px;
+  background: #fbf9f5;
+}
+.dx-bar { height: 2px; margin-top: 0.9rem; background: var(--ed-line); }
+.dx-bar i { display: block; height: 100%; background: var(--ed-accent); transform-origin: left; transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.dx-title { margin: 1.5rem 0 0; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 600; color: var(--ed-ink); text-wrap: balance; }
+.dx-title:focus { outline: none; }
+.dx-options { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+.dx-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3rem; padding: 0.7rem 1rem; text-align: left; font: inherit; color: var(--ed-ink);
+  background: #fff; border: 1px solid #8a8478; border-radius: 0.5rem; cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.dx-option:hover, .dx-option[aria-pressed='true'] { border-color: var(--ed-accent); background: #f3f5fd; }
+.dx-option:focus-visible, .dx-back:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: 2px; }
+.dx-text { margin: 1rem 0 0; max-width: 58ch; line-height: 1.55; color: var(--ed-ink-2); }
+.dx-summary { display: grid; gap: 0.75rem 1.5rem; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--ed-line); }
+.dx-summary dt { font-size: 0.8rem; color: var(--ed-muted); }
+.dx-summary dd { margin: 0.1rem 0 0; color: var(--ed-ink); }
+.dx-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.dx-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: auto 0 0; padding-top: 1.25rem; font-size: 0.9rem; color: var(--ed-muted); }
+.dx-back { min-height: 2.75rem; padding: 0; font: inherit; color: var(--ed-ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.dx-hero { display: grid; gap: 2.5rem; }
+@media (min-width: 40rem) {
+  .dx-options { grid-template-columns: 1fr 1fr; }
+  .dx-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 68rem) {
+  .dx-hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dx-bar i, .dx-option { transition: none; }
+}
+
+/* ═══ CONTACTO: titular y formulario en la primera pantalla ═══ */
+.contact-hero { display: grid; gap: 3rem; }
+.contact-profiles { margin-top: 3.5rem; }
+@media (min-width: 68rem) {
+  .contact-profiles { margin-top: 0; }
+  .contact-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .contact-hero h1 { font-size: clamp(2.5rem, 3.6vw, 3.6rem); }
+  .contact-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
+}

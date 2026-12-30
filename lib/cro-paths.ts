@@ -14,6 +14,8 @@ export const CRO_LANDING_PATHS = [
   '/soluciones/cotizador-produccion-manufactura',
   '/primera-version-5-dias',
   '/agenda',
+  '/diagnostico',
+  '/diagnostic',
 ] as const
 
 export function isCroLandingPath(path: string): boolean {

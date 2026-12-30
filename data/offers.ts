@@ -139,6 +139,7 @@ export type IndustryId =
   | 'manufactura'
   | 'logistica'
   | 'servicios-profesionales'
+  | 'despachos-contables'
   | 'salud'
 
 export interface IndustryCopy {
@@ -163,6 +164,7 @@ export interface Industry {
     | 'manufactura'
     | 'logistica'
     | 'serviciosProfesionales'
+    | 'despachosContables'
     | 'salud'
   plate: 'board' | 'portal' | 'flow'
   es: IndustryCopy
@@ -559,7 +561,7 @@ export const INDUSTRIES: readonly Industry[] = [
     es: {
       name: 'Servicios profesionales',
       title: 'Software para despachos contables y legales',
-      seoTitle: 'Software para despachos contables | Carlos Anaya Ruiz',
+      seoTitle: 'Software para despachos legales y de consultoría',
       description:
         'Para un despacho —contable, legal, de arquitectura— que recibe el expediente por correo y no tiene un lugar donde el cliente vea qué falta.',
       pains: [
@@ -642,6 +644,126 @@ export const INDUSTRIES: readonly Industry[] = [
           question: 'Is this the firm where I worked?',
           answer:
             'No. The demos on this page are concepts. They name no client, and they are not the US immigration law firm where I worked.',
+        },
+      ],
+    },
+  },
+  {
+    id: 'despachos-contables',
+    route: 'despachosContables',
+    plate: 'portal',
+    es: {
+      name: 'Despachos contables',
+      title: 'Software para despachos contables y fiscales',
+      seoTitle: 'Software para despachos contables y fiscales en México',
+      description:
+        'Para un despacho contable o fiscal que cada mes persigue estados de cuenta, XML y constancias por correo y WhatsApp antes de poder cerrar.',
+      pains: [
+        'El cierre arranca tarde porque los documentos del cliente llegan en partes y por canales distintos.',
+        'Los CFDI se descargan, se renombran y se cruzan contra una hoja que revisa una sola persona.',
+        'El cliente pregunta si ya se presentó su declaración y alguien del equipo deja lo que está haciendo para contestar.',
+      ],
+      builds: [
+        {
+          name: 'Portal de documentos del mes',
+          detail:
+            'Cada cliente ve qué le falta entregar, lo sube y el despacho recibe el expediente completo en un solo lugar.',
+        },
+        {
+          name: 'Recordatorios por obligación',
+          detail:
+            'Un aviso por correo o por la API de WhatsApp Business del despacho cuando se acerca la fecha y falta un documento.',
+        },
+        {
+          name: 'Revisión de CFDI',
+          detail:
+            'Los XML se leen, se ordenan por emisor y periodo, y lo que no cuadra queda marcado para que lo revise un contador.',
+        },
+        {
+          name: 'Puente con CONTPAQi, Aspel o Excel',
+          detail:
+            'Se lee lo que tu versión permite exportar o consultar. La contabilidad se queda en el sistema que ya usas.',
+        },
+      ],
+      demos: ['demo-tijuana-contabilidad'],
+      prices: ['first', 'portal', 'automation', 'dashboard'],
+      faq: [
+        {
+          question: '¿Reemplaza a CONTPAQi o a Aspel?',
+          answer:
+            'No. La contabilidad y la nómina siguen en tu sistema. El portal ordena lo que pasa antes y después: pedir documentos, revisarlos y entregar resultados al cliente.',
+        },
+        {
+          question: '¿Presenta declaraciones ante el SAT?',
+          answer:
+            'No. El software reúne, ordena y marca diferencias. El criterio fiscal y la presentación de cada declaración son del contador responsable.',
+        },
+        {
+          question: '¿Cómo se cuida la información de mis clientes?',
+          answer:
+            'Cada cliente entra solo a su expediente, los permisos se definen por rol y queda registro de quién subió o abrió un documento. Para la primera versión se puede trabajar con datos de prueba o anonimizados.',
+        },
+        {
+          question: '¿Cuánto cuesta un portal para mi despacho?',
+          answer:
+            'Un portal de clientes parte de $45,000 MXN más IVA. Antes ves una primera versión sin costo sobre un proceso de tu despacho, en 5 días hábiles.',
+        },
+        {
+          question: '¿Qué incluye la primera versión?',
+          answer:
+            'Un proceso. Por ejemplo, la entrega de documentos del mes para un grupo pequeño de clientes. El resto se escribe en el alcance si decides seguir.',
+        },
+      ],
+    },
+    en: {
+      name: 'Accounting firms',
+      title: 'Software for accounting and tax firms',
+      description:
+        'For an accounting or tax firm in Mexico that chases bank statements, XML invoices, and tax certificates by email and WhatsApp before it can close the month.',
+      pains: [
+        'The close starts late because client documents arrive in pieces, through different channels.',
+        'CFDI invoices are downloaded, renamed, and matched against a spreadsheet that one person checks.',
+        'The client asks whether their return was filed, and someone on the team stops working to answer.',
+      ],
+      builds: [
+        {
+          name: 'Monthly document portal',
+          detail:
+            'Each client sees what is still missing, uploads it, and the firm gets the full file in one place.',
+        },
+        {
+          name: 'Reminders by filing',
+          detail:
+            'A notice by email or through the firm’s own WhatsApp Business API when a date is close and a document is missing.',
+        },
+        {
+          name: 'CFDI review',
+          detail:
+            'XML files are read and sorted by issuer and period, and anything that does not match is flagged for an accountant.',
+        },
+        {
+          name: 'Bridge to CONTPAQi, Aspel, or Excel',
+          detail:
+            'It reads what your version lets you export or query. The books stay in the system you already use.',
+        },
+      ],
+      demos: ['demo-tijuana-contabilidad'],
+      prices: ['first', 'portal', 'automation', 'dashboard'],
+      faq: [
+        {
+          question: 'Does it replace CONTPAQi or Aspel?',
+          answer:
+            'No. Accounting and payroll stay in your system. The portal organizes what happens before and after: requesting documents, reviewing them, and delivering results to the client.',
+        },
+        {
+          question: 'Does it file tax returns?',
+          answer:
+            'No. The software gathers, sorts, and flags differences. Tax judgment and every filing belong to the accountant in charge.',
+        },
+        {
+          question: 'How is client information protected?',
+          answer:
+            'Each client can open only their own file, permissions are set by role, and there is a record of who uploaded or opened a document. The first version can run on test or anonymized data.',
         },
       ],
     },

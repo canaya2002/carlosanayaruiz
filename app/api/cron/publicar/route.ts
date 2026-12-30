@@ -72,6 +72,13 @@ const VENTANA_MS = 8 * 24 * 60 * 60 * 1000
  */
 const MAX_CORREOS = 2
 
+/**
+ * Solo la serie (n ≤ 100) sale por correo. Los artículos con fecha propia se
+ * publican al desplegar y nadie ha aprobado mandarlos a la lista; antes eso se
+ * evitaba eligiendo fechas que no cayeran entre los dos más recientes.
+ */
+const ULTIMO_DE_LA_SERIE = 100
+
 function origenDelSitio(): string {
   return (
     envOpt(process.env.NEXT_PUBLIC_SITE_URL) ??
@@ -263,6 +270,7 @@ export async function GET(request: Request) {
   /* 3. Enviar. Solo lo que de verdad responde 200: anunciar por correo una
         URL que devuelve 404 es el peor resultado posible de todo esto. */
   const enviables = recientes
+    .filter((p) => p.n <= ULTIMO_DE_LA_SERIE)
     .filter((p) => calentadas.find((c) => c.slug === p.slug)?.status === 200)
     // Del más reciente hacia atrás, y con tope: ver MAX_CORREOS.
     .slice(-MAX_CORREOS)

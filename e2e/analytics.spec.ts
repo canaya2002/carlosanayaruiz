@@ -83,6 +83,8 @@ test('click_agenda fires exactly once from the hero CTA', async ({ page }) => {
   await page.waitForURL('**/agenda')
   await page.waitForTimeout(600)
   expect(await gtagCount(page, 'click_agenda')).toBe(1)
+  // Un clic no es una reserva.
+  expect(await gtagCount(page, 'book_call')).toBe(0)
 })
 
 test('click_whatsapp fires exactly once from the hero', async ({ page }) => {
@@ -98,6 +100,7 @@ test('click_whatsapp fires exactly once from the hero', async ({ page }) => {
   await page.locator('.hero-screen a[href*="wa.me/525569201203"]').first().click()
   await page.waitForTimeout(300)
   expect(await gtagCount(page, 'click_whatsapp')).toBe(2)
+  expect(await gtagCount(page, 'generate_lead')).toBe(0)
 })
 
 test('book_call fires exactly once per Cal.com booking', async ({ page }) => {
@@ -110,14 +113,16 @@ test('book_call fires exactly once per Cal.com booking', async ({ page }) => {
   expect(await gtagCount(page, 'book_call')).toBe(1)
 })
 
-test('generate_lead fires exactly once when the form is delivered', async ({ page }) => {
+/** Responde a la Server Action con «ok» en el formato RSC y cuenta los envíos. */
+async function openForm(page: Page) {
+  const posts: string[] = []
   await page.goto('/es/contacto')
   await page.waitForLoadState('networkidle')
-  // Sin claves de Resend en local la entrega real no ocurre: se responde a la
-  // Server Action con el resultado «ok» en el formato RSC de Next.
+  // Sin claves de Resend en local la entrega real no ocurre.
   await page.route('**/es/contacto', async (route) => {
     const request = route.request()
     if (request.method() !== 'POST' || !request.headers()['next-action']) return route.continue()
+    posts.push(request.url())
     await route.fulfill({
       status: 200,
       headers: { 'content-type': 'text/x-component' },
@@ -128,10 +133,44 @@ test('generate_lead fires exactly once when the form is delivered', async ({ pag
   await form.locator('input[name="nombre"]').fill('Prueba E2E')
   await form.locator('input[name="email"]').fill('prueba@example.com')
   await form.locator('textarea[name="mensaje"]').fill('Mensaje de prueba automatizada.')
+  return { form, posts }
+}
+
+test('a delivered form fires the verified event and generate_lead once', async ({ page }) => {
+  const { form, posts } = await openForm(page)
+  await page.waitForTimeout(2600)
   await form.locator('button[type="submit"]').click()
-  await expect.poll(() => gtagCount(page, 'generate_lead'), { timeout: 8000 }).toBe(1)
+  await expect.poll(() => gtagCount(page, 'contact_form_submit_verified'), { timeout: 8000 }).toBe(1)
   await page.waitForTimeout(800)
+  expect(await gtagCount(page, 'contact_form_submit_verified')).toBe(1)
   expect(await gtagCount(page, 'generate_lead')).toBe(1)
+  expect((await lastParams(page, 'contact_form_submit_verified'))?.form_name).toBe('contact')
+  expect(posts).toHaveLength(1)
+})
+
+test('a filled honeypot sends nothing and fires no lead event', async ({ page }) => {
+  const { form, posts } = await openForm(page)
+  await form.locator('input[name="company_website"]').evaluate((el) => {
+    ;(el as HTMLInputElement).value = 'https://spam.example'
+  })
+  await page.waitForTimeout(2600)
+  await form.locator('button[type="submit"]').click()
+  await page.waitForTimeout(800)
+  expect(posts).toHaveLength(0)
+  expect(await gtagCount(page, 'contact_form_submit_verified')).toBe(0)
+  expect(await gtagCount(page, 'generate_lead')).toBe(0)
+})
+
+test('a submit faster than a person sends nothing', async ({ page }) => {
+  // El reloj de la página se congela: el envío ocurre «al instante» de montar.
+  await page.addInitScript(() => {
+    performance.now = () => 1000
+  })
+  const { form, posts } = await openForm(page)
+  await form.locator('button[type="submit"]').click()
+  await page.waitForTimeout(800)
+  expect(posts).toHaveLength(0)
+  expect(await gtagCount(page, 'contact_form_submit_verified')).toBe(0)
 })
 
 async function lastParams(page: Page, name: string) {
@@ -198,4 +237,36 @@ test('click_email fires on mailto links', async ({ page }) => {
   await page.waitForTimeout(400)
   expect(await gtagCount(page, 'click_email')).toBe(1)
   expect((await lastParams(page, 'click_email'))?.page_path).toBe('/es/contacto')
+})
+
+test('B2B diagnostic sends one click per channel and nothing else', async ({ page }) => {
+  await page.goto('/es/diagnostico')
+  await blockWhatsApp(page)
+  const box = page.locator('.dx')
+  for (const name of ['Manufactura', 'Odoo', 'Juntar cifras para decidir', 'Por WhatsApp']) {
+    await box.getByRole('button', { name }).click()
+  }
+  const agenda = box.locator('a[href*="/es/agenda"]')
+  await expect(agenda).toHaveAttribute('href', /utm_source=sitio&utm_medium=interno&utm_campaign=diagnostico-b2b/)
+  const whatsapp = box.locator('a[href*="wa.me"]')
+  expect(decodeURIComponent((await whatsapp.getAttribute('href'))!)).toContain('Sistema: Odoo.')
+  await whatsapp.click()
+  await expect.poll(() => gtagCount(page, 'click_whatsapp')).toBe(1)
+  await agenda.click()
+  await expect.poll(() => gtagCount(page, 'click_agenda')).toBe(1)
+  for (const name of ['book_call', 'generate_lead', 'contact_form_submit_verified']) {
+    expect(await gtagCount(page, name), name).toBe(0)
+  }
+})
+
+test('B2B diagnostic keeps the ad that brought the visit', async ({ page }) => {
+  await page.goto('/es/distribuidores?utm_source=google&utm_campaign=ads&gclid=abc')
+  const box = page.locator('.dx')
+  for (const name of ['Aspel', 'Recapturar pedidos', 'Videollamada']) {
+    await box.getByRole('button', { name }).click()
+  }
+  await expect(box.locator('a[href*="/es/agenda"]')).toHaveAttribute(
+    'href',
+    '/es/agenda?utm_source=google&utm_campaign=ads&gclid=abc'
+  )
 })

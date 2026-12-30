@@ -6,6 +6,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { LaunchNotice } from '@/components/editorial/launch-notice'
+import { DevShowcase } from '@/components/sections/dev-showcase'
 import { LearningPath } from '@/components/editorial/learning-path'
 import { BOOK, bookSlug } from '@/data/books'
 import { getCourseModules, getTeachingCourse } from '@/data/teaching-courses'
@@ -124,6 +125,20 @@ export default async function CoursesPage({ params }: Props) {
               sizes="(min-width: 900px) 22rem, 90vw"
             />
           </figure>
+        </div>
+      </section>
+
+      <section className="bk-section" aria-labelledby="codigo">
+        <div className="bk-wrap">
+          <h2 id="codigo" className="bk-h2">{en ? 'Code and practice, now' : 'Código y práctica, desde hoy'}</h2>
+          <p className="bk-lead">
+            {en
+              ? 'While the course opens, you can read public code. If you already have a process to automate at work, start with the diagnostic.'
+              : 'Mientras abre el curso puedes leer código público. Si ya tienes un proceso por automatizar en tu empresa, empieza por el diagnóstico.'}
+          </p>
+          <div style={{ marginTop: '2rem' }}>
+            <DevShowcase en={en} from="cursos" hide="curso" />
+          </div>
         </div>
       </section>
 

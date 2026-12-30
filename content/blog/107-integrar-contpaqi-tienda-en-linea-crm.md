@@ -2,14 +2,14 @@
 n: 107
 title: "Cómo integrar CONTPAQi con tu tienda en línea o tu CRM"
 slug: "integrar-contpaqi-tienda-en-linea-crm"
-seoTitle: "Integrar CONTPAQi con tienda en línea o CRM: guía práctica"
-description: "Cómo integrar CONTPAQi con tienda en línea o CRM: SDK, API en la nube, catálogos SAT y reintentos. Primera versión sin costo; desde $15,000 MXN + IVA."
+seoTitle: "Integrar CONTPAQi con tu tienda en línea o CRM: vías y costo"
+description: "Conecta CONTPAQi con Shopify, WooCommerce, Mercado Libre o tu CRM y deja de recapturar pedidos. Vías por producto, riesgos y precio desde $15,000 MXN + IVA."
 category: "Automatización"
 keyword: "integrar contpaqi con tienda en línea"
 tipo: "satelite"
 tags: ["contpaqi","integraciones","ecommerce","crm","automatización"]
 publishedAt: "2026-12-15T06:12:33Z"
-updatedAt: "2026-12-26"
+updatedAt: "2026-12-30"
 cluster: "Automatización e IA agéntica"
 ---
 Para integrar CONTPAQi con tu tienda en línea o tu CRM, primero identifica qué producto y versión tienes: los de escritorio como Comercial Premium se integran con su SDK local y un servicio intermedio, y los productos en la nube se integran por API. Con eso claro, el flujo típico es pedido de la tienda → documento en CONTPAQi → factura, sin recaptura. En este artículo explicamos las vías de integración, una tabla por producto, los casos de Shopify, WooCommerce, Mercado Libre y CRM, y los riesgos que hay que resolver antes de programar.
@@ -41,6 +41,8 @@ Antes de diseñar, confirma con tu distribuidor qué incluye tu licencia y tu ve
 | Cualquiera, volumen bajo | Archivos o Excel con plantilla | Más barato, pero con revisión humana |
 
 Si el puente todavía es un lote de XML, el [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel) abre CFDI 4.0 y 3.3 en el navegador, sin subir las facturas. Sirve para revisar el lote antes de decidir si hace falta la integración.
+
+¿No sabes qué producto o versión tienes? [Manda una captura de la pantalla de inicio por WhatsApp](https://wa.me/525569201203?text=Hola%20Carlos%2C%20quiero%20integrar%20CONTPAQi%20con%20mi%20tienda%20o%20CRM.%20Mi%20producto%20y%20versi%C3%B3n%20son%3A) y te decimos qué vía aplica. El alcance completo del servicio está en [integraciones con API y ERP](/es/integraciones-api-erp).
 
 ### Cómo se ve la integración con tu tienda en línea
 
@@ -135,6 +137,8 @@ Si hoy alguien recaptura pedidos de la tienda en CONTPAQi, vale la pena medirlo.
 **[Agenda el diagnóstico y la primera versión sin costo →](/es/agenda)**
 
 Ver también: [lector de CFDI a Excel](/es/herramientas/cfdi-a-excel), [desarrollo de software en CDMX](/es/desarrollo-de-software-cdmx), [automatizar la facturación CFDI 4.0](/es/blog/automatizar-facturacion-cfdi-4-0), [casos de integraciones](/es/casos/integraciones) y [precios](/es/precios).
+
+Si vendes por mayoreo, revisa también el [software para distribuidores](/es/distribuidores) y la guía de [portal de pedidos B2B con CONTPAQi o Aspel SAE](/es/blog/portal-pedidos-b2b-contpaqi-aspel-sae-distribuidoras).
 
 Si tu ERP es SAP Business One y no CONTPAQi, lee [integración con SAP Business One](/es/blog/integracion-sap-business-one).
 

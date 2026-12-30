@@ -23,8 +23,7 @@ import { CroHubStrip } from '@/components/sections/cro-hub-strip'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { BentoGrid } from '@/components/visuals/bento'
 import { InkArt } from '@/components/visuals/renders'
-import { Visual } from '@/components/visuals/scenes'
-import { FinishDeck } from '@/components/acme/finish-deck'
+import { FinishDeckLazy, InkVisualLazy } from '@/components/home/deferred'
 import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
@@ -178,7 +177,7 @@ export default async function HomePage({ params }: Props) {
         <section className="ink-band">
           <InkArt />
           <div className="v8-ink-float r8-tilt r10-band-float" aria-hidden="true">
-            <Visual kind="portal-orders" en={en} compact />
+            <InkVisualLazy kind="portal-orders" en={en} compact />
           </div>
           <div className="page-ink-copy">
             <h2>
@@ -328,7 +327,7 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div className="saas-cta ed-cta-photo">
             <InkArt photo="cierre-escritorio" />
-            <FinishDeck en={en} />
+            <FinishDeckLazy en={en} />
             <p className="saas-cta-line">
               {en
                 ? 'The first version, at no cost.'
