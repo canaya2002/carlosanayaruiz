@@ -63,7 +63,7 @@ const COMMON_COMPARISON_ES: CroComparisonRow[] = [
     agency: 'Dependes de su configuración y custodia',
     saas: 'Nunca es tuyo',
     factory: 'Variable según contrato',
-    ours: '100% IP del cliente al contratar Fase 1',
+    ours: 'La propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato',
   },
   {
     label: 'Con quién trabajas',
@@ -94,7 +94,7 @@ const COMMON_COMPARISON_EN: CroComparisonRow[] = [
     agency: 'Dependent on agency setup',
     saas: 'You never own it',
     factory: 'Contract-dependent',
-    ours: '100% client IP ownership on Phase 1',
+    ours: 'The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract',
   },
   {
     label: 'Who you speak with',
@@ -315,7 +315,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
             {
               question: 'Who owns the source code and client data?',
               answer:
-                'You do. Upon hiring Phase 1, the repository lives in your own account with 100% client IP ownership, zero per-seat lock-in, and formal CFDI invoicing.',
+                'You do. Upon hiring Phase 1, the repository lives in your own account, with zero per-seat lock-in and formal CFDI invoicing. The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract.',
             },
             {
               question: 'Why are there no public client reviews yet?',
@@ -337,7 +337,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
             {
               question: '¿Quién es dueño del código y de la información del despacho?',
               answer:
-                'Tú al 100%. Al contratar Fase 1, el código vive en tu propio repositorio desde el día 1, sin rentas por usuario y con facturación CFDI formal (Persona Física con Actividad Empresarial).',
+                'La propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato. Al contratar Fase 1, el código vive en tu propio repositorio desde el día 1, sin rentas por usuario y con facturación CFDI formal (Persona Física con Actividad Empresarial).',
             },
             {
               question: '¿Por qué no muestran reseñas públicas todavía?',
@@ -399,9 +399,9 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           note: en ? 'Tested with your sample data' : 'Probada con tus datos de muestra',
         },
         {
-          value: '100%',
-          label: en ? 'client IP ownership' : 'propiedad intelectual tuya',
-          note: en ? 'No per-seat SaaS lock-in' : 'Sin rentas perpetuas por usuario',
+          value: en ? 'Your code' : 'Tu código',
+          label: en ? 'intellectual property transferred upon full payment' : 'propiedad intelectual transferida al liquidar el pago total',
+          note: en ? 'According to the contract' : 'Según contrato',
         },
       ],
       pains: en
@@ -501,7 +501,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
             {
               question: 'How do payments and IP ownership work?',
               answer:
-                'The 5-day first version is $0. If you move forward with Phase 1 (from $45,000 MXN), payments are split 30/40/30 by accepted milestone, the code lives in your repository from day 1, and 100% of IP belongs to your company.',
+                'The 5-day first version is $0. If you move forward with Phase 1 (from $45,000 MXN), payments are split 30/40/30 by accepted milestone, the code lives in your repository from day 1, and the intellectual property in the development is transferred to your company upon full payment, in accordance with the contract.',
             },
             {
               question: 'Will our sales reps and clients actually use it?',
@@ -523,7 +523,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
             {
               question: '¿Cómo funcionan los pagos y la propiedad del código?',
               answer:
-                'La primera versión en 5 días cuesta $0. Si decides avanzar a Fase 1 (desde $45,000 MXN), se paga 30/40/30 contra entregables aceptados, el código vive en tu repositorio desde el día 1 y el 100% de la IP es tuya.',
+                'La primera versión en 5 días cuesta $0. Si decides avanzar a Fase 1 (desde $45,000 MXN), se paga 30/40/30 contra entregables aceptados, el código vive en tu repositorio desde el día 1 y la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato.',
             },
             {
               question: '¿Qué pasa si después queremos crecer el sistema con nuevas funciones?',
@@ -585,9 +585,9 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           note: en ? 'Built with your costing rules' : 'Con tus reglas de costeo reales',
         },
         {
-          value: '100%',
-          label: en ? 'your own codebase' : 'código 100% tuyo',
-          note: en ? 'Zero vendor lock-in' : 'Repositorio en tu cuenta desde el día 1',
+          value: en ? 'Your code' : 'Tu código',
+          label: en ? 'intellectual property transferred upon full payment' : 'propiedad intelectual transferida al liquidar el pago total',
+          note: en ? 'According to the contract' : 'Según contrato',
         },
       ],
       pains: en
@@ -692,7 +692,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
             {
               question: 'Is our costing logic kept confidential?',
               answer:
-                'Strictly. We sign confidentiality terms, deploy into your own infrastructure/repository on Phase 1, and 100% of the intellectual property belongs to your company.',
+                'Strictly. We sign confidentiality terms, deploy into your own infrastructure/repository on Phase 1, and the intellectual property in the development is transferred to your company upon full payment, in accordance with the contract.',
             },
           ]
         : [
@@ -714,7 +714,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
             {
               question: '¿Cómo protegen la confidencialidad de nuestras fórmulas y márgenes?',
               answer:
-                'Firmamos confidencialidad, el código y los datos de Fase 1 viven en tu propio repositorio e infraestructura desde el día 1, y el 100% de la IP es de tu empresa.',
+                'Firmamos confidencialidad, el código y los datos de Fase 1 viven en tu propio repositorio e infraestructura desde el día 1, y la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato.',
             },
           ],
     }
@@ -736,8 +736,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
       ? 'Free First Version in 5 Business Days | Rules & Slots'
       : 'Primera Versión sin Costo en 5 Días Hábiles | Reglas y Cupos',
     metaDescription: en
-      ? 'Your working first version free in 5 business days: see your workflow running before paying. 3 slots per month, scope letter and 100% client IP ownership.'
-      : 'Tu primera versión funcional sin costo en 5 días hábiles: ves tu proceso funcionando antes de pagar. 3 cupos al mes, carta de alcance y 100% IP del cliente.',
+      ? 'Your working first version free in 5 business days: see your workflow running before paying. 3 slots per month, scope letter; the intellectual property in the development is transferred to the client upon full payment, in accordance with the contract.'
+      : 'Tu primera versión funcional sin costo en 5 días hábiles: ves tu proceso funcionando antes de pagar. 3 cupos al mes, carta de alcance; la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato.',
     subtitle: en
       ? 'No paid discovery deck, no blind 3-month contract: we build one critical workflow with your sample data in 5 business days. You decide with real software in front of you.'
       : 'Sin diagnóstico cobrado ni contrato a ciegas: construimos un flujo crítico con tus datos de muestra en 5 días hábiles. Decides con el software funcionando enfrente.',
@@ -773,9 +773,9 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         note: en ? 'Only if you hire Phase 1' : 'Solo si decides contratar Fase 1',
       },
       {
-        value: '100% IP',
-        label: en ? 'in your repository' : 'en tu repositorio',
-        note: en ? 'From Day 1 of Phase 1' : 'Desde el día 1 de Fase 1',
+        value: en ? 'Your code' : 'Tu código',
+        label: en ? 'intellectual property transferred upon full payment' : 'propiedad intelectual transferida al liquidar el pago total',
+        note: en ? 'According to the contract; repository from Day 1 of Phase 1' : 'Según contrato; repositorio desde el día 1 de Fase 1',
       },
     ],
     pains: en
@@ -818,7 +818,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           {
             title: 'If you hire Phase 1',
             detail:
-              'The codebase transfers to your own repository (100% client IP), with fixed-price milestones (30/40/30), exit clause per milestone, dedicated Account Executive, direct CEO involvement, and CFDI invoicing.',
+              'The codebase transfers to your own repository (the intellectual property in the development is transferred to the client upon full payment, in accordance with the contract), with fixed-price milestones (30/40/30), exit clause per milestone, dedicated Account Executive, direct CEO involvement, and CFDI invoicing.',
           },
           {
             title: 'If you choose not to continue',
@@ -830,7 +830,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           {
             title: 'Si decides contratar Fase 1',
             detail:
-              'El código se transfiere a tu propio repositorio (100% IP tuya), avanzamos con precio cerrado y pagos por hitos 30/40/30, cláusula de salida sin penalización, Ejecutivo de Cuenta dedicado, CEO involucrado y factura CFDI.',
+              'El código se transfiere a tu propio repositorio (la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato), avanzamos con precio cerrado y pagos por hitos 30/40/30, cláusula de salida sin penalización, Ejecutivo de Cuenta dedicado, CEO involucrado y factura CFDI.',
           },
           {
             title: 'Si decides no continuar',
@@ -929,7 +929,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           {
             question: 'What happens to the prototype code if we do not hire Phase 1?',
             answer:
-              'If you hire Phase 1, all code transfers into your repository with 100% client IP. If you decide not to hire, you keep the demo video and flow document at $0, and the demo environment is closed.',
+              'If you hire Phase 1, all code is placed in your repository, and the intellectual property in the development is transferred to the client upon full payment, in accordance with the contract. If you decide not to hire, you keep the demo video and flow document at $0, and the demo environment is closed.',
           },
           {
             question: 'How do you invoice in Mexico?',
@@ -951,7 +951,7 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
           {
             question: '¿Qué pasa con el código si al final no contratamos Fase 1?',
             answer:
-              'Si contratas Fase 1, todo el código pasa a tu repositorio con 100% de propiedad intelectual tuya. Si decides no avanzar, te quedas con la grabación de la demo y el documento de flujo sin pagar un peso, y cerramos el entorno de demo.',
+              'Si contratas Fase 1, todo el código pasa a tu repositorio y la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato. Si decides no avanzar, te quedas con la grabación de la demo y el documento de flujo sin pagar un peso, y cerramos el entorno de demo.',
           },
           {
             question: '¿Emiten factura CFDI y contrato formal en México?',

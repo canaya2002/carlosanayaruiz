@@ -1,8 +1,7 @@
 'use client'
 
 import Script from 'next/script'
-import { useEffect, useState } from 'react'
-import { isDryRun, measurementAllowed } from '@/lib/measure-gate'
+import { useTracking } from '@/lib/use-tracking'
 
 /**
  * GTM + GA4 con los mismos ids, dataLayer y arranque de siempre, y los dos
@@ -14,14 +13,7 @@ import { isDryRun, measurementAllowed } from '@/lib/measure-gate'
  * el QA y las previews ya no ensucian los datos que usan los anuncios.
  */
 export function GoogleTags({ gtmId, gaId }: { gtmId: string; gaId: string }) {
-  const [on, setOn] = useState(false)
-  useEffect(() => {
-    // Montaje solo en cliente a propósito: measurementAllowed() lee
-    // navigator/location, que no existen en el servidor. El render extra
-    // ocurre una sola vez tras hidratar y no es una cascada.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (measurementAllowed() && !isDryRun()) setOn(true)
-  }, [])
+  const on = useTracking()
   if (!on) return null
   return (
     <>

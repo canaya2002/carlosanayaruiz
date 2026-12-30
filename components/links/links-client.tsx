@@ -1,5 +1,7 @@
 'use client'
 
+import { trackingConsented } from '@/lib/tracking-pref'
+
 import { useEffect, useSyncExternalStore } from 'react'
 import { track as trackVercel } from '@vercel/analytics'
 import { Link } from '@/i18n/navigation'
@@ -139,7 +141,7 @@ export function LinksIsland() {
       track('linkinbio_click', { link_id, destination, link_url: destination, location: link_id })
       if (a.dataset.linkKind === 'agenda') {
         const location = `linkinbio-${link_id}`
-        trackVercel('agenda_click', { page, location })
+        if (trackingConsented()) trackVercel('agenda_click', { page, location })
         track('click_agenda', { page, location, cta_location: location })
         pushDataLayer({ event: 'schedule_click', page, location })
       }

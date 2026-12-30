@@ -548,7 +548,7 @@ export async function CroLandingView({
               <ul className="cx-rules">
                 <li>{en ? 'CEO involved from start to finish' : 'CEO involucrado de principio a fin'}</li>
                 <li>{en ? 'Dedicated human Account Executive' : 'Ejecutivo de Cuenta humano dedicado'}</li>
-                <li>{en ? '100% client IP' : '100% IP del cliente'}</li>
+                <li>{en ? 'The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract' : 'La propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato'}</li>
                 <li>{en ? 'CFDI invoice · Persona Física con Actividad Empresarial' : 'Factura CFDI · Persona Física con Actividad Empresarial'}</li>
               </ul>
 
@@ -627,7 +627,7 @@ export async function CroLandingView({
             <p className="cx-price-slot">{spec.scarcityBadge}</p>
             <ul className="cx-rules">
               <li>{en ? '30/40/30 milestone payments' : 'Pagos por hitos 30/40/30'}</li>
-              <li>{en ? '100% client IP & repository from day 1' : '100% IP y repositorio tuyo desde el día 1'}</li>
+              <li>{en ? 'Repository from day 1; the intellectual property in the development is transferred to the client upon full payment, in accordance with the contract' : 'Repositorio tuyo desde el día 1; la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato'}</li>
               <li>{en ? 'Exit clause per milestone' : 'Cláusula de salida en cada hito'}</li>
               <li>{en ? 'Formal contract + CFDI invoice' : 'Contrato formal + factura CFDI'}</li>
             </ul>

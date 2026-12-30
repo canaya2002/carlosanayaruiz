@@ -116,8 +116,8 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
     en: 'Technical Quoting & Production Control for Manufacturing in Mexico (from $50,000 MXN)',
   },
   primeraVersion: {
-    es: 'Primera Versión Funcional en 5 Días Hábiles sin costo (máximo 3 cupos/mes, carta de alcance de 1 página, 100% IP del cliente, pagos 30/40/30)',
-    en: 'Working First Version in 5 Business Days at $0 (3 monthly slots, 1-page scope letter, 100% client IP, 30/40/30 milestones)',
+    es: 'Primera Versión Funcional en 5 Días Hábiles sin costo (máximo 3 cupos/mes, carta de alcance de 1 página, la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato, pagos 30/40/30)',
+    en: 'Working First Version in 5 Business Days at $0 (3 monthly slots, 1-page scope letter, the intellectual property in the development is transferred to the client upon full payment, in accordance with the contract, 30/40/30 milestones)',
   },
   prensa: { es: 'Prensa y conferencias: semblanza, temas y fotografías', en: 'Press and speaking: bio, topics, and photos' },
   manifiesto: { es: 'Manifiesto: cómo construimos software que sí se usa', en: 'Manifesto: how we build software people use' },
@@ -343,7 +343,7 @@ export function buildDocument(detail = false): string {
       '- Phase 1: Entry module at a fixed price, milestone payments 30/40/30.',
       '- Full suite: Multiple modules covering the complete operation.',
       '- Optional monthly stewardship: Ongoing maintenance, updates, and support.',
-      '- 100% client IP: Code lives in the client\'s own repository from day 1.',
+      '- The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract. Code lives in the client\'s own repository from day 1.',
       '- Maximum 3 new slots per month.',
       ''
     )

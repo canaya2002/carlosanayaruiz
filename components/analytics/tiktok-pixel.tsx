@@ -1,8 +1,7 @@
 'use client'
 
 import Script from 'next/script'
-import { useEffect, useState } from 'react'
-import { isDryRun, measurementAllowed } from '@/lib/measure-gate'
+import { useTracking } from '@/lib/use-tracking'
 import { TIKTOK_PIXEL_ID } from '@/lib/measure-ids'
 
 /**
@@ -16,11 +15,7 @@ import { TIKTOK_PIXEL_ID } from '@/lib/measure-ids'
  * even if the layout remounts.
  */
 export function TikTokPixel() {
-  const [on, setOn] = useState(false)
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (measurementAllowed() && !isDryRun()) setOn(true)
-  }, [])
+  const on = useTracking()
   if (!on) return null
   return (
     <Script id="tiktok-pixel" strategy="afterInteractive">

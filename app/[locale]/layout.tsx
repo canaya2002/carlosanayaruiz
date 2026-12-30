@@ -17,8 +17,7 @@ import {
 import { generateLayoutGraph } from '@/lib/schema'
 import { routing } from '@/i18n/routing'
 import { Locale } from '@/data/types'
-import { SpeedInsights } from '@vercel/speed-insights/next'
-import { Analytics } from '@vercel/analytics/react'
+import { VercelAnalytics } from '@/components/analytics/vercel-analytics'
 import { StickyAgenda } from '@/components/agenda-cta'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
 import { MotionRoot } from '@/components/motion/root'
@@ -30,7 +29,7 @@ import { PageBento } from '@/components/visuals/bento'
 import { PageJourney } from '@/components/visuals/page-journey'
 import { VibeStage } from '@/components/vibe/stage'
 import { GoogleTags } from '@/components/analytics/google-tags'
-import { GA_ID, GTM_ID, META_PIXEL_ID } from '@/lib/measure-ids'
+import { GA_ID, GTM_ID } from '@/lib/measure-ids'
 import { RouteViews } from '@/components/analytics/route-views'
 import { ConversionClicks } from '@/components/analytics/conversion-clicks'
 import { Attribution } from '@/components/analytics/attribution'
@@ -299,24 +298,14 @@ export default async function LocaleLayout({
         <TikTokPixel />
         <MetaPixel />
         <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-            title="Google Tag Manager"
-          />
-        </noscript>
-        {/* Meta Pixel CAR_Web_Pixel: respaldo solo sin JavaScript. */}
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            height="1"
-            width="1"
-            style={{ display: 'none' }}
-            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-            alt=""
-          />
+          <p className="p-4 text-sm">
+            {locale === 'en'
+              ? 'JavaScript is disabled, so tracking tools are not loaded. '
+              : 'JavaScript está desactivado, por lo que no se cargan herramientas de rastreo. '}
+            <a className="underline" href={locale === 'en' ? '/en/privacy' : '/es/privacidad'}>
+              {locale === 'en' ? 'Privacy notice' : 'Aviso de privacidad'}
+            </a>
+          </p>
         </noscript>
         <RouteViews />
         <ConversionClicks />
@@ -359,10 +348,7 @@ export default async function LocaleLayout({
         {/* Solo en Vercel: fuera de ahí `/_vercel/*` no existe y los dos
             scripts responden 404 en la consola. */}
         {process.env.VERCEL ? (
-          <>
-            <SpeedInsights />
-            <Analytics />
-          </>
+          <VercelAnalytics />
         ) : null}
       </body>
     </html>

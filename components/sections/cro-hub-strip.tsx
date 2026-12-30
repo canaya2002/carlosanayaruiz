@@ -34,8 +34,8 @@ const ITEMS = [
     tagEn: 'Offer · $0 · 3 slots / month',
     titleEs: 'Primera Versión Funcional en 5 Días Hábiles',
     titleEn: 'Working First Version in 5 Business Days',
-    noteEs: 'Reglas, carta de alcance de 1 página, 100% IP y pagos 30/40/30.',
-    noteEn: 'Rules, 1-page scope letter, 100% IP & 30/40/30 milestones.',
+    noteEs: 'Reglas, carta de alcance de 1 página, pagos 30/40/30; la propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato.',
+    noteEn: 'Rules, 1-page scope letter, 30/40/30 milestones; the intellectual property in the development is transferred to the client upon full payment, in accordance with the contract.',
   },
 ]
 

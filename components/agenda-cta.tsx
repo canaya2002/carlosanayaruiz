@@ -1,5 +1,7 @@
 'use client'
 
+import { trackingConsented } from '@/lib/tracking-pref'
+
 import { useEffect, useState } from 'react'
 import { track as trackVercel } from '@vercel/analytics'
 import { usePathname } from 'next/navigation'
@@ -56,7 +58,7 @@ export function AgendaCta({
       onClick={() => {
         onNavigate?.()
         const page = pathname || '/'
-        trackVercel('agenda_click', { page, location })
+        if (trackingConsented()) trackVercel('agenda_click', { page, location })
         track('click_agenda', { page, location, cta_location: location })
         pushDataLayer({ event: 'schedule_click', page, location })
       }}

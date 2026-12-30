@@ -69,7 +69,7 @@ const TRUST_PILLS = [
   { es: 'USD 150K', en: 'USD 150K' },
   { es: '25,000+ comunidad', en: '25,000+ tech community' },
   { es: 'PMP · Scrum Master', en: 'PMP · Scrum Master' },
-  { es: '100% IP del cliente', en: '100% client IP' },
+  { es: 'La propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato', en: 'The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract' },
 ]
 
 const POLICY_CARDS = [
@@ -368,8 +368,8 @@ export function AgendaStudio({ locale }: AgendaStudioProps) {
           </a>
           <p className="studio-wa-legal">
             {en
-              ? '100% client intellectual property · Registered sole proprietorship in Mexico'
-              : '100% propiedad intelectual del cliente · Persona Física con Actividad Empresarial en México'}
+              ? 'The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract · Registered sole proprietorship in Mexico'
+              : 'La propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato · Persona Física con Actividad Empresarial en México'}
           </p>
         </div>
       </div>

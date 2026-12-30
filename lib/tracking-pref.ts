@@ -1,23 +1,37 @@
 export const TRACKING_PREF = 'car_tracking_pref'
-export type TrackingPref = 'accepted' | 'disabled' | null
+export type TrackingChoice = 'accepted' | 'continued' | 'disabled'
+export type TrackingPref = TrackingChoice | null
+export const TRACKING_CHANGE = 'car:tracking-change'
+
+let fallback: TrackingPref = null
 
 export function getTrackingPref(): TrackingPref {
   if (typeof window === 'undefined') return null
+  if (fallback !== null) return fallback
   try {
     const v = window.localStorage.getItem(TRACKING_PREF)
-    return v === 'accepted' || v === 'disabled' ? v : null
+    return v === 'accepted' || v === 'continued' || v === 'disabled' ? v : null
   } catch {
     return null
   }
 }
 
-export function setTrackingPref(value: 'accepted' | 'disabled'): boolean {
+export function trackingConsented(): boolean {
+  const pref = getTrackingPref()
+  return pref === 'accepted' || pref === 'continued'
+}
+
+export function setTrackingPref(value: TrackingChoice): boolean {
+  let saved = false
   try {
     window.localStorage.setItem(TRACKING_PREF, value)
-    return window.localStorage.getItem(TRACKING_PREF) === value
+    saved = window.localStorage.getItem(TRACKING_PREF) === value
   } catch {
-    return false
+    saved = false
   }
+  fallback = saved ? null : value
+  window.dispatchEvent(new Event(TRACKING_CHANGE))
+  return saved
 }
 
 export function clearTrackingData(): void {
@@ -37,6 +51,11 @@ export function clearTrackingData(): void {
     }
   } catch {
     /* El navegador no permite leer cookies. */
+  }
+  try {
+    window.localStorage.removeItem('__va_attribution')
+  } catch {
+    /* Sin almacenamiento local. */
   }
   try {
     window.sessionStorage.removeItem('car_attr')

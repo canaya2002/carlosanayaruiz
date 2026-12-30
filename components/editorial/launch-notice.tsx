@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { ShortPrivacy } from '@/components/layout/short-privacy'
 import { pedirAviso, type NoticeTopic } from '@/app/[locale]/aviso-action'
 
 /**
@@ -13,7 +14,6 @@ export function LaunchNotice({
   origin,
   whatsapp,
   mailto,
-  privacyHref,
   detail,
 }: {
   topic: NoticeTopic
@@ -53,6 +53,7 @@ export function LaunchNotice({
         <input type="hidden" name="locale" value={en ? 'en' : 'es'} />
         <input type="hidden" name="origen" value={origin} />
         <input type="hidden" name="detalle" value={detail ?? ''} />
+        <ShortPrivacy locale={en ? 'en' : 'es'} kind="launch" className="bk-fine mb-3" />
         <label htmlFor={id} className="bk-label">
           {en ? 'Your email' : 'Tu correo'}
         </label>
@@ -95,12 +96,6 @@ export function LaunchNotice({
             <a href={mailto}>{en ? 'email' : 'correo'}</a>.
           </>
         )}
-      </p>
-      <p className="bk-fine">
-        {en
-          ? 'Used only for this notice. It does not subscribe you to the blog. '
-          : 'Se usa solo para este aviso. No te suscribe al blog. '}
-        <a href={privacyHref}>{en ? 'Privacy notice' : 'Aviso de privacidad'}</a>
       </p>
     </div>
   )

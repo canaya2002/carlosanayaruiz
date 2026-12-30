@@ -45,10 +45,10 @@ const PILLARS = [
     descEn: 'Every milestone in writing, every decision with context.',
   },
   {
-    es: '100 % propiedad del cliente',
-    en: '100% client ownership',
-    descEs: 'Al liquidar, la propiedad intelectual es tuya.',
-    descEn: 'Once settled, the intellectual property is yours.',
+    es: 'Propiedad intelectual según contrato',
+    en: 'Intellectual property under contract',
+    descEs: 'La propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato.',
+    descEn: 'The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract.',
   },
 ] as const
 

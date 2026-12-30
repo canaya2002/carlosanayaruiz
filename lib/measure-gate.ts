@@ -1,4 +1,4 @@
-import { getTrackingPref } from '@/lib/tracking-pref'
+import { trackingConsented } from '@/lib/tracking-pref'
 
 /**
  * ¿Se mide esta visita? (ronda 9, para que los anuncios aprendan solo de
@@ -22,7 +22,7 @@ let cached: boolean | null = null
 
 export function measurementAllowed(): boolean {
   if (typeof window === 'undefined') return false
-  if (getTrackingPref() === 'disabled') return false
+  if (!trackingConsented()) return false
   if (isDryRun()) return true
   if (cached !== null) return cached
   let qa = false

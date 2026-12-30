@@ -23,8 +23,8 @@ export function getAgendaFaqs(en: boolean): FaqEntry[] {
     {
       question: en ? 'Who owns the code?' : '¿Quién es dueño del código?',
       answer: en
-        ? '100% the client. All code, design and documentation is transferred to the client upon project completion. No licenses, no hidden dependencies.'
-        : '100% el cliente. Todo el código, diseño y documentación se transfiere al cliente al cierre del proyecto. Sin licencias, sin dependencias ocultas.',
+        ? 'The intellectual property in the development is transferred to the client upon full payment, in accordance with the contract. The transfer covers the agreed code, design and documentation, Third-party and open-source components remain subject to their own licenses.'
+        : 'La propiedad intelectual del desarrollo se transfiere al cliente al liquidar el pago total, según contrato. La transferencia comprende el código, el diseño y la documentación acordados; los componentes de terceros o de código abierto se rigen por sus propias licencias.',
     },
     {
       question: en

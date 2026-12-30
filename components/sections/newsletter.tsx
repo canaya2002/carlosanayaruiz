@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { ShortPrivacy } from '@/components/layout/short-privacy'
 import { altaBoletin, type AltaEstado } from '@/app/[locale]/newsletter-action'
 
 /**
@@ -142,6 +143,8 @@ export function Newsletter({
         }}
       >
         <input type="hidden" name="locale" value={locale} />
+
+        <ShortPrivacy locale={locale} kind="newsletter" className="mb-4 text-sm leading-relaxed text-ink-muted" />
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
           <label htmlFor={campo} className="sr-only">

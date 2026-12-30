@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { getTrackingPref } from '@/lib/tracking-pref'
+import { getTrackingPref, TRACKING_CHANGE, trackingConsented } from '@/lib/tracking-pref'
 
 const KEY = 'car_attr'
 const PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'] as const
@@ -21,24 +21,39 @@ export interface AttributionData {
  * porque la URL pierde la query en cuanto se navega a /contacto o /agenda.
  * Primer toque de la sesión: una visita con UTM no se pisa con otra sin ellas.
  */
+let pending: Record<string, string> | null = null
+
 export function Attribution() {
   useEffect(() => {
-    if (getTrackingPref() === 'disabled') return
-    try {
-      const q = new URLSearchParams(window.location.search)
-      const hit: Record<string, string> = {}
-      for (const k of PARAMS) {
-        const v = q.get(k)
-        if (v) hit[k] = v.slice(0, 80)
-      }
-      hit.landing = window.location.pathname
-      // Una visita con UTM reemplaza a una sin ellas; una sin UTM no reemplaza.
-      const prev = sessionStorage.getItem(KEY)
-      if (prev && !('utm_source' in hit) && !('gclid' in hit)) return
-      sessionStorage.setItem(KEY, JSON.stringify(hit))
-    } catch {
-      /* sessionStorage bloqueado: el formulario sigue funcionando sin atribución. */
+    const q = new URLSearchParams(window.location.search)
+    const hit: Record<string, string> = {}
+    for (const k of PARAMS) {
+      const v = q.get(k)
+      if (v) hit[k] = v.slice(0, 80)
     }
+    hit.landing = window.location.pathname
+    if (getTrackingPref() !== 'disabled') pending = hit
+
+    const save = () => {
+      if (getTrackingPref() === 'disabled') {
+        pending = null
+        return
+      }
+      if (!trackingConsented() || !pending) return
+      const current = pending
+      pending = null
+      try {
+        const prev = sessionStorage.getItem(KEY)
+        // Una visita con UTM reemplaza a una sin ellas; una sin UTM no reemplaza.
+        if (prev && !('utm_source' in current) && !('gclid' in current)) return
+        sessionStorage.setItem(KEY, JSON.stringify(current))
+      } catch {
+        /* sessionStorage bloqueado: el formulario sigue funcionando sin atribución. */
+      }
+    }
+    save()
+    window.addEventListener(TRACKING_CHANGE, save)
+    return () => window.removeEventListener(TRACKING_CHANGE, save)
   }, [])
   return null
 }
@@ -48,7 +63,8 @@ export function getAttribution(): AttributionData {
   if (typeof window === 'undefined') return {}
   const out: AttributionData = {}
   try {
-    const raw = sessionStorage.getItem(KEY)
+    if (pending && getTrackingPref() !== 'disabled') Object.assign(out, pending)
+    const raw = getTrackingPref() === 'disabled' ? null : sessionStorage.getItem(KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as Record<string, string>
       if (parsed.landing) out.landing = String(parsed.landing).slice(0, 160)
