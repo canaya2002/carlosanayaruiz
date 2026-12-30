@@ -19,6 +19,7 @@ import { CasesPreview } from '@/components/sections/cases-preview'
 import { PublicBuild } from '@/components/sections/public-build'
 import { TeamBand } from '@/components/sections/team-band'
 import { ServicePolicies } from '@/components/sections/service-policies'
+import { NearshoreOffers, QuoteOptions } from '@/components/sections/productized-offers'
 import { CroHubStrip } from '@/components/sections/cro-hub-strip'
 import { IndustryStrip, Specialties } from '@/components/sections/practice-blocks'
 import { BentoGrid } from '@/components/visuals/bento'
@@ -308,6 +309,13 @@ export default async function HomePage({ params }: Props) {
       </HydrateNear>
 
       <CroHubStrip en={en} />
+
+      {en ? (
+        <>
+          <NearshoreOffers location="home-nearshore" />
+          <QuoteOptions locale="en" location="home-options" />
+        </>
+      ) : null}
 
       <EditorialShelf locale={lc} />
 

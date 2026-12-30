@@ -63,6 +63,10 @@ const LABELS: Partial<Record<keyof typeof ROUTES, [string, string]>> = {
   salud: ['Salud', 'Healthcare'],
   privacidad: ['Aviso de privacidad', 'Privacy notice'],
   terminos: ['Términos', 'Terms'],
+  prensa: ['Prensa y conferencias', 'Press and speaking'],
+  manifiesto: ['Manifiesto', 'Manifesto'],
+  glosario: ['Glosario', 'Glossary'],
+  calculadoraExcel: ['Calculadora de Excel manual', 'Excel cost calculator'],
   cfdiExcel: ['CFDI a Excel', 'CFDI to Excel'],
 }
 

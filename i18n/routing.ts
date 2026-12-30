@@ -154,6 +154,12 @@ export const routing = defineRouting({
       en: '/first-version-5-days',
     },
 
+    // Autoridad y recursos
+    '/prensa-y-conferencias': { es: '/prensa-y-conferencias', en: '/press-and-speaking' },
+    '/manifiesto': { es: '/manifiesto', en: '/manifesto' },
+    '/glosario': { es: '/glosario', en: '/glossary' },
+    '/calculadora-excel': { es: '/calculadora-excel', en: '/excel-cost-calculator' },
+
     // Lector CFDI en el navegador. El segmento interno es el español.
     '/herramientas/cfdi-a-excel': {
       es: '/herramientas/cfdi-a-excel',

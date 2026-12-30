@@ -16,6 +16,14 @@ export const CRO_LANDING_PATHS = [
   '/agenda',
   '/diagnostico',
   '/diagnostic',
+  '/prensa-y-conferencias',
+  '/press-and-speaking',
+  '/manifiesto',
+  '/manifesto',
+  '/glosario',
+  '/glossary',
+  '/calculadora-excel',
+  '/excel-cost-calculator',
 ] as const
 
 export function isCroLandingPath(path: string): boolean {

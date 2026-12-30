@@ -400,6 +400,10 @@ export const ROUTES = {
   },
   /** Diagnóstico B2B de cuatro preguntas. */
   diagnostico: { es: '/diagnostico', en: '/diagnostic' },
+  prensa: { es: '/prensa-y-conferencias', en: '/press-and-speaking' },
+  manifiesto: { es: '/manifiesto', en: '/manifesto' },
+  glosario: { es: '/glosario', en: '/glossary' },
+  calculadoraExcel: { es: '/calculadora-excel', en: '/excel-cost-calculator' },
   cfdiExcel: {
     es: '/herramientas/cfdi-a-excel',
     en: '/tools/cfdi-to-excel',

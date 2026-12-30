@@ -126,7 +126,7 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
    * a cien URLs.
    */
   blog: { changeFrequency: 'daily', priority: 0.8 },
-  precios: { changeFrequency: 'monthly', priority: 0.8 },
+  precios: { changeFrequency: 'monthly', priority: 0.8, lastModified: '2026-12-29' },
   aliados: { changeFrequency: 'monthly', priority: 0.6 },
   industrias: { changeFrequency: 'monthly', priority: 0.7 },
   distribuidores: { changeFrequency: 'monthly', priority: 0.8, lastModified: '2026-12-30' },
@@ -165,6 +165,10 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   solucionManufactura: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
   primeraVersion: { changeFrequency: 'monthly', priority: 0.9, lastModified: '2026-12-19' },
   diagnostico: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-30' },
+  prensa: { changeFrequency: 'monthly', priority: 0.6, lastModified: '2026-12-29' },
+  manifiesto: { changeFrequency: 'yearly', priority: 0.6, lastModified: '2026-12-29' },
+  glosario: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-29' },
+  calculadoraExcel: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-29' },
   cfdiExcel: { changeFrequency: 'monthly', priority: 0.7, lastModified: '2026-12-25' },
 }
 

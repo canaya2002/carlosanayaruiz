@@ -119,6 +119,10 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
     es: 'Primera Versión Funcional en 5 Días Hábiles sin costo (máximo 3 cupos/mes, carta de alcance de 1 página, 100% IP del cliente, pagos 30/40/30)',
     en: 'Working First Version in 5 Business Days at $0 (3 monthly slots, 1-page scope letter, 100% client IP, 30/40/30 milestones)',
   },
+  prensa: { es: 'Prensa y conferencias: semblanza, temas y fotografías', en: 'Press and speaking: bio, topics, and photos' },
+  manifiesto: { es: 'Manifiesto: cómo construimos software que sí se usa', en: 'Manifesto: how we build software people use' },
+  glosario: { es: 'Glosario ejecutivo-técnico', en: 'Executive technical glossary' },
+  calculadoraExcel: { es: 'Calculadora del costo de operar en Excel manual', en: 'Manual Excel cost calculator' },
   cfdiExcel: {
     es: 'Lector de CFDI 4.0 y 3.3 a Excel, en el navegador, sin subir archivos ni consultar al SAT',
     en: 'CFDI 4.0 and 3.3 XML to Excel reader, in the browser, with no uploads and no SAT lookup',

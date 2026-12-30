@@ -133,6 +133,189 @@ export const PRICE_TRICK = {
   },
 } as const
 
+/**
+ * Paquetes con alcance acotado. `price` solo aparece donde ya hay un precio
+ * publicado en PRICES; el resto se cotiza cerrado y por escrito. No escribir
+ * aquí un monto que Carlos no haya aprobado.
+ */
+export interface OfferPackage {
+  id: string
+  price?: PriceId
+  href: '/diagnostico' | '/dashboards' | '/soluciones/portal-pedidos-cobranza-distribuidoras' | '/automatizacion-ia' | '/contacto' | '/seo-tecnico'
+  es: { name: string; time: string; detail: string }
+  en: { name: string; time: string; detail: string }
+}
+
+export const PACKAGES: readonly OfferPackage[] = [
+  {
+    id: 'diagnostico',
+    href: '/diagnostico',
+    es: {
+      name: 'Diagnóstico de Automatización',
+      time: '1 semana',
+      detail: 'Mapa del proceso actual, arquitectura propuesta y lista priorizada de lo que conviene automatizar primero.',
+    },
+    en: {
+      name: 'Automation Diagnostic',
+      time: '1 week',
+      detail: 'A map of the current process, a proposed architecture, and a ranked list of what to automate first.',
+    },
+  },
+  {
+    id: 'excel-tablero',
+    price: 'dashboard',
+    href: '/dashboards',
+    es: {
+      name: 'De Excel a Tablero Ejecutivo',
+      time: '15 días',
+      detail: 'Tus hojas y sistemas conectados a un tablero con los indicadores que dirección revisa, con exportación.',
+    },
+    en: {
+      name: 'From Excel to Executive Dashboard',
+      time: '15 days',
+      detail: 'Your spreadsheets and systems connected to one dashboard with the KPIs leadership reviews, with an export.',
+    },
+  },
+  {
+    id: 'portal-b2b',
+    price: 'portal',
+    href: '/soluciones/portal-pedidos-cobranza-distribuidoras',
+    es: {
+      name: 'Portal B2B',
+      time: 'Por hitos',
+      detail: 'Clientes o distribuidores consultan pedidos, facturas y estatus en línea, con permisos por usuario.',
+    },
+    en: {
+      name: 'B2B Portal',
+      time: 'By milestone',
+      detail: 'Customers or distributors check orders, invoices, and status online, with per-user permissions.',
+    },
+  },
+  {
+    id: 'integracion',
+    href: '/automatizacion-ia',
+    es: {
+      name: 'Integración ERP + WhatsApp Business + CRM',
+      time: 'Por hitos',
+      detail: 'Cobranza y seguimiento conectados entre los sistemas que tu equipo ya usa, con registro de cada envío.',
+    },
+    en: {
+      name: 'ERP + WhatsApp Business + CRM Integration',
+      time: 'By milestone',
+      detail: 'Collections and follow-up connected across the systems your team already uses, with a log of every message.',
+    },
+  },
+  {
+    id: 'copiloto',
+    href: '/automatizacion-ia',
+    es: {
+      name: 'Copiloto Privado de IA',
+      time: 'Por hitos',
+      detail: 'Respuestas sobre tus documentos internos, con la fuente citada y acceso según los permisos de cada persona.',
+    },
+    en: {
+      name: 'Private AI Copilot',
+      time: 'By milestone',
+      detail: 'Answers drawn from your internal documents, with the source cited and access based on each person’s permissions.',
+    },
+  },
+  {
+    id: 'soporte',
+    price: 'support',
+    href: '/contacto',
+    es: {
+      name: 'Evolución y Soporte Continuo',
+      time: 'Mensual',
+      detail: 'Mantenimiento, cambios pequeños y mejoras priorizadas sobre el sistema que ya está en marcha.',
+    },
+    en: {
+      name: 'Ongoing Evolution and Support',
+      time: 'Monthly',
+      detail: 'Maintenance, small changes, and prioritized improvements on the system already running.',
+    },
+  },
+  {
+    id: 'sprint-seo',
+    href: '/seo-tecnico',
+    es: {
+      name: 'Sprint de SEO Técnico',
+      time: '10 días',
+      detail: 'Auditoría de rastreo, indexación y velocidad, con las correcciones prioritarias aplicadas en tu sitio.',
+    },
+    en: {
+      name: 'Technical SEO Sprint',
+      time: '10 days',
+      detail: 'An audit of crawling, indexing, and speed, with the priority fixes applied to your site.',
+    },
+  },
+  {
+    id: 'taller',
+    href: '/contacto',
+    es: {
+      name: 'Taller In-Company de Python e IA',
+      time: 'A la medida',
+      detail: 'Práctica con casos de finanzas y operaciones, usando archivos y tareas parecidos a los de tu equipo.',
+    },
+    en: {
+      name: 'In-Company Python and AI Workshop',
+      time: 'Tailored',
+      detail: 'Hands-on practice with finance and operations cases, using files and tasks close to your team’s own.',
+    },
+  },
+]
+
+/** Paquetes en inglés para Estados Unidos. Se cotizan en USD, por escrito. */
+export const NEARSHORE_PACKAGES = [
+  {
+    id: 'ai-workflow-audit',
+    name: 'AI Workflow Audit',
+    detail: 'We map one workflow, flag where AI helps and where plain code is enough, and hand over a ranked plan.',
+    deliverable: 'Written report and target architecture',
+  },
+  {
+    id: 'fastapi-mvp',
+    name: 'FastAPI MVP',
+    detail: 'A working Python API for one use case, with authentication, automated tests, and documented endpoints.',
+    deliverable: 'Deployed API and source code in your repository',
+  },
+  {
+    id: 'data-pipeline-sprint',
+    name: 'Data Pipeline Sprint',
+    detail: 'One pipeline from source to destination, with validation, scheduling, and alerts when a load fails.',
+    deliverable: 'Running pipeline and an operations runbook',
+  },
+] as const
+
+/** Las tres opciones que lleva toda cotización. */
+export const QUOTE_OPTIONS = [
+  {
+    id: 'esencial',
+    es: { name: 'Esencial', fit: 'Un proceso y un equipo', scope: 'Resuelve el problema principal con las integraciones indispensables.' },
+    en: { name: 'Essential', fit: 'One process, one team', scope: 'Solves the main problem with only the integrations it needs.' },
+  },
+  {
+    id: 'escala',
+    es: { name: 'Escala', fit: 'Varias áreas o sucursales', scope: 'Suma roles, más integraciones, tableros y acompañamiento en la adopción.' },
+    en: { name: 'Scale', fit: 'Several departments or branches', scope: 'Adds roles, more integrations, dashboards, and support during adoption.' },
+  },
+  {
+    id: 'corporativo',
+    es: { name: 'Corporativo', fit: 'Operación con requisitos de TI, compras o auditoría', scope: 'Suma bitácoras, ambientes separados, documentación de seguridad y niveles de servicio acordados.' },
+    en: { name: 'Corporate', fit: 'IT, procurement, or audit requirements', scope: 'Adds audit logs, separate environments, security documentation, and agreed service levels.' },
+  },
+] as const
+
+export const MILESTONE_GUARANTEE = {
+  es: {
+    title: 'Garantía de claridad por hitos',
+    body: 'Cada semana recibes un avance que puedes abrir y comparar con el alcance escrito. Trabajamos con Scrum para las entregas y con prácticas PMP para alcance, riesgos y cambios. Un hito se cierra cuando lo revisas y lo aceptas.',
+  },
+  en: {
+    title: 'Milestone clarity guarantee',
+    body: 'Every week you receive progress you can open and check against the written scope. We use Scrum for delivery and PMP practices for scope, risk, and change. A milestone closes when you review it and accept it.',
+  },
+} as const
+
 export type IndustryId =
   | 'distribuidores'
   | 'construccion'

@@ -177,6 +177,10 @@ export async function Footer() {
        comparten todas las páginas, así que el enlace vive aquí con la
        misma fila que el resto de la navegación. */
     { href: '/enlaces', label: t('links') },
+    { href: '/prensa-y-conferencias', label: en ? 'Press and speaking' : 'Prensa y conferencias' },
+    { href: '/manifiesto', label: en ? 'Manifesto' : 'Manifiesto' },
+    { href: '/glosario', label: en ? 'Glossary' : 'Glosario' },
+    { href: '/calculadora-excel', label: en ? 'Excel cost calculator' : 'Calculadora de Excel' },
     { href: '/herramientas/cfdi-a-excel', label: en ? 'CFDI to Excel' : 'CFDI a Excel' },
   ]
 

@@ -10,6 +10,7 @@ import { Photo } from '@/components/visuals/photo'
 import type { PhotoKey } from '@/data/photos'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
+import { NearshoreOffers, ProductizedOffers, QuoteOptions } from '@/components/sections/productized-offers'
 import { CroHubStrip } from '@/components/sections/cro-hub-strip'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { routing } from '@/i18n/routing'
@@ -378,6 +379,10 @@ export async function PricingPage({ params }: { params: Promise<{ locale: string
               <p>{en ? SAVINGS_EXAMPLE.en.body : SAVINGS_EXAMPLE.es.body}</p>
             </aside>
           </section>
+
+          {en ? <NearshoreOffers location="pricing-nearshore" /> : null}
+          <ProductizedOffers locale={locale} />
+          <QuoteOptions locale={locale} location="pricing-options" />
 
           <HydrateNear target="#calc-precios">
             <div className="r5-calc-wrap">
