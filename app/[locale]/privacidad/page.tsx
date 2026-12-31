@@ -173,7 +173,7 @@ export default async function PrivacyPage({ params }: Props) {
           title: "Who is responsible for your data",
           body: (
             <>
-              <p><strong>{"Carlos Anaya Ruiz"}</strong>{", an individual conducting business activity, owns the software consultancy «Carlos Anaya Ruiz» and is responsible for processing your personal data. Address for notices: Calle General Salvador Alvarado 80, Col. Escandón, Alcaldía Miguel Hidalgo, C.P. 11800, Ciudad de México, México. For any notice or privacy matter, write to "}{emailLink}{"."}</p>
+              <p><strong>{"Carlos Anaya Ruiz"}</strong>{", an individual conducting business activity, owns the software consultancy «Carlos Anaya Ruiz» and is responsible for processing your personal data. Address for notices: Calle General Salvador Alvarado 72, Col. Escandón, Alcaldía Miguel Hidalgo, C.P. 11800, Ciudad de México, México. For any notice or privacy matter, write to "}{emailLink}{"."}</p>
               <p>{"This notice is issued under Mexico's Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP), published in the Official Gazette on March 20, 2025, as amended."}</p>
             </>
           ),
@@ -389,7 +389,7 @@ export default async function PrivacyPage({ params }: Props) {
           title: "Responsable de tus datos",
           body: (
             <>
-              <p><strong>{"Carlos Anaya Ruiz"}</strong>{", persona física con actividad empresarial, titular de la consultora de software «Carlos Anaya Ruiz», es el responsable del tratamiento de tus datos personales. Domicilio para oír y recibir notificaciones: Calle General Salvador Alvarado 80, Col. Escandón, Alcaldía Miguel Hidalgo, C.P. 11800, Ciudad de México, México. Para cualquier notificación o asunto de privacidad, escribe a "}{emailLink}{"."}</p>
+              <p><strong>{"Carlos Anaya Ruiz"}</strong>{", persona física con actividad empresarial, titular de la consultora de software «Carlos Anaya Ruiz», es el responsable del tratamiento de tus datos personales. Domicilio para oír y recibir notificaciones: Calle General Salvador Alvarado 72, Col. Escandón, Alcaldía Miguel Hidalgo, C.P. 11800, Ciudad de México, México. Para cualquier notificación o asunto de privacidad, escribe a "}{emailLink}{"."}</p>
               <p>{"Este aviso se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), publicada en el Diario Oficial de la Federación el 20 de marzo de 2025, con sus reformas vigentes."}</p>
             </>
           ),
