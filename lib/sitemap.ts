@@ -142,7 +142,7 @@ const PAGE_META: Record<RouteKey, SitemapMeta> = {
   privacidad: {
     changeFrequency: 'yearly',
     priority: 0.3,
-    lastModified: '2026-12-25',
+    lastModified: '2027-01-01',
   },
   terminos: {
     changeFrequency: 'yearly',
