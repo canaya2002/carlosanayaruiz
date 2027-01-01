@@ -864,7 +864,7 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <div className="grid" style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}>
+      <div className="grid v6-page" style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}>
         <Rail />
         <div className="min-w-0">
           <section className="hero-in relative px-(--gutter) pt-16 pb-20 sm:px-10">

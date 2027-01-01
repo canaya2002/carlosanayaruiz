@@ -5,6 +5,8 @@ Estado de cada ruta: `PENDING` → `IN_PROGRESS` → `MERGED_PROD`.
 
 Gemini visual critic: omitido hasta que exista el secreto `GEMINI_API_KEY`.
 
+PR #101 fusionado en `0a3cc34`. Smoke de producción: CDMX, casos, libro y calculadora sin contadores negativos ni figuras prohibidas.
+
 Cal.com: el id `6725653` corresponde a `diagnostico-proyecto` (`https://cal.com/carlos-r-kmbjhd/diagnostico-proyecto`). El slug `reunion-con-carlos` no existe en la cuenta; no se cambia el enlace vivo por uno roto.
 
 ## Day 1 — emergency

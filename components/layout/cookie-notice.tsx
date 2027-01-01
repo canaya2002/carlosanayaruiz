@@ -166,16 +166,13 @@ export function CookieNotice({ locale }: { locale: string }) {
       ref={banner}
       data-cookie-notice=""
       aria-label={en ? 'Cookie notice' : 'Aviso de cookies'}
-      className="fixed inset-x-3 bottom-24 z-[60] max-h-[60vh] overflow-y-auto border border-hairline-strong bg-ground p-4 text-ink shadow-lg md:inset-x-auto md:bottom-4 md:left-4 md:max-w-md"
+      className="fixed bottom-3 left-3 z-[60] max-w-[420px] border border-hairline-strong bg-ground p-3 text-ink shadow-lg"
     >
       <p className="text-sm leading-relaxed">
-        {en
-          ? 'This site uses cookies, pixels, web beacons and browser storage. Analytics through Google Analytics 4, Google Tag Manager, Vercel Analytics and Vercel Speed Insights runs with implied consent: it activates if you click «Accept» or if, after this notice is displayed, you continue browsing by visiting another page, scrolling or interacting with the site. You can disable analytics whenever you want. The Meta and TikTok pixels involve transfers of data for advertising and activate only with your express acceptance, when you click «Accept»; scrolling or continuing to browse never activates them. «Disable tracking» permanently blocks all of these tools in this browser until you expressly enable them again. '
-          : 'Este sitio usa cookies, píxeles y balizas web, y almacenamiento del navegador. La analítica de Google Analytics 4, Google Tag Manager, Vercel Analytics y Vercel Speed Insights funciona con consentimiento tácito: se activa si pulsas «Aceptar» o si, después de mostrarse este aviso, sigues navegando al visitar otra página, desplazarte o interactuar con el sitio. Puedes desactivar la analítica cuando quieras. Los píxeles de Meta y TikTok implican transferencias de datos para publicidad y solo se activan con tu aceptación expresa, al pulsar «Aceptar»; desplazarte o seguir navegando nunca los activa. «Desactivar rastreo» bloquea de forma permanente todas estas herramientas en este navegador, hasta que vuelvas a activarlas expresamente. '}
+        {en ? 'Analytics cookies. Accept or disable. ' : 'Cookies de analítica. Aceptar o desactivar. '}
         <a href={href} className="underline underline-offset-2">
-          {en ? 'Privacy notice' : 'Aviso de privacidad'}
+          {en ? 'Notice' : 'Aviso'}
         </a>
-        .
       </p>
       {pref === 'disabled' ? (
         <p className="mt-2 text-sm">

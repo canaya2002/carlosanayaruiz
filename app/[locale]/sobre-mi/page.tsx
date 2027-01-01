@@ -222,7 +222,7 @@ export default async function AboutPage({ params }: Props) {
       />
 
       <div
-        className="grid"
+        className="grid v6-page"
         style={{ gridTemplateColumns: 'var(--tape-w) minmax(0,1fr)' }}
       >
         <Rail />

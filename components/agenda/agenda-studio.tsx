@@ -119,7 +119,7 @@ export function AgendaStudio({ locale }: AgendaStudioProps) {
   const faqs = getAgendaFaqs(en)
 
   return (
-    <div className="studio-root">
+    <div className="studio-root v6-page">
 
       {/* ══════════════════════════════════════════════════════════════
           TOP HEADER — avatar / headline / badge / WhatsApp

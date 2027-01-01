@@ -1,0 +1,18 @@
+{
+  "ci": {
+    "collect": {
+      "numberOfRuns": 3,
+      "settings": {
+        "preset": "desktop"
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 1800 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.04 }],
+        "categories:accessibility": ["error", { "minScore": 0.98 }],
+        "categories:seo": ["error", { "minScore": 0.98 }]
+      }
+    }
+  }
+}
