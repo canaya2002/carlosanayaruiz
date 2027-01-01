@@ -51,7 +51,7 @@
  * barrido de codepoints, no por intuición.
  * ════════════════════════════════════════════════════════════════
  */
-import { Bricolage_Grotesque, Instrument_Serif, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif, Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 
 /**
  * Una sola sans. Inter cubre el titular, el cuerpo y las cifras.
@@ -90,7 +90,28 @@ export const instrumentSerif = Instrument_Serif({
   adjustFontFallback: true,
 })
 
-export const FONT_VARS = `${inter.variable} ${bricolage.variable} ${instrumentSerif.variable}`
+export const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jakarta',
+  adjustFontFallback: true,
+})
+
+export const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-instrument',
+  adjustFontFallback: true,
+})
+
+export const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jetbrains',
+  adjustFontFallback: true,
+})
+
+export const FONT_VARS = `${inter.variable} ${bricolage.variable} ${instrumentSerif.variable} ${jakarta.variable} ${instrumentSans.variable} ${jetbrains.variable}`
 
 /** @deprecated alias: la cara única es Inter, declarada arriba. */
 export const archivo = inter

@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'
 import { HeroStats } from '@/components/home/hero-stats'
+import { ChaosBoard } from '@/components/home/chaos-board'
 import { Photo } from '@/components/visuals/photo'
 import { Showcase } from '@/components/home/showcase'
 import { SavingsCalculator } from '@/components/home/savings-calculator'
@@ -73,7 +74,8 @@ export default async function HomePage({ params }: Props) {
   const faq = getSiteFaq(lc)
 
   return (
-    <div className="saas-page">
+    <div className="saas-page v6-page">
+      <p className="v6-ribbon">{en ? 'January 2027 · 3 slots open for a first version at $0' : 'Enero 2027 · 3 cupos abiertos para primera versión $0'}</p>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -91,12 +93,12 @@ export default async function HomePage({ params }: Props) {
           <h1 className="hero-offer">
             {en ? (
               <>
-                Portals, dashboards, and automations for businesses.{' '}
+                From operational chaos to a system.{' '}
                 <em className="ed-voice">The first version, at no cost.</em>
               </>
             ) : (
               <>
-                Portales, tableros y automatizaciones para empresas.{' '}
+                Del caos operativo al sistema.{' '}
                 <em className="ed-voice">La primera versión, sin costo.</em>
               </>
             )}
@@ -128,6 +130,8 @@ export default async function HomePage({ params }: Props) {
       </section>
       </div>
 
+
+      <ChaosBoard en={en} />
 
       <StackMarquee />
 

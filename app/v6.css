@@ -1,0 +1,118 @@
+/* V6 — solo las páginas Tier 1 llevan .v6-page */
+.v6-page {
+  --v6-night: #0e1116;
+  --v6-night-2: #151a22;
+  --v6-ink-night: #f4f6fa;
+  --v6-accent-night: #60a5fa;
+  --v6-paper: #faf9f7;
+  --v6-white: #ffffff;
+  --v6-ink: #0d0d0d;
+  --v6-muted: #4b5563;
+  --v6-accent: #1d4ed8;
+  color-scheme: light;
+  background: var(--v6-paper);
+  color: var(--v6-ink);
+  font-family: var(--font-instrument), sans-serif;
+}
+.v6-page h1,
+.v6-page h2,
+.v6-page .hero-offer {
+  font-family: var(--font-jakarta), sans-serif;
+  letter-spacing: -0.03em;
+}
+.v6-page .hero-stats strong,
+.v6-page .v6-arch,
+.v6-ribbon {
+  font-family: var(--font-jetbrains), monospace;
+  font-variant-numeric: tabular-nums;
+}
+.v6-ribbon {
+  margin: 0;
+  padding: 0.55rem 1.25rem;
+  background: var(--v6-night);
+  color: var(--v6-ink-night);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.v6-page .hero-screen,
+.v6-page .home-hero {
+  background: var(--v6-night);
+  color: var(--v6-ink-night);
+  color-scheme: dark;
+}
+.v6-page .home-hero h1,
+.v6-page .home-hero .hero-offer,
+.v6-page .home-hero .hero-stats,
+.v6-page .home-hero .hero-stats span,
+.v6-page .home-hero .pv-promise,
+.v6-page .home-hero .pv-promise li {
+  color: var(--v6-ink-night);
+  background: transparent;
+}
+.v6-page .home-hero .saas-lead,
+.v6-page .home-hero .ed-kicker,
+.v6-page .home-hero .ed-voice {
+  color: #d5dbe6;
+}
+.v6-page .home-hero .hero-example { color: var(--v6-ink-night); }
+.v6-page .social-spotlight-handle,
+.v6-page .social-feed-meta,
+.v6-page .social-founder-role { color: #334155; }
+.v6-page .social-feed-pill { color: #1e3a8a; background: #e8eefc; }
+.v6-page .social-spotlight-cta { background: #1d4ed8; color: #ffffff; }
+.v6-page .v5-tab-idx { color: #0f4c5c !important; }
+.v6-page .founder-tab-num { color: #d6d1c7; }
+.v6-page .team-link { color: #0d0d0d; background: #faf9f7; padding: 0.35rem 0.55rem; }
+.v6-page .home-hero a.wa-cta,
+.v6-page .home-hero a.wa-cta span {
+  color: #0d0d0d;
+  background: #ffffff;
+}
+.v6-chaos {
+  margin: 0;
+  padding: 3.5rem 1.5rem 4rem;
+  background: var(--v6-night-2);
+  color: var(--v6-ink-night);
+  color-scheme: dark;
+}
+.v6-kicker { margin: 0 0 0.6rem; color: var(--v6-accent-night); font-size: 0.8rem; }
+.v6-chaos h2 { margin: 0 0 1.4rem; font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); }
+.v6-tiles { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v6-tile {
+  min-height: 4.5rem;
+  border: 1px solid #3a4354;
+  border-radius: 2px;
+  background: #1b2230;
+  color: inherit;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  cursor: grab;
+}
+.v6-tiles[data-ordered='true'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.v6-order {
+  margin-top: 1rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--v6-accent-night);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--v6-ink-night);
+  padding: 0.6rem 1rem;
+}
+.v6-arch {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.v6-arch li { border-top: 1px solid var(--v6-accent-night); padding-top: 0.4rem; }
+.v6-page .cro-page,
+.v6-page .studio-root { background: var(--v6-paper); }
+@media (max-width: 720px) {
+  .v6-tiles,
+  .v6-tiles[data-ordered='true'] { grid-template-columns: 1fr; }
+  .v6-tile { cursor: pointer; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v6-tile { cursor: default; }
+}

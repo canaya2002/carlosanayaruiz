@@ -19,6 +19,7 @@ import './v7-editorial.css'
 import './books.css'
 import './diagnostic.css'
 import './navy.css'
+import './v6.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return children

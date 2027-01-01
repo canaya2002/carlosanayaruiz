@@ -1,0 +1,30 @@
+name: quality-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit --incremental false
+      - run: npm run lint
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run start -- -p 3199 &
+      - run: npx --yes wait-on http://127.0.0.1:3199/es
+      - run: npm run check:ssr -- http://127.0.0.1:3199
+      - run: npx playwright test e2e/invariants.spec.ts
+      - run: npm install -g @lhci/cli@0.14.0
+      - run: lhci autorun --collect.url=http://127.0.0.1:3199/es --collect.startServerCommand=""
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

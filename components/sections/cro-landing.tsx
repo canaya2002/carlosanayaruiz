@@ -277,7 +277,7 @@ export async function CroLandingView({
   const [h1Lead, h1Accent] = H1_SPLIT[id].map(L)
 
   return (
-    <div className="cro-page cx">
+    <div className="cro-page cx v6-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
