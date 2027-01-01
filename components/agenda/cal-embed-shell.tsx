@@ -104,9 +104,6 @@ export function CalEmbedShell({
   }, [locale, prefillNote])
 
   useEffect(() => {
-    const frame = iframeRef.current
-    if (!frame) return
-
     let sent = false
     const fire = () => {
       if (sent) return
@@ -129,22 +126,26 @@ export function CalEmbedShell({
       }
     }
 
+    window.addEventListener('cal-booking-successful', fire)
+    window.addEventListener('message', onMessage)
+
+    const frame = iframeRef.current
     const pushTheme = () => {
+      if (!frame) return
       try {
         const origin = new URL(frame.src).origin
         sendTheme(frame.contentWindow, origin)
       } catch {}
     }
 
-    pushTheme()
-    frame.addEventListener('load', pushTheme)
-    withAttribution(frame)
-
-    window.addEventListener('cal-booking-successful', fire)
-    window.addEventListener('message', onMessage)
+    if (frame) {
+      pushTheme()
+      frame.addEventListener('load', pushTheme)
+      withAttribution(frame)
+    }
 
     return () => {
-      frame.removeEventListener('load', pushTheme)
+      frame?.removeEventListener('load', pushTheme)
       window.removeEventListener('cal-booking-successful', fire)
       window.removeEventListener('message', onMessage)
     }

@@ -7,9 +7,16 @@ function N({ to, pre = '', post = '' }: { to: number; pre?: string; post?: strin
   const safe = Math.max(0, Math.round(to))
   return (
     <strong className="grad r10-stat-num">
-      {pre}
-      {safe}
-      {post}
+      <span className="r10-sr">
+        {pre}
+        {safe}
+        {post}
+      </span>
+      <span aria-hidden="true">
+        {pre}
+        {safe}
+        {post}
+      </span>
     </strong>
   )
 }

@@ -30,6 +30,11 @@ test.beforeEach(async ({ page }, info) => {
   if (!info.title.startsWith('no measurement')) {
     await page.addInitScript(() => {
       ;(window as unknown as { __carMeasureDryRun?: boolean }).__carMeasureDryRun = true
+      try {
+        window.localStorage.setItem('car_tracking_pref', 'accepted')
+      } catch {
+        /* el modo privado no debe tumbar la prueba */
+      }
     })
   }
 })

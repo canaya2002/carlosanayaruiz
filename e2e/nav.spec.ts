@@ -5,6 +5,13 @@ import { expect, test, type Page } from '@playwright/test'
 // the page never hydrates. Production is already HTTPS, so stripping the
 // directive only matters on this server.
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem('car_tracking_pref', 'continued')
+    } catch {
+      /* el aviso de cookies no debe tapar el menú en la prueba */
+    }
+  })
   await page.route('**/*', async (route) => {
     if (route.request().resourceType() !== 'document') {
       await route.continue()
@@ -29,7 +36,7 @@ test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
-const DESTINATIONS = ['Servicios', 'Trayectoria', 'Fundador', 'Recursos'] as const
+const DESTINATIONS = ['Servicios', 'Trayectoria', 'Fundador', 'Blog'] as const
 
 async function assertLandsAtTop(page: Page, click: () => Promise<void>) {
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
@@ -142,7 +149,7 @@ test('menu agenda button stays on short screens', async ({ page }) => {
     if (height <= 667) {
       const cta = await page.locator('.menu-sheet-cta').boundingBox()
       expect(cta).not.toBeNull()
-      for (const name of ['Inicio', 'Servicios', 'Trayectoria', 'Fundador', 'Blog', 'Recursos', 'Contacto']) {
+      for (const name of ['Inicio', 'Servicios', 'Trayectoria', 'Fundador', 'Blog', 'Libros', 'Contacto']) {
         const link = await page
           .locator('#header-mobile-menu')
           .getByRole('link', { name, exact: true })
