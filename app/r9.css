@@ -214,15 +214,7 @@
 /* Cifras que cuentan solas (sin JS): entero animado con @property. El valor
    final está en el atributo y en el contenido de respaldo. */
 @property --r9n { syntax: '<integer>'; initial-value: 0; inherits: false; }
-.r9-count { --r9n: var(--to); counter-reset: r9n var(--r9n); font-variant-numeric: tabular-nums; display: inline-block; min-width: calc(var(--len) * 1ch); text-align: right; }
-.r9-count::after { content: counter(r9n); }
-@media (prefers-reduced-motion: no-preference) {
-  .r9-count { animation: r9-count 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s backwards; }
-  @supports (animation-timeline: view()) {
-    .vis .r9-count { animation: r9-count linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-  }
-}
-@keyframes r9-count { from { --r9n: 0; } }
+.r9-count { font-variant-numeric: tabular-nums; display: inline-block; min-width: calc(var(--len) * 1ch); text-align: right; }
 
 /* demos interactivas: marca de ejemplo y equipo en línea */
 .r9-demo-tag { display: inline-flex; align-items: center; gap: 0.35rem; }

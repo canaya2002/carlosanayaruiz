@@ -13,6 +13,7 @@ import { Syllabus } from '@/components/editorial/syllabus'
 import {
   BOOK,
   BOOK_REPO,
+  bookAvailability,
   bookSlug,
   getBookFaq,
   getFormats,
@@ -48,8 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? 'Automate Your Business with Python and AI: the book'
     : 'Automatiza tu empresa con Python e IA: el libro'
   const description = en
-    ? 'Book by Carlos Anaya Ruiz on automating business processes with Python and applied AI. Spanish edition out January 1, 2027. Contents, formats and prices.'
-    : 'Libro de Carlos Anaya Ruiz para automatizar procesos con Python e IA aplicada. Sale el 1 de enero de 2027. Temario, formatos y precios.'
+    ? `Book by Carlos Anaya Ruiz on automating business processes with Python and applied AI. ${bookAvailability(true)}. Contents, formats and prices.`
+    : `Libro de Carlos Anaya Ruiz para automatizar procesos con Python e IA aplicada. ${bookAvailability(false)}. Temario, formatos y precios.`
 
   return {
     title: { absolute: title },
@@ -89,13 +90,13 @@ export default async function BookPage({ params }: Props) {
 
   const meta: [string, string][] = en
     ? [
-        ['Spanish edition', 'January 1, 2027'],
+        ['Spanish edition', bookAvailability(true)],
         ['Length', `${BOOK.pages} pages`],
         ['Contents', `${BOOK.chapters} chapters`],
         ['Paperback ISBN', BOOK.isbnPaperback],
       ]
     : [
-        ['Publicación', '1 de enero de 2027'],
+        ['Publicación', bookAvailability(false)],
         ['Extensión', `${BOOK.pages} páginas`],
         ['Contenido', `${BOOK.chapters} capítulos`],
         ['ISBN tapa blanda', BOOK.isbnPaperback],
@@ -220,8 +221,7 @@ export default async function BookPage({ params }: Props) {
       <section className="bk-night bk-close" aria-labelledby="cierre">
         <div className="bk-wrap">
           <h2 id="cierre" className="bk-title">
-            {en ? 'January 1, ' : '1 de enero '}
-            <em>{en ? '2027' : 'de 2027'}</em>
+            {bookAvailability(en)}
           </h2>
           <p className="bk-links">
             <a className="bk-btn" href="#aviso">

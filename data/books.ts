@@ -73,9 +73,15 @@ export function storeUrls(store: BookStoreConfig = BOOK_STORE): string[] {
 
 /* ── LIBRO #1 ─────────────────────────────────────────────────── */
 
-export const RELEASE_DATE: IsoDate = '2027-01-01'
+export const RELEASE_DATE: IsoDate = '2027-01-15'
 /** 10:00 en Ciudad de México (UTC−6). */
-export const RELEASE_AT = '2027-01-01T10:00:00-06:00'
+export const RELEASE_AT = '2027-01-15T10:00:00-06:00'
+
+/** «Ya disponible» solo si hay URL de tienda. Si no, la fecha nueva. */
+export function bookAvailability(en: boolean, store: BookStoreConfig = BOOK_STORE): string {
+  if (storeUrls(store).length > 0) return en ? 'Available now' : 'Ya disponible'
+  return en ? 'Available January 15, 2027' : 'Disponible el 15 de enero de 2027'
+}
 
 export const BOOK = {
   id: 'automatiza-tu-empresa',
@@ -208,8 +214,8 @@ export function getFormats(locale: Locale): BookFormat[] {
       id: 'audiobook',
       name: en ? 'Audiobook' : 'Audiolibro',
       note: en
-        ? 'In Spanish, from January 1 on Spotify and Google Play Books. Kobo later.'
-        : 'Desde el 1 de enero en Spotify y Google Play Books. Kobo, después.',
+        ? 'In Spanish, from January 15 on Spotify and Google Play Books. Kobo later.'
+        : 'Desde el 15 de enero en Spotify y Google Play Books. Kobo, después.',
     },
   ]
 }
@@ -304,7 +310,7 @@ export function getBookFaq(locale: Locale): { question: string; answer: string }
     ? [
         {
           question: 'When is the book released?',
-          answer: 'The Spanish edition launches on January 1, 2027 at 10:00 a.m. Mexico City time.',
+          answer: 'The Spanish edition is available January 15, 2027 at 10:00 a.m. Mexico City time, unless a store link is published first.',
         },
         {
           question: 'Is there an English edition?',
@@ -326,7 +332,7 @@ export function getBookFaq(locale: Locale): { question: string; answer: string }
     : [
         {
           question: '¿Cuándo sale el libro?',
-          answer: 'El lanzamiento es el 1 de enero de 2027 a las 10:00 de la mañana, hora de Ciudad de México.',
+          answer: 'La edición en español estará disponible el 15 de enero de 2027 a las 10:00, hora de Ciudad de México, salvo que antes exista un enlace de tienda.',
         },
         {
           question: '¿En qué formatos sale y cuánto cuesta?',

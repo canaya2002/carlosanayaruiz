@@ -7,8 +7,8 @@ const ITEMS = [
     tagEn: 'Accounting Firms · From $25,000 MXN',
     titleEs: 'Automatización para Despachos Contables y Fiscales',
     titleEn: 'Automation for Accounting & Tax Firms',
-    noteEs: 'Caso real: 117 expedientes, 500 docs, 51% menos tiempo.',
-    noteEn: 'Verified case: 117 files, 500 docs, 51% less time.',
+    noteEs: 'Portal de documentos, expedientes y conciliación CFDI.',
+    noteEn: 'Document portal, case files and CFDI reconciliation.',
   },
   {
     href: '/soluciones/portal-pedidos-cobranza-distribuidoras' as const,

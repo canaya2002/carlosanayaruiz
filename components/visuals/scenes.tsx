@@ -160,7 +160,7 @@ function Ring({ value, size = 'md' }: { value: number; size?: 'sm' | 'md' }) {
         />
       </svg>
       <b>
-        <span className="r9-count" style={{ ['--to' as string]: value, ['--len' as string]: String(value).length } as CSSProperties} />
+        <span className="r9-count" style={{ ['--len' as string]: String(value).length } as CSSProperties}>{value}</span>
       </b>
     </span>
   )
@@ -283,12 +283,12 @@ function Kpi({ en, ops }: { en: boolean; ops?: boolean }) {
   const tiles: [string, string, string, Tone][] = ops
     ? en
       ? [
-          ['Tickets', '214', '+6%', 'muted'],
+          ['Tickets', '—', '', 'muted'],
           ['Solved', '92%', '+3 pts', 'ok'],
           ['Reply', '2.4 h', '−18%', 'ok'],
         ]
       : [
-          ['Tickets', '214', '+6%', 'muted'],
+          ['Tickets', '—', '', 'muted'],
           ['Resueltos', '92%', '+3 pts', 'ok'],
           ['Respuesta', '2.4 h', '−18%', 'ok'],
         ]
@@ -470,7 +470,7 @@ function Pipeline({ en, invoices }: { en: boolean; invoices?: boolean }) {
         />
       </div>
       <p className="v-foot v-in" style={d(5)}>
-        <span>{en ? 'Run #1287 · 5 steps · 2.1 s' : 'Ejecución #1287 · 5 pasos · 2.1 s'}</span>
+        <span>{en ? 'Sample run · 5 steps · 2.1 s' : 'Corrida de ejemplo · 5 pasos · 2.1 s'}</span>
       </p>
     </Frame>
   )

@@ -32,7 +32,14 @@ export function Attribution() {
       if (v) hit[k] = v.slice(0, 80)
     }
     hit.landing = window.location.pathname
-    if (getTrackingPref() !== 'disabled') pending = hit
+    if (getTrackingPref() !== 'disabled') {
+      const keepsFirstTouch =
+        pending &&
+        ('utm_source' in pending || 'gclid' in pending) &&
+        !('utm_source' in hit) &&
+        !('gclid' in hit)
+      if (!keepsFirstTouch) pending = hit
+    }
 
     const save = () => {
       if (getTrackingPref() === 'disabled') {

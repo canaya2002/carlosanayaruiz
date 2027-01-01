@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation'
 import { AudioSample } from '@/components/editorial/audio-sample'
 import { Book3D } from '@/components/editorial/book-3d'
 import { StudioAir } from '@/components/editorial/studio-air'
-import { BOOK, bookSlug, getFormats, getUpcomingTitles } from '@/data/books'
+import { BOOK, bookAvailability, bookSlug, getFormats, getUpcomingTitles } from '@/data/books'
 import { bookSerif } from '@/lib/fonts-book'
 import { generatePageMetadata } from '@/lib/seo'
 import { generateBooksPageGraph } from '@/lib/schema'
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     route: 'libros',
     title: en ? 'Books on Python, automation and AI' : 'Libros sobre Python, automatización e IA',
     description: en
-      ? 'Books by Carlos Anaya Ruiz. Automate Your Business with Python and AI: Spanish edition and audiobook out January 1, 2027.'
-      : 'Libros de Carlos Anaya Ruiz. Automatiza tu empresa con Python e IA: eBook, tapa blanda y audiolibro desde el 1 de enero de 2027.',
+      ? `Books by Carlos Anaya Ruiz. Automate Your Business with Python and AI: Spanish edition and audiobook. ${bookAvailability(true)}.`
+      : `Libros de Carlos Anaya Ruiz. Automatiza tu empresa con Python e IA: eBook, tapa blanda y audiolibro. ${bookAvailability(false)}.`,
   })
 }
 
@@ -92,7 +92,7 @@ export default async function BooksPage({ params }: Props) {
                 {en ? 'See the book' : 'Ver el libro'}
               </Link>
               <span className="bk-date">
-                {en ? 'Spanish edition: January 1, 2027' : '1 de enero de 2027'}
+                {bookAvailability(en)}
               </span>
             </p>
           </div>
@@ -113,8 +113,8 @@ export default async function BooksPage({ params }: Props) {
             </h2>
             <p className="bk-lead">
               {en
-                ? 'In Spanish, from January 1 on Spotify and Google Play Books. Kobo later.'
-                : 'Desde el 1 de enero en Spotify y Google Play Books. En Kobo, después.'}
+                ? 'In Spanish, from January 15 on Spotify and Google Play Books. Kobo later.'
+                : 'Desde el 15 de enero en Spotify y Google Play Books. En Kobo, después.'}
             </p>
             <AudioSample en={en} />
           </div>
