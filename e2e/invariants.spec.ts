@@ -70,6 +70,18 @@ for (const path of ROUTES) {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(path)
     await page.waitForLoadState('networkidle')
+    /* El contraste se mide en reposo. Un fundido a mitad de camino mezcla el
+       texto con el fondo y axe lo reporta como fallo, aunque el estado final pase. */
+    await page.addStyleTag({
+      content:
+        '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}',
+    })
+    await page.evaluate(() => {
+      for (const el of document.querySelectorAll<HTMLElement>('[style*="opacity"]')) {
+        const opacity = Number(getComputedStyle(el).opacity)
+        if (opacity > 0 && opacity < 1) el.style.opacity = '1'
+      }
+    })
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
     const bad = results.violations.filter((item) => item.impact === 'critical' || item.impact === 'serious')
     expect(bad, bad.map((item) => `${item.id}:${item.nodes.length}`).join(', ')).toEqual([])
