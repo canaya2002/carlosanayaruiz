@@ -70,7 +70,6 @@ export const REAL_CASES: readonly RealCase[] = [
   {
     id: 'ia-guard',
     name: { es: 'IA Guard', en: 'IA Guard' },
-    href: 'https://iaguardcademy.com',
     status: 'desarrollo',
     statusLabel: { es: 'Desarrollo y diseño', en: 'Development and design' },
     category: 'fintech-ia',
@@ -280,32 +279,6 @@ export const REAL_CASES: readonly RealCase[] = [
         en: 'Bilingual legal portal for the immigration law firm',
       },
     },
-    metrics: [
-      {
-        value: '51%',
-        label: {
-          es: 'reducción en tiempos operativos',
-          en: 'reduction in operational times',
-        },
-      },
-      {
-        value: '44%',
-        label: {
-          es: 'mejora en eficiencia documental',
-          en: 'improvement in document efficiency',
-        },
-      },
-      {
-        value: '117',
-        label: { es: 'expedientes gestionados', en: 'matters managed' },
-      },
-      {
-        value: '500',
-        label: {
-          es: 'documentos generados/procesados',
-          en: 'documents generated/processed',
-        },
-      },
-    ],
+    metrics: [],
   },
 ]

@@ -33,7 +33,7 @@ export default async function Image({ params }: Params) {
 
   return renderOgCard({
     locale: locale as Locale,
-    eyebrow: en ? 'Book · January 1, 2027' : 'Libro · 1 de enero de 2027',
+    eyebrow: en ? 'Book · January 15, 2027' : 'Libro · 15 de enero de 2027',
     title: en ? 'Automate Your Business with Python and AI' : 'Automatiza tu empresa con Python e IA',
     subtitle: en ? 'Practical engineering to connect processes and reduce operating costs.' : 'Ingeniería práctica para conectar procesos y reducir costos operativos.',
     facts: en ? ['eBook', 'Paperback', 'Audiobook'] : ['eBook', 'Tapa blanda', 'Audiolibro'],

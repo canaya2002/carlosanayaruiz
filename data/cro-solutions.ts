@@ -178,8 +178,8 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
         ? 'Automation for Accounting Firms | Free First Version'
         : 'Automatización para Despachos Contables | 5 Días Gratis',
       metaDescription: en
-        ? 'Client document portal, case files and CFDI reconciliation with 69-B alerts. Verified case: 117 files, 51% less time. Free first version in 5 business days.'
-        : 'Portal de documentos y conciliación CFDI con alertas 69-B. Caso real: 117 expedientes, 51% menos tiempo. Primera versión sin costo en 5 días hábiles.',
+        ? 'Client document portal, case files and CFDI reconciliation with 69-B alerts. Free first version in 5 business days.'
+        : 'Portal de documentos y conciliación CFDI con alertas 69-B. Primera versión sin costo en 5 días hábiles.',
       subtitle: en
         ? 'Document intake, case files, CFDI reconciliation with 69-B alerts, and fee reminders—built around your firm. Working first version in 5 business days, at $0.'
         : 'Recepción de documentos, expedientes, conciliación CFDI con alertas 69-B y cobro de honorarios, hecho a la medida de tu despacho. Primera versión funcional en 5 días hábiles, sin costo.',
@@ -198,24 +198,24 @@ export function getCroSolution(id: CroSolutionId, locale: Locale): CroLandingSpe
       serviceType: 'Software Engineering & Operational Automation',
       proofMetrics: [
         {
-          value: '117',
-          label: en ? 'case files automated' : 'expedientes procesados',
-          note: en ? 'Verified real deployment' : 'Caso real verificable en producción',
+          value: '40',
+          label: en ? 'projects delivered' : 'proyectos entregados',
+          note: en ? 'Operating since May 2024' : 'Operando desde mayo de 2024',
         },
         {
-          value: '500',
-          label: en ? 'documents classified' : 'documentos organizados',
-          note: en ? 'Zero manual folder chasing' : 'Sin perseguir archivos por WhatsApp',
+          value: '25',
+          label: en ? 'companies served' : 'empresas atendidas',
+          note: en ? 'SMBs and firms in real operation' : 'Pymes y despachos en operación real',
         },
         {
-          value: '51%',
-          label: en ? 'less processing time' : 'menos tiempo operativo',
-          note: en ? 'Measured on real workflows' : 'Medido sobre flujo documental real',
+          value: en ? '5 days' : '5 días',
+          label: en ? 'working first version' : 'primera versión funcional',
+          note: en ? 'Tested with your sample data' : 'Probada con tus datos de muestra',
         },
         {
-          value: '44%',
-          label: en ? 'fewer capture errors' : 'menos errores de captura',
-          note: en ? 'Validation before filing' : 'Validaciones automáticas antes del cierre',
+          value: en ? 'Your code' : 'Tu código',
+          label: en ? 'intellectual property transferred upon full payment' : 'propiedad intelectual transferida al liquidar el pago total',
+          note: en ? 'According to the contract' : 'Según contrato',
         },
       ],
       pains: en

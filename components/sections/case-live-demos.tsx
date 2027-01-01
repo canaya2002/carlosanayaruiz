@@ -262,24 +262,24 @@ function InmigracionDemo({ en, isVisible }: { en: boolean; isVisible: boolean })
 
   const impactMetrics = [
     {
-      val: '51%',
-      label: en ? 'Operational reduction' : 'Reducción operativa',
-      pct: 51,
+      val: en ? 'Intake' : 'Recepción',
+      label: en ? 'Documents enter one inbox' : 'Los documentos entran a una bandeja',
+      pct: 70,
     },
     {
-      val: '44%',
-      label: en ? 'Document efficiency' : 'Eficiencia documental',
-      pct: 44,
+      val: en ? 'Review' : 'Revisión',
+      label: en ? 'A person approves before filing' : 'Una persona aprueba antes de archivar',
+      pct: 70,
     },
     {
-      val: '117',
-      label: en ? 'Matters managed' : 'Expedientes gestionados',
-      pct: 78,
+      val: en ? 'File' : 'Expediente',
+      label: en ? 'The matter stays in one place' : 'El expediente queda en un solo lugar',
+      pct: 70,
     },
     {
-      val: '500',
-      label: en ? 'Documents processed' : 'Documentos procesados',
-      pct: 92,
+      val: 'CFDI',
+      label: en ? 'Reconciliation against the PAC' : 'Conciliación contra el PAC',
+      pct: 70,
     },
   ]
 
@@ -302,9 +302,9 @@ function InmigracionDemo({ en, isVisible }: { en: boolean; isVisible: boolean })
       {view === 0 && (
         <div className="demo-view-body">
           <div className="demo-metric-hero">
-            <span className="demo-val-hero">117</span>
+            <span className="demo-val-hero">{en ? 'File' : 'Expediente'}</span>
             <span className="demo-label">
-              {en ? 'Matters managed' : 'Expedientes gestionados'}
+              {en ? 'Example workflow' : 'Flujo de ejemplo'}
             </span>
           </div>
           <div className="demo-tracker">
@@ -331,9 +331,9 @@ function InmigracionDemo({ en, isVisible }: { en: boolean; isVisible: boolean })
       {view === 1 && (
         <div className="demo-view-body">
           <div className="demo-metric-hero">
-            <span className="demo-val-hero">500</span>
+            <span className="demo-val-hero">{en ? 'Inbox' : 'Bandeja'}</span>
             <span className="demo-label">
-              {en ? 'Documents processed' : 'Documentos procesados'}
+              {en ? 'Example classification' : 'Clasificación de ejemplo'}
             </span>
           </div>
           {docCats.map((cat) => (

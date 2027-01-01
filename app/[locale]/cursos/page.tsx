@@ -148,8 +148,8 @@ export default async function CoursesPage({ params }: Props) {
           <h2 id="libro" className="bk-h2">{BOOK.title[locale]}</h2>
           <p className="bk-lead">
             {en
-              ? 'The book covers this ground. Spanish edition out January 1, 2027.'
-              : 'El libro recorre este mismo terreno. Sale el 1 de enero de 2027.'}
+              ? 'The book covers this ground. Spanish edition available January 15, 2027.'
+              : 'El libro recorre este mismo terreno. Disponible el 15 de enero de 2027.'}
           </p>
           <p className="bk-links">
             <Link className="bk-btn" href={{ pathname: '/libros/[slug]', params: { slug: bookSlug(locale) } }}>

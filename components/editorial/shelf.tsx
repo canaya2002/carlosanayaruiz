@@ -20,8 +20,8 @@ export function EditorialShelf({ locale }: { locale: Locale }) {
           <h2 id="bk-shelf-title" className="bk-h2">{BOOK.title[locale]}</h2>
           <p className="bk-lead">
             {en
-              ? 'The Spanish edition launches on January 1, 2027. The English edition is in preparation.'
-              : 'Sale el 1 de enero de 2027 en eBook, tapa blanda y audiolibro.'}
+              ? 'The Spanish edition is available January 15, 2027. The English edition is in preparation.'
+              : 'Disponible el 15 de enero de 2027 en eBook, tapa blanda y audiolibro.'}
           </p>
           <p className="bk-links">
             <Link className="bk-btn" href={{ pathname: '/libros/[slug]', params: { slug: bookSlug(locale) } }}>

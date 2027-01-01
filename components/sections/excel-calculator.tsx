@@ -23,6 +23,7 @@ export function ExcelCalculator({ en }: { en: boolean }) {
   const [hours, setHours] = useState('8')
   const [currency, setCurrency] = useState<Currency>(en ? 'USD' : 'MXN')
   const [cost, setCost] = useState<Record<Currency, string>>({ MXN: '150', USD: '20' })
+  const [fx, setFx] = useState('20.00')
   const sent = useRef(false)
 
   const used = () => {
@@ -48,6 +49,15 @@ export function ExcelCalculator({ en }: { en: boolean }) {
               type="button"
               aria-pressed={currency === item}
               onClick={() => {
+                if (item === currency) return
+                const parsedFx = Number(fx)
+                const rateFx = Number.isFinite(parsedFx) && parsedFx > 0 ? parsedFx : 20
+                const current = parseAmount(cost[currency], LIMITS[currency])
+                const converted = item === 'USD' ? current / rateFx : current * rateFx
+                setCost((prev) => ({
+                  ...prev,
+                  [item]: String(Math.round(converted * 100) / 100),
+                }))
                 setCurrency(item)
                 used()
               }}
@@ -86,6 +96,17 @@ export function ExcelCalculator({ en }: { en: boolean }) {
         max={LIMITS[currency]}
         onChange={(value) => {
           setCost((prev) => ({ ...prev, [currency]: value }))
+          used()
+        }}
+      />
+      <Field
+        id="xl-fx"
+        label={en ? 'Exchange rate (MXN per USD)' : 'Tipo de cambio (MXN por USD)'}
+        value={fx}
+        max={100}
+        step={0.01}
+        onChange={(value) => {
+          setFx(value)
           used()
         }}
       />

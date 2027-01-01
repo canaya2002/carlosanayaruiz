@@ -86,7 +86,7 @@ const COPY = {
     hashnode: 'Hashnode',
     hashnodeBlog: 'Hashnode · blog',
     clutch: 'Clutch',
-    foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2026',
+    foot: 'Carlos Anaya Ruiz · Consultora de software · Clientes de cualquier país · © 2027',
     privacy: 'Aviso de privacidad',
     lang: 'Idioma',
     home: 'Ir al sitio de Carlos Anaya Ruiz',
@@ -138,7 +138,7 @@ const COPY = {
     hashnode: 'Hashnode',
     hashnodeBlog: 'Hashnode · blog',
     clutch: 'Clutch',
-    foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2026',
+    foot: 'Carlos Anaya Ruiz · Software consultancy · Clients in any country · © 2027',
     privacy: 'Privacy notice',
     lang: 'Language',
     home: 'Go to the Carlos Anaya Ruiz website',
@@ -388,8 +388,8 @@ export default async function LinksPage({ params }: Props) {
                 <span className="lnk-t">{BOOK.title[locale as Locale]}</span>
                 <span className="lnk-s">
                   {en
-                    ? 'The book. Spanish edition out January 1, 2027'
-                    : 'El libro. Sale el 1 de enero de 2027'}
+                    ? 'The book. Spanish edition available January 15, 2027'
+                    : 'El libro. Disponible el 15 de enero de 2027'}
                 </span>
               </span>
               <Arrow />

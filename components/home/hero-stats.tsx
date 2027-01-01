@@ -1,27 +1,15 @@
-import type { CSSProperties } from 'react'
-
 /**
- * Cifras reales confirmadas por Carlos (14-dic-2026). Ronda 10: cuentan solas
- * al cargar (CSS @property, 0 JS); el valor final va en el HTML para
- * buscadores y lectores de pantalla.
- *
- * Las unidades visibles (USD, K) las pinta CSS desde `data-u`. Como nodos de
- * texto, el HTML decía «USD 150K» y enseguida «USD K»: así lo leía cualquier
- * extractor de texto.
+ * Cifras reales confirmadas por Carlos (14-dic-2026). El valor va en el HTML
+ * como texto: un contador CSS o un rAF no puede dejar un 0 ni un negativo
+ * en lo que lee un buscador.
  */
 function N({ to, pre = '', post = '' }: { to: number; pre?: string; post?: string }) {
+  const safe = Math.max(0, Math.round(to))
   return (
     <strong className="grad r10-stat-num">
-      <span className="sr-only r10-sr">
-        {pre}
-        {to}
-        {post}
-      </span>
-      <span aria-hidden="true">
-        {pre ? <small className="r10-unit" data-u={pre} /> : null}
-        <span className="r9-count r10-count" style={{ ['--to' as string]: to, ['--len' as string]: String(to).length } as CSSProperties} />
-        {post ? <span className="r10-unit-post" data-u={post} /> : null}
-      </span>
+      {pre}
+      {safe}
+      {post}
     </strong>
   )
 }

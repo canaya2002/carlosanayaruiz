@@ -17,8 +17,8 @@ import { track as trackEvent } from '@/lib/measure'
 type Currency = 'MXN' | 'USD'
 type PresetId = 'invoicing' | 'reports' | 'data' | 'whatsapp' | 'custom'
 
-/** Tipo de cambio FIJO, declarado como supuesto en pantalla. */
-const USD_MXN = 18
+/** Tipo de cambio por omisión, editable en pantalla. */
+const USD_MXN_DEFAULT = 20
 
 const PRESETS: {
   id: Exclude<PresetId, 'custom'>
@@ -63,6 +63,7 @@ export function SavingsCalculator({
   const [currency, setCurrency] = useState<Currency>(en ? 'USD' : 'MXN')
   const [cost, setCost] = useState(en ? COST.USD.def : COST.MXN.def)
   const [weeks, setWeeks] = useState<48 | 52>(48)
+  const [fx, setFx] = useState('20.00')
   const sent = useRef(false)
 
   const hoursYear = hours * people * weeks * (rate / 100)
@@ -101,7 +102,9 @@ export function SavingsCalculator({
   const switchCurrency = (next: Currency) => {
     if (next === currency) return
     const range = COST[next]
-    const converted = next === 'USD' ? cost / USD_MXN : cost * USD_MXN
+    const parsedFx = Number(fx)
+    const rateFx = Number.isFinite(parsedFx) && parsedFx > 0 ? parsedFx : USD_MXN_DEFAULT
+    const converted = next === 'USD' ? cost / rateFx : cost * rateFx
     const snapped = Math.round(converted / range.step) * range.step
     setCost(Math.min(range.max, Math.max(range.min, snapped)))
     setCurrency(next)
@@ -199,6 +202,26 @@ export function SavingsCalculator({
               format={(v) => `$${group(v)}`}
               onChange={(v) => change(setCost, v, false)}
             />
+            <label className="pv-calc-fx" htmlFor={`${idPrefix}-fx`}>
+              <span>{en ? 'Exchange rate (MXN per USD)' : 'Tipo de cambio (MXN por USD)'}</span>
+              <input
+                id={`${idPrefix}-fx`}
+                type="number"
+                inputMode="decimal"
+                min={1}
+                max={100}
+                step={0.01}
+                value={fx}
+                onChange={(event) => {
+                  setFx(event.target.value)
+                  onEdit()
+                }}
+                onBlur={() => {
+                  const next = Number(fx)
+                  setFx((Number.isFinite(next) ? Math.min(100, Math.max(1, next)) : USD_MXN_DEFAULT).toFixed(2))
+                }}
+              />
+            </label>
           </div>
 
           <div className="pv-calc-weeks">
@@ -273,8 +296,8 @@ export function SavingsCalculator({
         <ul>
           <li>
             {en
-              ? `Fixed exchange rate for the currency switch: 1 USD = ${USD_MXN} MXN.`
-              : `Tipo de cambio fijo para el cambio de moneda: 1 USD = ${USD_MXN} MXN.`}
+              ? `Exchange rate used when switching currency: 1 USD = ${Number(fx) > 0 ? Number(fx).toFixed(2) : '20.00'} MXN. You can edit it.`
+              : `Tipo de cambio al cambiar de moneda: 1 USD = ${Number(fx) > 0 ? Number(fx).toFixed(2) : '20.00'} MXN. Puedes editarlo.`}
           </li>
           <li>
             {en
@@ -370,7 +393,7 @@ function CountUp({ value, format }: { value: number; format: (value: number) => 
     const t0 = performance.now()
     let frame = 0
     const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / 520)
+      const p = Math.max(0, Math.min(1, (now - t0) / 520))
       const eased = 1 - (1 - p) ** 3
       const current = start + (value - start) * eased
       from.current = current

@@ -1,0 +1,147 @@
+# Audit log — carlosanayaruiz.com
+
+Fecha de arranque: 2027-01-01.
+Estado de cada ruta: `PENDING` → `IN_PROGRESS` → `MERGED_PROD`.
+
+Gemini visual critic: omitido hasta que exista el secreto `GEMINI_API_KEY`.
+
+Cal.com: el id `6725653` corresponde a `diagnostico-proyecto` (`https://cal.com/carlos-r-kmbjhd/diagnostico-proyecto`). El slug `reunion-con-carlos` no existe en la cuenta; no se cambia el enlace vivo por uno roto.
+
+## Day 1 — emergency
+
+- Contadores estáticos en HTML.
+- Sin enlace a iaguardcademy.com.
+- Figuras 117 / 500 / 51% / 44% / ~40% retiradas de la copia pública.
+- © 2027.
+- Libro: «Disponible el 15 de enero de 2027» mientras no haya URL de tienda.
+- Tipo de cambio 20.00 MXN/USD editable.
+
+## Rutas
+
+| Ruta | Tier | Estado |
+|---|---|---|
+| /es | 1 | PENDING |
+| /en | 1 | PENDING |
+| /es/aliados | 1 | PENDING |
+| /en/partners | 1 | PENDING |
+| /es/primera-version-5-dias | 1 | PENDING |
+| /en/first-version-5-days | 1 | PENDING |
+| /es/agenda | 1 | PENDING |
+| /en/agenda | 1 | PENDING |
+| /es/sobre-mi | 1 | PENDING |
+| /en/about | 1 | PENDING |
+| /es/servicios | 2 | PENDING |
+| /en/services | 2 | PENDING |
+| /es/seo-tecnico | 2 | PENDING |
+| /en/technical-seo | 2 | PENDING |
+| /es/desarrollo-web | 2 | PENDING |
+| /en/web-development | 2 | PENDING |
+| /es/automatizacion-ia | 2 | PENDING |
+| /en/ai-automation | 2 | PENDING |
+| /es/dashboards | 2 | PENDING |
+| /en/dashboards | 2 | PENDING |
+| /es/precios | 2 | PENDING |
+| /en/pricing | 2 | PENDING |
+| /es/portal-de-clientes | 2 | PENDING |
+| /es/industrias | 2 | PENDING |
+| /en/industries | 2 | PENDING |
+| /es/distribuidores | 2 | PENDING |
+| /en/distributors | 2 | PENDING |
+| /es/construccion | 2 | PENDING |
+| /en/construction | 2 | PENDING |
+| /es/manufactura | 2 | PENDING |
+| /en/manufacturing | 2 | PENDING |
+| /es/logistica | 2 | PENDING |
+| /en/logistics | 2 | PENDING |
+| /es/servicios-profesionales | 2 | PENDING |
+| /en/professional-services | 2 | PENDING |
+| /es/despachos-contables | 2 | PENDING |
+| /en/accounting-firms | 2 | PENDING |
+| /es/salud | 2 | PENDING |
+| /en/healthcare | 2 | PENDING |
+| /es/soluciones/automatizacion-despachos-contables | 2 | PENDING |
+| /en/solutions/accounting-firm-automation | 2 | PENDING |
+| /es/soluciones/portal-pedidos-cobranza-distribuidoras | 2 | PENDING |
+| /en/solutions/b2b-orders-collections-distributors | 2 | PENDING |
+| /es/soluciones/cotizador-produccion-manufactura | 2 | PENDING |
+| /en/solutions/manufacturing-quoting-production | 2 | PENDING |
+| /es/herramientas/cfdi-a-excel | 3 | PENDING |
+| /en/tools/cfdi-to-excel | 3 | PENDING |
+| /es/calculadora-excel | 3 | PENDING |
+| /en/excel-cost-calculator | 3 | PENDING |
+| /es/libros/automatiza-tu-empresa | 3 | PENDING |
+| /en/books/automate-your-business | 3 | PENDING |
+| /es/libros | 3 | PENDING |
+| /en/books | 3 | PENDING |
+| /es/cursos | 3 | PENDING |
+| /en/courses | 3 | PENDING |
+| /es/casos | 3 | PENDING |
+| /en/cases | 3 | PENDING |
+| /es/casos/plataformas | 3 | PENDING |
+| /en/cases/platforms | 3 | PENDING |
+| /es/casos/automatizacion | 3 | PENDING |
+| /en/cases/automation | 3 | PENDING |
+| /es/casos/ia-aplicada | 3 | PENDING |
+| /en/cases/applied-ai | 3 | PENDING |
+| /es/casos/cloud | 3 | PENDING |
+| /en/cases/cloud | 3 | PENDING |
+| /es/casos/integraciones | 3 | PENDING |
+| /en/cases/integrations | 3 | PENDING |
+| /es/casos/analitica | 3 | PENDING |
+| /en/cases/analytics | 3 | PENDING |
+| /es/proyectos | 3 | PENDING |
+| /en/projects | 3 | PENDING |
+| /es/proyectos/independiente | 3 | PENDING |
+| /en/projects/independiente | 3 | PENDING |
+| /es/proyectos/despacho-inmigracion-eeuu | 3 | PENDING |
+| /en/projects/despacho-inmigracion-eeuu | 3 | PENDING |
+| /es/proyectos/empresa-tecnologica-multinacional | 3 | PENDING |
+| /en/projects/empresa-tecnologica-multinacional | 3 | PENDING |
+| /es/proyectos/naviera-internacional | 3 | PENDING |
+| /en/projects/naviera-internacional | 3 | PENDING |
+| /es/proyectos/multinacional-tecnologia | 3 | PENDING |
+| /en/projects/multinacional-tecnologia | 3 | PENDING |
+| /es/proyectos/dialstrat | 3 | PENDING |
+| /en/projects/dialstrat | 3 | PENDING |
+| /es/proyectos/nitidez | 3 | PENDING |
+| /en/projects/nitidez | 3 | PENDING |
+| /es/proyectos/apps-ios | 3 | PENDING |
+| /en/projects/apps-ios | 3 | PENDING |
+| /es/proyectos/aurascope | 3 | PENDING |
+| /en/projects/aurascope | 3 | PENDING |
+| /es/proyectos/logiroute-ai | 3 | PENDING |
+| /en/projects/logiroute-ai | 3 | PENDING |
+| /es/desarrollo-de-software-cdmx | 4 | PENDING |
+| /es/desarrollo-de-software-monterrey | 4 | PENDING |
+| /es/desarrollo-de-software-guadalajara | 4 | PENDING |
+| /es/desarrollo-de-software-queretaro | 4 | PENDING |
+| /es/consultora-de-software-mexico | 4 | PENDING |
+| /es/desarrollador-freelance-mexico | 4 | PENDING |
+| /es/desarrollador-python | 4 | PENDING |
+| /es/integraciones-api-erp | 4 | PENDING |
+| /es/blog | 4 | PENDING |
+| /es/blog/* (artículos publicados) | 4 | PENDING |
+| /es/contacto | 5 | PENDING |
+| /en/contact | 5 | PENDING |
+| /es/cv | 5 | PENDING |
+| /en/cv | 5 | PENDING |
+| /es/premios | 5 | PENDING |
+| /en/awards | 5 | PENDING |
+| /es/certificaciones | 5 | PENDING |
+| /en/certifications | 5 | PENDING |
+| /es/enlaces | 5 | PENDING |
+| /en/links | 5 | PENDING |
+| /es/prensa-y-conferencias | 5 | PENDING |
+| /en/press-and-speaking | 5 | PENDING |
+| /es/manifiesto | 5 | PENDING |
+| /en/manifesto | 5 | PENDING |
+| /es/glosario | 5 | PENDING |
+| /en/glossary | 5 | PENDING |
+| /es/privacidad | 5 | PENDING |
+| /en/privacy | 5 | PENDING |
+| /es/terminos | 5 | PENDING |
+| /en/terms | 5 | PENDING |
+| /es/diagnostico | 5 | PENDING |
+| /en/diagnostic | 5 | PENDING |
+| /es/revision-ficha-google | 5 | PENDING |
+| /en/google-profile-review | 5 | PENDING |

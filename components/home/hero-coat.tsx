@@ -89,7 +89,7 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
           <strong>
             <span className="v8-tick">{t('Pedidos', 'Orders')}</span>
             <span className="v8-num">
-              +<span className="r9-count" style={{ ['--to' as string]: 18, ['--len' as string]: 2 } as CSSProperties} />%
+              +<span className="r9-count" style={{ ['--len' as string]: 2 } as CSSProperties}>18</span>%
             </span>
           </strong>
           <svg viewBox="0 0 220 70" className="v8-spark" preserveAspectRatio="none">

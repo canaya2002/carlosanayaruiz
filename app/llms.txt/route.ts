@@ -104,8 +104,8 @@ const ROUTE_LABELS: Record<RouteKey, { es: string; en: string }> = {
   salud: { es: 'Salud', en: 'Healthcare' },
   enlaces: { es: 'Enlaces', en: 'Links' },
   solucionDespachos: {
-    es: 'Automatización para Despachos Contables y Fiscales (desde $25,000 MXN; caso real: 117 expedientes, 500 docs, 51% menos tiempo)',
-    en: 'Automation for Accounting & Tax Firms (from $25,000 MXN; verified case: 117 files, 500 docs, 51% less time)',
+    es: 'Automatización para Despachos Contables y Fiscales (desde $25,000 MXN)',
+    en: 'Automation for Accounting & Tax Firms (from $25,000 MXN)',
   },
   solucionDistribuidoras: {
     es: 'Portal de Pedidos B2B y Cobranza para Distribuidoras sin cambiar de ERP CONTPAQi/Aspel/SAP B1 (desde $45,000 MXN)',

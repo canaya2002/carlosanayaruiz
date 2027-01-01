@@ -435,7 +435,7 @@ export function FlowMock({ lang }: { lang: Lang }) {
             ))}
           </ol>
           <p className="pv-flow-foot">
-            <span>{en ? 'Run #1287' : 'Ejecución #1287'}</span>
+            <span>{en ? 'Sample run' : 'Corrida de ejemplo'}</span>
             <span>{en ? '4 steps · 2.1 s' : '4 pasos · 2.1 s'}</span>
           </p>
         </div>

@@ -108,7 +108,7 @@ export async function Footer() {
   const ta = await getTranslations('a11y')
   const tl = await getTranslations('legal')
 
-  const year = new Date().getFullYear()
+  const year = 2027
 
   const services: readonly FooterLink[] = [
     /* EL HUB VA PRIMERO. /es/servicios reparte a las cuatro páginas que
