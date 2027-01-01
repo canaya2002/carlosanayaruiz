@@ -842,7 +842,7 @@ header.site-header .drop-panel.mega-panel {
    hasta que se acercan al viewport. Los bucles infinitos de esas secciones
    se pausan fuera de vista (`OffscreenPause`), que es lo que hacía caro
    `content-visibility` cuando se probó la primera vez. */
-.saas-page > :is(section, div):not(.hero-screen, .stack-marquee) {
+.saas-page > :is(section, div):not(.hero-screen, .stack-marquee):not(:has(.btn-primary)) {
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;
 }

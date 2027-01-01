@@ -63,6 +63,7 @@ export const inter = Inter({
   display: 'swap',
   variable: '--font-archivo',
   adjustFontFallback: true,
+  preload: false,
 })
 
 /**

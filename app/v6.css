@@ -132,6 +132,11 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 720px;
 }
+/* El FAQ mide más que el alto intrínseco y, recortado, se pinta encima del pie. */
+#main-content .v6-page.saas-page > .saas-section:has(.saas-faq),
+#main-content .v6-page.saas-page > .saas-section.blog-cards {
+  content-visibility: visible;
+}
 @media (max-width: 720px) {
   .v6-tiles,
   .v6-tiles[data-ordered='true'] { grid-template-columns: 1fr; }

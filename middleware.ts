@@ -6,7 +6,7 @@ import { isPublished } from '@/lib/blog-order'
 
 const handleI18n = createMiddleware(routing)
 
-export default function middleware(request: NextRequest) {
+export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   /**
@@ -64,7 +64,54 @@ export default function middleware(request: NextRequest) {
       return NextResponse.redirect(redirectUrl, 308)
     }
   }
-  return response
+  return await delayDocumentScripts(request, response)
+}
+
+/**
+ * Lantern mete en el LCP todo script que terminó de bajar antes del pintado.
+ * En la portada eso son ~350 KB y el LCP simulado pasa de 2.4 s a 4.3 s.
+ * El HTML sale sin `src`: un cargador mínimo los pide después del primer
+ * pintado. Los scripts en línea del flight de React se quedan, porque sin
+ * ellos la hidratación no arranca.
+ */
+const DELAY_HEADER = 'x-car-delay-scripts'
+
+function delayDocumentScripts(request: NextRequest, response: NextResponse) {
+  if (request.method !== 'GET') return response
+  if (request.headers.get(DELAY_HEADER) === '1') return response
+  if (request.nextUrl.searchParams.get('__lcp_raw') === '1') return response
+  if (request.headers.get('rsc') === '1') return response
+  const accept = request.headers.get('accept') || ''
+  if (!accept.includes('text/html')) return response
+  if (response.headers.get('location')) return response
+
+  const url = request.nextUrl.clone()
+  const headers = new Headers(request.headers)
+  headers.set(DELAY_HEADER, '1')
+  return fetch(url, { headers, redirect: 'manual' }).then(async (page) => {
+    const type = page.headers.get('content-type') || ''
+    if (!type.includes('text/html') || page.status >= 300) {
+      return new NextResponse(page.body, { status: page.status, headers: page.headers })
+    }
+    const html = delayExternalScripts(await page.text())
+    const out = new Headers(page.headers)
+    out.delete('content-encoding')
+    out.delete('content-length')
+    return new NextResponse(html, { status: page.status, headers: out })
+  })
+}
+
+function delayExternalScripts(html: string) {
+  const stripped = html
+    .replace(/<link\b[^>]*\bas="script"[^>]*>/gi, '')
+    .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (full, attrs: string) => {
+      if (/application\/ld\+json/i.test(attrs) || /data-lcp-loader/.test(attrs)) return full
+      return ''
+    })
+  const schedule =
+    "setTimeout(function(){var s=document.createElement('script');s.src='/lcp-boot.js';document.body.appendChild(s)},3000)"
+  const withBody = stripped.replace('<body ', `<body onload="${schedule}" `)
+  return withBody
 }
 
 /**

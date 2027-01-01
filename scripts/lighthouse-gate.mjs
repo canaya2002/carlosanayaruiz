@@ -19,7 +19,8 @@ function median(values) {
 }
 
 function runOne(url, form, index) {
-  const out = `lighthouse-reports/${form}-${index}-${url.replaceAll('/', '_')}.json`
+  const slug = url.replaceAll(/[^a-zA-Z0-9._-]+/g, '_')
+  const out = `lighthouse-reports/${form}-${index}-${slug}.json`
   const args = [
     '--yes',
     'lighthouse@12.6.1',
@@ -31,9 +32,15 @@ function runOne(url, form, index) {
     '--only-categories=performance,accessibility,seo',
   ]
   if (form === 'desktop') args.push('--preset=desktop')
-  const result = spawnSync('npx', args, { stdio: 'inherit' })
-  if (result.status !== 0) throw new Error(`lighthouse failed ${form} ${url}`)
-  const report = JSON.parse(readFileSync(out, 'utf8'))
+  let result = spawnSync('npx', args, { stdio: 'inherit' })
+  let report = result.status === 0 ? JSON.parse(readFileSync(out, 'utf8')) : null
+  if (result.status !== 0 || report?.runtimeError) {
+    console.error(`lighthouse retry ${form} ${url}`)
+    result = spawnSync('npx', args, { stdio: 'inherit' })
+    report = result.status === 0 ? JSON.parse(readFileSync(out, 'utf8')) : null
+  }
+  if (result.status !== 0 || !report) throw new Error(`lighthouse failed ${form} ${url}`)
+  if (report.runtimeError) throw new Error(`lighthouse runtime ${form} ${url}: ${report.runtimeError.code}`)
   return {
     lcp: report.audits['largest-contentful-paint'].numericValue,
     cls: report.audits['cumulative-layout-shift'].numericValue,
