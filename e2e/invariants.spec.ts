@@ -1,7 +1,16 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { mkdirSync, readFileSync } from 'node:fs'
 
-const TIER1 = ['/es', '/en', '/es/aliados', '/es/primera-version-5-dias', '/en/first-version-5-days', '/es/agenda', '/es/sobre-mi']
+function gateRoutes() {
+  try {
+    return JSON.parse(readFileSync('gate-routes.json', 'utf8')) as string[]
+  } catch {
+    return ['/es', '/en']
+  }
+}
+
+const ROUTES = gateRoutes()
 const VIEWPORTS = [
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
@@ -31,7 +40,7 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-for (const path of TIER1) {
+for (const path of ROUTES) {
   for (const viewport of VIEWPORTS) {
     test(`${path} ${viewport.width}x${viewport.height} keeps invariants`, async ({ page }) => {
       await page.setViewportSize(viewport)
@@ -43,19 +52,26 @@ for (const path of TIER1) {
       expect(visible).not.toMatch(/-\d+\s*(proyectos|projects)/i)
       expect(all).not.toMatch(/iaguardcademy|Mesivia|Obsivia|Blacknel/)
       expect(visible).not.toMatch(/117 expedientes|500 docs|51\s?%|44\s?%/)
-      if (path === '/es' || path === '/es/sobre-mi') {
+      if (path === '/es' || path === '/es/sobre-mi' || path === '/en' || path === '/en/about') {
         expect(all).toContain('Juan Pablo Mendoza Alcázar')
         expect(all).toContain('Ximena Fernanda Valdés Robles')
         expect(all).toContain('Jorge Alejandro Cárdenas Villaseñor')
       }
+      mkdirSync('test-results/visual', { recursive: true })
+      const slug = path.replaceAll('/', '_') || 'root'
+      await page.screenshot({
+        path: `test-results/visual/${slug}-${viewport.width}.png`,
+        fullPage: false,
+      })
     })
   }
-}
 
-test('tier 1 home has no critical or serious axe violations', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/es')
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
-  const bad = results.violations.filter((item) => item.impact === 'critical' || item.impact === 'serious')
-  expect(bad, bad.map((item) => item.id).join(', ')).toEqual([])
-})
+  test(`${path} has no critical or serious axe violations`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
+    const bad = results.violations.filter((item) => item.impact === 'critical' || item.impact === 'serious')
+    expect(bad, bad.map((item) => `${item.id}:${item.nodes.length}`).join(', ')).toEqual([])
+  })
+}

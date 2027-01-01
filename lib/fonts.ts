@@ -75,6 +75,7 @@ export const bricolage = Bricolage_Grotesque({
   variable: '--font-bricolage',
   axes: ['opsz'],
   adjustFontFallback: true,
+  preload: false,
 })
 
 /**
@@ -88,6 +89,7 @@ export const instrumentSerif = Instrument_Serif({
   style: 'italic',
   variable: '--font-serif',
   adjustFontFallback: true,
+  preload: false,
 })
 
 export const jakarta = Plus_Jakarta_Sans({
@@ -95,6 +97,7 @@ export const jakarta = Plus_Jakarta_Sans({
   display: 'swap',
   variable: '--font-jakarta',
   adjustFontFallback: true,
+  preload: false,
 })
 
 export const instrumentSans = Instrument_Sans({
@@ -102,6 +105,7 @@ export const instrumentSans = Instrument_Sans({
   display: 'swap',
   variable: '--font-instrument',
   adjustFontFallback: true,
+  preload: false,
 })
 
 export const jetbrains = JetBrains_Mono({
@@ -109,6 +113,7 @@ export const jetbrains = JetBrains_Mono({
   display: 'swap',
   variable: '--font-jetbrains',
   adjustFontFallback: true,
+  preload: false,
 })
 
 export const FONT_VARS = `${inter.variable} ${bricolage.variable} ${instrumentSerif.variable} ${jakarta.variable} ${instrumentSans.variable} ${jetbrains.variable}`

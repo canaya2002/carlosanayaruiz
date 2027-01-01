@@ -10,6 +10,8 @@
     "test:e2e": "playwright test",
     "test:unit": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs --test tests/cases.test.ts tests/cfdi.test.ts tests/invariants.test.ts",
     "check:ssr": "node scripts/check-ssr-html.mjs",
+    "check:routes": "node scripts/touched-routes.mjs",
+    "check:lighthouse": "node scripts/lighthouse-gate.mjs",
     "typecheck": "tsc --noEmit --incremental false",
     "assets:generate": "node scripts/generate-assets.mjs",
     "verify": "npm run typecheck && npm run lint && npm run palette:check && npm run build",

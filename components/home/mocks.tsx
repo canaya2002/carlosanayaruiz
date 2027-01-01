@@ -36,7 +36,7 @@ function Spark({ values, tone = 'brand' }: { values: number[]; tone?: 'brand' | 
 }
 
 function Caption({ lang }: { lang: Lang }) {
-  return <p className="pv-illustrative">{lang === 'en' ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</p>
+  return <p className="pv-illustrative">{lang === 'en' ? 'Example interface' : 'Interfaz de ejemplo'}</p>
 }
 
 function Chrome({ title, badge }: { title: string; badge?: string }) {

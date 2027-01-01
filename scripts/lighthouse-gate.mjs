@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+/**
+ * Lighthouse móvil (throttling simulado por omisión) y escritorio.
+ * 3 corridas, se afirma la mediana.
+ * Móvil: LCP ≤ 2500, CLS ≤ 0.05, TBT ≤ 200, a11y ≥ 0.98, SEO ≥ 0.98, perf ≥ 0.90
+ * Escritorio: LCP ≤ 1800, CLS ≤ 0.04, a11y ≥ 0.98, SEO ≥ 0.98
+ */
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+
+const base = process.env.GATE_ORIGIN || 'http://127.0.0.1:3199'
+const routes = JSON.parse(readFileSync('gate-routes.json', 'utf8'))
+const runs = Number(process.env.LH_RUNS || 3)
+mkdirSync('lighthouse-reports', { recursive: true })
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b)
+  return sorted[Math.floor(sorted.length / 2)]
+}
+
+function runOne(url, form, index) {
+  const out = `lighthouse-reports/${form}-${index}-${url.replaceAll('/', '_')}.json`
+  const args = [
+    '--yes',
+    'lighthouse@12.6.1',
+    url,
+    '--quiet',
+    '--chrome-flags=--headless --no-sandbox --disable-gpu',
+    '--output=json',
+    `--output-path=${out}`,
+    '--only-categories=performance,accessibility,seo',
+  ]
+  if (form === 'desktop') args.push('--preset=desktop')
+  const result = spawnSync('npx', args, { stdio: 'inherit' })
+  if (result.status !== 0) throw new Error(`lighthouse failed ${form} ${url}`)
+  const report = JSON.parse(readFileSync(out, 'utf8'))
+  return {
+    lcp: report.audits['largest-contentful-paint'].numericValue,
+    cls: report.audits['cumulative-layout-shift'].numericValue,
+    tbt: report.audits['total-blocking-time'].numericValue,
+    perf: report.categories.performance.score,
+    a11y: report.categories.accessibility.score,
+    seo: report.categories.seo.score,
+  }
+}
+
+const summary = []
+let failed = 0
+for (const route of routes) {
+  for (const form of ['mobile', 'desktop']) {
+    const samples = []
+    for (let i = 0; i < runs; i++) samples.push(runOne(base + route, form, i))
+    const row = {
+      route,
+      form,
+      lcp: Math.round(median(samples.map((s) => s.lcp))),
+      cls: Number(median(samples.map((s) => s.cls)).toFixed(4)),
+      tbt: Math.round(median(samples.map((s) => s.tbt))),
+      perf: median(samples.map((s) => s.perf)),
+      a11y: median(samples.map((s) => s.a11y)),
+      seo: median(samples.map((s) => s.seo)),
+    }
+    const problems = []
+    if (form === 'mobile') {
+      if (row.lcp > 2500) problems.push(`LCP ${row.lcp}`)
+      if (row.cls > 0.05) problems.push(`CLS ${row.cls}`)
+      if (row.tbt > 200) problems.push(`TBT ${row.tbt}`)
+      if (row.perf < 0.9) problems.push(`perf ${row.perf}`)
+    } else {
+      if (row.lcp > 1800) problems.push(`LCP ${row.lcp}`)
+      if (row.cls > 0.04) problems.push(`CLS ${row.cls}`)
+    }
+    if (row.a11y < 0.98) problems.push(`a11y ${row.a11y}`)
+    if (row.seo < 0.98) problems.push(`seo ${row.seo}`)
+    row.ok = problems.length === 0
+    if (!row.ok) failed++
+    summary.push(row)
+    console.log(`${row.ok ? 'OK' : 'FAIL'} ${form} ${route} LCP ${row.lcp} CLS ${row.cls} TBT ${row.tbt} perf ${row.perf} a11y ${row.a11y} seo ${row.seo}${problems.length ? ' · ' + problems.join(', ') : ''}`)
+  }
+}
+writeFileSync('lighthouse-reports/summary.json', JSON.stringify(summary, null, 2))
+if (failed) process.exit(1)
