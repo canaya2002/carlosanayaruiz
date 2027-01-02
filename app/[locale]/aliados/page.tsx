@@ -30,6 +30,7 @@ export default async function Page(props: { params: Promise<{ locale: string }> 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+      {/* Mesa de aliados: modelos, simulador, registro y kit. */}
       <PartnersPage params={props.params} />
     </>
   )
