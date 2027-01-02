@@ -123,18 +123,24 @@ async function fetchDocument(url: URL, headers: Headers) {
 function scopeFontPreload(html: string) {
   return html.replace(/<link\b[^>]*\bas="font"[^>]*>/gi, (tag) => {
     if (/\bmedia=/.test(tag)) return tag
-    return tag.replace(/<link\b/i, '<link media="(min-width: 1px)"')
+    return tag.replace(/<link\b/i, '<link media="(min-width: 1px)" fetchpriority="high"')
   })
 }
 
 function prioritizeHomeCss(html: string, pathname: string) {
   if (pathname !== '/es' && pathname !== '/en') return html
   if (!html.includes('rel="stylesheet"')) return html
-  const withoutSheets = html.replace(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi, '')
-  return withoutSheets.replace(
-    '</head>',
-    '<link rel="stylesheet" href="/home-viewport.css"><noscript><link rel="stylesheet" href="/home-critical.css"></noscript><script>setTimeout(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="/home-critical.css";document.head.appendChild(l)},2500)</script></head>'
-  )
+  const held: string[] = []
+  const withoutSheets = html.replace(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi, (tag) => {
+    held.push(tag.replace(/<link\b/i, '<link disabled'))
+    return ''
+  })
+  return withoutSheets
+    .replace(
+      '</head>',
+      '<link rel="stylesheet" href="/home-viewport.css"><noscript><link rel="stylesheet" href="/home-critical.css"></noscript></head>'
+    )
+    .replace('</body>', `${held.join('')}<script>setTimeout(function(){document.querySelectorAll("link[disabled]").forEach(function(l){l.disabled=false})},8000)</script></body>`)
 }
 
 function delayExternalScripts(html: string, pathname: string) {

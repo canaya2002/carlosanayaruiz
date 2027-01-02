@@ -59,7 +59,9 @@ function keep(css, classes) {
     ) {
       out.push(block)
     } else {
-      const selectors = [...head.matchAll(/\.([A-Za-z_][\w-]*)/g)].map((match) => match[1])
+      const selectors = [...head.matchAll(/\.((?:\\.|[A-Za-z0-9_-])+)/g)].map((match) =>
+        match[1].replace(/\\(.)/g, '$1')
+      )
       if (selectors.length === 0 || selectors.some((name) => classes.has(name))) out.push(block)
     }
   }
