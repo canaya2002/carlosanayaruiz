@@ -207,6 +207,14 @@ Gemini marcó P1 en `_en-390.png`: la barra después de «5 business days» qued
 
 En ese commit pasaron Playwright, Gemini y Lighthouse local. El Lighthouse del preview midió bien `/en` móvil y falló `/en` escritorio con `NO_NAVSTART` dos veces: la traza no arrancó, no hubo nota. El script reintenta hasta tres veces un fallo de traza. Los umbrales no cambian. Las rutas siguen PENDING.
 
+## 2027-01-02 — tapa blanda, PAC local y PDF de la calculadora
+
+La ficha `https://www.amazon.com/dp/B0HYK3NG1K` responde 200 y trae el título del libro. `BOOK_STORE.status` pasa a `available` y la copia pública dice «Ya disponible», con el enlace de Amazon.com en la tapa blanda. `https://www.amazon.com.mx/dp/B0HYJDSLHW` responde 404: el ASIN Kindle queda en el dato y el enlace no se pinta mientras `kindleMxUrl` esté vacío.
+
+`/es/herramientas/cfdi-a-excel` lee `RfcProvCertif` en local y cuenta cuántos comprobantes timbró el PAC `MAS0810247C0`. La calculadora conserva el tipo de cambio editable en 20.00 y exporta el resultado a PDF en el navegador.
+
+LCP móvil honesto de la portada, tras partir CSS por ruta: `/es` 2487 ms y `/en` 2487 ms. El umbral del gate sigue en 2500 ms. Las rutas siguen PENDING: este lote todavía no tiene Playwright, axe, Lighthouse de preview ni Gemini 0 P0/P1 sobre producción.
+
 El gate de `764248f` pasó. Nav falló en dos pruebas de WebKit. El retrato del héroe se pintaba a más de 850 px de archivo y el `src` seguía siendo el de 640, así que la nitidez medía 640. Pasa a `hero-estudio-880.webp`. La prueba de desborde recorre 24 viewports y en local tarda 131 s; el tope de 180 s se quedaba corto en CI y el corte caía en `document.fonts.ready`. El tope pasa a 300 s. Las aserciones no cambian. Las rutas siguen PENDING.
 
 Gemini marcó P1 en `_en-768.png`: la tarjeta de inventario tapaba el párrafo y la cara. A 768 la misma tarjeta hace lo mismo en español. Entre 760 y 1099 las dos tarjetas bajan debajo del retrato. Las rutas siguen PENDING.

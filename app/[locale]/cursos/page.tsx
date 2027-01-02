@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation'
 import { LaunchNotice } from '@/components/editorial/launch-notice'
 import { DevShowcase } from '@/components/sections/dev-showcase'
 import { LearningPath } from '@/components/editorial/learning-path'
-import { BOOK, bookSlug } from '@/data/books'
+import { BOOK, bookAvailability, bookSlug } from '@/data/books'
 import { getCourseModules, getTeachingCourse } from '@/data/teaching-courses'
 import { ROUTES, SEO_IMAGES } from '@/lib/constants'
 import { mailtoUrl, whatsappUrl } from '@/lib/channels'
@@ -148,8 +148,8 @@ export default async function CoursesPage({ params }: Props) {
           <h2 id="libro" className="bk-h2">{BOOK.title[locale]}</h2>
           <p className="bk-lead">
             {en
-              ? 'The book covers this ground. Pre-sale · available January 15.'
-              : 'El libro recorre este mismo terreno. Preventa · disponible el 15 de enero.'}
+              ? `The book covers this ground. ${bookAvailability(true)}.`
+              : `El libro recorre este mismo terreno. ${bookAvailability(false)}.`}
           </p>
           <p className="bk-links">
             <Link className="bk-btn" href={{ pathname: '/libros/[slug]', params: { slug: bookSlug(locale) } }}>

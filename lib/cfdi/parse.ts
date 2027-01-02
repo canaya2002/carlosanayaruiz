@@ -177,6 +177,7 @@ export function parseCfdiXml(xml: string, fileName: string): ParsedFile {
   const stamp = findDescendant(root, 'TimbreFiscalDigital')
   const uuid = stamp ? attr(stamp, 'UUID', 'Uuid') : ''
   const fechaTimbrado = stamp ? attr(stamp, 'FechaTimbrado') : ''
+  const pacRfc = stamp ? attr(stamp, 'RfcProvCertif').trim().toUpperCase() : ''
 
   const invoice: CfdiInvoice = {
     fileName,
@@ -204,6 +205,7 @@ export function parseCfdiXml(xml: string, fileName: string): ParsedFile {
     receptorUsoCfdi: receptor ? attr(receptor, 'UsoCFDI') : '',
     uuid,
     fechaTimbrado,
+    pacRfc,
     conceptos: readConceptos(root),
   }
 

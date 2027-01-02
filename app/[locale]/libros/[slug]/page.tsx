@@ -101,7 +101,10 @@ export default async function BookPage({ params }: Props) {
         ['Contenido', `${BOOK.chapters} capítulos`],
         ['ISBN tapa blanda', BOOK.isbnPaperback],
       ]
-  const onSale = storeLinks('ebook').length > 0
+  const onSale =
+    storeLinks('ebook').length > 0 ||
+    storeLinks('paperback').length > 0 ||
+    storeLinks('audiobook').length > 0
 
   return (
     <div className={`bk-page bk-mono ${bookSerif.variable}`}>

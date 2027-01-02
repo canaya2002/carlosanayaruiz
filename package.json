@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:e2e": "playwright test",
-    "test:unit": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs --test tests/cases.test.ts tests/cfdi.test.ts tests/invariants.test.ts",
+    "test:unit": "node --experimental-strip-types --import ./scripts/register-ts-ext.mjs --test tests/cases.test.ts tests/cfdi.test.ts tests/invariants.test.ts tests/excel-cost-pdf.test.ts",
     "check:ssr": "node scripts/check-ssr-html.mjs",
     "check:routes": "node scripts/touched-routes.mjs",
     "check:lighthouse": "node scripts/lighthouse-gate.mjs",

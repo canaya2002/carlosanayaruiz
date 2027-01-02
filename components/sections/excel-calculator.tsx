@@ -4,7 +4,9 @@ import { useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
 import { DiagnosticLink } from '@/components/sections/diagnostic-link'
+import { downloadBlob } from '@/lib/cfdi/export-csv'
 import { WORK_WEEKS, excelCost, group, parseAmount } from '@/lib/excel-cost'
+import { excelCostPdf } from '@/lib/excel-cost-pdf'
 import { track } from '@/lib/measure'
 
 type Currency = 'MXN' | 'USD'
@@ -132,6 +134,34 @@ export function ExcelCalculator({ en }: { en: boolean }) {
             : `Equivale a ${group(result.workWeeks)} semanas de trabajo de 40 horas. Se calcula con ${WORK_WEEKS} semanas al año.`}
         </p>
         <div className="nv-actions">
+          <button
+            type="button"
+            className="pull-tab"
+            onClick={() => {
+              const rate = Number(fx)
+              const bytes = excelCostPdf({
+                en,
+                people: Math.round(parseAmount(people, LIMITS.people)),
+                hours: parseAmount(hours, LIMITS.hours),
+                currency,
+                costPerHour: parseAmount(cost[currency], LIMITS[currency]),
+                fx: Number.isFinite(rate) && rate > 0 ? rate : 20,
+                costYear: result.costYear,
+                costMonth: result.costMonth,
+                hoursYear: result.hoursYear,
+                workWeeks: result.workWeeks,
+              })
+              const copy = new Uint8Array(bytes.byteLength)
+              copy.set(bytes)
+              downloadBlob(
+                en ? 'excel-cost.pdf' : 'costo-excel.pdf',
+                new Blob([copy], { type: 'application/pdf' })
+              )
+              used()
+            }}
+          >
+            {en ? 'Download PDF' : 'Descargar PDF'}
+          </button>
           <DiagnosticLink className="btn-primary" content="calculadora-excel">
             {en ? 'Find what to automate first' : 'Ver qué automatizar primero'}
             <span className="btn-arrow" aria-hidden="true">→</span>

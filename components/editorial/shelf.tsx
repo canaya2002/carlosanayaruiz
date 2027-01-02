@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation'
 import { Book3D } from './book-3d'
-import { BOOK, bookSlug } from '@/data/books'
+import { BOOK, bookAvailability, bookSlug } from '@/data/books'
 import type { Locale } from '@/data/types'
 
 /** El bloque editorial de la portada y de los artículos: libro y cursos. */
@@ -20,8 +20,8 @@ export function EditorialShelf({ locale }: { locale: Locale }) {
           <h2 id="bk-shelf-title" className="bk-h2">{BOOK.title[locale]}</h2>
           <p className="bk-lead">
             {en
-              ? 'Pre-sale · available January 15. The English edition is in preparation.'
-              : 'Preventa · disponible el 15 de enero.'}
+              ? `${bookAvailability(true)}. The English edition is in preparation.`
+              : `${bookAvailability(false)}.`}
           </p>
           <p className="bk-links">
             <Link prefetch={false} className="bk-btn" href={{ pathname: '/libros/[slug]', params: { slug: bookSlug(locale) } }}>

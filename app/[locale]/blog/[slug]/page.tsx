@@ -25,7 +25,7 @@ import { getServices } from '@/data/services'
 import { generateBlogPostGraph } from '@/lib/blog-schema'
 import { SITE_CONFIG } from '@/lib/constants'
 import { AgendaCta } from '@/components/agenda-cta'
-import { BOOK, bookSlug } from '@/data/books'
+import { BOOK, bookAvailability, bookSlug } from '@/data/books'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -339,7 +339,7 @@ export default async function BlogPostPage({ params }: Props) {
                         {BOOK.title.es}
                       </p>
                       <p className="mt-2 max-w-[52ch] text-sm text-ink-muted">
-                        El libro estará disponible el 15 de enero de 2027. También preparo un curso.
+                        {bookAvailability(false)}. También preparo un curso.
                       </p>
                       <p className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
                         <Link

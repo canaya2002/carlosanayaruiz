@@ -29,6 +29,7 @@ describe('CFDI XML parser', () => {
     assert.equal(inv.receptorUsoCfdi, 'G03')
     assert.equal(inv.uuid, '00000000-0000-4000-8000-000000000001')
     assert.equal(inv.fechaTimbrado, '2026-01-15T10:31:00')
+    assert.equal(inv.pacRfc, 'AAA010101AAA')
     assert.equal(inv.conceptos.length, 1)
     assert.equal(inv.conceptos[0]!.descripcion, 'Servicio de demostracion (datos ficticios)')
   })
@@ -79,6 +80,16 @@ describe('CFDI batch consistency', () => {
     assert.equal(report.warnings, 0)
     assert.equal(report.errors, 0)
     assert.equal(report.totalsByCurrency.MXN, 1160)
+    assert.equal(report.pacMatches, 0)
+  })
+
+  it('detects PAC MAS0810247C0 from RfcProvCertif without leaving the browser', () => {
+    const xml = SAMPLE_CFDI_40.replace('RfcProvCertif="AAA010101AAA"', 'RfcProvCertif="MAS0810247C0"')
+    const parsed = parseCfdiXml(xml, 'pac.xml')
+    assert.equal(parsed.invoice!.pacRfc, 'MAS0810247C0')
+    const report = auditBatch([parsed])
+    assert.equal(report.pacMatches, 1)
+    assert.equal(report.valid, 1)
   })
 
   it('flags arithmetic that misses by more than 0.02', () => {

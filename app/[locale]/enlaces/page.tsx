@@ -23,7 +23,7 @@ import {
   IconWhatsApp,
   IconX,
 } from '@/components/links/icons'
-import { BOOK, bookSlug } from '@/data/books'
+import { BOOK, bookAvailability, bookSlug } from '@/data/books'
 import './enlaces.css'
 
 /**
@@ -388,8 +388,8 @@ export default async function LinksPage({ params }: Props) {
                 <span className="lnk-t">{BOOK.title[locale as Locale]}</span>
                 <span className="lnk-s">
                   {en
-                    ? 'The book. Spanish edition available January 15, 2027'
-                    : 'El libro. Preventa · disponible el 15 de enero'}
+                    ? `The book. ${bookAvailability(true)}`
+                    : `El libro. ${bookAvailability(false)}`}
                 </span>
               </span>
               <Arrow />

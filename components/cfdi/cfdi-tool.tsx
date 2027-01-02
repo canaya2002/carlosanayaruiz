@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import { auditBatch, fileStatus } from '@/lib/cfdi/audit'
+import { auditBatch, fileStatus, isWatchedPac, WATCHED_PAC_RFC } from '@/lib/cfdi/audit'
 import { batchToCsv, downloadBlob } from '@/lib/cfdi/export-csv'
 import { batchToXlsx } from '@/lib/cfdi/export-xlsx'
 import { formatAmount } from '@/lib/cfdi/money'
@@ -46,6 +46,7 @@ export function CfdiTool({ en }: { en: boolean }) {
         warnings: 'Warnings',
         errors: 'Errors',
         duplicates: 'Duplicate UUIDs',
+        pac: `PAC ${WATCHED_PAC_RFC}`,
         totals: 'Total by currency',
         search: 'Search UUID, RFC, folio or file',
         exportCsv: 'Export CSV',
@@ -72,6 +73,7 @@ export function CfdiTool({ en }: { en: boolean }) {
         warnings: 'Avisos',
         errors: 'Errores',
         duplicates: 'UUID duplicados',
+        pac: `PAC ${WATCHED_PAC_RFC}`,
         totals: 'Total por moneda',
         search: 'Buscar UUID, RFC, folio o archivo',
         exportCsv: 'Exportar CSV',
@@ -255,6 +257,12 @@ export function CfdiTool({ en }: { en: boolean }) {
               </dd>
             </div>
             <div>
+              <dt className="stamp">{copy.pac}</dt>
+              <dd data-numeric="" className="cfdi-kpi">
+                {report.pacMatches}
+              </dd>
+            </div>
+            <div>
               <dt className="stamp">{copy.totals}</dt>
               <dd className="cfdi-kpi-totals">
                 {Object.keys(report.totalsByCurrency).length === 0
@@ -350,6 +358,14 @@ export function CfdiTool({ en }: { en: boolean }) {
                                 <p>
                                   {inv.serie}-{inv.folio} · {inv.tipoDeComprobante} ·{' '}
                                   {inv.formaPago}/{inv.metodoPago} · {inv.fechaTimbrado || '—'}
+                                </p>
+                                <p>
+                                  PAC {inv.pacRfc || '—'}
+                                  {isWatchedPac(inv.pacRfc)
+                                    ? en
+                                      ? ` · matches ${WATCHED_PAC_RFC}`
+                                      : ` · coincide con ${WATCHED_PAC_RFC}`
+                                    : ''}
                                 </p>
                                 <p>
                                   Subtotal {formatAmount(inv.subtotal, locale)} −{' '}

@@ -178,6 +178,7 @@ export function batchToXlsx(report: BatchReport, locale: 'es' | 'en' = 'es'): Ui
     'UsoCFDI',
     'UUID',
     locale === 'en' ? 'Stamp date' : 'FechaTimbrado',
+    'PAC',
     locale === 'en' ? 'Notes' : 'Avisos',
   ]
 
@@ -212,6 +213,7 @@ export function batchToXlsx(report: BatchReport, locale: 'es' | 'en' = 'es'): Ui
       inv?.receptorUsoCfdi ?? '',
       inv?.uuid ?? '',
       inv?.fechaTimbrado ?? '',
+      inv?.pacRfc ?? '',
       file.issues.map((item) => item.message[locale]).join(' | '),
     ])
   }

@@ -46,6 +46,7 @@ const HEADERS = [
   'usoCfdi',
   'uuid',
   'fechaTimbrado',
+  'pacRfc',
   'conceptos',
   'avisos',
 ] as const
@@ -84,6 +85,7 @@ export function batchToCsv(report: BatchReport, locale: 'es' | 'en' = 'es'): str
         inv?.receptorUsoCfdi ?? '',
         inv?.uuid ?? '',
         inv?.fechaTimbrado ?? '',
+        inv?.pacRfc ?? '',
         inv?.conceptos.map((concepto) => concepto.descripcion).join(' | ') ?? '',
         avisos,
       ]
