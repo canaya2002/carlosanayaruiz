@@ -320,7 +320,10 @@ test('cases pages list the register without client names', async ({ page }) => {
 })
 
 test('home hero does not overflow or cover its own text', async ({ page }) => {
-  test.setTimeout(180_000)
+  /* 24 viewports, cada uno con su espera de 1 s. En local WebKit tarda ~131 s;
+     en el runner de CI esa misma pasada supera los 180 s y el corte cae en
+     document.fonts.ready, aunque las fuentes sí terminan de cargar. */
+  test.setTimeout(300_000)
   const widths = [320, 360, 375, 390, 414, 768, 834, 1024, 1280, 1440, 1920]
   const heights = [640, 800, 1080]
   for (const width of widths) {

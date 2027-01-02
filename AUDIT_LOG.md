@@ -207,3 +207,5 @@ Gemini marcó P1 en `_en-390.png`: la barra después de «5 business days» qued
 
 En ese commit pasaron Playwright, Gemini y Lighthouse local. El Lighthouse del preview midió bien `/en` móvil y falló `/en` escritorio con `NO_NAVSTART` dos veces: la traza no arrancó, no hubo nota. El script reintenta hasta tres veces un fallo de traza. Los umbrales no cambian. Las rutas siguen PENDING.
 
+El gate de `764248f` pasó. Nav falló en dos pruebas de WebKit. El retrato del héroe se pintaba a más de 850 px de archivo y el `src` seguía siendo el de 640, así que la nitidez medía 640. Pasa a `hero-estudio-880.webp`. La prueba de desborde recorre 24 viewports y en local tarda 131 s; el tope de 180 s se quedaba corto en CI y el corte caía en `document.fonts.ready`. El tope pasa a 300 s. Las aserciones no cambian. Las rutas siguen PENDING.
+
