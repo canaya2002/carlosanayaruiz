@@ -425,7 +425,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
                             width={item.image.width}
                             height={item.image.height}
                             sizes="(min-width: 768px) 540px, 90vw"
-                            loading="eager"
+                            loading="lazy"
                             unoptimized
                           />
                         </div>

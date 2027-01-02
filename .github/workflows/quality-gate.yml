@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -19,12 +21,22 @@ jobs:
       - run: npm run lint
       - run: npm run test:unit
       - run: npm run build
+      - run: node scripts/touched-routes.mjs
+        env:
+          GATE_BASE: origin/${{ github.base_ref || 'main' }}
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test e2e/invariants.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-${{ github.sha }}
+          path: test-results/visual
       - run: npm run start -- -p 3199 &
       - run: npx --yes wait-on http://127.0.0.1:3199/es
       - run: npm run check:ssr -- http://127.0.0.1:3199
-      - run: npm install -g @lhci/cli@0.14.0
-      - run: lhci autorun --collect.url=http://127.0.0.1:3199/es --collect.startServerCommand=""
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+      - run: node scripts/lighthouse-gate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ github.sha }}
+          path: lighthouse-reports

@@ -148,10 +148,12 @@
 }
 @keyframes r10-spin { to { --r10-ang: 360deg; } }
 @keyframes r10-rise { from { rotate: x 16deg; translate: 0 48px; scale: 0.94; } to { rotate: x 0deg; translate: 0 0; scale: 1; } }
+/* El aviso entra y sale sin fundido de opacidad: un texto a medio fundir
+   queda por debajo de 4.5:1 y axe lo marca como contraste insuficiente. */
 @keyframes r10-toast-loop {
-  0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-  8%, 62% { opacity: 1; transform: translateY(0) scale(1); }
-  72%, 100% { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  0%, 8% { opacity: 0; visibility: hidden; transform: translateY(18px) scale(0.96); }
+  8.01%, 62% { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+  62.01%, 100% { opacity: 0; visibility: hidden; transform: translateY(-10px) scale(0.98); }
 }
 @keyframes r10-ok-loop { 0%, 10% { transform: scale(0); } 16%, 100% { transform: scale(1); } }
 @keyframes r10-back-float { 0%, 100% { translate: 0 0; } 50% { translate: -6px -8px; } }

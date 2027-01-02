@@ -6,6 +6,7 @@ import {
   motion,
   AnimatePresence,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from 'motion/react'
@@ -283,6 +284,7 @@ function DockIcon({
 }
 
 export function PublicBuild({ en }: { en: boolean }) {
+  const reduced = !!useReducedMotion()
   const [active, setActive] = useState(0)
   const pauseRef = useRef(false)
   const resumeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -415,11 +417,11 @@ export function PublicBuild({ en }: { en: boolean }) {
               key={`feed-${active}`}
               className="social-spotlight"
               aria-live="polite"
-              initial={{ opacity: 0, y: 12 }}
+              initial={reduced ? false : { opacity: 1, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={reduced ? undefined : { opacity: 1, y: -8 }}
               transition={{
-                duration: 0.24,
+                duration: reduced ? 0 : 0.24,
                 ease: [0.23, 1, 0.32, 1],
               }}
             >

@@ -7,6 +7,8 @@ Gemini visual critic: omitido hasta que exista el secreto `GEMINI_API_KEY`.
 
 PR #101 fusionado en `0a3cc34`. Smoke de producción: CDMX, casos, libro y calculadora sin contadores negativos ni figuras prohibidas.
 
+PR #102 fusionó la primera pasada visual, pero **ninguna URL pasó a MERGED_PROD**: las 125 rutas seguían en PENDING. La Fase A endurece la compuerta (Lighthouse móvil y escritorio, axe por página tocada, Playwright a 390/768/1440). Una URL solo pasa a MERGED_PROD cuando su página de producción cumple esa compuerta.
+
 Cal.com: el id `6725653` corresponde a `diagnostico-proyecto` (`https://cal.com/carlos-r-kmbjhd/diagnostico-proyecto`). El slug `reunion-con-carlos` no existe en la cuenta; no se cambia el enlace vivo por uno roto.
 
 ## Day 1 — emergency

@@ -11,6 +11,10 @@ import { AcmeMark, AvStack, Thumb, Toast, type ProductId } from '@/components/ac
  * Recorte: isnet sobre la versión 2× (Real-ESRGAN) del original 851×1847,
  * contracción del alfa de 4 px, borde recoloreado con el color local del
  * interior y supresión del derrame azul solo en el pelo (v8-inventory/edge8.py).
+ *
+ * El LCP de la portada es el h1, en móvil y en escritorio. El retrato queda
+ * bajo el pliegue en un teléfono, así que no se precarga ni pide prioridad
+ * alta: esa descarga competía con el CSS que pinta el titular.
  */
 const v = (n: number) => ({ ['--i' as string]: n }) as CSSProperties
 
@@ -24,7 +28,6 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
   const t = (es: string, enText: string) => (en ? enText : es)
   return (
     <figure className="hero-studio v8-hero">
-      <link rel="preload" as="image" imageSrcSet={SRC_AVIF} imageSizes={SIZES} type="image/avif" fetchPriority="high" />
       <span className="v8-hero-aura" aria-hidden="true">
         <i />
         <i />
@@ -32,19 +35,30 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
       </span>
       <span className="v8-hero-orbit" aria-hidden="true" />
       <picture className="v8-hero-pic">
-        <source srcSet={SRC_AVIF} sizes={SIZES} type="image/avif" />
-        <source srcSet={SRC_WEBP} sizes={SIZES} type="image/webp" />
+        <source media="(min-width: 760px)" srcSet={SRC_AVIF} sizes={SIZES} type="image/avif" />
+        <source media="(min-width: 760px)" srcSet={SRC_WEBP} sizes={SIZES} type="image/webp" />
+        <img
+          data-hero-avif={SRC_AVIF}
+          data-hero-webp={SRC_WEBP}
+          data-hero-fallback="/carlos-anaya-ruiz-abrigo-sin-fondo-880.webp"
+          width={880}
+          height={1100}
+          alt={alt}
+          className="v8-hero-cut"
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
+      </picture>
+      <noscript>
         <img
           src="/carlos-anaya-ruiz-abrigo-sin-fondo-880.webp"
           width={880}
           height={1100}
           alt={alt}
           className="v8-hero-cut"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
         />
-      </picture>
+      </noscript>
 
       <div className="v8-fc v8-fc-inv r8-tilt" aria-hidden="true">
         <div className="v8-fc-head">
