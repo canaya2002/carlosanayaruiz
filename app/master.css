@@ -94,6 +94,17 @@ footer h2.stamp {
 .team-kicker {
   color: var(--ink-soft) !important;
 }
+/* --paper pasó a ser el papel de lectura. Los enlaces y las cifras del
+   margen seguían pintándose con ese token, como si fuera tinta clara. */
+main .link-stylus,
+main .margin-read {
+  color: var(--ink);
+}
+.home-hero .link-stylus,
+.v6-chaos .link-stylus,
+footer .link-stylus {
+  color: var(--on-navy);
+}
 .cro-related-card,
 .cro-related-card small,
 .cro-related-card span,

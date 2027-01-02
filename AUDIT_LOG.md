@@ -171,3 +171,8 @@ Después, mediana de 3, `next start`:
 axe (`e2e/invariants.spec.ts`, Chromium y WebKit): 16 passed, 0 violaciones serious/critical.
 Playwright completo: 92 passed.
 Estado: IN_PROGRESS hasta que el PR pase CI. No MERGED_PROD.
+
+## 2027-01-02 — aviso de privacidad, categorías funcionales
+
+Rutas tocadas: `/es/privacidad`, `/en/privacy`. Los encargados de prospección se nombran por función: proveedores de infraestructura de comunicación empresarial, servidores de correo corporativo, validación técnica de entregabilidad, alojamiento en la nube y analítica web. Se conservan la LFPDPPP publicada el 20 de marzo de 2025, sus reformas vigentes, y la Secretaría Anticorrupción y Buen Gobierno. `check:ssr` y `e2e/privacy-vendors.spec.ts` exigen 0 coincidencias de los tres nombres comerciales en el HTML de cada URL del sitemap.
+

@@ -24,6 +24,9 @@ const BANNED = [
   /tráfico orgánico subió 51/i,
   /organic traffic rose 51/i,
   /más del 40\s?%/,
+  /Smartlead/i,
+  /Zapmail/i,
+  /MillionVerifier/i,
 ]
 
 async function urlsFromSitemap() {
