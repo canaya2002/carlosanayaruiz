@@ -1,0 +1,36 @@
+{
+  "name": "del-caos-operativo-al-sistema",
+  "theme": "Del caos operativo al sistema integrado",
+  "palette": {
+    "background": "#0E1116",
+    "navy": "#0C2340",
+    "paper": "#FAF9F7",
+    "brass": "#A6844A"
+  },
+  "desktop": {
+    "frames": 120,
+    "width": 1920,
+    "height": 1080,
+    "naming": "frame_{index:03d}.{ext}",
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "frame0AvifBytes": 29177,
+    "totalAvifBytes": 3100467,
+    "totalWebpBytes": 5448606
+  },
+  "mobile": {
+    "frames": 72,
+    "width": 720,
+    "height": 1280,
+    "naming": "frame_{index:03d}.{ext}",
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "frame0AvifBytes": 25571,
+    "totalAvifBytes": 787290,
+    "totalWebpBytes": 1275732
+  }
+}
