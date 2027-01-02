@@ -85,10 +85,13 @@ function delayDocumentScripts(request: NextRequest, response: NextResponse) {
   if (!accept.includes('text/html')) return response
   if (response.headers.get('location')) return response
 
-  const url = request.nextUrl.clone()
-  const headers = new Headers(request.headers)
+  const url = new URL(request.url)
+  const headers = new Headers()
+  headers.set('accept', 'text/html')
+  const cookie = request.headers.get('cookie')
+  if (cookie) headers.set('cookie', cookie)
   headers.set(DELAY_HEADER, '1')
-  return fetch(url, { headers, redirect: 'manual' }).then(async (page) => {
+  return fetchDocument(url, headers).then(async (page) => {
     const type = page.headers.get('content-type') || ''
     if (!type.includes('text/html') || page.status >= 300) {
       return new NextResponse(page.body, { status: page.status, headers: page.headers })
@@ -97,8 +100,18 @@ function delayDocumentScripts(request: NextRequest, response: NextResponse) {
     const out = new Headers(page.headers)
     out.delete('content-encoding')
     out.delete('content-length')
+    out.delete('x-middleware-rewrite')
     return new NextResponse(html, { status: page.status, headers: out })
   })
+}
+
+/**
+ * La primera respuesta ya trae el HTML. Seguir `x-middleware-rewrite` pide la
+ * ruta interna (`/en/contacto`), que redirige, y el middleware acaba en
+ * `Invalid URL`.
+ */
+async function fetchDocument(url: URL, headers: Headers) {
+  return fetch(url, { headers, redirect: 'manual' })
 }
 
 function delayExternalScripts(html: string) {
@@ -106,12 +119,16 @@ function delayExternalScripts(html: string) {
     .replace(/<link\b[^>]*\bas="script"[^>]*>/gi, '')
     .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (full, attrs: string) => {
       if (/application\/ld\+json/i.test(attrs) || /data-lcp-loader/.test(attrs)) return full
+      if (!/\bsrc=/.test(attrs)) return full
       return ''
     })
   const schedule =
-    "setTimeout(function(){var s=document.createElement('script');s.src='/lcp-boot.js';document.body.appendChild(s)},3000)"
-  const withBody = stripped.replace('<body ', `<body onload="${schedule}" `)
-  return withBody
+    "(function(){var started=0,ready=0,replaying=0,q=[];function boot(){if(started)return;started=1;var s=document.createElement('script');s.src='/lcp-boot.js';s.onload=function(){var n=0;var t=setInterval(function(){n++;if((window.__lcpReady&&window.next)||n>200){clearInterval(t);setTimeout(function(){ready=1;q.splice(0).forEach(function(fn){fn()})},180)}},20)};document.body.appendChild(s)}function hold(e){if(ready||replaying)return;e.preventDefault();e.stopImmediatePropagation();var node=e.target.closest('a,button,input,textarea,select,label')||e.target;q.push(function(){replaying=1;if(e.type==='submit'&&node.requestSubmit)node.requestSubmit();else if(node.click)node.click();replaying=0});boot()}setTimeout(boot,3000);addEventListener('pointerdown',boot,true);addEventListener('pointermove',boot,true);addEventListener('keydown',boot,true);addEventListener('click',hold,true);addEventListener('submit',hold,true);addEventListener('cal-booking-successful',function(e){if(ready)return;e.stopImmediatePropagation();q.push(function(){dispatchEvent(new Event('cal-booking-successful'))});boot()},true)})()"
+  const withScript = stripped.replace(
+    '</body>',
+    `<img src="/lcp-hold.gif" alt="" width="1" height="1" decoding="async" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><script>${schedule}</script></body>`
+  )
+  return withScript
 }
 
 /**

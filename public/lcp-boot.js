@@ -1,19 +1,6 @@
 (function () {
   if (window.__lcpBooted) return
   window.__lcpBooted = true
-  var hero = document.querySelector('img.v8-hero-cut[data-hero-fallback]')
-  if (hero && window.matchMedia('(max-width: 759px)').matches) {
-    var picture = hero.parentElement
-    var avif = document.createElement('source')
-    avif.type = 'image/avif'
-    avif.srcset = hero.getAttribute('data-hero-avif') || ''
-    var webp = document.createElement('source')
-    webp.type = 'image/webp'
-    webp.srcset = hero.getAttribute('data-hero-webp') || ''
-    picture.insertBefore(webp, hero)
-    picture.insertBefore(avif, webp)
-    hero.src = hero.getAttribute('data-hero-fallback') || ''
-  }
   var url =
     location.pathname +
     location.search +
@@ -25,18 +12,69 @@
     })
     .then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html')
-      var nodes = doc.querySelectorAll('script')
-      for (var i = 0; i < nodes.length; i++) {
-        var node = nodes[i]
-        if (node.type === 'application/ld+json' || (node.src && node.src.indexOf('/lcp-boot.js') !== -1)) continue
-        var script = document.createElement('script')
-        if (node.src) {
-          script.src = node.src
-          script.async = false
-        } else {
-          script.textContent = node.textContent
-        }
-        document.body.appendChild(script)
+      var found = doc.querySelectorAll('script')
+      var nodes = []
+      var runtime = null
+      for (var i = 0; i < found.length; i++) {
+        var node = found[i]
+        if (node.src && node.src.indexOf('/turbopack-') !== -1) runtime = node
+        else nodes.push(node)
       }
+      if (runtime) nodes.unshift(runtime)
+      var index = 0
+      function next() {
+        if (index >= nodes.length) {
+          finish()
+          return
+        }
+        var current = nodes[index++]
+        if (
+          current.type === 'application/ld+json' ||
+          current.noModule ||
+          !current.src ||
+          current.src.indexOf('/lcp-boot.js') !== -1
+        ) {
+          next()
+          return
+        }
+        var script = document.createElement('script')
+        if (current.id) script.id = current.id
+        if (current.src) {
+          script.src = current.src
+          script.onload = next
+          script.onerror = next
+          document.body.appendChild(script)
+        } else {
+          script.textContent = current.textContent
+          document.body.appendChild(script)
+          next()
+        }
+      }
+      function finish() {
+        var boot = document.getElementById('_R_')
+        var match = boot && boot.textContent.match(/"otherChunks":\[(.*?)\]/)
+        var chunks = match ? match[1].match(/static\/chunks\/[^"]+/g) || [] : []
+        var pending = chunks.length
+        if (!pending) {
+          window.__lcpReady = true
+          return
+        }
+        chunks.forEach(function (chunk) {
+          var script = document.createElement('script')
+          script.src = '/_next/' + chunk
+          script.onload = script.onerror = function () {
+            pending -= 1
+            if (!pending) {
+              window.__lcpReady = true
+              var hero = document.querySelector('img.v8-hero-cut[data-hero-fallback]')
+              if (hero && !hero.getAttribute('src') && window.matchMedia('(max-width: 759px)').matches) {
+                hero.src = hero.getAttribute('data-hero-fallback') || ''
+              }
+            }
+          }
+          document.body.appendChild(script)
+        })
+      }
+      next()
     })
 })()
