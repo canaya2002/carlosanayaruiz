@@ -195,3 +195,7 @@ PR #109 quedó en main. Las 10 rutas de Tier 1 siguen PENDING: el merge ocurrió
 - `/es/aliados` y `/en/partners` muestran seis bloques, tomados de las formas de trabajo que ya estaban en la mesa de aliados.
 - Tras el merge de #109, el quality-gate de main falló por contraste de la cinta del stack, y Lighthouse de preview midió SEO 0.69 porque Vercel marca el preview con `x-robots-tag: noindex`. La cinta pasa a `--on-navy`. En preview, el SEO se calcula sin `is-crawlable`; en local ese audit sigue contando. Las rutas siguen PENDING.
 
+## 2027-01-02 — contraste del gate
+
+El gate de #109 falló por contraste. En `/es/enlaces` y `/en/links`, `#64748b` sobre el fondo `#f6f5f2` medía 4.36:1. `--l-ink-soft` pasa a `#475569`. La cinta del stack queda en `--ink` sobre `--paper`: el texto claro de la pasada anterior no contrastaba con esa banda clara. El test de axe no se tocó. Las rutas siguen PENDING.
+
