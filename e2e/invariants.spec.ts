@@ -81,6 +81,11 @@ for (const path of ROUTES) {
         timeout: 15_000,
       })
       .toBe(true)
+    await expect
+      .poll(async () => page.evaluate(() => document.documentElement.dataset.hydrated === 'true'), {
+        timeout: 15_000,
+      })
+      .toBe(true)
     /* El contraste se mide en reposo. Un fundido a mitad de camino mezcla el
        texto con el fondo y axe lo reporta como fallo, aunque el estado final pase. */
     await page.addStyleTag({

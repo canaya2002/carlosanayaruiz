@@ -1126,9 +1126,9 @@ iframe.agenda-frame { background: #fbf9f5 !important; border: 1px solid var(--ed
   .hero-screen .ed-kicker {
     animation: ed-hero-dealt 0.5s var(--ed-ease) 0.03s both;
   }
-  .hero-screen .saas-lead {
-    animation: ed-hero-dealt 0.5s var(--ed-ease) 0.1s both;
-  }
+  /* El lead es más grande que el h1 en un teléfono. Si entra con opacity 0,
+     el LCP espera a que termine el fundido y, cuando la hoja llega tarde,
+     cruza 2500 ms. El h1 ya se queda visible por la misma razón. */
   .hero-screen .pv-promise {
     animation: ed-hero-dealt 0.5s var(--ed-ease) 0.18s both;
   }

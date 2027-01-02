@@ -303,6 +303,9 @@ main .margin-read,
 main a.btn-secondary {
   color: var(--ink);
 }
+.state-machine {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
 .state-machine-steps {
   display: grid;
   gap: 0.5rem;
@@ -369,7 +372,7 @@ main a.btn-secondary {
   color: #0e1116;
 }
 .showreel-stage { position: relative; margin-top: 1.25rem; }
-.showreel-video { display: block; width: 100%; background: #0e1116; }
+.showreel-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0e1116; }
 .showreel-play {
   position: absolute;
   left: 1rem;
