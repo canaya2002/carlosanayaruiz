@@ -1,3 +1,4 @@
+import '@/app/cro.css'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { hasLocale } from 'next-intl'

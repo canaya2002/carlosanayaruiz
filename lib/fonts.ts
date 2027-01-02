@@ -60,7 +60,7 @@ import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif, Inter, JetBrain
  */
 export const inter = Inter({
   subsets: ['latin'],
-  display: 'swap',
+  display: 'optional',
   variable: '--font-archivo',
   adjustFontFallback: true,
   /* El titular, el nav y la promesa pintan con Inter. Sin precarga, en el

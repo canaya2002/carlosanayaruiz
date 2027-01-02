@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/diagnostic.css'
 import { useEffect, useRef, useState } from 'react'
 import { AgendaCta } from '@/components/agenda-cta'
 import { WhatsAppCta } from '@/components/whatsapp-cta'

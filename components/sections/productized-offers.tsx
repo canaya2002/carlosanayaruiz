@@ -1,3 +1,4 @@
+import '@/app/navy.css'
 import { Link } from '@/i18n/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
 import {
