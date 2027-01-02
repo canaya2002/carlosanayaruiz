@@ -1,4 +1,6 @@
 import { CityLinks } from '@/components/sections/seo-landing'
+import { DealDesk } from '@/components/partners/deal-desk'
+import { FlowDiagram } from '@/components/media/flow-diagram'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -658,6 +660,22 @@ export async function IndustryView({
             </div>
             {en ? null : <CityLinks className="mt-10" />}
           </section>
+          {row.id === 'distribuidores' || row.id === 'manufactura' || row.id === 'despachos-contables' || row.id === 'servicios-profesionales' ? (
+            <section className="px-(--gutter) pb-16 sm:px-10">
+              <FlowDiagram
+                src={
+                  row.id === 'distribuidores'
+                    ? '/diagrams/distribuidoras.svg'
+                    : row.id === 'manufactura'
+                      ? '/diagrams/manufactura.svg'
+                      : row.id === 'despachos-contables'
+                        ? '/diagrams/despachos-contables.svg'
+                        : '/diagrams/servicios.svg'
+                }
+                title={en ? 'Operating states' : 'Estados de la operación'}
+              />
+            </section>
+          ) : null}
         </div>
       </div>
       <PreFooterCta />
@@ -903,6 +921,8 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
               ))}
             </ol>
           </section>
+
+          <DealDesk en={en} />
 
           <DemoSection
             id="demo-aliados"

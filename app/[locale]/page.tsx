@@ -30,6 +30,9 @@ import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
 import { HeroCoat } from '@/components/home/hero-coat'
+import { ScrollSequence } from '@/components/media/scroll-sequence'
+import { Showreel } from '@/components/media/showreel'
+import { ModelViewer } from '@/components/media/model-viewer'
 import { DemoLab } from '@/components/interactive/demo-lab'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -133,6 +136,19 @@ export default async function HomePage({ params }: Props) {
 
       <ChaosBoard en={en} />
 
+      <ScrollSequence en={en} />
+      <Showreel en={en} />
+      <section className="model-pair" aria-label={en ? 'System models' : 'Modelos del sistema'}>
+        <ModelViewer
+          src="/3d/models/sistema-modular-erp.glb"
+          label={en ? 'Modular ERP model' : 'Modelo de ERP modular'}
+        />
+        <ModelViewer
+          src="/3d/models/arquitectura-flujo-ia.glb"
+          label={en ? 'AI flow architecture' : 'Arquitectura de flujo de IA'}
+        />
+      </section>
+
       <StackMarquee />
 
       <HydrateNear target=".trust-public">
@@ -212,12 +228,11 @@ export default async function HomePage({ params }: Props) {
         <section className="pv-section pv-profile" aria-labelledby="perfil-title">
           <figure className="pv-profile-photo">
             <Image
-              src="/carlos-anaya-ruiz-retrato-fondo-negro-1024.webp"
+              src="/images/editorial/hq-carlos-estudio-gris-claro-jpg_4x5_1200x1500.webp"
               alt={SEO_IMAGES.hdAlt[en ? 'en' : 'es']}
-              width={SEO_IMAGES.hdBlackWidth}
-              height={SEO_IMAGES.hdBlackHeight}
+              width={1200}
+              height={1500}
               sizes="(min-width: 900px) 400px, min(400px, 86vw)"
-              unoptimized
               loading="lazy"
             />
             <span className="ed-print ed-print-profile" aria-hidden="true">

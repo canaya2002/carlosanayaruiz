@@ -32,6 +32,12 @@ function runOne(url, form, index) {
     '--only-categories=performance,accessibility,seo',
   ]
   if (form === 'desktop') args.push('--preset=desktop')
+  if (process.env.VERCEL_AUTOMATION_BYPASS_SECRET) {
+    args.push(
+      '--extra-headers',
+      JSON.stringify({ 'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET })
+    )
+  }
   let result = spawnSync('npx', args, { stdio: 'inherit' })
   let report = result.status === 0 ? JSON.parse(readFileSync(out, 'utf8')) : null
   if (result.status !== 0 || report?.runtimeError) {

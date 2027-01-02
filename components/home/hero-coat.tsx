@@ -18,10 +18,9 @@ import { AcmeMark, AvStack, Thumb, Toast, type ProductId } from '@/components/ac
  */
 const v = (n: number) => ({ ['--i' as string]: n }) as CSSProperties
 
-const SRC_AVIF =
-  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.avif 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-640.avif 640w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.avif 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.avif 1120w'
-const SRC_WEBP =
-  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.webp 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-640.webp 640w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.webp 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.webp 1120w'
+const EDITORIAL = '/images/editorial/reencuadre/gbp-carlos-abrigo-jpg_4x5_1200x1500'
+const SRC_AVIF = `${EDITORIAL}.avif`
+const SRC_WEBP = `${EDITORIAL}.webp`
 const SIZES = '(min-width: 1100px) 440px, (min-width: 760px) 44vw, min(22rem, calc(100vw - 2rem))'
 
 export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
@@ -40,9 +39,9 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
         <img
           data-hero-avif={SRC_AVIF}
           data-hero-webp={SRC_WEBP}
-          data-hero-fallback="/carlos-anaya-ruiz-abrigo-sin-fondo-880.webp"
-          width={880}
-          height={1100}
+          data-hero-fallback={`${EDITORIAL}.webp`}
+          width={1200}
+          height={1500}
           alt={alt}
           className="v8-hero-cut"
           loading="lazy"
@@ -52,9 +51,9 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
       </picture>
       <noscript>
         <img
-          src="/carlos-anaya-ruiz-abrigo-sin-fondo-880.webp"
-          width={880}
-          height={1100}
+          src={`${EDITORIAL}.webp`}
+          width={1200}
+          height={1500}
           alt={alt}
           className="v8-hero-cut"
         />

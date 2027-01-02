@@ -26,6 +26,9 @@ jobs:
           GATE_BASE: origin/${{ github.base_ref || 'main' }}
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test e2e/invariants.spec.ts
+      - run: node scripts/gemini-critic.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

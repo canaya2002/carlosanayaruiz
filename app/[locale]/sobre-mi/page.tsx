@@ -294,12 +294,11 @@ export default async function AboutPage({ params }: Props) {
                 <div className="hero-visual hero-photo">
                 <figure className="portrait-frame m-0">
                   <Image
-                    src={SEO_IMAGES.hdBlack}
+                    src="/images/editorial/reencuadre/hq-carlos-cuello-tortuga-oscuro-png_4x5_1200x1500.webp"
                     alt={SEO_IMAGES.hdAlt[locale]}
-                    width={SEO_IMAGES.hdBlackWidth}
-                    height={SEO_IMAGES.hdBlackHeight}
+                    width={1200}
+                    height={1500}
                     sizes="(max-width: 480px) 90vw, 425px"
-                    quality={95}
                     className="portrait-shot"
                     priority
                   />
