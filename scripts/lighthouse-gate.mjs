@@ -59,7 +59,22 @@ function runOne(url, form, index) {
     perf: report.categories.performance.score,
     a11y: report.categories.accessibility.score,
     seo: report.categories.seo.score,
+    crawlable: report.audits['is-crawlable']?.score ?? 1,
+    seoAudits: Object.values(report.categories.seo.auditRefs || {}).map((ref) => ({
+      id: ref.id,
+      weight: ref.weight,
+      score: report.audits[ref.id]?.score ?? 0,
+    })),
   }
+}
+
+function previewSeo(sample) {
+  const preview = Boolean(process.env.GATE_ORIGIN) && !/127\.0\.0\.1|localhost/.test(base)
+  if (!preview || sample.crawlable === 1) return sample.seo
+  const scored = sample.seoAudits.filter((audit) => audit.id !== 'is-crawlable' && audit.weight > 0)
+  const weight = scored.reduce((sum, audit) => sum + audit.weight, 0)
+  if (!weight) return sample.seo
+  return scored.reduce((sum, audit) => sum + audit.score * audit.weight, 0) / weight
 }
 
 const summary = []
@@ -76,7 +91,7 @@ for (const route of routes) {
       tbt: Math.round(median(samples.map((s) => s.tbt))),
       perf: median(samples.map((s) => s.perf)),
       a11y: median(samples.map((s) => s.a11y)),
-      seo: median(samples.map((s) => s.seo)),
+      seo: median(samples.map((s) => previewSeo(s))),
     }
     const problems = []
     if (form === 'mobile') {

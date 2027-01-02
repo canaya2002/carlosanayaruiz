@@ -389,6 +389,10 @@ main a.btn-secondary {
   .model-pair { grid-template-columns: 1fr 1fr; }
 }
 .model-viewer { min-height: 16rem; background: #0e1116; }
+.stack-marquee,
+.stack-marquee * {
+  color: var(--on-navy);
+}
 .deal-models { display: grid; gap: 1rem; padding: 0; list-style: none; }
 .deal-models li { border-top: 1px solid #d5cfc3; padding-top: 0.8rem; }
 .deal-sim,

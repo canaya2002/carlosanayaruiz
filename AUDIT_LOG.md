@@ -186,3 +186,12 @@ Rutas de este lote, todas siguen PENDING hasta merge a main con Gemini 0 P0/P1 y
 - Las verticales y aliados usan una máquina de estados clicable. El registro de oportunidad pasa por `/api/deal-registration` y el correo de contacto.
 - El libro se anuncia «Preventa · disponible el 15 de enero». No se marca MERGED_PROD en esta entrada.
 
+## 2027-01-02 — cargador KTX2 y kit de aliados
+
+PR #109 quedó en main. Las 10 rutas de Tier 1 siguen PENDING: el merge ocurrió mientras gate, nav y Lighthouse de preview seguían en curso, y no hay dictamen de Gemini 0 P0/P1 ni Lighthouse verde de preview en este registro.
+
+- Los GLB de estudio exigen `KHR_texture_basisu`. El visor carga `KTX2Loader` con el transcoder en `/basis/`, `detectSupport` y `MeshoptDecoder`, y solo al entrar en viewport. El transcoder se reconstruyó con `NO_DYNAMIC_EXECUTION` para que la CSP no necesite `unsafe-eval`. `script-src` añade solo `wasm-unsafe-eval`.
+- El kit de una página se genera con `npm run kit:pdf` a partir del texto de `/es/aliados` y se publica en `/descargas/kit-ejecutivo-alianzas.pdf`.
+- `/es/aliados` y `/en/partners` muestran seis bloques, tomados de las formas de trabajo que ya estaban en la mesa de aliados.
+- Tras el merge de #109, el quality-gate de main falló por contraste de la cinta del stack, y Lighthouse de preview midió SEO 0.69 porque Vercel marca el preview con `x-robots-tag: noindex`. La cinta pasa a `--on-navy`. En preview, el SEO se calcula sin `is-crawlable`; en local ese audit sigue contando. Las rutas siguen PENDING.
+

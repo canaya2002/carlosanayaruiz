@@ -107,6 +107,9 @@ const scriptSrc = [
    * origin even if a payload does execute.
    */
   "'unsafe-inline'",
+  // Meshopt and the Basis KTX2 transcoder compile WebAssembly. This token
+  // allows that compile and does not allow eval of JavaScript strings.
+  "'wasm-unsafe-eval'",
   VERCEL_SCRIPTS,
   GOOGLE_TAG,
   ...GOOGLE_ADS,

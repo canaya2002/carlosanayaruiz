@@ -129,7 +129,7 @@ export function DealDesk({ en }: { en: boolean }) {
       </form>
 
       <p>
-        <a className="link-stylus" href="/kit-ejecutivo-alianzas-1pag.pdf" download>
+        <a className="link-stylus" href="/descargas/kit-ejecutivo-alianzas.pdf" download>
           {en ? 'Download the one-page kit' : 'Descargar el kit de una página'}
         </a>
       </p>

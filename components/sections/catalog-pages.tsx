@@ -858,6 +858,14 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
           name: 'Or white-label',
           detail: 'The same work under your brand, scoped in writing, instead of a referral. We pick one of the two before anyone starts.',
         },
+        {
+          name: 'Shared delivery',
+          detail: 'Your team holds the relationship and ours does the technical work, under one scope.',
+        },
+        {
+          name: 'Implementation',
+          detail: 'When the client already has Odoo, CONTPAQi, or an ERP and the bridge is missing.',
+        },
       ]
     : [
         {
@@ -875,6 +883,14 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
         {
           name: 'O marca blanca',
           detail: 'El mismo trabajo bajo tu marca, con alcance por escrito, en lugar de la referencia. Se elige una de las dos antes de empezar.',
+        },
+        {
+          name: 'Entrega compartida',
+          detail: 'Tu equipo lleva la relación y el nuestro la parte técnica, con un solo alcance.',
+        },
+        {
+          name: 'Implantación',
+          detail: 'Cuando el cliente ya tiene Odoo, CONTPAQi o un ERP y falta el puente.',
         },
       ]
 
