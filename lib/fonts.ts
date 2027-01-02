@@ -63,7 +63,10 @@ export const inter = Inter({
   display: 'swap',
   variable: '--font-archivo',
   adjustFontFallback: true,
-  preload: false,
+  /* El titular, el nav y la promesa en cursiva pintan con Inter. Sin
+     precarga, en el preview la cara llega después del primer pintado y
+     el escritorio pasa el CLS de 0.04: el nav y el h1 se mueven. */
+  preload: true,
 })
 
 /**

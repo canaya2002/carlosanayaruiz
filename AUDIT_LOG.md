@@ -213,3 +213,5 @@ Gemini marcó P1 en `_en-768.png`: la tarjeta de inventario tapaba el párrafo y
 
 En el commit de las tarjetas, `_en-768.png` ya salió con 0 P0/P1. La crítica se detuvo porque Gemini respondió 503 en `_es-1440.png`. Un 429 o un 5xx se reintenta hasta tres veces. Un P0 o P1 sigue tumbando la compuerta. Las rutas siguen PENDING.
 
+El Lighthouse de escritorio del preview falló por CLS: `/en` 0.0411 y `/es` 0.0472, con tope 0.04. En local el mismo escritorio mide 0.021 y 0.027. Los saltos del preview son la carga tardía de Inter en el nav y en el `h1`. Inter pasa a precargarse. Las otras caras siguen sin precarga. Las rutas siguen PENDING.
+
