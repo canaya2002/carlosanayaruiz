@@ -566,6 +566,7 @@ export function Header() {
               corriendo del otro lado, y es el mismo indicador que el resto
               del sitio usa para «esto está vivo». */}
           <Link
+            prefetch={false}
             href="/"
             className="group press inline-flex min-h-11 items-center text-ink"
           >
@@ -604,6 +605,7 @@ export function Header() {
           >
             <span className="nav-glider" aria-hidden="true" />
             <Link
+              prefetch={false}
               href="/"
               aria-current={isCurrent('/') ? 'page' : undefined}
               className={clsx(
@@ -629,6 +631,7 @@ export function Header() {
 
             {NAV_ITEMS.map((item) => (
               <Link
+                prefetch={false}
                 key={item.key}
                 href={item.href}
                 locale={item.soloEs ? 'es' : undefined}
@@ -790,6 +793,7 @@ export function Header() {
                 <details suppressHydrationWarning className="menu-fold">
                   <summary className="menu-fold-summary">
                     <Link
+                      prefetch={false}
                       href={group.hub}
                       onClick={(event) => {
                         event.stopPropagation()
@@ -806,6 +810,7 @@ export function Header() {
                     {group.items.map((item) => (
                       <li key={item.href}>
                         <Link
+                          prefetch={false}
                           href={item.href}
                           onClick={() => setMenuOpen(false)}
                           aria-current={isCurrent(item.href) ? 'page' : undefined}
@@ -1150,6 +1155,7 @@ function NavDropdown({
           {group.items.map((item) => (
             <li key={item.href}>
               <Link
+                prefetch={false}
                 href={item.href}
                 onClick={onClose}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
@@ -1190,6 +1196,7 @@ function NavDropdown({
 
         {group.all && (
           <Link
+            prefetch={false}
             href={group.all.href}
             onClick={onClose}
             className="drop-all group/all press relative"
@@ -1250,6 +1257,7 @@ function MobileLink({
 }) {
   return (
     <Link
+      prefetch={false}
       href={href}
         locale={soloEs ? 'es' : undefined}
       onClick={onNavigate}

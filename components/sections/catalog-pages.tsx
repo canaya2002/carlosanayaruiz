@@ -941,7 +941,15 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
                 </p>
               </div>
               <aside className="margin margin-sticky">
-                <HeroVisual kind="whitelabel" en={en} />
+                <figure className="portrait-frame m-0">
+                  <img
+                    src="/carlos-anaya-ruiz-estudio-hombros-640.avif"
+                    alt={en ? 'Carlos Anaya Ruiz' : 'Carlos Anaya Ruiz'}
+                    width={640}
+                    height={534}
+                    className="portrait-shot"
+                  />
+                </figure>
               </aside>
             </div>
             <ol className="offer-grid mt-14">
@@ -952,6 +960,13 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
                 </li>
               ))}
             </ol>
+          </section>
+
+          <section className="px-(--gutter) pb-8 sm:px-10">
+            <FlowDiagram
+              src="/diagrams/aliados.svg"
+              title={en ? 'Partner states' : 'Estados de la alianza'}
+            />
           </section>
 
           <StateMachine id="aliados" en={en} />

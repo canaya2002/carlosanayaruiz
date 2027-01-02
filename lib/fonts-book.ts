@@ -13,4 +13,5 @@ export const bookSerif = Instrument_Serif({
   style: 'normal',
   variable: '--font-book',
   adjustFontFallback: true,
+  preload: false,
 })

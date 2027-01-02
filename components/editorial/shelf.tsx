@@ -24,10 +24,10 @@ export function EditorialShelf({ locale }: { locale: Locale }) {
               : 'Preventa · disponible el 15 de enero.'}
           </p>
           <p className="bk-links">
-            <Link className="bk-btn" href={{ pathname: '/libros/[slug]', params: { slug: bookSlug(locale) } }}>
+            <Link prefetch={false} className="bk-btn" href={{ pathname: '/libros/[slug]', params: { slug: bookSlug(locale) } }}>
               {en ? 'See the book' : 'Ver el libro'}
             </Link>
-            <Link className="bk-link" href="/cursos">
+            <Link prefetch={false} className="bk-link" href="/cursos">
               {en ? 'Courses, coming soon' : 'Cursos, próximamente'}
             </Link>
           </p>
