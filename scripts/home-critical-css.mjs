@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { spawn } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = process.cwd()
@@ -65,11 +66,91 @@ function keep(css, classes) {
   return out.join('')
 }
 
+function walk(dir, hits) {
+  if (!existsSync(dir)) return
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name)
+    const stat = statSync(path)
+    if (stat.isDirectory()) walk(path, hits)
+    else hits.push(path)
+  }
+}
+
+function findHtml(locale) {
+  const candidates = [
+    join(root, '.next/server/app', `${locale}.html`),
+    join(root, '.next/server/app', locale, 'index.html'),
+    join(root, '.next/server/pages', `${locale}.html`),
+  ]
+  for (const path of candidates) {
+    if (existsSync(path)) return readFileSync(path, 'utf8')
+  }
+  const hits = []
+  walk(join(root, '.next/server'), hits)
+  const found = hits.find((path) => path.endsWith(`/${locale}.html`))
+  return found ? readFileSync(found, 'utf8') : null
+}
+
+function cssFiles() {
+  const hits = []
+  walk(join(root, '.next/static'), hits)
+  return hits.filter((path) => path.endsWith('.css'))
+}
+
+async function renderHome(locale) {
+  const port = 4177
+  const child = spawn(process.execPath, [join(root, 'node_modules/next/dist/bin/next'), 'start', '-p', String(port)], {
+    cwd: root,
+    stdio: 'ignore',
+  })
+  try {
+    for (let attempt = 0; attempt < 40; attempt++) {
+      try {
+        const response = await fetch(`http://127.0.0.1:${port}/${locale}?__lcp_raw=1`, {
+          headers: { accept: 'text/html' },
+        })
+        if (response.ok) return await response.text()
+      } catch {
+        // The server is still starting.
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250))
+    }
+    return null
+  } finally {
+    child.kill('SIGTERM')
+  }
+}
+
+async function homeHtml(locale) {
+  const fromDisk = findHtml(locale)
+  if (fromDisk) return fromDisk
+  console.warn(`home-critical-css: no ${locale}.html on disk, rendering /${locale}`)
+  return renderHome(locale)
+}
+
+function writeFallback(css, reason) {
+  console.warn(`home-critical-css: ${reason}. Writing the full stylesheet so the homepage stays styled.`)
+  const fallback = css.replace(/url\((['"]?)\.\.\/media\//g, 'url($1/_next/static/media/')
+  writeFileSync(join(root, 'public/home-critical.css'), fallback)
+  writeFileSync(join(root, 'public/home-viewport.css'), fallback)
+  process.exit(0)
+}
+
+function skip(reason) {
+  console.warn(`home-critical-css: ${reason}. The homepage keeps its original stylesheets only if these files are absent.`)
+  process.exit(0)
+}
+
 const classes = new Set()
 const viewportClasses = new Set()
 const hrefs = new Set()
 for (const locale of ['es', 'en']) {
-  const html = readFileSync(join(root, '.next/server/app', `${locale}.html`), 'utf8')
+  const html = await homeHtml(locale)
+  if (!html || !html.includes('<html')) {
+    const files = cssFiles()
+    if (files.length === 0) skip(`could not read the /${locale} HTML`)
+    writeFallback(files.map((path) => readFileSync(path, 'utf8')).join(''), `could not read the /${locale} HTML`)
+  }
   for (const name of classesIn(html)) classes.add(name)
   const heroEnd = html.indexOf('stack-marquee')
   const viewportHtml = heroEnd > 0 ? html.slice(0, heroEnd) : html
@@ -78,9 +159,22 @@ for (const locale of ['es', 'en']) {
 }
 
 let css = ''
-for (const href of hrefs) {
-  css += readFileSync(join(root, '.next', href.replace('/_next/', '')), 'utf8')
+if (hrefs.size > 0) {
+  for (const href of hrefs) {
+    const path = join(root, '.next', href.replace('/_next/', ''))
+    if (!existsSync(path)) {
+      const files = cssFiles()
+      if (files.length === 0) skip(`missing stylesheet ${href}`)
+      writeFallback(files.map((file) => readFileSync(file, 'utf8')).join(''), `missing stylesheet ${href}`)
+    }
+    css += readFileSync(path, 'utf8')
+  }
+} else {
+  const files = cssFiles()
+  if (files.length === 0) skip('no stylesheets in the build output')
+  for (const path of files) css += readFileSync(path, 'utf8')
 }
+
 const extracted = keep(css, classes).replace(/url\((['"]?)\.\.\/media\//g, 'url($1/_next/static/media/')
 const withoutFaces = extracted.replace(/@font-face\{[^}]+\}/g, '')
 const usedFamilies = new Set(
@@ -103,4 +197,6 @@ writeFileSync(
   join(root, 'public/home-viewport.css'),
   viewport.replaceAll('font-display:swap', 'font-display:optional')
 )
-console.log(`home-critical.css ${critical.length} bytes, home-viewport.css ${viewport.length} bytes from ${hrefs.size} sheets`)
+console.log(
+  `home-critical.css ${critical.length} bytes, home-viewport.css ${viewport.length} bytes from ${hrefs.size || cssFiles().length} sheets`
+)

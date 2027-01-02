@@ -129,6 +129,7 @@ function scopeFontPreload(html: string) {
 
 function prioritizeHomeCss(html: string, pathname: string) {
   if (pathname !== '/es' && pathname !== '/en') return html
+  if (!html.includes('rel="stylesheet"')) return html
   const withoutSheets = html.replace(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi, '')
   return withoutSheets.replace(
     '</head>',
