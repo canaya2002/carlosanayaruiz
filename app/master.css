@@ -417,6 +417,37 @@ main a.btn-secondary {
 .flow-diagram { margin: 0; }
 .flow-diagram svg { width: 100%; height: auto; }
 
+/* El separador viaja con la frase siguiente. Si va detrás, al partir la
+   línea la barra queda sola al final y se lee como texto cortado. */
+.v6-page .home-hero .pv-promise li {
+  white-space: nowrap;
+}
+.v6-page .home-hero .pv-promise li:not(:last-child)::after {
+  content: none;
+}
+.v6-page .home-hero .pv-promise li + li::before {
+  content: "/";
+  display: inline;
+  width: auto;
+  height: auto;
+  margin-right: 0.75rem;
+  border-radius: 0;
+  background: none;
+  color: #a39b8c;
+  font-weight: 400;
+}
+/* A 768 y a 390 la fila ya no cabe. Una barra al inicio de la línea
+   siguiente se lee igual de rota que una barra sola al final. */
+@media (max-width: 1099px) {
+  .v6-page .home-hero .pv-promise {
+    gap: 0.35rem 1rem;
+  }
+  .v6-page .home-hero .pv-promise li + li::before {
+    content: none;
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

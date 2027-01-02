@@ -203,3 +203,5 @@ El gate de #111 midió el contraste y se detuvo porque `networkidle` no llegó e
 
 En el commit siguiente, WebKit rechazó `waitForFunction` por la CSP (`unsafe-eval`) en `/es`, y el reintento pasó. La espera pasa a `evaluate`, que no inyecta un string. La crítica de Gemini cortó el JSON de `_es-390.png`; pide `application/json` y reintenta una vez si la respuesta no parsea. Un P0 o P1 sigue tumbando la compuerta. Las rutas siguen PENDING.
 
+Gemini marcó P1 en `_en-390.png`: la barra después de «5 business days» quedaba sola al final de la línea. El mismo corte se ve en español y a 768. Por debajo de 1100 px la fila de promesas ya no lleva barras, así que ninguna queda sola al partir. A 1440 las tres frases siguen en una línea, con separador. Las rutas siguen PENDING.
+
