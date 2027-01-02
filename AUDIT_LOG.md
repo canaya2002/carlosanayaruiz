@@ -215,3 +215,7 @@ En el commit de las tarjetas, `_en-768.png` ya salió con 0 P0/P1. La crítica s
 
 El Lighthouse de escritorio del preview falló por CLS: `/en` 0.0411 y `/es` 0.0472, con tope 0.04. En local el mismo escritorio mide 0.021 y 0.027. Los saltos del preview son la carga tardía de Inter en el nav y en el `h1`. Inter pasa a precargarse. Las otras caras siguen sin precarga. Las rutas siguen PENDING.
 
+Con Inter precargado en todos los anchos, el Lighthouse local de `/en` móvil midió LCP 2571 ms, tope 2500. `/es` móvil quedó en 2490. La precarga de la cara competía con el CSS del titular. El middleware añade `media="(min-width: 768px)"` a esa precarga: el escritorio la conserva y el teléfono pide la cara desde la hoja de estilos. Los umbrales no cambian. Las rutas siguen PENDING.
+
+Nav falló en WebKit porque las pruebas de analítica esperaban `networkidle`, y esa espera no termina dentro de los 60 s. La espera pasa a `__lcpReady`, la misma señal de hidratación que ya usa axe. Las aserciones de los eventos no cambian. Las rutas siguen PENDING.
+
