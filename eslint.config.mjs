@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Las portadas sin optimizar y el material de origen del blog.
     "assets/blog-covers-originales/**",
+    // Transcoder de Basis, copiado de three.js para servir KTX2 en local.
+    "public/basis/**",
   ]),
 ]);
 
