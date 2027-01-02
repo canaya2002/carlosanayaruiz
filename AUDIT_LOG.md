@@ -195,3 +195,27 @@ PR #109 quedó en main. Las 10 rutas de Tier 1 siguen PENDING: el merge ocurrió
 - `/es/aliados` y `/en/partners` muestran seis bloques, tomados de las formas de trabajo que ya estaban en la mesa de aliados.
 - Tras el merge de #109, el quality-gate de main falló por contraste de la cinta del stack, y Lighthouse de preview midió SEO 0.69 porque Vercel marca el preview con `x-robots-tag: noindex`. La cinta pasa a `--on-navy`. En preview, el SEO se calcula sin `is-crawlable`; en local ese audit sigue contando. Las rutas siguen PENDING.
 
+## 2027-01-02 — contraste del gate
+
+El gate de #109 falló por contraste. En `/es/enlaces` y `/en/links`, `#64748b` sobre el fondo `#f6f5f2` medía 4.36:1. `--l-ink-soft` pasa a `#475569`. La cinta del stack queda en `--ink` sobre `--paper`: el texto claro de la pasada anterior no contrastaba con esa banda clara. El test de axe no se tocó. Las rutas siguen PENDING.
+
+El gate de #111 midió el contraste y se detuvo porque `networkidle` no llegó en WebKit para `/es` y `/en`. En esa vista el showreel no pide el video (`preload="none"`), la secuencia 3D no arranca a 1440×900 y la analítica no carga con `navigator.webdriver`. La espera de axe queda en las fuentes cargadas y en `__lcpReady`. Las aserciones de axe no cambian. Las rutas siguen PENDING.
+
+En el commit siguiente, WebKit rechazó `waitForFunction` por la CSP (`unsafe-eval`) en `/es`, y el reintento pasó. La espera pasa a `evaluate`, que no inyecta un string. La crítica de Gemini cortó el JSON de `_es-390.png`; pide `application/json` y reintenta una vez si la respuesta no parsea. Un P0 o P1 sigue tumbando la compuerta. Las rutas siguen PENDING.
+
+Gemini marcó P1 en `_en-390.png`: la barra después de «5 business days» quedaba sola al final de la línea. El mismo corte se ve en español y a 768. Por debajo de 1100 px la fila de promesas ya no lleva barras, así que ninguna queda sola al partir. A 1440 las tres frases siguen en una línea, con separador. Las rutas siguen PENDING.
+
+En ese commit pasaron Playwright, Gemini y Lighthouse local. El Lighthouse del preview midió bien `/en` móvil y falló `/en` escritorio con `NO_NAVSTART` dos veces: la traza no arrancó, no hubo nota. El script reintenta hasta tres veces un fallo de traza. Los umbrales no cambian. Las rutas siguen PENDING.
+
+El gate de `764248f` pasó. Nav falló en dos pruebas de WebKit. El retrato del héroe se pintaba a más de 850 px de archivo y el `src` seguía siendo el de 640, así que la nitidez medía 640. Pasa a `hero-estudio-880.webp`. La prueba de desborde recorre 24 viewports y en local tarda 131 s; el tope de 180 s se quedaba corto en CI y el corte caía en `document.fonts.ready`. El tope pasa a 300 s. Las aserciones no cambian. Las rutas siguen PENDING.
+
+Gemini marcó P1 en `_en-768.png`: la tarjeta de inventario tapaba el párrafo y la cara. A 768 la misma tarjeta hace lo mismo en español. Entre 760 y 1099 las dos tarjetas bajan debajo del retrato. Las rutas siguen PENDING.
+
+En el commit de las tarjetas, `_en-768.png` ya salió con 0 P0/P1. La crítica se detuvo porque Gemini respondió 503 en `_es-1440.png`. Un 429 o un 5xx se reintenta hasta tres veces. Un P0 o P1 sigue tumbando la compuerta. Las rutas siguen PENDING.
+
+El Lighthouse de escritorio del preview falló por CLS: `/en` 0.0411 y `/es` 0.0472, con tope 0.04. En local el mismo escritorio mide 0.021 y 0.027. Los saltos del preview son la carga tardía de Inter en el nav y en el `h1`. Inter pasa a precargarse. Las otras caras siguen sin precarga. Las rutas siguen PENDING.
+
+Con Inter precargado en todos los anchos, el Lighthouse local de `/en` móvil midió LCP 2571 ms, tope 2500. `/es` móvil quedó en 2490. La precarga de la cara competía con el CSS del titular. El middleware añade `media="(min-width: 768px)"` a esa precarga: el escritorio la conserva y el teléfono pide la cara desde la hoja de estilos. Los umbrales no cambian. Las rutas siguen PENDING.
+
+Nav falló en WebKit porque las pruebas de analítica esperaban `networkidle`, y esa espera no termina dentro de los 60 s. La espera pasa a `__lcpReady`, la misma señal de hidratación que ya usa axe. Las aserciones de los eventos no cambian. Las rutas siguen PENDING.
+

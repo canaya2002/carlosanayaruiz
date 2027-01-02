@@ -23,7 +23,7 @@ body:has(.lnk) .vibe-root {
   --l-surface: #ffffff;
   --l-ink: #0f172a;
   --l-ink-muted: #334155;
-  --l-ink-soft: #64748b;
+  --l-ink-soft: #475569;
   --l-line: rgba(0, 0, 0, 0.08);
   --l-line-hover: rgba(0, 0, 0, 0.14);
   --l-brand: #0f172a;

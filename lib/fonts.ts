@@ -63,7 +63,11 @@ export const inter = Inter({
   display: 'swap',
   variable: '--font-archivo',
   adjustFontFallback: true,
-  preload: false,
+  /* El titular, el nav y la promesa pintan con Inter. Sin precarga, en el
+     preview de escritorio la cara llega después del primer pintado y el
+     CLS pasa de 0.04. El middleware limita esa precarga a 768 px o más:
+     en móvil competía con el CSS y el LCP de /en cruzaba 2500 ms. */
+  preload: true,
 })
 
 /**

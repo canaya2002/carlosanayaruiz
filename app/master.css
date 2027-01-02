@@ -389,9 +389,12 @@ main a.btn-secondary {
   .model-pair { grid-template-columns: 1fr 1fr; }
 }
 .model-viewer { min-height: 16rem; background: #0e1116; }
+.stack-marquee {
+  background: var(--paper);
+}
 .stack-marquee,
 .stack-marquee * {
-  color: var(--on-navy);
+  color: var(--ink);
 }
 .deal-models { display: grid; gap: 1rem; padding: 0; list-style: none; }
 .deal-models li { border-top: 1px solid #d5cfc3; padding-top: 0.8rem; }
@@ -413,6 +416,56 @@ main a.btn-secondary {
 .deferred-portrait img { width: 100%; height: auto; }
 .flow-diagram { margin: 0; }
 .flow-diagram svg { width: 100%; height: auto; }
+
+/* El separador viaja con la frase siguiente. Si va detrás, al partir la
+   línea la barra queda sola al final y se lee como texto cortado. */
+.v6-page .home-hero .pv-promise li {
+  white-space: nowrap;
+}
+.v6-page .home-hero .pv-promise li:not(:last-child)::after {
+  content: none;
+}
+.v6-page .home-hero .pv-promise li + li::before {
+  content: "/";
+  display: inline;
+  width: auto;
+  height: auto;
+  margin-right: 0.75rem;
+  border-radius: 0;
+  background: none;
+  color: #a39b8c;
+  font-weight: 400;
+}
+/* A 768 y a 390 la fila ya no cabe. Una barra al inicio de la línea
+   siguiente se lee igual de rota que una barra sola al final. */
+@media (max-width: 1099px) {
+  .v6-page .home-hero .pv-promise {
+    gap: 0.35rem 1rem;
+  }
+  .v6-page .home-hero .pv-promise li + li::before {
+    content: none;
+    display: none;
+  }
+}
+
+/* Entre 760 y 1099 la columna del retrato es estrecha. Las tarjetas
+   laterales se meten en el párrafo y tapan la cara. Debajo del retrato
+   quedan enteras y el texto se lee. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .v6-page .home-hero .hero-studio.v8-hero {
+    margin-bottom: 18rem;
+  }
+  .v6-page .home-hero .v8-fc {
+    top: calc(100% + 0.65rem);
+    bottom: auto;
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+  .v6-page .home-hero .v8-fc-board {
+    top: calc(100% + 9.4rem);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -32,9 +32,9 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
       </span>
       <span className="v8-hero-orbit" aria-hidden="true" />
       <Image
-        src="/images/editorial/hero-estudio-640.webp"
-        width={640}
-        height={800}
+        src="/images/editorial/hero-estudio-880.webp"
+        width={880}
+        height={1100}
         alt={alt}
         sizes={SIZES}
         className="v8-hero-cut"

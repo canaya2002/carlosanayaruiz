@@ -6,6 +6,25 @@ import { expect, test, type Page } from '@playwright/test'
  * `arguments`, que es lo único que gtag.js procesa como comando). Los efectos
  * de la ronda 3 (botones magnéticos, inclinación, etc.) no deben duplicarlos.
  */
+/* Los clics se cuentan cuando los listeners ya están. networkidle no llega
+   en WebKit: el arranque diferido y la imagen de espera mantienen la red
+   ocupada. __lcpReady lo pone lcp-boot.js al terminar de cargar los chunks,
+   y el CTA del héroe solo registra el clic cuando React ya hidrató ese nodo. */
+async function pageReady(page: Page) {
+  await page.evaluate(() => document.fonts.ready)
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => {
+          if ((window as Window & { __lcpReady?: boolean }).__lcpReady !== true) return false
+          const node = document.querySelector('a[data-agenda-cta], main a, header a')
+          return !!node && Object.keys(node).some((key) => key.startsWith('__reactProps'))
+        }),
+      { timeout: 15_000 }
+    )
+    .toBe(true)
+}
+
 async function gtagCount(page: Page, name: string) {
   return page.evaluate((event) => {
     const layer = ((window as unknown as { dataLayer?: unknown[] }).dataLayer ?? []) as unknown[]
@@ -79,7 +98,7 @@ async function blockWhatsApp(page: Page) {
 test('click_agenda fires exactly once from the hero CTA', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/es')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   // El puntero pasa por encima primero: el efecto magnético no debe disparar nada.
   const cta = page.locator('.hero-screen a.btn-primary').first()
   await cta.hover()
@@ -95,7 +114,7 @@ test('click_agenda fires exactly once from the hero CTA', async ({ page }) => {
 test('click_whatsapp fires exactly once from the hero', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/es')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   await blockWhatsApp(page)
   await page.locator('.hero-screen a[href*="wa.me/525569201203"]').first().click()
   await page.waitForTimeout(600)
@@ -122,7 +141,7 @@ test('book_call fires exactly once per Cal.com booking', async ({ page }) => {
 async function openForm(page: Page) {
   const posts: string[] = []
   await page.goto('/es/contacto')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   // Sin claves de Resend en local la entrega real no ocurre.
   await page.route('**/es/contacto', async (route) => {
     const request = route.request()
@@ -193,7 +212,7 @@ test('no measurement for robots: no GA4/GTM script and no events', async ({ page
     if (/googletagmanager|google-analytics|g\/collect/.test(r.url())) google.push(r.url())
   })
   await page.goto('/es')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   await blockWhatsApp(page)
   await page.locator('.hero-screen a[href*="wa.me/525569201203"]').first().click()
   await page.waitForTimeout(2500)
@@ -205,9 +224,9 @@ test('no measurement for robots: no GA4/GTM script and no events', async ({ page
 test('click_whatsapp carries page_path, cta_location and session UTM', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/es?utm_source=google&utm_medium=cpc&utm_campaign=python')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   await page.goto('/es/servicios')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   await blockWhatsApp(page)
   await page.locator('main a[href*="wa.me/525569201203"]:visible').first().click()
   await page.waitForTimeout(400)
@@ -222,7 +241,7 @@ test('click_whatsapp carries page_path, cta_location and session UTM', async ({ 
 test('click_agenda fires once from the header CTA with its location', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/es/servicios')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   await page.locator('header a[data-agenda-cta]').first().click()
   await page.waitForURL('**/agenda')
   await page.waitForTimeout(400)
@@ -234,7 +253,7 @@ test('click_agenda fires once from the header CTA with its location', async ({ p
 
 test('click_email fires on mailto links', async ({ page }) => {
   await page.goto('/es/contacto')
-  await page.waitForLoadState('networkidle')
+  await pageReady(page)
   const mail = page.locator('a[href^="mailto:"]').first()
   test.skip((await mail.count()) === 0, 'sin enlace mailto en la página')
   await page.evaluate(() => document.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a[href^="mailto:"]')) e.preventDefault() }, true))

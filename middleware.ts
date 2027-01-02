@@ -114,8 +114,22 @@ async function fetchDocument(url: URL, headers: Headers) {
   return fetch(url, { headers, redirect: 'manual' })
 }
 
+/**
+ * Inter se precarga para que el escritorio no salte al cambiar de cara.
+ * En un teléfono esa misma precarga compite con el CSS del titular: el
+ * LCP móvil de /en pasó de 2487 ms a 2571 ms, por encima de 2500. El
+ * `media` deja la precarga en viewports de 768 px o más. Por debajo, la
+ * cara la pide la hoja de estilos cuando el texto ya puede pintar.
+ */
+function scopeFontPreload(html: string) {
+  return html.replace(/<link\b[^>]*\bas="font"[^>]*>/gi, (tag) => {
+    if (/\bmedia=/.test(tag)) return tag
+    return tag.replace(/<link\b/i, '<link media="(min-width: 768px)"')
+  })
+}
+
 function delayExternalScripts(html: string) {
-  const stripped = html
+  const stripped = scopeFontPreload(html)
     .replace(/<link\b[^>]*\bas="script"[^>]*>/gi, '')
     .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (full, attrs: string) => {
       if (/application\/ld\+json/i.test(attrs) || /data-lcp-loader/.test(attrs)) return full
