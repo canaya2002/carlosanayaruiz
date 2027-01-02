@@ -35,8 +35,6 @@ next-env.d.ts
 .vercel
 .env*
 
-/public/home-critical.css
-/public/home-viewport.css
 /test-results/
 /lighthouse-reports/
 /gemini-verdicts/
