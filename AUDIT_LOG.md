@@ -199,3 +199,5 @@ PR #109 quedó en main. Las 10 rutas de Tier 1 siguen PENDING: el merge ocurrió
 
 El gate de #109 falló por contraste. En `/es/enlaces` y `/en/links`, `#64748b` sobre el fondo `#f6f5f2` medía 4.36:1. `--l-ink-soft` pasa a `#475569`. La cinta del stack queda en `--ink` sobre `--paper`: el texto claro de la pasada anterior no contrastaba con esa banda clara. El test de axe no se tocó. Las rutas siguen PENDING.
 
+El gate de #111 midió el contraste y se detuvo porque `networkidle` no llegó en WebKit para `/es` y `/en`. En esa vista el showreel no pide el video (`preload="none"`), la secuencia 3D no arranca a 1440×900 y la analítica no carga con `navigator.webdriver`. La espera de axe queda en las fuentes cargadas y en `__lcpReady`. Las aserciones de axe no cambian. Las rutas siguen PENDING.
+
