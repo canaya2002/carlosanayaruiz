@@ -1,7 +1,6 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { enviarMensaje } from '@/app/[locale]/lead-action'
 
 const MODELS = [
   {
@@ -79,8 +78,28 @@ export function DealDesk({ en }: { en: boolean }) {
       <form
         className="deal-form"
         action={async (formData) => {
-          const result = await enviarMensaje(null, formData)
-          setStatus(result === 'ok' ? (en ? 'Received.' : 'Recibido.') : (en ? 'Could not send.' : 'No se pudo enviar.'))
+          const response = await fetch('/api/deal-registration', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              nombre: String(formData.get('nombre') ?? ''),
+              email: String(formData.get('email') ?? ''),
+              empresa: String(formData.get('sitio') ?? ''),
+              mensaje: String(formData.get('mensaje') ?? ''),
+              locale: en ? 'en' : 'es',
+              company_website: String(formData.get('company_website') ?? ''),
+            }),
+          })
+          const payload = (await response.json().catch(() => null)) as { ok?: boolean; within90s?: boolean } | null
+          setStatus(
+            payload?.ok
+              ? en
+                ? 'Registered. Confirmation is under 90 seconds.'
+                : 'Registrado. La confirmación llega en menos de 90 segundos.'
+              : en
+                ? 'Could not send.'
+                : 'No se pudo enviar.'
+          )
         }}
       >
         <h3>{en ? 'Register a deal' : 'Registrar una oportunidad'}</h3>
@@ -103,14 +122,14 @@ export function DealDesk({ en }: { en: boolean }) {
         </label>
         <label>
           {en ? 'What they need' : 'Qué necesitan'}
-          <textarea name="mensaje" required minLength={8} maxLength={2000} />
+          <textarea name="mensaje" required minLength={12} maxLength={2000} />
         </label>
         <button type="submit" className="btn-primary">{en ? 'Send the registration' : 'Enviar el registro'}</button>
         <p aria-live="polite">{status}</p>
       </form>
 
       <p>
-        <a className="link-stylus" href="/partners/kit-aliados.txt" download>
+        <a className="link-stylus" href="/kit-ejecutivo-alianzas-1pag.pdf" download>
           {en ? 'Download the one-page kit' : 'Descargar el kit de una página'}
         </a>
       </p>

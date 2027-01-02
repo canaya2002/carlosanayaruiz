@@ -357,7 +357,7 @@ export function PortalMock({ lang }: { lang: Lang }) {
             <div className="pv-portal-head">
               <span className="pv-avatar r9-pv-logo" aria-hidden="true"><AcmeMark size={34} /></span>
               <div>
-                <strong>{en ? 'Hi, Distribuidora del Bajío' : 'Hola, Distribuidora del Bajío'}</strong>
+                <strong>{en ? 'Hi, empresa de ejemplo' : 'Hola, empresa de ejemplo'}</strong>
                 <span>{en ? '4 active orders · 2 new documents' : '4 pedidos activos · 2 documentos nuevos'}</span>
               </div>
             </div>

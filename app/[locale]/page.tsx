@@ -30,9 +30,7 @@ import { FiveDays } from '@/components/home/five-days'
 import { StackMarquee } from '@/components/home/stack-marquee'
 import { HydrateNear } from '@/components/motion/hydrate-near'
 import { HeroCoat } from '@/components/home/hero-coat'
-import { ScrollSequence } from '@/components/media/scroll-sequence'
-import { Showreel } from '@/components/media/showreel'
-import { ModelViewer } from '@/components/media/model-viewer'
+import { HomeMedia } from '@/components/media/home-media'
 import { DemoLab } from '@/components/interactive/demo-lab'
 import { getExperiences } from '@/data/experience'
 import { getSiteFaq } from '@/data/faq'
@@ -136,18 +134,7 @@ export default async function HomePage({ params }: Props) {
 
       <ChaosBoard en={en} />
 
-      <ScrollSequence en={en} />
-      <Showreel en={en} />
-      <section className="model-pair" aria-label={en ? 'System models' : 'Modelos del sistema'}>
-        <ModelViewer
-          src="/3d/models/sistema-modular-erp.glb"
-          label={en ? 'Modular ERP model' : 'Modelo de ERP modular'}
-        />
-        <ModelViewer
-          src="/3d/models/arquitectura-flujo-ia.glb"
-          label={en ? 'AI flow architecture' : 'Arquitectura de flujo de IA'}
-        />
-      </section>
+      <HomeMedia en={en} />
 
       <StackMarquee />
 

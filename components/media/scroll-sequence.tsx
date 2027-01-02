@@ -116,6 +116,7 @@ export function ScrollSequence({ en }: { en: boolean }) {
           width={1920}
           height={1080}
           decoding="async"
+          loading="lazy"
         />
       </picture>
       <canvas ref={canvas} className="scroll-sequence-canvas" aria-hidden="true" />

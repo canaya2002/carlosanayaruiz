@@ -385,8 +385,8 @@ ${extra}
 <ul class="res">${sceneRows}</ul>
 <div class="spark"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:47%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:88%"></i><i style="--h:100%"></i></div>
 </div>
-<div class="toast"><img src="/acme/ana.webp" alt=""><span><b>${en ? 'Link reported' : 'Enlace reportado'}</b><small>Distribuidora del Bajío · ${en ? 'example' : 'ejemplo'}</small></span><i></i></div>
-<figcaption>${en ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</figcaption>
+<div class="toast"><img src="/acme/ana.webp" alt=""><span><b>${en ? 'Link reported' : 'Enlace reportado'}</b><small>empresa de ejemplo · ${en ? 'example' : 'ejemplo'}</small></span><i></i></div>
+<figcaption>${en ? 'Example interface · empresa de ejemplo' : 'Interfaz de ejemplo · empresa de ejemplo'}</figcaption>
 </figure>
 ${guessHtml}
 ${servicesHtml}

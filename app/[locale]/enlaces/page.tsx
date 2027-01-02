@@ -389,7 +389,7 @@ export default async function LinksPage({ params }: Props) {
                 <span className="lnk-s">
                   {en
                     ? 'The book. Spanish edition available January 15, 2027'
-                    : 'El libro. Disponible el 15 de enero de 2027'}
+                    : 'El libro. Preventa · disponible el 15 de enero'}
                 </span>
               </span>
               <Arrow />

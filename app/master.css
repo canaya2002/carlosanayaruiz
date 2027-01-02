@@ -292,6 +292,50 @@ header.site-header .brand-lockup * {
 .v6-page .v8-hero-pic {
   background: transparent;
 }
+.v6-page .home-hero .v8-hero-cut {
+  object-fit: cover;
+  object-position: 50% 18%;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent 100%) !important;
+  mask-image: linear-gradient(#000 78%, transparent 100%) !important;
+}
+main .link-stylus,
+main .margin-read,
+main a.btn-secondary {
+  color: var(--ink);
+}
+.state-machine-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+.state-machine-steps button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.state-machine-steps button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.state-machine-now {
+  margin: 0;
+}
+.home-hero .link-stylus,
+.home-hero a.btn-secondary,
+.v6-chaos .link-stylus,
+footer .link-stylus {
+  color: var(--on-navy);
+}
+main a.btn-secondary {
+  border-color: var(--ink);
+}
 
 .scroll-sequence {
   position: relative;
@@ -361,6 +405,8 @@ header.site-header .brand-lockup * {
   color: #0e1116;
   min-height: 2.75rem;
 }
+.deferred-portrait { width: min(100%, 22rem); margin-inline: auto; }
+.deferred-portrait img { width: 100%; height: auto; }
 .flow-diagram { margin: 0; }
 .flow-diagram svg { width: 100%; height: auto; }
 

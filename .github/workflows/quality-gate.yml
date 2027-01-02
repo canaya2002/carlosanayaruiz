@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+  deployments: read
+
 jobs:
   gate:
     runs-on: ubuntu-24.04
@@ -33,11 +37,43 @@ jobs:
         if: always()
         with:
           name: visual-${{ github.sha }}
-          path: test-results/visual
+          path: |
+            test-results/visual
+            gemini-verdicts
       - run: npm run start -- -p 3199 &
       - run: npx --yes wait-on http://127.0.0.1:3199/es
       - run: npm run check:ssr -- http://127.0.0.1:3199
       - run: node scripts/lighthouse-gate.mjs
+      - name: Require the preview bypass secret
+        if: github.event_name == 'pull_request'
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
+            echo "Falta el secreto VERCEL_AUTOMATION_BYPASS_SECRET."
+            exit 1
+          fi
+      - name: Lighthouse on the Vercel preview
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          url=""
+          for i in $(seq 1 24); do
+            if url=$(node scripts/resolve-preview-url.mjs); then
+              break
+            fi
+            echo "Preview aún no está listo ($i)."
+            sleep 20
+          done
+          if [ -z "$url" ]; then
+            echo "No se obtuvo la URL del deployment de Vercel."
+            exit 1
+          fi
+          echo "Midiendo $url"
+          GATE_ORIGIN="$url" node scripts/lighthouse-gate.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

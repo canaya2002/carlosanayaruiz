@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import { routing } from '@/i18n/routing'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Rail } from '@/components/instrument/rail'
@@ -23,6 +22,7 @@ import { formatShortDate } from '@/lib/utils'
 import { Locale } from '@/data/types'
 import { PreFooterCta } from '@/components/sections/pre-footer-cta'
 import { CountUp } from '@/components/pages/count-up'
+import { DeferredPortrait } from '@/components/media/deferred-portrait'
 
 /**
  * ════════════════════════════════════════════════════════════════
@@ -293,14 +293,11 @@ export default async function AboutPage({ params }: Props) {
               <aside className="margin">
                 <div className="hero-visual hero-photo">
                 <figure className="portrait-frame m-0">
-                  <Image
-                    src="/images/editorial/reencuadre/hq-carlos-cuello-tortuga-oscuro-png_4x5_1200x1500.webp"
+                  <DeferredPortrait
+                    src="/images/editorial/sobre-mi-480.webp"
                     alt={SEO_IMAGES.hdAlt[locale]}
-                    width={1200}
-                    height={1500}
-                    sizes="(max-width: 480px) 90vw, 425px"
-                    className="portrait-shot"
-                    priority
+                    width={480}
+                    height={600}
                   />
                 </figure>
                 </div>

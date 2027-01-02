@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 /**
  * Crítica visual con Gemini. Sin GEMINI_API_KEY el trabajo falla: no se omite.
+ * Cada invocación registra modelo, tokens y costo estimado.
  * P0 o P1 en cualquier captura tumba la compuerta.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+
+const MODEL = 'gemini-2.5-flash'
+const INPUT_USD_PER_M = 0.3
+const OUTPUT_USD_PER_M = 2.5
 
 const key = process.env.GEMINI_API_KEY
 if (!key) {
@@ -18,11 +23,14 @@ if (shots.length === 0) {
   process.exit(1)
 }
 
+mkdirSync('gemini-verdicts', { recursive: true })
+const ledger = []
 let failed = 0
+
 for (const name of shots) {
   const bytes = readFileSync(`${dir}/${name}`).toString('base64')
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
     {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -45,6 +53,20 @@ for (const name of shots) {
     process.exit(1)
   }
   const payload = await response.json()
+  const usage = payload.usageMetadata || {}
+  const inputTokens = Number(usage.promptTokenCount || 0)
+  const outputTokens = Number(usage.candidatesTokenCount || 0) + Number(usage.thoughtsTokenCount || 0)
+  const estimatedUsd = (inputTokens * INPUT_USD_PER_M + outputTokens * OUTPUT_USD_PER_M) / 1_000_000
+  ledger.push({
+    at: new Date().toISOString(),
+    shot: name,
+    model: MODEL,
+    inputTokens,
+    outputTokens,
+    estimatedUsd: Number(estimatedUsd.toFixed(6)),
+    rate: { inputUsdPerMillion: INPUT_USD_PER_M, outputUsdPerMillion: OUTPUT_USD_PER_M },
+  })
+
   const text = payload.candidates?.[0]?.content?.parts?.[0]?.text || ''
   const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)
   let parsed
@@ -54,14 +76,20 @@ for (const name of shots) {
     console.error(`Gemini no devolvió JSON en ${name}: ${text.slice(0, 240)}`)
     process.exit(1)
   }
-  const p0 = parsed.p0 || []
-  const p1 = parsed.p1 || []
-  if (p0.length || p1.length) {
-    console.error(`${name}: P0 ${p0.length} P1 ${p1.length}`)
+  const verdict = { shot: name, p0: parsed.p0 || [], p1: parsed.p1 || [] }
+  writeFileSync(`gemini-verdicts/${name.replace(/\.png$/, '')}.json`, JSON.stringify(verdict, null, 2))
+  if (verdict.p0.length || verdict.p1.length) {
+    console.error(`${name}: P0 ${verdict.p0.length} P1 ${verdict.p1.length}`)
     failed++
   } else {
     console.log(`${name}: 0 P0/P1`)
   }
 }
+
+const total = ledger.reduce((sum, row) => sum + row.estimatedUsd, 0)
+writeFileSync(
+  'gemini-verdicts/cost-ledger.json',
+  JSON.stringify({ model: MODEL, calls: ledger, estimatedUsd: Number(total.toFixed(6)) }, null, 2)
+)
 
 if (failed) process.exit(1)
