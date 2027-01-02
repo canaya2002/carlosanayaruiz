@@ -217,7 +217,7 @@ function TeamModal({
           )}
 
           <div className="trust-modal-footer">
-            <Link href="/agenda" className="trust-modal-cta">
+            <Link prefetch={false} href="/agenda" className="trust-modal-cta">
               {en ? 'Talk to the team' : 'Hablar con el equipo'}
               <span aria-hidden="true"> →</span>
             </Link>

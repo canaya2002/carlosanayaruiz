@@ -23,6 +23,7 @@ import { CaseCard } from '@/components/sections/cases-preview'
 import { RealCaseGrid } from '@/components/sections/real-cases'
 import { REAL_CASES } from '@/data/real-cases'
 import { HeroVisual } from '@/components/visuals/scenes'
+import { FlowDiagram } from '@/components/media/flow-diagram'
 import { AgendaCta } from '@/components/agenda-cta'
 import { SectorLink } from '@/components/sections/project-sheet'
 import { projectAnchor } from '@/data/case-register'
@@ -172,6 +173,13 @@ export default async function CasesPage({ params }: Props) {
             : 'La etiqueta es la de la fuente: análisis de producto, producto propio, desarrollo y diseño, propuesta, o implementación. Las cifras de impacto solo aparecen en la implementación anonimizada, y solo las cuatro que están aprobadas.'}
         </p>
         <RealCaseGrid en={en} />
+      </section>
+
+      <section className="saas-section">
+        <FlowDiagram
+          src="/diagrams/servicios.svg"
+          title={en ? 'How an engagement moves' : 'Cómo avanza un encargo'}
+        />
       </section>
 
       <section className="saas-section" aria-labelledby="featured-title">

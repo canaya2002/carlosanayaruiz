@@ -4174,6 +4174,7 @@ section.cases-preview {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
+  color: #0f4c5c;
 }
 .v5-nav-btn {
   display: flex;

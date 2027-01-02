@@ -18,7 +18,6 @@ export function ModelViewer({
     let disposed = false
     let frame = 0
     let renderer: { dispose: () => void; domElement: HTMLCanvasElement } | null = null
-    let ktx2: { dispose: () => void } | null = null
 
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return
@@ -26,7 +25,7 @@ export function ModelViewer({
       void (async () => {
         const THREE = await import('three')
         const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js')
-        const { KTX2Loader } = await import('three/examples/jsm/loaders/KTX2Loader.js')
+        const { sharedKtx2 } = await import('@/components/media/ktx2')
         const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js')
         if (disposed || !host.current) return
         const width = host.current.clientWidth || 320
@@ -43,12 +42,8 @@ export function ModelViewer({
         host.current.appendChild(nextRenderer.domElement)
         renderer = nextRenderer
         scene.add(new THREE.HemisphereLight(0xf4f0e6, 0x0c2340, 1.1))
-        const ktx2Loader = new KTX2Loader()
-        ktx2Loader.setTranscoderPath('/basis/')
-        ktx2Loader.detectSupport(nextRenderer)
-        ktx2 = ktx2Loader
         const loader = new GLTFLoader()
-        loader.setKTX2Loader(ktx2Loader)
+        loader.setKTX2Loader(sharedKtx2(nextRenderer))
         loader.setMeshoptDecoder(MeshoptDecoder)
         const gltf = await loader.loadAsync(src)
         if (disposed) return
@@ -74,7 +69,6 @@ export function ModelViewer({
       disposed = true
       io.disconnect()
       cancelAnimationFrame(frame)
-      ktx2?.dispose()
       renderer?.dispose()
       renderer?.domElement.remove()
     }

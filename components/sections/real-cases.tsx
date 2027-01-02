@@ -323,10 +323,7 @@ export function RealCaseGrid({ en }: { en: boolean }) {
             ))}
           </div>
           <div className="v5-tabs-nav">
-            <span
-              className="v5-tab-idx"
-              style={{ color: item.accent }}
-            >
+            <span className="v5-tab-idx">
               {String(activeIdx + 1).padStart(2, '0')}
               {' / '}
               {String(count).padStart(2, '0')}

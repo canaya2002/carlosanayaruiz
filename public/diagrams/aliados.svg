@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de estados de una alianza</title>
+  <desc id="desc">Cuatro estados desde el registro del trato hasta el pago SPEI.</desc>
+  <defs>
+    <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A6844A"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="360" rx="6" fill="#EFEAE1"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="6" fill="none" stroke="#D5CFC3"/>
+  <text x="48" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.8" fill="#A6844A">MAQUINA DE ESTADOS · ALIADOS</text>
+  <text x="48" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="650" fill="#122033">Del registro del trato al pago</text>
+  <line x1="48" y1="92" x2="1152" y2="92" stroke="#D5CFC3" stroke-width="1"/>
+  <g>
+    <rect x="48" y="124" width="240" height="148" rx="4" fill="#F7F4EE" stroke="#D5CFC3"/>
+    <rect x="48" y="124" width="240" height="3" fill="#0C2340"/>
+    <text x="66" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#A6844A">ESTADO 01</text>
+    <text x="66" y="182" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#122033">Deal registration</text>
+    <text x="66" y="214" font-family="system-ui, sans-serif" font-size="13" fill="#3E4C5E">El aliado presenta al cliente</text>
+    <text x="66" y="234" font-family="system-ui, sans-serif" font-size="13" fill="#3E4C5E">y conserva la relacion</text>
+  </g>
+  <g>
+    <rect x="336" y="124" width="240" height="148" rx="4" fill="#F7F4EE" stroke="#D5CFC3"/>
+    <rect x="336" y="124" width="240" height="3" fill="#0C2340"/>
+    <text x="354" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#A6844A">ESTADO 02</text>
+    <text x="354" y="182" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#122033">Co-venta sandbox</text>
+    <text x="354" y="214" font-family="system-ui, sans-serif" font-size="13" fill="#3E4C5E">Alcance por escrito antes</text>
+    <text x="354" y="234" font-family="system-ui, sans-serif" font-size="13" fill="#3E4C5E">de empezar el trabajo</text>
+  </g>
+  <g>
+    <rect x="624" y="124" width="240" height="148" rx="4" fill="#F7F4EE" stroke="#D5CFC3"/>
+    <rect x="624" y="124" width="240" height="3" fill="#0C2340"/>
+    <text x="642" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#A6844A">ESTADO 03</text>
+    <text x="642" y="182" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#122033">Firma NOM-151</text>
+    <text x="642" y="214" font-family="system-ui, sans-serif" font-size="13" fill="#3E4C5E">El acuerdo queda firmado</text>
+    <text x="642" y="234" font-family="system-ui, sans-serif" font-size="13" fill="#3E4C5E">con constancia</text>
+  </g>
+  <g>
+    <rect x="912" y="124" width="240" height="148" rx="4" fill="#0C2340" stroke="#A6844A" stroke-width="1.5"/>
+    <rect x="912" y="124" width="240" height="3" fill="#A6844A"/>
+    <text x="930" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#C4A05A">ESTADO 04</text>
+    <text x="930" y="182" font-family="system-ui, sans-serif" font-size="16" font-weight="650" fill="#F4F0E6">Pago SPEI</text>
+    <text x="930" y="214" font-family="system-ui, sans-serif" font-size="13" fill="#C9C2B4">Referencia del 10 por ciento</text>
+    <text x="930" y="234" font-family="system-ui, sans-serif" font-size="13" fill="#C9C2B4">a 5 dias, solo si hay venta</text>
+  </g>
+  <line x1="290" y1="198" x2="330" y2="198" stroke="#A6844A" stroke-width="1.5" marker-end="url(#arrow-brass)"/>
+  <line x1="578" y1="198" x2="618" y2="198" stroke="#A6844A" stroke-width="1.5" marker-end="url(#arrow-brass)"/>
+  <line x1="866" y1="198" x2="906" y2="198" stroke="#A6844A" stroke-width="1.5" marker-end="url(#arrow-brass)"/>
+</svg>

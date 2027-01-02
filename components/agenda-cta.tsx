@@ -49,6 +49,7 @@ export function AgendaCta({
 
   return (
     <Link
+      prefetch={false}
       className={className}
       href={query ? { pathname: '/agenda', query } : '/agenda'}
       onMouseEnter={(e) => syncUtms(e.currentTarget)}
