@@ -57,10 +57,12 @@ describe('emergency invariants', () => {
     }
   })
 
-  it('keeps the book unavailable until a store URL exists', () => {
+  it('publishes the live paperback and keeps the Kindle link behind its store URL', () => {
     const books = read('../data/books.ts')
-    assert.match(books, /Preventa · disponible el 15 de enero/)
-    assert.doesNotMatch(books, /Ya disponible/)
+    assert.match(books, /Ya disponible/)
+    assert.match(books, /https:\/\/www\.amazon\.com\/dp\/B0HYK3NG1K/)
+    assert.match(books, /kindleAsin: 'B0HYJDSLHW'/)
+    assert.match(books, /kindleMxUrl: ''/)
     assert.match(books, /storeUrls/)
     assert.doesNotMatch(books, /escrito con IA|written with AI/i)
   })

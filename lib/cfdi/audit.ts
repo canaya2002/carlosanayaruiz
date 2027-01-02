@@ -1,6 +1,13 @@
 import { nearlyEqual } from './money'
 import type { BatchReport, CfdiIssue, ParsedFile } from './types'
 
+/** PAC que esta herramienta detecta en local, leyendo RfcProvCertif. */
+export const WATCHED_PAC_RFC = 'MAS0810247C0'
+
+export function isWatchedPac(rfc: string | undefined): boolean {
+  return (rfc ?? '').trim().toUpperCase() === WATCHED_PAC_RFC
+}
+
 function issue(
   code: CfdiIssue['code'],
   severity: CfdiIssue['severity'],
@@ -107,6 +114,7 @@ export function auditBatch(files: ParsedFile[]): BatchReport {
       file.issues.some((item) => item.severity === 'warning')
   ).length
   const valid = audited.filter((file) => file.invoice && file.issues.length === 0).length
+  const pacMatches = audited.filter((file) => isWatchedPac(file.invoice?.pacRfc)).length
 
   return {
     files: audited,
@@ -117,6 +125,7 @@ export function auditBatch(files: ParsedFile[]): BatchReport {
     duplicates,
     mixedCurrencies,
     totalsByCurrency,
+    pacMatches,
   }
 }
 

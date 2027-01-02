@@ -20,16 +20,25 @@ export interface BookStoreConfig {
   amazonUsUrl: string
   googlePlayUrl: string
   spotifyUrl: string
+  /** ASIN del eBook Kindle. El enlace solo se pinta si `kindleMxUrl` no está vacío. */
+  kindleAsin: string
+  /**
+   * Vacío mientras amazon.com.mx/dp/B0HYJDSLHW no resuelva.
+   * No se publica un enlace a una ficha que todavía responde 404.
+   */
+  kindleMxUrl: string
   status: BookStatus
 }
 
 export const BOOK_STORE: BookStoreConfig = {
-  asin: '',
+  asin: 'B0HYK3NG1K',
   amazonMxUrl: '',
-  amazonUsUrl: '',
+  amazonUsUrl: 'https://www.amazon.com/dp/B0HYK3NG1K',
   googlePlayUrl: '',
   spotifyUrl: '',
-  status: 'preorder',
+  kindleAsin: 'B0HYJDSLHW',
+  kindleMxUrl: '',
+  status: 'available',
 }
 
 export type BookFormatId = 'ebook' | 'paperback' | 'audiobook'
@@ -51,13 +60,15 @@ export function storeLinks(
           { label: 'Spotify', url: store.spotifyUrl },
           { label: 'Google Play Books', url: store.googlePlayUrl },
         ]
-      : [
-          { label: 'Amazon México', url: store.amazonMxUrl },
-          { label: 'Amazon.com', url: store.amazonUsUrl },
-          ...(format === 'ebook'
-            ? [{ label: 'Google Play Books', url: store.googlePlayUrl }]
-            : []),
-        ]
+      : format === 'ebook'
+        ? [
+            { label: 'Kindle', url: store.kindleMxUrl },
+            { label: 'Google Play Books', url: store.googlePlayUrl },
+          ]
+        : [
+            { label: 'Amazon México', url: store.amazonMxUrl },
+            { label: 'Amazon.com', url: store.amazonUsUrl },
+          ]
   return all.filter((link) => link.url.trim() !== '')
 }
 
@@ -66,6 +77,7 @@ export function storeUrls(store: BookStoreConfig = BOOK_STORE): string[] {
   return [
     store.amazonMxUrl,
     store.amazonUsUrl,
+    store.kindleMxUrl,
     store.googlePlayUrl,
     store.spotifyUrl,
   ].filter((url) => url.trim() !== '')
@@ -77,8 +89,11 @@ export const RELEASE_DATE: IsoDate = '2027-01-15'
 /** 10:00 en Ciudad de México (UTC−6). */
 export const RELEASE_AT = '2027-01-15T10:00:00-06:00'
 
-/** Hasta que KDP esté confirmado en vivo, la copia pública es preventa. */
+/** La tapa blanda ya está en Amazon.com. El eBook Kindle espera a que su ficha resuelva. */
 export function bookAvailability(en: boolean): string {
+  if (BOOK_STORE.status === 'available' && storeUrls().length > 0) {
+    return en ? 'Available now' : 'Ya disponible'
+  }
   return en ? 'Pre-sale · available January 15' : 'Preventa · disponible el 15 de enero'
 }
 
@@ -309,7 +324,7 @@ export function getBookFaq(locale: Locale): { question: string; answer: string }
     ? [
         {
           question: 'When is the book released?',
-          answer: 'The Spanish edition is available January 15, 2027 at 10:00 a.m. Mexico City time, unless a store link is published first.',
+          answer: 'The Spanish paperback is available now on Amazon.com. The Kindle eBook link appears here once its store page resolves.',
         },
         {
           question: 'Is there an English edition?',
@@ -325,13 +340,13 @@ export function getBookFaq(locale: Locale): { question: string; answer: string }
         },
         {
           question: 'Where can I buy it?',
-          answer: 'Store links will appear on this page as soon as they are live. Until then you can ask to be notified by email.',
+          answer: 'The paperback is on Amazon.com. Other store links appear on this page as soon as those listings resolve.',
         },
       ]
     : [
         {
           question: '¿Cuándo sale el libro?',
-          answer: 'La edición en español estará disponible el 15 de enero de 2027 a las 10:00, hora de Ciudad de México, salvo que antes exista un enlace de tienda.',
+          answer: 'La tapa blanda en español ya está disponible en Amazon.com. El enlace del eBook Kindle aparece en esta página cuando su ficha resuelva.',
         },
         {
           question: '¿En qué formatos sale y cuánto cuesta?',
@@ -343,7 +358,7 @@ export function getBookFaq(locale: Locale): { question: string; answer: string }
         },
         {
           question: '¿Dónde lo puedo comprar?',
-          answer: 'Los enlaces de tienda aparecerán en esta página en cuanto estén activos. Mientras tanto puedes pedir que te avise por correo.',
+          answer: 'La tapa blanda está en Amazon.com. Los demás enlaces de tienda aparecen en esta página en cuanto esas fichas resuelvan.',
         },
         {
           question: '¿Habrá edición en inglés?',

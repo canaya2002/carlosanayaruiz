@@ -74,6 +74,8 @@ export interface CfdiInvoice {
   receptorUsoCfdi: string
   uuid: string
   fechaTimbrado: string
+  /** RFC del PAC en TimbreFiscalDigital/@RfcProvCertif. Vacío si no hay timbre. */
+  pacRfc: string
   conceptos: CfdiConcepto[]
 }
 
@@ -92,6 +94,8 @@ export interface BatchReport {
   duplicates: number
   mixedCurrencies: boolean
   totalsByCurrency: Record<string, number>
+  /** Comprobantes cuyo PAC es MAS0810247C0. */
+  pacMatches: number
 }
 
 export interface XmlNode {
