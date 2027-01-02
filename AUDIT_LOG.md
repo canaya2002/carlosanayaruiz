@@ -149,3 +149,25 @@ Cal.com: el id `6725653` corresponde a `diagnostico-proyecto` (`https://cal.com/
 | /en/diagnostic | 5 | PENDING |
 | /es/revision-ficha-google | 5 | PENDING |
 | /en/google-profile-review | 5 | PENDING |
+
+## 2027-01-02 — sistema maestro y portadas
+
+Rutas tocadas: `/es`, `/en`. El cromo (header, nav, pie) cambia en el resto del sitio por la hoja global; Lighthouse de esta pasada se midió en las dos portadas.
+
+Antes, mediana de 3 sobre el build de `main` (`ad1c856`):
+
+| Ruta | Móvil LCP | CLS | TBT | Perf | A11y | SEO | Escritorio LCP | CLS | A11y |
+|---|---|---|---|---|---|---|---|---|---|
+| /es | 2411 | 0.0084 | 125 | 0.94 | 1 | 1 | 631 | 0.0084 | 1 |
+| /en | 2483 | 0.0236 | 50 | 0.94 | 1 | 1 | 620 | 0.0284 | 1 |
+
+Después, mediana de 3, `next start`:
+
+| Ruta | Móvil LCP | CLS | TBT | Perf | A11y | SEO | Escritorio LCP | CLS | A11y |
+|---|---|---|---|---|---|---|---|---|---|
+| /es | 2409 | 0.0113 | 45 | 0.95 | 1 | 1 | 786 | 0.0176 | 1 |
+| /en | 2413 | 0.0123 | 49 | 0.95 | 1 | 1 | 617 | 0.0215 | 1 |
+
+axe (`e2e/invariants.spec.ts`, Chromium y WebKit): 16 passed, 0 violaciones serious/critical.
+Playwright completo: 92 passed.
+Estado: IN_PROGRESS hasta que el PR pase CI. No MERGED_PROD.
