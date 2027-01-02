@@ -2,7 +2,7 @@
 /**
  * Lighthouse móvil (throttling simulado por omisión) y escritorio.
  * 3 corridas, se afirma la mediana.
- * Móvil: LCP ≤ 2500, CLS ≤ 0.05, TBT ≤ 200, a11y ≥ 0.98, SEO ≥ 0.98, perf ≥ 0.90
+ * Móvil: LCP ≤ 1900, CLS ≤ 0.05, TBT ≤ 200, a11y ≥ 0.98, SEO ≥ 0.98, perf ≥ 0.90
  * Escritorio: LCP ≤ 1800, CLS ≤ 0.04, a11y ≥ 0.98, SEO ≥ 0.98
  */
 import { spawnSync } from 'node:child_process'
@@ -99,7 +99,7 @@ for (const route of routes) {
     }
     const problems = []
     if (form === 'mobile') {
-      if (row.lcp > 2500) problems.push(`LCP ${row.lcp}`)
+      if (row.lcp > 1900) problems.push(`LCP ${row.lcp}`)
       if (row.cls > 0.05) problems.push(`CLS ${row.cls}`)
       if (row.tbt > 200) problems.push(`TBT ${row.tbt}`)
       if (row.perf < 0.9) problems.push(`perf ${row.perf}`)

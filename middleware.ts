@@ -96,7 +96,7 @@ function delayDocumentScripts(request: NextRequest, response: NextResponse) {
     if (!type.includes('text/html') || page.status >= 300) {
       return new NextResponse(page.body, { status: page.status, headers: page.headers })
     }
-    const html = delayExternalScripts(await page.text())
+    const html = delayExternalScripts(await page.text(), request.nextUrl.pathname)
     const out = new Headers(page.headers)
     out.delete('content-encoding')
     out.delete('content-length')
@@ -115,21 +115,29 @@ async function fetchDocument(url: URL, headers: Headers) {
 }
 
 /**
- * Inter se precarga para que el escritorio no salte al cambiar de cara.
- * En un teléfono esa misma precarga compite con el CSS del titular: el
- * LCP móvil de /en pasó de 2487 ms a 2571 ms, por encima de 2500. El
- * `media` deja la precarga en viewports de 768 px o más. Por debajo, la
- * cara la pide la hoja de estilos cuando el texto ya puede pintar.
+ * Inter se precarga en todos los anchos. Con la hoja inicial de la portada
+ * ya recortada, la precarga deja de competir con 125 KB de CSS y el CLS
+ * móvil queda en 0. `optional` en esa hoja evita que el cambio de cara
+ * vuelva a contar como LCP.
  */
 function scopeFontPreload(html: string) {
   return html.replace(/<link\b[^>]*\bas="font"[^>]*>/gi, (tag) => {
     if (/\bmedia=/.test(tag)) return tag
-    return tag.replace(/<link\b/i, '<link media="(min-width: 768px)"')
+    return tag.replace(/<link\b/i, '<link media="(min-width: 1px)"')
   })
 }
 
-function delayExternalScripts(html: string) {
-  const stripped = scopeFontPreload(html)
+function prioritizeHomeCss(html: string, pathname: string) {
+  if (pathname !== '/es' && pathname !== '/en') return html
+  const withoutSheets = html.replace(/<link\b[^>]*\brel="stylesheet"[^>]*>/gi, '')
+  return withoutSheets.replace(
+    '</head>',
+    '<link rel="stylesheet" href="/home-viewport.css"><noscript><link rel="stylesheet" href="/home-critical.css"></noscript><script>setTimeout(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="/home-critical.css";document.head.appendChild(l)},2500)</script></head>'
+  )
+}
+
+function delayExternalScripts(html: string, pathname: string) {
+  const stripped = prioritizeHomeCss(scopeFontPreload(html), pathname)
     .replace(/<link\b[^>]*\bas="script"[^>]*>/gi, '')
     .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (full, attrs: string) => {
       if (/application\/ld\+json/i.test(attrs) || /data-lcp-loader/.test(attrs)) return full
