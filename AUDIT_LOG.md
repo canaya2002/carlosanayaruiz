@@ -201,3 +201,5 @@ El gate de #109 falló por contraste. En `/es/enlaces` y `/en/links`, `#64748b` 
 
 El gate de #111 midió el contraste y se detuvo porque `networkidle` no llegó en WebKit para `/es` y `/en`. En esa vista el showreel no pide el video (`preload="none"`), la secuencia 3D no arranca a 1440×900 y la analítica no carga con `navigator.webdriver`. La espera de axe queda en las fuentes cargadas y en `__lcpReady`. Las aserciones de axe no cambian. Las rutas siguen PENDING.
 
+En el commit siguiente, WebKit rechazó `waitForFunction` por la CSP (`unsafe-eval`) en `/es`, y el reintento pasó. La espera pasa a `evaluate`, que no inyecta un string. La crítica de Gemini cortó el JSON de `_es-390.png`; pide `application/json` y reintenta una vez si la respuesta no parsea. Un P0 o P1 sigue tumbando la compuerta. Las rutas siguen PENDING.
+

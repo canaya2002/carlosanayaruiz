@@ -29,52 +29,61 @@ let failed = 0
 
 for (const name of shots) {
   const bytes = readFileSync(`${dir}/${name}`).toString('base64')
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
-    {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              {
-                text: 'Review this website screenshot. Reply with JSON only: {"p0":[],"p1":[]}. P0 is a broken page, unreadable text, or a missing primary action. P1 is a clear layout or contrast defect. Empty arrays if none.',
-              },
-              { inline_data: { mime_type: 'image/png', data: bytes } },
-            ],
-          },
-        ],
-      }),
-    }
-  )
-  if (!response.ok) {
-    console.error(`Gemini ${response.status} en ${name}`)
-    process.exit(1)
-  }
-  const payload = await response.json()
-  const usage = payload.usageMetadata || {}
-  const inputTokens = Number(usage.promptTokenCount || 0)
-  const outputTokens = Number(usage.candidatesTokenCount || 0) + Number(usage.thoughtsTokenCount || 0)
-  const estimatedUsd = (inputTokens * INPUT_USD_PER_M + outputTokens * OUTPUT_USD_PER_M) / 1_000_000
-  ledger.push({
-    at: new Date().toISOString(),
-    shot: name,
-    model: MODEL,
-    inputTokens,
-    outputTokens,
-    estimatedUsd: Number(estimatedUsd.toFixed(6)),
-    rate: { inputUsdPerMillion: INPUT_USD_PER_M, outputUsdPerMillion: OUTPUT_USD_PER_M },
-  })
-
-  const text = payload.candidates?.[0]?.content?.parts?.[0]?.text || ''
-  const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)
   let parsed
-  try {
-    parsed = JSON.parse(json)
-  } catch {
-    console.error(`Gemini no devolvió JSON en ${name}: ${text.slice(0, 240)}`)
-    process.exit(1)
+  let text = ''
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                {
+                  text: 'Review this website screenshot. Reply with JSON only: {"p0":[],"p1":[]}. P0 is a broken page, unreadable text, or a missing primary action. P1 is a clear layout or contrast defect. Empty arrays if none.',
+                },
+                { inline_data: { mime_type: 'image/png', data: bytes } },
+              ],
+            },
+          ],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0 },
+        }),
+      }
+    )
+    if (!response.ok) {
+      console.error(`Gemini ${response.status} en ${name}`)
+      process.exit(1)
+    }
+    const payload = await response.json()
+    const usage = payload.usageMetadata || {}
+    const inputTokens = Number(usage.promptTokenCount || 0)
+    const outputTokens = Number(usage.candidatesTokenCount || 0) + Number(usage.thoughtsTokenCount || 0)
+    const estimatedUsd = (inputTokens * INPUT_USD_PER_M + outputTokens * OUTPUT_USD_PER_M) / 1_000_000
+    ledger.push({
+      at: new Date().toISOString(),
+      shot: name,
+      model: MODEL,
+      inputTokens,
+      outputTokens,
+      estimatedUsd: Number(estimatedUsd.toFixed(6)),
+      rate: { inputUsdPerMillion: INPUT_USD_PER_M, outputUsdPerMillion: OUTPUT_USD_PER_M },
+    })
+
+    text = payload.candidates?.[0]?.content?.parts?.[0]?.text || ''
+    const start = text.indexOf('{')
+    const end = text.lastIndexOf('}')
+    try {
+      if (start < 0 || end < start) throw new Error('sin objeto')
+      parsed = JSON.parse(text.slice(start, end + 1))
+      break
+    } catch {
+      if (attempt === 2) {
+        console.error(`Gemini no devolvió JSON en ${name}: ${text.slice(0, 240)}`)
+        process.exit(1)
+      }
+    }
   }
   const verdict = { shot: name, p0: parsed.p0 || [], p1: parsed.p1 || [] }
   writeFileSync(`gemini-verdicts/${name.replace(/\.png$/, '')}.json`, JSON.stringify(verdict, null, 2))

@@ -74,7 +74,13 @@ for (const path of ROUTES) {
        del tiempo del test. __lcpReady lo pone lcp-boot.js cuando terminó de
        cargar los chunks, y las fuentes tienen que estar listas para medir. */
     await page.evaluate(() => document.fonts.ready)
-    await page.waitForFunction(() => (window as Window & { __lcpReady?: boolean }).__lcpReady === true)
+    /* waitForFunction evalúa un string y WebKit lo rechaza bajo esta CSP
+       (script-src sin unsafe-eval). evaluate corre la función ya compilada. */
+    await expect
+      .poll(async () => page.evaluate(() => (window as Window & { __lcpReady?: boolean }).__lcpReady === true), {
+        timeout: 15_000,
+      })
+      .toBe(true)
     /* El contraste se mide en reposo. Un fundido a mitad de camino mezcla el
        texto con el fondo y axe lo reporta como fallo, aunque el estado final pase. */
     await page.addStyleTag({
