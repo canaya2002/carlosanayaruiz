@@ -448,6 +448,25 @@ main a.btn-secondary {
   }
 }
 
+/* Entre 760 y 1099 la columna del retrato es estrecha. Las tarjetas
+   laterales se meten en el párrafo y tapan la cara. Debajo del retrato
+   quedan enteras y el texto se lee. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .v6-page .home-hero .hero-studio.v8-hero {
+    margin-bottom: 18rem;
+  }
+  .v6-page .home-hero .v8-fc {
+    top: calc(100% + 0.65rem);
+    bottom: auto;
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+  .v6-page .home-hero .v8-fc-board {
+    top: calc(100% + 9.4rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
