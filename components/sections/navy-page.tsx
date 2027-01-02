@@ -1,3 +1,4 @@
+import '@/app/navy.css'
 import type { ReactNode } from 'react'
 import { AgendaCta } from '@/components/agenda-cta'
 import { DiagnosticLink } from '@/components/sections/diagnostic-link'

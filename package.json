@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "kit:pdf": "node scripts/generate-partner-kit.mjs",
-    "build": "node scripts/generate-partner-kit.mjs && next build",
+    "build": "node scripts/generate-partner-kit.mjs && next build && node scripts/purge-unused-css.mjs",
     "start": "next start",
     "lint": "eslint .",
     "test:e2e": "playwright test",

@@ -1,5 +1,6 @@
 'use client'
 
+import '@/app/navy.css'
 import { useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { AgendaCta } from '@/components/agenda-cta'
