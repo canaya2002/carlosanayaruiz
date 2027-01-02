@@ -211,3 +211,5 @@ El gate de `764248f` pasó. Nav falló en dos pruebas de WebKit. El retrato del 
 
 Gemini marcó P1 en `_en-768.png`: la tarjeta de inventario tapaba el párrafo y la cara. A 768 la misma tarjeta hace lo mismo en español. Entre 760 y 1099 las dos tarjetas bajan debajo del retrato. Las rutas siguen PENDING.
 
+En el commit de las tarjetas, `_en-768.png` ya salió con 0 P0/P1. La crítica se detuvo porque Gemini respondió 503 en `_es-1440.png`. Un 429 o un 5xx se reintenta hasta tres veces. Un P0 o P1 sigue tumbando la compuerta. Las rutas siguen PENDING.
+

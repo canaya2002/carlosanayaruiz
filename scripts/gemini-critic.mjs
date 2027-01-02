@@ -31,7 +31,7 @@ for (const name of shots) {
   const bytes = readFileSync(`${dir}/${name}`).toString('base64')
   let parsed
   let text = ''
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
       {
@@ -53,6 +53,12 @@ for (const name of shots) {
       }
     )
     if (!response.ok) {
+      const retryable = response.status === 429 || response.status >= 500
+      if (retryable && attempt < 3) {
+        console.error(`Gemini ${response.status} en ${name}, reintento ${attempt}`)
+        await new Promise((resolve) => setTimeout(resolve, 1500 * attempt))
+        continue
+      }
       console.error(`Gemini ${response.status} en ${name}`)
       process.exit(1)
     }
@@ -79,7 +85,7 @@ for (const name of shots) {
       parsed = JSON.parse(text.slice(start, end + 1))
       break
     } catch {
-      if (attempt === 2) {
+      if (attempt === 3) {
         console.error(`Gemini no devolvió JSON en ${name}: ${text.slice(0, 240)}`)
         process.exit(1)
       }
