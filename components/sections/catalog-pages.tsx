@@ -1,5 +1,6 @@
 import { CityLinks } from '@/components/sections/seo-landing'
 import { DealDesk } from '@/components/partners/deal-desk'
+import { FlowDiagram } from '@/components/media/flow-diagram'
 import { StateMachine } from '@/components/media/state-machine'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
@@ -660,18 +661,35 @@ export async function IndustryView({
             </div>
             {en ? null : <CityLinks className="mt-10" />}
           </section>
-          {row.id === 'distribuidores' || row.id === 'manufactura' || row.id === 'despachos-contables' ? (
+          {row.id === 'distribuidores' ||
+          row.id === 'manufactura' ||
+          row.id === 'despachos-contables' ||
+          row.id === 'servicios-profesionales' ? (
             <section className="px-(--gutter) pb-16 sm:px-10">
-              <StateMachine
-                id={
+              <FlowDiagram
+                src={
                   row.id === 'distribuidores'
-                    ? 'distribuidoras'
+                    ? '/diagrams/distribuidoras.svg'
                     : row.id === 'manufactura'
-                      ? 'manufactura'
-                      : 'despachos'
+                      ? '/diagrams/manufactura.svg'
+                      : row.id === 'despachos-contables'
+                        ? '/diagrams/despachos-contables.svg'
+                        : '/diagrams/servicios.svg'
                 }
-                en={en}
+                title={en ? 'Operating states' : 'Estados de la operación'}
               />
+              {row.id === 'servicios-profesionales' ? null : (
+                <StateMachine
+                  id={
+                    row.id === 'distribuidores'
+                      ? 'distribuidoras'
+                      : row.id === 'manufactura'
+                        ? 'manufactura'
+                        : 'despachos'
+                  }
+                  en={en}
+                />
+              )}
             </section>
           ) : null}
         </div>

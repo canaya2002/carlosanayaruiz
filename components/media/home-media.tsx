@@ -1,18 +1,8 @@
 'use client'
 
-import dynamic from 'next/dynamic'
-
-const ScrollSequence = dynamic(
-  () => import('@/components/media/scroll-sequence').then((mod) => mod.ScrollSequence),
-  { ssr: false }
-)
-const Showreel = dynamic(() => import('@/components/media/showreel').then((mod) => mod.Showreel), {
-  ssr: false,
-})
-const ModelViewer = dynamic(
-  () => import('@/components/media/model-viewer').then((mod) => mod.ModelViewer),
-  { ssr: false }
-)
+import { ScrollSequence } from '@/components/media/scroll-sequence'
+import { Showreel } from '@/components/media/showreel'
+import { ModelViewer } from '@/components/media/model-viewer'
 
 export function HomeMedia({ en }: { en: boolean }) {
   return (

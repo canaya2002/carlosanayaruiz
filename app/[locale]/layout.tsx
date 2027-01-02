@@ -20,6 +20,7 @@ import { Locale } from '@/data/types'
 import { VercelAnalytics } from '@/components/analytics/vercel-analytics'
 import { StickyAgenda } from '@/components/agenda-cta'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
+import { HydrationMark } from '@/components/motion/hydration-mark'
 import { MotionRoot } from '@/components/motion/root'
 import { FxRoot } from '@/components/motion/fx-root'
 import { OffscreenPause } from '@/components/motion/offscreen-pause'
@@ -307,6 +308,7 @@ export default async function LocaleLayout({
             </a>
           </p>
         </noscript>
+        <HydrationMark />
         <RouteViews />
         <ConversionClicks />
         <TikTokEvents />

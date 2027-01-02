@@ -225,6 +225,11 @@ test('english blog index is a real page', async ({ page }) => {
 test('showcase carousel autoplays and loops past the last slide without control buttons', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/es')
+  await expect
+    .poll(async () => page.evaluate(() => document.documentElement.dataset.hydrated === 'true'), {
+      timeout: 15_000,
+    })
+    .toBe(true)
   const carousel = page.locator('.pv-carousel')
   await carousel.scrollIntoViewIfNeeded()
   await page.mouse.move(4, 4)

@@ -303,6 +303,9 @@ main .margin-read,
 main a.btn-secondary {
   color: var(--ink);
 }
+.state-machine {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
 .state-machine-steps {
   display: grid;
   gap: 0.5rem;
