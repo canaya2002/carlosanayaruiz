@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const DESKTOP_FRAMES = 120
 const MOBILE_FRAMES = 72
@@ -12,6 +12,21 @@ function frameSrc(kind: 'desktop' | 'mobile', index: number, ext: 'avif' | 'webp
 export function ScrollSequence({ en }: { en: boolean }) {
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const [poster, setPoster] = useState(false)
+  useEffect(() => {
+    const node = root.current
+    if (!node) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        setPoster(true)
+        io.disconnect()
+      },
+      { rootMargin: '200px' }
+    )
+    io.observe(node)
+    return () => io.disconnect()
+  }, [])
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const node = root.current
@@ -107,18 +122,19 @@ export function ScrollSequence({ en }: { en: boolean }) {
           {en ? 'The operation, frame by frame' : 'La operación, cuadro por cuadro'}
         </h2>
       </div>
-      <picture>
-        <source media="(max-width: 759px)" srcSet="/3d/sequences/mobile/frame_000.avif" type="image/avif" />
-        <img
-          className="scroll-sequence-poster"
-          src={`/3d/sequences/${posterKind}/frame_000.avif`}
-          alt=""
-          width={1920}
-          height={1080}
-          decoding="async"
-          loading="lazy"
-        />
-      </picture>
+      {poster ? (
+        <picture>
+          <source media="(max-width: 759px)" srcSet="/3d/sequences/mobile/frame_000.avif" type="image/avif" />
+          <img
+            className="scroll-sequence-poster"
+            src={`/3d/sequences/${posterKind}/frame_000.avif`}
+            alt=""
+            width={1920}
+            height={1080}
+            decoding="async"
+          />
+        </picture>
+      ) : null}
       <canvas ref={canvas} className="scroll-sequence-canvas" aria-hidden="true" />
     </section>
   )
