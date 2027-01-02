@@ -39,6 +39,7 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
         sizes={SIZES}
         className="v8-hero-cut"
         loading="lazy"
+        fetchPriority="low"
       />
 
       <div className="v8-fc v8-fc-inv r8-tilt" aria-hidden="true">
