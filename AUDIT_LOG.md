@@ -205,3 +205,5 @@ En el commit siguiente, WebKit rechazó `waitForFunction` por la CSP (`unsafe-ev
 
 Gemini marcó P1 en `_en-390.png`: la barra después de «5 business days» quedaba sola al final de la línea. El mismo corte se ve en español y a 768. Por debajo de 1100 px la fila de promesas ya no lleva barras, así que ninguna queda sola al partir. A 1440 las tres frases siguen en una línea, con separador. Las rutas siguen PENDING.
 
+En ese commit pasaron Playwright, Gemini y Lighthouse local. El Lighthouse del preview midió bien `/en` móvil y falló `/en` escritorio con `NO_NAVSTART` dos veces: la traza no arrancó, no hubo nota. El script reintenta hasta tres veces un fallo de traza. Los umbrales no cambian. Las rutas siguen PENDING.
+

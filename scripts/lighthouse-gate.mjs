@@ -42,13 +42,17 @@ function runOne(url, form, index) {
       })
     )
   }
-  let result = spawnSync('npx', args, { stdio: 'inherit' })
   const jsonPath = `${out}.report.json`
-  let report = result.status === 0 ? JSON.parse(readFileSync(jsonPath, 'utf8')) : null
-  if (result.status !== 0 || report?.runtimeError) {
-    console.error(`lighthouse retry ${form} ${url}`)
+  let result
+  let report = null
+  /* NO_NAVSTART es un fallo de la traza, no una nota. Un solo reintento
+     ya se agotó dos veces seguidas en el preview; el tercero sigue
+     exigiendo un reporte sin runtimeError. */
+  for (let attempt = 1; attempt <= 3; attempt++) {
     result = spawnSync('npx', args, { stdio: 'inherit' })
     report = result.status === 0 ? JSON.parse(readFileSync(jsonPath, 'utf8')) : null
+    if (result.status === 0 && report && !report.runtimeError) break
+    if (attempt < 3) console.error(`lighthouse retry ${attempt} ${form} ${url}`)
   }
   if (result.status !== 0 || !report) throw new Error(`lighthouse failed ${form} ${url}`)
   if (report.runtimeError) throw new Error(`lighthouse runtime ${form} ${url}: ${report.runtimeError.code}`)
