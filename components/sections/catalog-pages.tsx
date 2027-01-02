@@ -1,4 +1,6 @@
 import { CityLinks } from '@/components/sections/seo-landing'
+import { DealDesk } from '@/components/partners/deal-desk'
+import { StateMachine } from '@/components/media/state-machine'
 import type { Metadata } from 'next'
 import { hasLocale } from 'next-intl'
 import { notFound } from 'next/navigation'
@@ -658,6 +660,20 @@ export async function IndustryView({
             </div>
             {en ? null : <CityLinks className="mt-10" />}
           </section>
+          {row.id === 'distribuidores' || row.id === 'manufactura' || row.id === 'despachos-contables' ? (
+            <section className="px-(--gutter) pb-16 sm:px-10">
+              <StateMachine
+                id={
+                  row.id === 'distribuidores'
+                    ? 'distribuidoras'
+                    : row.id === 'manufactura'
+                      ? 'manufactura'
+                      : 'despachos'
+                }
+                en={en}
+              />
+            </section>
+          ) : null}
         </div>
       </div>
       <PreFooterCta />
@@ -903,6 +919,10 @@ export async function PartnersPage({ params }: { params: Promise<{ locale: strin
               ))}
             </ol>
           </section>
+
+          <StateMachine id="aliados" en={en} />
+
+          <DealDesk en={en} />
 
           <DemoSection
             id="demo-aliados"

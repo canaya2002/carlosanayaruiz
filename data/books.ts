@@ -77,10 +77,9 @@ export const RELEASE_DATE: IsoDate = '2027-01-15'
 /** 10:00 en Ciudad de México (UTC−6). */
 export const RELEASE_AT = '2027-01-15T10:00:00-06:00'
 
-/** «Ya disponible» solo si hay URL de tienda. Si no, la fecha nueva. */
-export function bookAvailability(en: boolean, store: BookStoreConfig = BOOK_STORE): string {
-  if (storeUrls(store).length > 0) return en ? 'Available now' : 'Ya disponible'
-  return en ? 'Available January 15, 2027' : 'Disponible el 15 de enero de 2027'
+/** Hasta que KDP esté confirmado en vivo, la copia pública es preventa. */
+export function bookAvailability(en: boolean): string {
+  return en ? 'Pre-sale · available January 15' : 'Preventa · disponible el 15 de enero'
 }
 
 export const BOOK = {

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import Image from 'next/image'
 import { AcmeMark, AvStack, Thumb, Toast, type ProductId } from '@/components/acme/acme'
 
 /**
@@ -18,11 +19,7 @@ import { AcmeMark, AvStack, Thumb, Toast, type ProductId } from '@/components/ac
  */
 const v = (n: number) => ({ ['--i' as string]: n }) as CSSProperties
 
-const SRC_AVIF =
-  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.avif 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-640.avif 640w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.avif 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.avif 1120w'
-const SRC_WEBP =
-  '/carlos-anaya-ruiz-abrigo-sin-fondo-480.webp 480w, /carlos-anaya-ruiz-abrigo-sin-fondo-640.webp 640w, /carlos-anaya-ruiz-abrigo-sin-fondo-880.webp 880w, /carlos-anaya-ruiz-abrigo-sin-fondo-1120.webp 1120w'
-const SIZES = '(min-width: 1100px) 440px, (min-width: 760px) 44vw, min(22rem, calc(100vw - 2rem))'
+const SIZES = '(max-width: 768px) 92vw, 42vw'
 
 export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
   const t = (es: string, enText: string) => (en ? enText : es)
@@ -34,31 +31,15 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
         <i />
       </span>
       <span className="v8-hero-orbit" aria-hidden="true" />
-      <picture className="v8-hero-pic">
-        <source media="(min-width: 760px)" srcSet={SRC_AVIF} sizes={SIZES} type="image/avif" />
-        <source media="(min-width: 760px)" srcSet={SRC_WEBP} sizes={SIZES} type="image/webp" />
-        <img
-          data-hero-avif={SRC_AVIF}
-          data-hero-webp={SRC_WEBP}
-          data-hero-fallback="/carlos-anaya-ruiz-abrigo-sin-fondo-880.webp"
-          width={880}
-          height={1100}
-          alt={alt}
-          className="v8-hero-cut"
-          loading="lazy"
-          decoding="async"
-          fetchPriority="low"
-        />
-      </picture>
-      <noscript>
-        <img
-          src="/carlos-anaya-ruiz-abrigo-sin-fondo-880.webp"
-          width={880}
-          height={1100}
-          alt={alt}
-          className="v8-hero-cut"
-        />
-      </noscript>
+      <Image
+        src="/images/editorial/hero-estudio-640.webp"
+        width={640}
+        height={800}
+        alt={alt}
+        sizes={SIZES}
+        className="v8-hero-cut"
+        loading="lazy"
+      />
 
       <div className="v8-fc v8-fc-inv r8-tilt" aria-hidden="true">
         <div className="v8-fc-head">
@@ -128,7 +109,7 @@ export function HeroCoat({ alt, en }: { alt: string; en: boolean }) {
       <Toast
         className="r9-hero-toast r10-hero-toast"
         delay={2.4}
-        t={{ icon: 'mail', title: t('Factura enviada a cliente', 'Invoice sent to client'), sub: t('F-2291 · $48,320 MXN', 'F-2291 · $48,320 MXN') }}
+        t={{ icon: 'mail', title: t('Factura enviada a cliente', 'Invoice sent to client'), sub: t('factura de ejemplo · importe de ejemplo', 'factura de ejemplo · importe de ejemplo') }}
       />
       <figcaption className="v8-hero-cap">{t('Interfaces de ejemplo', 'Example interfaces')}</figcaption>
     </figure>

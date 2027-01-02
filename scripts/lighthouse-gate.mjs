@@ -20,7 +20,7 @@ function median(values) {
 
 function runOne(url, form, index) {
   const slug = url.replaceAll(/[^a-zA-Z0-9._-]+/g, '_')
-  const out = `lighthouse-reports/${form}-${index}-${slug}.json`
+  const out = `lighthouse-reports/${form}-${index}-${slug}`
   const args = [
     '--yes',
     'lighthouse@12.6.1',
@@ -28,16 +28,27 @@ function runOne(url, form, index) {
     '--quiet',
     '--chrome-flags=--headless --no-sandbox --disable-gpu',
     '--output=json',
+    '--output=html',
     `--output-path=${out}`,
     '--only-categories=performance,accessibility,seo',
   ]
   if (form === 'desktop') args.push('--preset=desktop')
+  if (process.env.VERCEL_AUTOMATION_BYPASS_SECRET) {
+    args.push(
+      '--extra-headers',
+      JSON.stringify({
+        'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET,
+        'x-vercel-set-bypass-cookie': 'true',
+      })
+    )
+  }
   let result = spawnSync('npx', args, { stdio: 'inherit' })
-  let report = result.status === 0 ? JSON.parse(readFileSync(out, 'utf8')) : null
+  const jsonPath = `${out}.report.json`
+  let report = result.status === 0 ? JSON.parse(readFileSync(jsonPath, 'utf8')) : null
   if (result.status !== 0 || report?.runtimeError) {
     console.error(`lighthouse retry ${form} ${url}`)
     result = spawnSync('npx', args, { stdio: 'inherit' })
-    report = result.status === 0 ? JSON.parse(readFileSync(out, 'utf8')) : null
+    report = result.status === 0 ? JSON.parse(readFileSync(jsonPath, 'utf8')) : null
   }
   if (result.status !== 0 || !report) throw new Error(`lighthouse failed ${form} ${url}`)
   if (report.runtimeError) throw new Error(`lighthouse runtime ${form} ${url}: ${report.runtimeError.code}`)

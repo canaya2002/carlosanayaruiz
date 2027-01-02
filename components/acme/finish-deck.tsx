@@ -1,7 +1,7 @@
 import { AcmeMark, AvStack, Toast } from '@/components/acme/acme'
 
 /**
- * Ronda 10: tarjeta oscura de cierre con un ejemplo ficticio (Distribuidora del Bajío):
+ * Ronda 10: tarjeta oscura de cierre con un ejemplo ficticio (empresa de ejemplo):
  * avance de la primera versión en 5 días y avisos que entran y salen solos.
  * Decorativa: aria-hidden, sin botones, y quieta con prefers-reduced-motion.
  */
@@ -14,7 +14,7 @@ export function FinishDeck({ en }: { en: boolean }) {
           <AcmeMark size={22} />
           <span>
             <b>{en ? 'First version' : 'Primera versión'}</b>
-            <small>Distribuidora del Bajío · {en ? 'example' : 'ejemplo'}</small>
+            <small>empresa de ejemplo · {en ? 'example' : 'ejemplo'}</small>
           </span>
           <AvStack ids={['ana', 'diego', 'valeria']} size={20} />
         </div>
@@ -34,7 +34,7 @@ export function FinishDeck({ en }: { en: boolean }) {
       </div>
       <Toast
         className="r10-cta-toast"
-        t={{ who: 'ana', title: en ? 'First version ready' : 'Primera versión lista', sub: en ? 'Distribuidora del Bajío · example' : 'Distribuidora del Bajío · ejemplo' }}
+        t={{ who: 'ana', title: en ? 'First version ready' : 'Primera versión lista', sub: en ? 'empresa de ejemplo · example' : 'empresa de ejemplo · ejemplo' }}
       />
       <Toast
         className="r10-cta-toast"

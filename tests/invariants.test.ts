@@ -59,7 +59,8 @@ describe('emergency invariants', () => {
 
   it('keeps the book unavailable until a store URL exists', () => {
     const books = read('../data/books.ts')
-    assert.match(books, /Disponible el 15 de enero de 2027/)
+    assert.match(books, /Preventa · disponible el 15 de enero/)
+    assert.doesNotMatch(books, /Ya disponible/)
     assert.match(books, /storeUrls/)
     assert.doesNotMatch(books, /escrito con IA|written with AI/i)
   })

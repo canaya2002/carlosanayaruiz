@@ -176,3 +176,13 @@ Estado: IN_PROGRESS hasta que el PR pase CI. No MERGED_PROD.
 
 Rutas tocadas: `/es/privacidad`, `/en/privacy`. Los encargados de prospección se nombran por función: proveedores de infraestructura de comunicación empresarial, servidores de correo corporativo, validación técnica de entregabilidad, alojamiento en la nube y analítica web. Se conservan la LFPDPPP publicada el 20 de marzo de 2025, sus reformas vigentes, y la Secretaría Anticorrupción y Buen Gobierno. `check:ssr` y `e2e/privacy-vendors.spec.ts` exigen 0 coincidencias de los tres nombres comerciales en el HTML de cada URL del sitemap.
 
+## 2027-01-02 — V6.3, compuerta de preview y Tier 1
+
+Rutas de este lote, todas siguen PENDING hasta merge a main con Gemini 0 P0/P1 y Lighthouse verde en el preview de Vercel: `/es`, `/en`, `/es/aliados`, `/en/partners`, `/es/primera-version-5-dias`, `/en/first-version-5-days`, `/es/agenda`, `/en/agenda`, `/es/sobre-mi`, `/en/about`.
+
+- Lighthouse de preview usa `x-vercel-protection-bypass` y `x-vercel-set-bypass-cookie`. Si falta `VERCEL_AUTOMATION_BYPASS_SECRET`, el workflow falla.
+- Cada llamada de Gemini escribe modelo, tokens y costo estimado en `gemini-verdicts/cost-ledger.json`, y el dictamen de cada captura como artefacto.
+- El mockup sintético de la distribuidora de ejemplo y sus identificadores de pedido, expediente y factura quedan fuera del repo.
+- Las verticales y aliados usan una máquina de estados clicable. El registro de oportunidad pasa por `/api/deal-registration` y el correo de contacto.
+- El libro se anuncia «Preventa · disponible el 15 de enero». No se marca MERGED_PROD en esta entrada.
+

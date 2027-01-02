@@ -67,7 +67,7 @@ function Frame({
   compact?: boolean
   children: ReactNode
 }) {
-  // Ronda 9: cada interfaz es de «Distribuidora del Bajío» (empresa de ejemplo), con
+  // Ronda 9: cada interfaz es de «empresa de ejemplo» (empresa de ejemplo), con
   // su equipo en la barra, una capa desenfocada detrás (profundidad), borde
   // con luz y un aviso que entra solo.
   const x = sceneExtras(kind, en)
@@ -96,7 +96,7 @@ function Frame({
         <div className="vis-body">{children}</div>
         {compact ? null : <Toast t={x.toast} className="r9-toast-in" delay={1.6} />}
       </div>
-      <figcaption className="vis-cap">{en ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</figcaption>
+      <figcaption className="vis-cap">{en ? 'Example interface · empresa de ejemplo' : 'Interfaz de ejemplo · empresa de ejemplo'}</figcaption>
     </figure>
   )
 }
@@ -186,7 +186,7 @@ function Portal({ en, orders, compact }: { en: boolean; orders?: boolean; compac
     ? {
         title: en ? 'Customer portal' : 'Portal de clientes',
         key: en ? 'Order' : 'Pedido',
-        id: 'PED-2291',
+        id: 'pedido de ejemplo',
         status: en ? 'Being packed' : 'En surtido',
         tone: 'brand' as Tone,
         steps: en ? ['Received', 'Packing', 'On route', 'Delivered'] : ['Recibido', 'Surtido', 'En ruta', 'Entregado'],
@@ -207,7 +207,7 @@ function Portal({ en, orders, compact }: { en: boolean; orders?: boolean; compac
     : {
         title: en ? 'Client portal' : 'Portal de clientes',
         key: en ? 'File' : 'Expediente',
-        id: 'EXP-0412',
+        id: 'expediente de ejemplo',
         status: en ? 'In review' : 'En revisión',
         tone: 'warn' as Tone,
         steps: en ? ['Received', 'Review', 'Signature', 'Done'] : ['Recibido', 'Revisión', 'Firma', 'Listo'],
@@ -1370,7 +1370,7 @@ function ClientPortal() {
   ]
   const docs: [string, string, Tone][] = [
     ['Factura F-1182 · XML y PDF', 'Descargar', 'ok'],
-    ['Pedido PED-2291 · en ruta', 'Rastrear', 'brand'],
+    ['Pedido pedido de ejemplo · en ruta', 'Rastrear', 'brand'],
     ['Cotización COT-0417', 'Por aprobar', 'warn'],
   ]
   return (
@@ -1518,7 +1518,7 @@ export function HeroVisual({ kind, en }: { kind: VisualKind; en: boolean }) {
       ) : (
         <ProfilePicker ids={x.picker} en={en} title={x.pickerTitle} className="r9-hv-picker" />
       )}
-      <p className="r9-hv-cap">{en ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</p>
+      <p className="r9-hv-cap">{en ? 'Example interface · empresa de ejemplo' : 'Interfaz de ejemplo · empresa de ejemplo'}</p>
     </div>
   )
 }

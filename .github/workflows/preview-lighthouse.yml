@@ -1,0 +1,49 @@
+name: preview-lighthouse
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  preview:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Require the preview bypass secret
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
+            echo "Falta el secreto VERCEL_AUTOMATION_BYPASS_SECRET."
+            exit 1
+          fi
+      - run: node scripts/touched-routes.mjs
+        env:
+          GATE_BASE: origin/main
+      - name: Lighthouse on the Vercel preview
+        env:
+          GATE_ORIGIN: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          if [ -z "$GATE_ORIGIN" ]; then
+            echo "El evento deployment_status no trajo la URL del preview."
+            exit 1
+          fi
+          node scripts/lighthouse-gate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-lighthouse-${{ github.sha }}
+          path: lighthouse-reports

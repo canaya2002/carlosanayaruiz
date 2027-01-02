@@ -278,6 +278,16 @@ const PILLAR_GRAPHICS = [PillarGraphicTeam, PillarGraphicDocs, PillarGraphicOwne
 export function TeamBand({ en }: { en: boolean }) {
   const [activeSlug, setActiveSlug] = useState('carlos-anaya-ruiz')
   const [modalSlug, setModalSlug] = useState<string | null>(null)
+  const [photosReady, setPhotosReady] = useState(false)
+  useEffect(() => {
+    const reveal = () => setPhotosReady(true)
+    if (window.matchMedia('(min-width: 760px)').matches || document.readyState === 'complete') {
+      reveal()
+      return
+    }
+    window.addEventListener('load', reveal, { once: true })
+    return () => window.removeEventListener('load', reveal)
+  }, [])
   const modalPerson = modalSlug
     ? TEAM.find((m) => m.slug === modalSlug) ?? null
     : null
@@ -321,14 +331,23 @@ export function TeamBand({ en }: { en: boolean }) {
                   onClick={() => setActiveSlug(person.slug)}
                   aria-expanded={isActive}
                 >
-                  <Image
-                    src={person.image}
-                    alt={person.name}
-                    width={person.width}
-                    height={person.height}
-                    sizes="(min-width: 1024px) 280px, (min-width: 560px) 46vw, 92vw"
-                    className="team-card-img"
-                  />
+                  {photosReady ? (
+                    <Image
+                      src={person.image}
+                      alt={person.name}
+                      width={person.width}
+                      height={person.height}
+                      sizes="(min-width: 1024px) 280px, (min-width: 560px) 46vw, 92vw"
+                      className="team-card-img"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span
+                      className="team-card-img"
+                      style={{ aspectRatio: `${person.width} / ${person.height}` }}
+                      aria-hidden="true"
+                    />
+                  )}
                   <div className="team-card-overlay">
                     <span className="team-card-role">
                       {en ? person.role.en : person.role.es}

@@ -3,7 +3,7 @@ import { AcmeMark, Av, AvStack } from '@/components/acme/acme'
 
 /**
  * Ronda 10: escena lateral para las secciones de texto de las páginas de
- * servicio (fases, stack y preguntas). Ejemplo ficticio con Distribuidora del Bajío;
+ * servicio (fases, stack y preguntas). Ejemplo ficticio con empresa de ejemplo;
  * decorativa (aria-hidden), sin botones, quieta con prefers-reduced-motion.
  * En escritorio se fija al lado del texto; en teléfono va bajo el título.
  */
@@ -15,7 +15,7 @@ export function SideScene({ kind, en }: { kind: Kind; en: boolean }) {
   return (
     <div className={'r10-side r9-spot r10-side-' + kind} aria-hidden="true">
       {kind === 'process' ? <Process en={en} /> : kind === 'stack' ? <Stack en={en} /> : <Faq en={en} />}
-      <span className="r10-side-cap">{en ? 'Example interface · Distribuidora del Bajío' : 'Interfaz de ejemplo · Distribuidora del Bajío'}</span>
+      <span className="r10-side-cap">{en ? 'Example interface · empresa de ejemplo' : 'Interfaz de ejemplo · empresa de ejemplo'}</span>
     </div>
   )
 }
